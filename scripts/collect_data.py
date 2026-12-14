@@ -50,7 +50,8 @@ INFOBOX_FIELDS = [
     "current_members", "past_members", "associated_acts", "spinoff_of",
 ]
 # 소개 문단에서 한글 표기를 담는 틀. 값은 hangul= 또는 첫 번째 위치 인자에 들어 있다.
-KOREAN_NAME_TEMPLATES = {"korean", "korean/auto", "ko-hhrm", "infobox korean name", "infobox chinese"}
+KOREAN_NAME_TEMPLATES = {"korean", "korean/auto", "ko-hhrm"}
+NAME_TEMPLATES = KOREAN_NAME_TEMPLATES | {"lang-ko", "lang", "langx", "native name", "nihongo", "cjkv"}
 HANGUL = r"[가-힣]"
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -284,10 +285,23 @@ def hangul_name(wikitext: str) -> str | None:
 
         '''Lovelyz''' ({{Korean|hangul=러블리즈}}) is a South Korean girl group ...
 
-    처럼 틀로 적는다. 틀이 없으면 "(Korean: 더로즈)" 같은 평문 표기를 찾는다.
+    처럼 틀로 적는다. "(Korean: 더로즈)", "(투투)" 같은 평문도 읽는다.
     """
-    lead = lead_section(wikitext)
+    code = mwparserfromhell.parse(lead_section(wikitext))
+    # 멤버 명단(UN)이나 별명 각주(JBJ)의 표기를 그룹 이름으로 쓰지 않는다.
+    # 이름 전용 정보 상자는 본문에 표기가 없을 때만 쓴다.
+    fallback = []
+    for node in code.filter_templates(recursive=False):
+        name = template_name(node)
+        if name in {"infobox korean name", "infobox chinese"}:
+            fallback.extend(str(node.get(key).value) for key in ("hangul", "hangeul") if node.has(key))
+        if name not in NAME_TEMPLATES:
+            code.remove(node)
+    lead = re.split(r"\n\s*\n", str(code).strip(), maxsplit=1)[0]
     candidates = []
+    plain = re.match(rf"'''[^\n(]+?'''\s*\(({HANGUL}[^);,{{\n]*)[);]", lead)
+    if plain:
+        candidates.append(plain.group(1))
     for template in mwparserfromhell.parse(lead).ifilter_templates():
         name = template_name(template)
         positional = [str(p.value) for p in template.params if not p.showkey]
@@ -296,13 +310,15 @@ def hangul_name(wikitext: str) -> str | None:
             candidates += keyed or positional[:1]
         elif name == "lang-ko":
             candidates += positional[:1]
+        elif name == "cjkv" and template.has("k"):
+            candidates.append(str(template.get("k").value))
         elif name in {"lang", "langx", "native name"} and len(positional) > 1 \
                 and positional[0].strip().lower().startswith("ko"):
             candidates.append(positional[1])
     plain = re.search(rf"(?:Korean|Hangul)(?:\]\])?\s*:\s*'*({HANGUL}[^)\];,<{{]*)", lead)
     if plain:
         candidates.append(plain.group(1))
-    for value in candidates:
+    for value in candidates + fallback:
         value = re.sub(r"\{\{.*", "", value, flags=re.S)       # 값 뒤에 붙은 각주 틀
         value = re.sub(r"[\^_']", "", value)                    # Korean/auto의 대문자·음절 표시
         value = re.sub(r"\s+", " ", value).strip()
@@ -444,7 +460,8 @@ def parse_categories(cats: list[dict]) -> dict:
 def parse_group_page(title: str, data: dict) -> dict:
     row = {"title": title}
     if "error" in data:
-        row["fetch_error"] = str(data["error"])
+        # 내용이 없는 오류도 CSV를 다시 읽었을 때 성공 행과 구분한다.
+        row["fetch_error"] = str(data["error"]).strip() or "unknown error"
         return row
     wikitext = data["wikitext"]["*"]
     row["resolved_title"] = data.get("title", title)
@@ -493,7 +510,10 @@ def main(limit: int | None, *, offline: bool = False, output_dir: Path | None = 
              "cat_gender", "label", "n_current_members", "n_past_members", "genre", "origin"]
     if "pageid" not in df:
         raise RuntimeError("읽을 수 있는 그룹 문서가 없습니다.")
-    df = df.reindex(columns=front + [c for c in df.columns if c not in front])
+    # 전부 성공한 실행에도 정제 단계가 읽을 오류 열을 남긴다.
+    tail = ["list_page", "fetch_error"]
+    middle = [c for c in df.columns if c not in front and c not in tail]
+    df = df.reindex(columns=front + middle + tail)
     output_dir.mkdir(parents=True, exist_ok=True)
     out = output_dir / ("groups_raw.csv" if limit is None else "groups_sample.csv")
     write_atomic(out, df.to_csv(index=False))
@@ -506,7 +526,7 @@ def main(limit: int | None, *, offline: bool = False, output_dir: Path | None = 
     for c in ["raw_years_active", "label", "cat_gender", "n_current_members"]:
         print(f"  {c:20} {df[c].notna().mean():6.1%}")
     print(f"  {'is_active == True':20} {df['is_active'].eq(True).mean():6.1%}")
-    print(f"  {'fetch_error':20} 문서 {df.get('fetch_error', pd.Series(dtype=object)).notna().sum()}개")
+    print(f"  {'fetch_error':20} 문서 {df['fetch_error'].notna().sum()}개")
 
 
 if __name__ == "__main__":

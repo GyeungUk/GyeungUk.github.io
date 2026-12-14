@@ -1,4 +1,5 @@
 """2026-10-30 위키백과 수집본에서 고른 사례로 수집·해석 함수를 네트워크 없이 검사한다."""
+import csv
 import io
 import json
 import unittest
@@ -64,6 +65,25 @@ class ExtractionTests(unittest.TestCase):
                          "S.E.S. (acronym for Sea, Eugene, Shoo) were a trio.")
         self.assertIsNone(collect.lead_sentence("{{Infobox musical artist|name=Only a box}}"))
 
+    def test_hangul_name_prefers_group_over_members_and_aliases(self):
+        cases = {
+            ("{{Infobox musical artist|name=UN|current_members=Choi ({{lang|ko|최정원}})}}\n"
+             "'''UN''' was a South Korean musical group."): None,
+            ("{{Infobox musical artist|alias=JBJ{{efn-ua|{{korean|정말 바람직한 조합}}}}}}\n"
+             "'''JBJ''' ({{korean|제이비제이}}) was a boy band."): "제이비제이",
+            ("{{Infobox Chinese|hangul=초신성}}\n"
+             "'''Supernova''' ({{Korean|hangul=슈퍼노바}}) is a boy band."): "슈퍼노바",
+            "{{Infobox Korean name|hangul=퓨리티}}\n'''Puretty''' was a girl group.": "퓨리티",
+            "'''Two Two''' (투투) was a group.": "투투",
+            "'''&Team''' ({{CJKV|j=エンティーム|k=앤팀}}) is a boy band.": "앤팀",
+            "{{Nihongo|'''Nexz'''|ネクスジ|lead=yes|{{Korean|넥스지}}}} is a band.": "넥스지",
+            "'''Mind U''' ({{Korean|마인드유}}, formerly '''Acourve''' (어쿠루브)) is a duo.": "마인드유",
+            "'''A''' is a band.\n\nTheir first song was {{Korean|노래}}.": None,
+        }
+        for text, expected in cases.items():
+            with self.subTest(text=text):
+                self.assertEqual(collect.hangul_name(text), expected)
+
     def test_spinoff_parents_keep_link_targets(self):
         self.assertEqual(collect.link_targets("[[Girls' Generation]]"), "Girls' Generation")
         self.assertEqual(collect.link_targets("{{hlist|[[Exo (group)|Exo]]|[[SM Town#Units|SM Town]]}}"),
@@ -89,6 +109,12 @@ class ExtractionTests(unittest.TestCase):
 
 
 class CollectionTests(unittest.TestCase):
+    def test_blank_error_message_is_not_a_success(self):
+        for message in ("", "   "):
+            with self.subTest(message=message):
+                row = collect.parse_group_page("Example", {"error": message})
+                self.assertEqual(row["fetch_error"], "unknown error")
+
     def test_atomic_write_preserves_existing_permissions(self):
         with TemporaryDirectory() as tmp:
             target = Path(tmp) / "groups_raw.csv"
@@ -143,7 +169,10 @@ class CollectionTests(unittest.TestCase):
                 collect.main(1, offline=True)
             self.assertEqual(snapshot.read_text(), "original")
             self.assertFalse((raw / "group_list.csv").exists())
-            self.assertIn("Example", (raw / "groups_sample.csv").read_text())
+            with (raw / "groups_sample.csv").open(encoding="utf-8") as sample:
+                row, = csv.DictReader(sample)
+            self.assertEqual(row["title"], "Example")
+            self.assertEqual(row["fetch_error"], "")
 
 
 if __name__ == "__main__":

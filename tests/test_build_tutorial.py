@@ -13,6 +13,7 @@ import xml.etree.ElementTree as ElementTree
 from itertools import product
 from pathlib import Path
 from tempfile import TemporaryDirectory
+from unittest.mock import patch
 from urllib.parse import unquote
 
 import nbformat
@@ -373,6 +374,79 @@ class PageScriptTests(unittest.TestCase):
         self.assertNotRegex(script, r"\.(innerHTML|outerHTML)\s*[+]?=|insertAdjacentHTML\s*\(|document\.write")
 
 
+class PublishOutputsTests(unittest.TestCase):
+    def setUp(self):
+        self.root = Path(self.enterContext(TemporaryDirectory()))
+        self.stage = self.root / "stage"
+        self.stage.mkdir()
+        self.targets = [self.root / name for name in
+                        ("data/survival_table.csv", "notebooks/kpop_survival.ipynb", "docs/index.html")]
+        for target in self.targets:
+            target.parent.mkdir()
+            target.write_bytes(b"old")
+            (self.stage / target.name).write_bytes(b"new")
+
+    def fail_last_replace(self, fail_restore=False):
+        replace = Path.replace
+
+        def interrupted(source, target):
+            if target == self.targets[-1]:
+                raise PermissionError("페이지 교체 실패")
+            if fail_restore and source.parent != self.stage and target == self.targets[1]:
+                raise PermissionError("노트북 복구 실패")
+            return replace(source, target)
+
+        with patch.object(Path, "replace", interrupted):
+            build.publish_outputs(self.stage, self.targets)
+
+    def test_success_replaces_all_three_and_cleans_backups(self):
+        build.publish_outputs(self.stage, self.targets)
+
+        self.assertEqual([path.read_bytes() for path in self.targets], [b"new"] * 3)
+        self.assertFalse(list(self.root.glob(".tutorial-backup-*")))
+
+    def test_each_replacement_can_fail_without_mixing_versions(self):
+        replace = Path.replace
+        for failed in self.targets:
+            with self.subTest(file=failed.name):
+                for target in self.targets:
+                    (self.stage / target.name).write_bytes(b"new")
+
+                def interrupted(source, target):
+                    if source.parent == self.stage and target == failed:
+                        raise PermissionError("교체 실패")
+                    return replace(source, target)
+
+                with patch.object(Path, "replace", interrupted), self.assertRaises(PermissionError):
+                    build.publish_outputs(self.stage, self.targets)
+                self.assertEqual([path.read_bytes() for path in self.targets], [b"old"] * 3)
+                self.assertFalse(list(self.root.glob(".tutorial-backup-*")))
+
+    def test_failure_restores_replaced_files_and_removes_new_files(self):
+        table, notebook, page = self.targets
+        table.unlink()
+        with self.assertRaisesRegex(PermissionError, "페이지 교체 실패"):
+            self.fail_last_replace()
+
+        self.assertFalse(table.exists())
+        self.assertEqual(notebook.read_bytes(), b"old")
+        self.assertEqual(page.read_bytes(), b"old")
+        self.assertFalse(list(self.root.glob(".tutorial-backup-*")))
+
+    def test_failed_restore_keeps_backup_and_continues_other_restores(self):
+        table, notebook, page = self.targets
+        with self.assertRaisesRegex(RuntimeError, "노트북 복구 실패") as caught:
+            self.fail_last_replace(fail_restore=True)
+
+        shutil.rmtree(self.stage)  # main의 임시 폴더가 지워져도 복구할 수 있어야 한다.
+        backup, = self.root.glob(".tutorial-backup-*")
+        self.assertIn(str(backup), str(caught.exception))
+        self.assertIsInstance(caught.exception.__cause__, PermissionError)
+        self.assertEqual((backup / notebook.name).read_bytes(), b"old")
+        self.assertEqual(table.read_bytes(), b"old")
+        self.assertEqual(page.read_bytes(), b"old")
+
+
 class PublishedFilesTests(unittest.TestCase):
     """저장소에 올린 노트북, 생존 테이블, 페이지가 과제 요건을 지키고 서로 맞는지 확인한다.
 
@@ -431,6 +505,39 @@ class PublishedFilesTests(unittest.TestCase):
         years = re.search(r"^NEARBY_YEARS = \(([\d, ]+)\)", source, re.M)
 
         self.assertEqual(tuple(int(year) for year in years.group(1).split(",")), build.NEARBY_YEARS)
+
+    def test_two_year_risks_use_each_years_risk_set(self):
+        data = build.read_table(self.table)
+        groups = {"유닛·파생 그룹": data.spinoff, "방송 프로그램 출신": data.from_show,
+                  "그 밖의 그룹": ~(data.spinoff | data.from_show)}
+        table = self.page.find("th", string="2년 이내 종료 확률").find_parent("table")
+        self.assertEqual(len(table.select("tbody tr")), len(groups))
+        for row in table.select("tbody tr"):
+            name, size, censored, risk, interval, _ = [cell.get_text(strip=True) for cell in row.select("th,td")]
+            group = data[groups[name]]
+            with self.subTest(group=name):
+                self.assertEqual(int(size), len(group))
+                self.assertEqual(int(censored), len(group.query("duration < 2 and event == 0")))
+                survival = 1
+                for year in (0.5, 1, 2):
+                    ends = group.loc[group.duration.eq(year), "event"].sum()
+                    survival *= 1 - ends / group.duration.ge(year).sum()
+                self.assertEqual(risk, f"{1 - survival:.0%}")
+                low, high = (int(x.rstrip("%")) for x in interval.split("–"))
+                self.assertLessEqual(low, 100 * (1 - survival))
+                self.assertGreaterEqual(high, 100 * (1 - survival))
+
+    def test_simulation_distinguishes_coverage_from_detection(self):
+        table = self.page.find("th", string="참값을 포함한 비율").find_parent("table")
+        rows = {float(row.th.get_text()): [float(td.get_text()) for td in row.select("td")]
+                for row in table.select("tbody tr")}
+        above, below, coverage, mean, _ = rows[0]
+        self.assertAlmostEqual(above + below + coverage, 1)
+        self.assertLess(abs(mean), 0.5)  # 단위는 %p
+        # 참값이 양수이면 0보다 위에 있으면서 참값을 포함하는 구간도 있다.
+        above, below, coverage, mean, _ = rows[6.7]
+        self.assertGreater(above + below + coverage, 1)
+        self.assertLess(abs(mean - 6.7), 0.5)
 
     def test_page_was_built_from_the_saved_notebook_and_table(self):
         def embedded(name):

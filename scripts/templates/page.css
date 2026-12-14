@@ -192,7 +192,8 @@ dialog.zoom img { display:block; max-width:none; }
 .km-plot .seven { stroke:var(--peak); stroke-dasharray:5 4; stroke-width:1.4; }
 .km-plot text.seven-label { fill:var(--peak); font-weight:700; }
 .km-plot .crosshair { stroke:var(--ink); stroke-opacity:.45; }
-.km-tip { position:absolute; top:.3rem; z-index:2; width:max-content; max-width:15.5rem; padding:.5rem .7rem; font-size:.8rem; line-height:1.55; background:var(--paper); border:1px solid var(--rule); border-radius:6px; box-shadow:0 6px 18px rgb(16 40 36 / .13); pointer-events:none; }
+.km-tip { position:absolute; top:.3rem; z-index:2; width:max-content; max-width:min(15.5rem,100%); padding:.5rem .7rem; font-size:.8rem; line-height:1.55; background:var(--paper); border:1px solid var(--rule); border-radius:6px; box-shadow:0 6px 18px rgb(16 40 36 / .13); pointer-events:none; }
+.km-tip.below { top:auto; bottom:0; }
 .km-tip strong { display:block; margin-bottom:.1rem; }
 .km-tip .row { display:flex; align-items:center; gap:.4rem; font-variant-numeric:tabular-nums; }
 .km-tip .row i { flex:none; width:.7rem; height:3px; border-radius:2px; }
@@ -281,6 +282,7 @@ dialog.zoom img { display:block; max-width:none; }
   .prose:has(#s12) > table td:nth-child(4)::before { content:"설명하는 곳 · "; }
   .widget { padding:1rem .9rem 1.1rem; }
   .km-stats { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .km-tip { top:0; padding:.3rem .5rem; line-height:1.32; }
   .finder-search { flex-wrap:wrap; }
   .finder-field { flex-basis:100%; }
   .finder-search button { flex:1; }

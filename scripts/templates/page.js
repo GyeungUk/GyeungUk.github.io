@@ -223,7 +223,7 @@
       const y = s => margin.top + (height - margin.top - margin.bottom) * (1 - s);
       const line = points => 'M' + points.map(([t, s]) => `${x(t).toFixed(1)},${y(s).toFixed(1)}`).join('L');
       drawnWidth = Math.round(plot.clientWidth);
-      view = {x, y, width, margin, key, curve, name, color};
+      view = {x, y, width, height, margin, key, curve, name, color};
       chart.setAttribute('viewBox', `0 0 ${width} ${height}`);
       chart.replaceChildren();
 
@@ -330,7 +330,7 @@
         tip.hidden = true;
         return;
       }
-      const {x, y, width, key, curve, name, color} = view;
+      const {x, y, width, height, key, curve, name, color} = view;
       const observed = time(year) <= curve.last;
       const position = x(time(year));
       const [crosshair, referenceDot, dot] = layer.children;
@@ -359,17 +359,24 @@
           `남아 있던 ${curve.at_risk[year]}팀 중 ${curve.ended[year]}팀 종료 · 위험 ${percent(curve.ended[year] / curve.at_risk[year], 1)}`}));
       }
       tip.hidden = false;
-      const scale = plot.clientWidth / width;
-      const onLeft = position > width * 0.58;
-      tip.style.left = onLeft ? '' : `${position * scale + 12}px`;
-      tip.style.right = onLeft ? `${(width - position) * scale + 12}px` : '';
+      // 양쪽 모두 좁으면 말풍선을 그래프 안쪽으로 당기고 선택한 점을 가리지 않는 쪽에 둔다.
+      const plotWidth = plot.getBoundingClientRect().width;
+      const tipWidth = tip.getBoundingClientRect().width;
+      const px = position * plotWidth / width;
+      const right = px + 12;
+      const left = px - 12 - tipWidth;
+      const fitsRight = right + tipWidth <= plotWidth;
+      tip.style.left = `${fitsRight ? right : Math.max(0, left)}px`;
+      tip.classList.toggle('below', !fitsRight && left < 0 && y(curve.survival[year]) < height / 2);
     }
 
     function yearAt(event) {
       const box = chart.getBoundingClientRect();
       const {margin, width} = view;
       const pointer = (event.clientX - box.left) * width / box.width;
-      return Math.max(0, Math.min(X, Math.round((pointer - margin.left) / (width - margin.left - margin.right) * X)));
+      const years = (pointer - margin.left) / (width - margin.left - margin.right) * X;
+      // 첫 두 점은 0.5년과 1년이므로 그 중간인 0.75년에서 가까운 점이 바뀐다.
+      return years < (time(0) + time(1)) / 2 ? 0 : Math.min(X, Math.round(years));
     }
 
     chart.addEventListener('pointermove', event => setHover(yearAt(event)));
@@ -401,20 +408,27 @@
     const list = $('#finder-list', root);
     const empty = $('.finder-empty', root);
     const card = $('.finder-card', root);
-    // 띄어쓰기·기호·대소문자를 무시하고 비교한다: "f(x)" -> "fx", "2NE1" -> "2ne1"
-    const fold = text => text.normalize('NFKC').toLowerCase().replace(/[^0-9a-zㄱ-ㆎ가-힣]/g, '');
-    const keys = data.groups.map(group => [fold(group.ko), fold(group.en)]);
+    // ‘마마무+’와 ‘마마무’를 구별한 뒤, 기호를 생략한 검색도 허용한다.
+    const normalize = text => text.normalize('NFKC').trim().toLowerCase();
+    const fold = text => text.replace(/[^0-9a-zㄱ-ㆎ가-힣]/g, '');
+    const keys = data.groups.map(group => {
+      const names = [normalize(group.ko), normalize(group.en)];
+      return {names, folded: names.map(fold)};
+    });
     let matches = [];
     let active = -1;
     let enterPending = false;
 
     function search(query) {
-      const q = fold(query);
+      const name = normalize(query);
+      const q = fold(name);
       if (!q) return [];
       const ranked = [];
-      keys.forEach((pair, index) => {
-        const rank = pair.includes(q) ? 0 : pair.some(key => key.startsWith(q)) ? 1 : pair.some(key => key.includes(q)) ? 2 : 3;
-        if (rank < 3) ranked.push([rank, index]);
+      keys.forEach(({names, folded}, index) => {
+        if (names.includes(name)) ranked.push([0, index]);
+        else if (folded.includes(q)) ranked.push([1, index]);
+        else if (folded.some(key => key.startsWith(q))) ranked.push([2, index]);
+        else if (folded.some(key => key.includes(q))) ranked.push([3, index]);
       });
       return ranked.sort((a, b) => a[0] - b[0] || a[1] - b[1]).slice(0, 8).map(([, index]) => data.groups[index]);
     }
@@ -425,8 +439,16 @@
           el('span', {text: group.ko}), el('small', {text: `${group.en} · ${group.debut}년 데뷔`}))));
       list.hidden = !matches.length;
       input.setAttribute('aria-expanded', String(matches.length > 0));
-      if (matches.length && active >= 0) input.setAttribute('aria-activedescendant', `finder-option-${active}`);
-      else input.removeAttribute('aria-activedescendant');
+      const item = list.children[active];
+      if (!item) {
+        input.removeAttribute('aria-activedescendant');
+        return;
+      }
+      input.setAttribute('aria-activedescendant', item.id);
+      // 초점은 입력 칸에 두고, 화살표 키로 고른 항목이 보이도록 목록 안에서만 스크롤한다.
+      const bottom = item.offsetTop + item.offsetHeight;
+      if (item.offsetTop < list.scrollTop) list.scrollTop = item.offsetTop;
+      else if (bottom > list.scrollTop + list.clientHeight) list.scrollTop = bottom - list.clientHeight;
     }
 
     function close() {
@@ -501,7 +523,7 @@
       matches = search(input.value);
       active = matches.length ? 0 : -1;
       renderList();
-      empty.hidden = !(fold(input.value) && !matches.length);
+      empty.hidden = !(fold(normalize(input.value)) && !matches.length);
     });
     input.addEventListener('keydown', event => {
       if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {

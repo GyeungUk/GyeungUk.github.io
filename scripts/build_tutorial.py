@@ -2,7 +2,7 @@
 
     python scripts/build_tutorial.py
 
-노트북을 처음부터 실행한 뒤 세 파일을 함께 바꾼다. 실행이나 변환이 실패하면 기존 파일은 그대로 남는다.
+노트북을 처음부터 실행한 뒤 세 파일을 차례로 바꾼다. 교체 중 예외가 나면 바꾼 파일을 복구한다.
 
     data/processed/survival_table.csv   노트북이 저장한 생존 테이블
     notebooks/kpop_survival.ipynb       실행 결과가 담긴 노트북 (그림은 PNG)
@@ -16,9 +16,10 @@ import json
 import math
 import os
 import re
+import shutil
 from itertools import product
 from pathlib import Path
-from tempfile import TemporaryDirectory
+from tempfile import TemporaryDirectory, mkdtemp
 from urllib.parse import quote
 
 import nbformat
@@ -299,6 +300,44 @@ def render_html(notebook, processed_csv=ROOT / "data/processed/survival_table.cs
     return html
 
 
+def publish_outputs(stage, targets):
+    """결과물을 교체한다. 복구하지 못한 원본은 임시 작업 폴더 밖에 남긴다."""
+    for target in targets:
+        if not (stage / target.name).is_file():
+            raise FileNotFoundError(f"분석 결과 파일을 찾을 수 없습니다: {target.name}")
+        target.parent.mkdir(parents=True, exist_ok=True)
+
+    backups = Path(mkdtemp(prefix=".tutorial-backup-", dir=stage.parent))
+    originals = {}
+    replaced = []
+    failures = []
+    try:
+        # 원본을 모두 복사한 뒤에만 교체를 시작한다.
+        for target in targets:
+            if target.exists() or target.is_symlink():
+                originals[target] = backups / target.name
+                shutil.copy2(target, originals[target], follow_symlinks=False)
+        for target in targets:
+            (stage / target.name).replace(target)
+            replaced.append(target)
+    except BaseException as error:
+        for target in reversed(replaced):
+            try:
+                if target in originals:
+                    originals[target].replace(target)
+                else:
+                    target.unlink(missing_ok=True)
+            except BaseException as restore_error:
+                # 복구 중 다시 중단돼도 원본을 지우지 않고 나머지 파일의 복구를 시도한다.
+                failures.append(f"{target}: {restore_error!r}")
+        if failures:
+            raise RuntimeError(f"결과물 복구 실패. 백업 위치: {backups}\n" + "\n".join(failures)) from error
+        raise
+    finally:
+        if not failures:
+            shutil.rmtree(backups)
+
+
 def main():
     notebook = nbformat.read(NOTEBOOK, as_version=4)
     for cell in notebook.cells:
@@ -320,12 +359,8 @@ def main():
         strip_svg(notebook)
         nbformat.write(notebook, stage / NOTEBOOK.name)
         targets = [ROOT / "data/processed/survival_table.csv", NOTEBOOK, ROOT / "docs/index.html"]
+        publish_outputs(stage, targets)
         for target in targets:
-            if not (stage / target.name).is_file():
-                raise FileNotFoundError(f"분석 결과 파일을 찾을 수 없습니다: {target.name}")
-        for target in targets:
-            target.parent.mkdir(parents=True, exist_ok=True)
-            (stage / target.name).replace(target)
             print(target.relative_to(ROOT))
 
 
