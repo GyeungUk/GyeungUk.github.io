@@ -1,588 +1,582 @@
-title,debut_year,generation,gender,debut_label,big4,n_members,duration,event,reunited,first_end_year
-Seo Taiji and Boys,1992,1st,unknown,Bando Eumban,False,3.0,4.0,1,False,1996.0
-Deux (band),1993,1st,boy,Jigu,False,2.0,2.0,1,True,1995.0
-Cool (band),1994,1st,mixed,,False,5.0,11.0,1,False,2005.0
-DJ DOC,1994,1st,boy,,False,5.0,24.0,1,False,2018.0
-Roo'ra,1994,1st,mixed,,False,6.0,7.0,1,False,2001.0
-Two Two,1994,1st,unknown,"Oasis , BMG Korea",False,5.0,2.0,1,False,1996.0
-R.ef,1995,1st,unknown,,False,3.0,4.0,1,False,1999.0
-Turbo (South Korean band),1995,1st,unknown,GM,False,3.0,6.0,1,True,2001.0
-Goofy (band),1996,1st,unknown,,False,5.0,30.0,0,False,
-H.O.T.,1996,1st,boy,SM,True,5.0,5.0,1,True,2001.0
-Uptown (band),1996,1st,unknown,,False,8.0,4.0,1,True,2000.0
-U-BeS,1997,1st,boy,,False,4.0,1.0,1,False,1998.0
-S.E.S. (group),1997,1st,girl,SM,True,3.0,5.0,1,True,2002.0
-NRG (South Korean band),1997,1st,boy,Music Factory,False,10.0,9.0,1,True,2006.0
-Sechs Kies,1997,1st,boy,DSP,False,6.0,3.0,1,True,2000.0
-Diva (South Korean group),1997,1st,girl,Cream,False,4.0,8.0,1,False,2005.0
-Baby Vox,1997,1st,girl,DR,False,9.0,9.0,1,True,2006.0
-Jinusean,1997,1st,unknown,YG,True,2.0,7.0,1,True,2004.0
-1TYM,1998,1st,boy,YG,True,4.0,8.0,1,False,2006.0
-4Men,1998,1st,boy,Major9,False,11.0,21.0,1,True,2019.0
-Fin.K.L,1998,1st,girl,DSP,False,4.0,4.0,1,True,2002.0
-Koyote,1998,1st,mixed,Trifecta,False,6.0,28.0,0,False,
-Sharp (South Korean band),1998,1st,mixed,World,False,7.0,4.0,1,False,2002.0
-Shinhwa,1998,1st,boy,SM,True,6.0,28.0,0,False,
-T.T.MA,1999,1st,girl,Music Factory,False,7.0,3.0,1,False,2002.0
-As One (musical duo),1999,1st,unknown,Rock,False,2.0,18.0,1,True,2017.0
-Cleo (group),1999,1st,girl,Doremi Media StarMade,False,8.0,6.0,1,True,2005.0
-Click-B,1999,1st,boy,DSP,False,7.0,7.0,1,False,2006.0
-Fly to the Sky,1999,1st,boy,SM,True,2.0,10.0,1,True,2009.0
-g.o.d,1999,1st,boy,SidusHQ,False,5.0,6.0,1,True,2005.0
-UN (band),2000,1st,boy,NH Planning,False,2.0,5.0,1,False,2005.0
-Chakra (group),2000,1st,girl,Cream,False,5.0,6.0,1,False,2006.0
-Papaya (group),2000,1st,girl,Winsome,False,5.0,1.0,1,False,2001.0
-5tion,2001,1st,boy,JT Corea,False,17.0,25.0,0,False,
-Epik High,2001,1st,unknown,Ours,False,3.0,25.0,0,False,
-Jewelry (group),2001,1st,girl,Star Empire,False,10.0,14.0,1,False,2015.0
-jtL,2001,1st,boy,Yejeon,False,3.0,3.0,1,False,2004.0
-K'Pop (band),2001,1st,boy,,False,5.0,3.0,1,False,2004.0
-Kiss (South Korean group),2001,1st,girl,J-Entercom,False,3.0,1.0,1,False,2002.0
-Milk (South Korean group),2001,1st,girl,BM,False,4.0,2.0,1,False,2003.0
-Sugar (South Korean group),2001,1st,girl,Starworld,False,5.0,5.0,1,False,2006.0
-Shinvi,2001,1st,girl,SM,True,3.0,3.0,1,False,2004.0
-MC the Max,2002,1st,boy,Music&NEW,False,4.0,24.0,0,False,
-Noel (band),2002,1st,boy,JYP,True,4.0,4.0,1,True,2006.0
-Luv (group),2002,1st,girl,SidusHQ,False,3.0,1.0,1,False,2003.0
-F-iV,2002,1st,boy,"EnterOne, CS Entertainment, , H&J",False,4.0,2.0,1,False,2004.0
-Black Beat,2002,1st,boy,SM,True,5.0,5.0,1,False,2007.0
-Isak N Jiyeon,2002,1st,girl,SM,True,2.0,2.0,1,False,2004.0
-Brown Eyed Soul (band),2003,2nd,boy,,False,4.0,23.0,0,False,
-Take (band),2003,2nd,unknown,CI,False,5.0,23.0,0,False,
-TVXQ,2003,2nd,boy,SM,True,5.0,23.0,0,False,
-TraxX,2004,2nd,unknown,SM,True,5.0,8.0,1,True,2012.0
-V.O.S (band),2004,2nd,boy,Star Empire,False,3.0,22.0,0,False,
-Super Junior,2005,2nd,boy,SM,True,13.0,21.0,0,False,
-Gavy NJ,2005,2nd,girl,DSP,False,,17.0,1,True,2022.0
-LPG (South Korean group),2005,2nd,girl,Aquagro,False,19.0,11.0,1,False,2016.0
-Paran (band),2005,2nd,boy,NH,False,5.0,6.0,1,False,2011.0
-SS501,2005,2nd,unknown,DSP,False,5.0,5.0,1,True,2010.0
-The Grace (group),2005,2nd,girl,SM,True,4.0,5.0,1,False,2010.0
-SeeYa,2006,2nd,girl,Mnet,False,4.0,5.0,1,True,2011.0
-Super Junior-K.R.Y.,2006,2nd,boy,SM,True,3.0,20.0,0,False,
-Kangta & Vanness,2006,2nd,unknown,SM,True,1.0,1.0,1,False,2007.0
-Untouchable (band),2006,2nd,unknown,TS,False,2.0,13.0,1,False,2019.0
-Big Bang (band),2006,2nd,boy,YG,True,5.0,12.0,1,True,2018.0
-2NB,2006,2nd,girl,Donuts Culture,False,5.0,6.0,1,True,2012.0
-Brown Eyed Girls,2006,2nd,girl,Nega Network,False,4.0,9.0,1,True,2015.0
-Tritops,2007,2nd,boy,Joo Paramount,False,4.0,19.0,0,False,
-T-max,2007,2nd,boy,Planet 905,False,5.0,5.0,1,False,2012.0
-Supernova (South Korean group),2007,2nd,boy,SV,False,6.0,15.0,1,False,2022.0
-Super Junior-T,2007,2nd,boy,SM,True,6.0,1.0,1,False,2008.0
-Sunny Hill,2007,2nd,mixed,My,False,7.0,19.0,0,False,
-Wonder Girls,2007,2nd,girl,JYP,True,7.0,10.0,1,False,2017.0
-Girls' Generation,2007,2nd,girl,SM,True,9.0,10.0,1,True,2017.0
-F.T. Island,2007,2nd,boy,FNC,False,6.0,19.0,0,False,
-Black Pearl (South Korean group),2007,2nd,girl,Core Contents,False,5.0,5.0,1,False,2012.0
-Baby Vox Re.V,2007,2nd,girl,DR,False,7.0,2.0,1,False,2009.0
-Kara (South Korean group),2007,2nd,girl,DSP,False,7.0,9.0,1,True,2016.0
-U-KISS,2008,2nd,boy,NH,False,10.0,18.0,0,False,
-Super Junior-M,2008,2nd,boy,SM,True,9.0,1.0,1,True,2009.0
-Super Junior-H,2008,2nd,boy,SM,True,6.0,0.5,1,False,2008.0
-Shinee,2008,2nd,boy,SM,True,5.0,18.0,0,False,
-Davichi,2008,2nd,unknown,Core Contents,False,2.0,18.0,0,False,
-2PM,2008,2nd,boy,JYP,True,7.0,9.0,1,True,2017.0
-2AM (band),2008,2nd,boy,HYBE,True,4.0,6.0,1,True,2014.0
-Miss S,2008,2nd,girl,Brand New,False,4.0,18.0,0,False,
-MBLAQ,2009,2nd,boy,J. Tune Camp,False,5.0,6.0,1,False,2015.0
-T-ara,2009,2nd,girl,MBK,False,10.0,8.0,1,True,2017.0
-Secret (South Korean group),2009,2nd,girl,TS,False,5.0,9.0,1,True,2018.0
-Rainbow (girl group),2009,2nd,girl,DSP,False,7.0,7.0,1,False,2016.0
-JQT (group),2009,2nd,girl,GP,False,5.0,3.0,1,False,2012.0
-Urban Zakapa,2009,2nd,mixed,Fluxus,False,9.0,17.0,0,False,
-CNBLUE,2009,2nd,boy,FNC,False,5.0,17.0,0,False,
-Highlight (band),2009,2nd,boy,Around Us,False,6.0,17.0,0,False,
-After School (group),2009,2nd,girl,Pledis,False,11.0,6.0,1,False,2015.0
-4Minute,2009,2nd,girl,Cube,False,5.0,7.0,1,False,2016.0
-2NE1,2009,2nd,girl,YG,True,4.0,7.0,1,True,2016.0
-F(x) (musical group),2009,2nd,girl,SM,True,5.0,7.0,1,False,2016.0
-ZE:A,2010,2nd,boy,Star Empire,False,9.0,7.0,1,False,2017.0
-The Boss (band),2010,2nd,boy,Open World,False,5.0,12.0,1,False,2022.0
-Touch (South Korean group),2010,2nd,boy,YYJ,False,11.0,6.0,1,False,2016.0
-Teen Top,2010,2nd,boy,TOP,False,6.0,16.0,0,False,
-Standing Egg,2010,2nd,unknown,Von,False,3.0,16.0,0,False,
-Sistar,2010,2nd,girl,Starship,False,4.0,7.0,1,False,2017.0
-Rhythm Power,2010,2nd,unknown,Amoeba Culture,False,3.0,16.0,0,False,
-Rooftop Moonlight,2010,2nd,unknown,WOWSANRECORD,False,2.0,16.0,0,False,
-One Way (South Korean band),2010,2nd,boy,independent,False,3.0,6.0,1,False,2016.0
-Nine Muses (group),2010,2nd,girl,Star Empire,False,14.0,9.0,1,False,2019.0
-Orange Caramel,2010,2nd,girl,Pledis,False,3.0,6.0,1,False,2016.0
-Led Apple,2010,2nd,boy,StarKim,False,13.0,6.0,1,False,2016.0
-JYJ,2010,2nd,boy,C-JeS,False,3.0,6.0,1,False,2016.0
-Infinite (group),2010,2nd,boy,Woollim,False,7.0,16.0,0,False,
-Homme (duo),2010,2nd,boy,HYBE,True,2.0,8.0,1,False,2018.0
-GP Basic,2010,2nd,girl,Jacyhan International,False,7.0,5.0,1,False,2015.0
-GD & TOP,2010,2nd,boy,YG,True,,5.0,1,False,2015.0
-Girl's Day,2010,2nd,girl,Dream T,False,7.0,9.0,1,False,2019.0
-F.Cuz,2010,2nd,boy,CAN&J,False,6.0,16.0,0,False,
-DMTN,2010,2nd,boy,Monkey Funch,False,7.0,3.0,1,False,2013.0
-Coed School,2010,2nd,mixed,Core Contents,False,10.0,3.0,1,False,2013.0
-Miss A,2010,2nd,girl,AQ,True,4.0,7.0,1,False,2017.0
-Kim Heechul & Kim Jungmo,2011,2nd,unknown,SM,True,20.0,8.0,1,False,2019.0
-M.I.B (band),2011,2nd,unknown,Jungle,False,4.0,6.0,1,False,2017.0
-Myname,2011,2nd,boy,H2,False,5.0,8.0,1,True,2019.0
-N-Sonic,2011,2nd,boy,C2K,False,9.0,5.0,1,False,2016.0
-N-Train,2011,2nd,boy,Media Line,False,5.0,2.0,1,False,2013.0
-Ulala Session,2011,2nd,boy,Ulala,False,7.0,15.0,0,False,
-Sistar19,2011,2nd,girl,Starship,False,2.0,2.0,1,False,2013.0
-Stellar (group),2011,2nd,girl,The Entertainment Pascal,False,8.0,7.0,1,False,2018.0
-Super Junior-D&E,2011,2nd,boy,SM,True,2.0,4.0,1,True,2015.0
-Geeks (musical duo),2011,2nd,unknown,"Grandline Entertainment, Rainbow Bridge World",False,2.0,15.0,0,False,
-Rania (band),2011,2nd,girl,DR,False,5.0,15.0,0,False,
-F-ve Dolls,2011,2nd,girl,Core Contents,False,8.0,4.0,1,False,2015.0
-Trouble Maker (duo),2011,2nd,mixed,Cube,False,2.0,3.0,1,False,2014.0
-Clover (musical trio),2011,2nd,unknown,GYM,False,3.0,3.0,1,False,2014.0
-AA (band),2011,2nd,boy,Wellmade Yedang,False,6.0,4.0,1,False,2015.0
-Apeace,2011,2nd,boy,Golden Goose,False,1.0,10.0,1,False,2021.0
-Apink,2011,2nd,girl,IST,False,7.0,15.0,0,False,
-B1A4,2011,2nd,boy,B1A4,False,5.0,15.0,0,False,
-Blady,2011,2nd,girl,SY6,False,13.0,6.0,1,False,2017.0
-Dal Shabet,2011,2nd,girl,Dreamcatcher,False,7.0,6.0,1,False,2017.0
-Boyfriend (band),2011,2nd,boy,Starship,False,6.0,8.0,1,True,2019.0
-BB Girls,2011,2nd,girl,Brave,False,4.0,2.0,1,True,2013.0
-C-REAL,2011,2nd,girl,N.A.P,False,5.0,3.0,1,False,2014.0
-Chocolat (group),2011,2nd,girl,HBO,False,5.0,6.0,1,False,2017.0
-Block B,2011,2nd,boy,Seven Seasons,False,7.0,15.0,0,False,
-She'z,2012,3rd,girl,"Line Entertainment, Sony Music Entertainment Korea",False,4.0,2.0,1,False,2014.0
-Honey G (band),2012,3rd,boy,"Chungchun Music, CJ E&M",False,3.0,14.0,0,False,
-JJ Project,2012,3rd,boy,JYP,True,2.0,5.0,1,False,2017.0
-Lunafly,2012,3rd,boy,Nega Network,False,5.0,4.0,1,False,2016.0
-Mr.Mr (band),2012,3rd,boy,,False,9.0,9.0,1,False,2021.0
-NU'EST,2012,3rd,boy,Pledis,False,5.0,10.0,1,False,2022.0
-Phantom (band),2012,3rd,unknown,Brand New,False,3.0,3.0,1,False,2015.0
-Puretty,2012,3rd,girl,DSP,False,5.0,2.0,1,False,2014.0
-Skarf,2012,3rd,girl,Alpha Entertainment Korea,False,6.0,2.0,1,False,2014.0
-Tiny-G,2012,3rd,girl,LOEN,False,4.0,3.0,1,False,2015.0
-Spica (group),2012,3rd,girl,CJ E&M,False,5.0,5.0,1,False,2017.0
-Sunny Days (group),2012,3rd,girl,Haeun,False,12.0,4.0,1,False,2016.0
-Tasty (band),2012,3rd,boy,Woollim,False,2.0,3.0,1,False,2015.0
-The SeeYa,2012,3rd,girl,MBK,False,4.0,3.0,1,False,2015.0
-Hello Venus,2012,3rd,girl,Fantagio,False,8.0,7.0,1,False,2019.0
-Two X,2012,3rd,girl,J. Tune Camp,False,5.0,5.0,1,False,2017.0
-VIXX,2012,3rd,boy,Jellyfish,False,6.0,14.0,0,False,
-Wonder Boyz,2012,3rd,boy,Ent102,False,4.0,2.0,1,False,2014.0
-Speed (South Korean band),2012,3rd,boy,MBK,False,10.0,3.0,1,False,2015.0
-Glam (group),2012,3rd,girl,Source,False,5.0,3.0,1,False,2015.0
-Tahiti (group),2012,3rd,girl,JLine,False,10.0,6.0,1,False,2018.0
-Gangkiz,2012,3rd,girl,Core Contents,False,7.0,2.0,1,False,2014.0
-100% (band),2012,3rd,boy,TOP,False,7.0,9.0,1,False,2021.0
-15&,2012,3rd,girl,JYP,True,2.0,3.0,1,False,2015.0
-24K (band),2012,3rd,boy,Choeun,False,19.0,14.0,0,False,
-A.cian,2012,3rd,boy,Wings,False,11.0,8.0,1,False,2020.0
-A-Jax (band),2012,3rd,boy,DSP,False,8.0,6.0,1,False,2018.0
-AOA (group),2012,3rd,girl,FNC,False,8.0,8.0,1,False,2020.0
-B.A.P (South Korean band),2012,3rd,boy,TS,False,6.0,7.0,1,False,2019.0
-Big Star (South Korean band),2012,3rd,boy,Brave,False,5.0,7.0,1,False,2019.0
-A-Prince,2012,3rd,boy,New Planet,False,5.0,3.0,1,False,2015.0
-C-Clown,2012,3rd,boy,Yedang,False,6.0,3.0,1,False,2015.0
-BtoB (band),2012,3rd,boy,Cube,False,7.0,14.0,0,False,
-Exo,2012,3rd,boy,SM,True,12.0,14.0,0,False,
-EXID,2012,3rd,girl,AB,False,8.0,8.0,1,True,2020.0
-EvoL,2012,3rd,girl,Stardom,False,5.0,3.0,1,False,2015.0
-Fiestar,2012,3rd,girl,Kakao M,False,6.0,6.0,1,True,2018.0
-Cross Gene,2012,3rd,boy,Amuse Korea,False,7.0,9.0,1,True,2021.0
-Crayon Pop,2012,3rd,girl,Chrome,False,5.0,7.0,1,False,2019.0
-D-Unit,2012,3rd,girl,D-Business,False,4.0,1.0,1,False,2013.0
-Girls' Generation-TTS,2012,3rd,girl,SM,True,3.0,5.0,1,False,2017.0
-Ladies' Code,2013,3rd,girl,Polaris,False,5.0,7.0,1,False,2020.0
-Wassup (band),2013,3rd,girl,Mafia,False,7.0,6.0,1,False,2019.0
-Xeno-T,2013,3rd,boy,Stardom,False,13.0,8.0,1,False,2021.0
-T-ara N4,2013,3rd,girl,MBK,False,4.0,0.5,1,False,2013.0
-Soohyun & Hoon,2013,3rd,boy,Tango,False,2.0,13.0,0,False,
-Royal Pirates,2013,3rd,unknown,Universal Music Korea,False,4.0,3.0,1,False,2016.0
-QBS (band),2013,3rd,girl,EMI Japan,False,3.0,0.5,1,False,2013.0
-M.Pire,2013,3rd,boy,Benjamin,False,7.0,2.0,1,False,2015.0
-LC9 (band),2013,3rd,boy,Nega Network,False,6.0,2.0,1,False,2015.0
-Infinite H,2013,3rd,boy,Woollim,False,2.0,4.0,1,False,2017.0
-GI (group),2013,3rd,girl,Simtong,False,11.0,3.0,1,True,2016.0
-BTS,2013,3rd,boy,HYBE,True,8.0,13.0,0,False,
-Boys Republic (band),2013,3rd,boy,Universal,False,5.0,5.0,1,False,2018.0
-Bestie (group),2013,3rd,girl,YNB,False,4.0,5.0,1,True,2018.0
-AOA Black,2013,3rd,girl,FNC,False,5.0,1.0,1,False,2014.0
-AlphaBat,2013,3rd,boy,Simtong,False,11.0,13.0,0,False,
-5urprise,2013,3rd,boy,Fantagio,False,5.0,7.0,1,False,2020.0
-2Yoon,2013,3rd,girl,Cube,False,2.0,0.5,1,False,2013.0
-2Eyes,2013,3rd,girl,SidusHQ/LOEN,False,5.0,2.0,1,False,2015.0
-History (band),2013,3rd,boy,LOEN,False,5.0,4.0,1,False,2017.0
-Nasty Nasty (band),2014,3rd,mixed,Star Empire,False,3.0,0.5,1,False,2014.0
-Minx (band),2014,3rd,girl,Dreamcatcher,False,7.0,12.0,0,False,
-Melody Day (group),2014,3rd,girl,Cre.ker,False,4.0,4.0,1,False,2018.0
-Lip Service (group),2014,3rd,girl,Chorok,False,4.0,3.0,1,False,2017.0
-Madtown,2014,3rd,boy,J. Tune Camp,False,7.0,3.0,1,False,2017.0
-Lovelyz,2014,3rd,girl,Woollim,False,8.0,7.0,1,True,2021.0
-Play the Siren,2014,3rd,mixed,Baljunso,False,6.0,12.0,0,False,
-Mamamoo,2014,3rd,girl,RBW,False,4.0,12.0,0,False,
-Red Velvet (group),2014,3rd,girl,SM,True,5.0,12.0,0,False,
-Toheart (band),2014,3rd,boy,SM,True,2.0,0.5,1,False,2014.0
-Strawberry Milk,2014,3rd,girl,Chrome,False,5.0,5.0,1,False,2019.0
-The Barberettes,2014,3rd,girl,EggPlant,False,3.0,5.0,1,False,2019.0
-The Legend (band),2014,3rd,boy,SS,False,5.0,3.0,1,False,2017.0
-Troy (band),2014,3rd,boy,Brand New,False,4.0,12.0,0,False,
-Year 7 Class 1,2014,3rd,girl,DRB,False,7.0,4.0,1,False,2018.0
-Uniq (band),2014,3rd,boy,Yuehua,False,5.0,4.0,1,False,2018.0
-Wings (duo),2014,3rd,girl,Sony Music Korea,False,2.0,4.0,1,False,2018.0
-Winner (band),2014,3rd,boy,YG,True,5.0,12.0,0,False,
-Laboum,2014,3rd,girl,Global H,False,6.0,8.0,1,False,2022.0
-Sonamoo,2014,3rd,girl,TS,False,7.0,7.0,1,False,2021.0
-JJCC,2014,3rd,boy,Jackie Chan Group Korea,False,7.0,7.0,1,False,2021.0
-AKMU,2014,3rd,mixed,YG,True,2.0,12.0,0,False,
-Hotshot (band),2014,3rd,boy,Star Crew,False,6.0,7.0,1,False,2021.0
-Infinite F,2014,3rd,boy,Woollim,False,3.0,5.0,1,False,2019.0
-2000 Won,2014,3rd,boy,Reve,False,2.0,12.0,0,False,
-4L (group),2014,3rd,girl,Jade Contents,False,4.0,2.0,1,False,2016.0
-4Ten,2014,3rd,girl,Jungle,False,7.0,2.0,1,False,2016.0
-B.I.G (band),2014,3rd,boy,GH,False,6.0,10.0,1,False,2024.0
-Badkiz,2014,3rd,girl,US,False,1.0,6.0,1,True,2020.0
-Be.A,2014,3rd,boy,Chrome,False,6.0,4.0,1,False,2018.0
-Beatwin,2014,3rd,boy,Elen,False,7.0,3.0,1,False,2017.0
-Berry Good,2014,3rd,girl,Asia Bridge,False,9.0,7.0,1,False,2021.0
-Almeng,2014,3rd,unknown,,False,3.0,12.0,0,False,
-Bob Girls,2014,3rd,girl,Chrome,False,4.0,1.0,1,False,2015.0
-Bursters,2014,3rd,unknown,Evermore,False,6.0,12.0,0,False,
-D.Holic,2014,3rd,girl,Star Road,False,9.0,3.0,1,False,2017.0
-GD X Taeyang,2014,3rd,boy,YG,True,2.0,1.0,1,False,2015.0
-Got7,2014,3rd,boy,JYP,True,7.0,12.0,0,False,
-HALO (South Korean group),2014,3rd,boy,Histar,False,6.0,5.0,1,False,2019.0
-HeartB,2014,3rd,boy,MarblePop,False,4.0,1.0,1,False,2015.0
-Hi Suhyun,2014,3rd,girl,YG,True,2.0,0.5,1,False,2014.0
-High4 (band),2014,3rd,boy,N.A.P,False,4.0,3.0,1,False,2017.0
-Bigflo,2014,3rd,boy,HO,False,9.0,6.0,1,True,2020.0
-Playback (South Korean group),2015,3rd,girl,Coridel,False,5.0,2.0,1,False,2017.0
-Romeo (band),2015,3rd,boy,Pony Canyon Korea,False,7.0,2.0,1,False,2017.0
-Rubber Soul (group),2015,3rd,girl,Universal,False,3.0,11.0,0,False,
-Seventeen (South Korean band),2015,3rd,boy,Pledis,False,13.0,11.0,0,False,
-VAV (band),2015,3rd,boy,A Team,False,10.0,9.0,1,False,2024.0
-Twice,2015,3rd,girl,JYP,True,9.0,11.0,0,False,
-Unicorn (South Korean group),2015,3rd,girl,Show Brothers,False,5.0,2.0,1,False,2017.0
-Up10tion,2015,3rd,boy,TOP,False,10.0,7.0,1,False,2022.0
-VIXX LR,2015,3rd,boy,Jellyfish,False,2.0,2.0,1,False,2017.0
-Oh My Girl,2015,3rd,girl,WM,False,8.0,11.0,0,False,
-Snuper,2015,3rd,boy,Widmay,False,6.0,8.0,1,False,2023.0
-N.Flying,2015,3rd,boy,FNC,False,6.0,11.0,0,False,
-MAP6 (band),2015,3rd,boy,All-S,False,5.0,4.0,1,False,2019.0
-Monsta X,2015,3rd,boy,Starship,False,7.0,11.0,0,False,
-MyB,2015,3rd,girl,Maroo,False,6.0,1.0,1,False,2016.0
-1Punch,2015,3rd,unknown,Brave,False,2.0,0.5,1,False,2015.0
-Bastarz,2015,3rd,boy,KQ,False,3.0,11.0,0,False,
-CLC (group),2015,3rd,girl,Cube,False,7.0,6.0,1,True,2021.0
-April (band),2015,3rd,girl,DSP,False,8.0,7.0,1,False,2022.0
-DIA (group),2015,3rd,girl,MBK,False,10.0,7.0,1,False,2022.0
-GFriend,2015,3rd,girl,Source,False,6.0,6.0,1,True,2021.0
-IKon,2015,3rd,boy,YG,True,7.0,11.0,0,False,
-MAS (band),2015,3rd,boy,RBW,False,5.0,11.0,0,False,
-Day6,2015,3rd,unknown,Studio J,True,6.0,11.0,0,False,
-NCT Dream,2016,3rd,boy,SM,True,7.0,10.0,0,False,
-Momoland,2016,3rd,girl,MLD,False,9.0,7.0,1,True,2023.0
-NCT (group),2016,3rd,boy,SM,True,1.0,10.0,0,False,
-NCT U,2016,3rd,boy,SM,True,1.0,10.0,0,False,
-NCT 127,2016,3rd,boy,SM,True,10.0,10.0,0,False,
-Nine Muses A,2016,3rd,girl,Star Empire,False,4.0,1.0,1,False,2017.0
-Vromance,2016,3rd,boy,RBW,False,4.0,8.0,1,False,2024.0
-SF9,2016,3rd,boy,FNC,False,9.0,10.0,0,False,
-Victon,2016,3rd,boy,IST,False,7.0,10.0,0,False,
-Cosmic Girls,2016,3rd,girl,Starship,False,13.0,7.0,1,True,2023.0
-MOBB,2016,3rd,boy,YG,True,2.0,3.0,1,False,2019.0
-Pentagon (South Korean band),2016,3rd,boy,Cube,False,10.0,10.0,0,False,
-MASC (band),2016,3rd,boy,JJ Holic,False,8.0,4.0,1,True,2020.0
-The East Light,2016,3rd,boy,Media Line,False,6.0,2.0,1,False,2018.0
-Imfact,2016,3rd,boy,Star Empire,False,5.0,4.0,1,False,2020.0
-AOA Cream,2016,3rd,girl,FNC,False,3.0,0.5,1,False,2016.0
-Astro (South Korean band),2016,3rd,boy,Fantagio,False,6.0,10.0,0,False,
-Bolbbalgan4,2016,3rd,girl,King,False,2.0,10.0,0,False,
-KNK (band),2016,3rd,boy,220,False,7.0,10.0,0,False,
-Boys24,2016,3rd,boy,MMO/CJ E&M,False,,1.0,1,False,2017.0
-BtoB Blue,2016,3rd,boy,Cube,False,4.0,2.0,1,False,2018.0
-Blackpink,2016,3rd,girl,YG,True,4.0,10.0,0,False,
-Double S 301,2016,3rd,boy,DSP,False,3.0,1.0,1,False,2017.0
-Exo-CBX,2016,3rd,boy,SM,True,3.0,10.0,0,False,
-Gugudan,2016,3rd,girl,Jellyfish,False,9.0,4.0,1,False,2020.0
-I.B.I,2016,3rd,girl,LOEN,False,5.0,0.5,1,False,2016.0
-I.O.I,2016,3rd,girl,YMC,False,11.0,1.0,1,True,2017.0
-CocoSori,2016,3rd,unknown,Mole,False,2.0,3.0,1,False,2019.0
-Rainz (band),2017,3rd,boy,Kiss,False,7.0,1.0,1,False,2018.0
-MXM (musical duo),2017,3rd,boy,Brand New,False,2.0,1.0,1,False,2018.0
-Myteen,2017,3rd,boy,Music Works,False,7.0,2.0,1,False,2019.0
-NU'EST W,2017,3rd,boy,Pledis,False,4.0,1.0,1,False,2018.0
-ONF (band),2017,3rd,boy,WM,False,7.0,9.0,0,False,
-P.O.P (band),2017,3rd,girl,DWM,False,6.0,1.0,1,False,2018.0
-Pristin,2017,3rd,girl,Pledis,False,10.0,1.0,1,False,2018.0
-S.I.S (group),2017,3rd,girl,Double X,False,6.0,3.0,1,False,2020.0
-TST (band),2017,3rd,boy,KJ,False,7.0,3.0,1,False,2020.0
-Stray Kids,2017,3rd,boy,JYP,True,9.0,9.0,0,False,
-The Boyz (South Korean band),2017,3rd,boy,IST,False,12.0,9.0,0,False,
-The Rose (band),2017,3rd,unknown,J&Star,False,4.0,9.0,0,False,
-TRCNG,2017,3rd,boy,TS,False,10.0,5.0,1,False,2022.0
-Triple H (band),2017,3rd,mixed,Cube,False,3.0,1.0,1,False,2018.0
-Mind U,2017,3rd,unknown,Starship,False,2.0,9.0,0,False,
-Varsity (group),2017,3rd,boy,"CSO, Jungle",False,12.0,3.0,1,False,2020.0
-Wanna One,2017,3rd,boy,YMC,False,12.0,2.0,1,True,2019.0
-Weki Meki,2017,3rd,girl,Fantagio,False,8.0,7.0,1,False,2024.0
-Seven O'Clock,2017,3rd,boy,Staro,False,8.0,4.0,1,False,2021.0
-M.O.N.T,2017,3rd,boy,FM,False,3.0,9.0,0,False,
-Longguo & Shihyun,2017,3rd,boy,Choon,False,2.0,1.0,1,False,2018.0
-Kard (band),2017,3rd,mixed,DSP,False,4.0,9.0,1,False,2026.0
-14U,2017,3rd,boy,BG,False,15.0,2.0,1,False,2019.0
-A.C.E (South Korean band),2017,3rd,boy,Beat Interactive,False,5.0,9.0,0,False,
-Boy Story,2017,3rd,boy,JYP,True,7.0,9.0,0,False,
-Busters (group),2017,3rd,girl,Marbling E&M Inc,False,14.0,8.0,1,False,2025.0
-Dreamcatcher (group),2017,3rd,girl,Dreamcatcher,False,7.0,9.0,0,False,
-Duetto (duo),2017,3rd,unknown,Starship,False,2.0,9.0,0,False,
-Elris,2017,3rd,girl,Hunus,False,7.0,7.0,1,False,2024.0
-Favorite (group),2017,3rd,girl,Astory,False,6.0,7.0,1,False,2024.0
-Good Day (band),2017,3rd,girl,C9,False,10.0,2.0,1,False,2019.0
-GreatGuys,2017,3rd,boy,DNA,False,9.0,8.0,1,False,2025.0
-HashTag (group),2017,3rd,girl,Luk Factory,False,7.0,7.0,1,False,2024.0
-Honeyst,2017,3rd,boy,FNC,False,4.0,2.0,1,False,2019.0
-Hyeongseop X Euiwoong,2017,3rd,boy,Yuehua,False,2.0,1.0,1,False,2018.0
-In2It,2017,3rd,boy,MMO,False,8.0,8.0,1,False,2025.0
-IZ (band),2017,3rd,boy,Music K,False,4.0,9.0,0,False,
-JBJ (band),2017,3rd,boy,Fave,False,6.0,1.0,1,False,2018.0
-Golden Child (band),2017,3rd,boy,Woollim,False,11.0,9.0,0,False,
-NTB (band),2018,4th,boy,High Choice,False,6.0,3.0,1,True,2021.0
-Oh!GG,2018,4th,girl,SM,True,5.0,8.0,0,False,
-Pink Fantasy,2018,4th,girl,Play Maker E&M,False,12.0,6.0,1,False,2024.0
-Pristin V,2018,4th,girl,Pledis,False,5.0,0.5,1,False,2018.0
-Saturday (group),2018,4th,girl,"SD Entertainment, Yoonso",False,9.0,6.0,1,False,2024.0
-Spectrum (group),2018,4th,boy,WYNN,False,7.0,2.0,1,False,2020.0
-We Girls,2018,4th,girl,Aftermoon,False,1.0,4.0,1,False,2022.0
-UNB (group),2018,4th,boy,,False,9.0,1.0,1,True,2019.0
-Uni.T,2018,4th,girl,PocketDol,False,9.0,0.5,1,False,2018.0
-W24 (band),2018,4th,unknown,Favor,False,5.0,8.0,0,False,
-WJMK (band),2018,4th,girl,Starship,False,4.0,0.5,1,False,2018.0
-Noir (band),2018,4th,boy,Luk Factory,False,9.0,5.0,1,False,2023.0
-Target (South Korean band),2018,4th,boy,JSL,False,7.0,2.0,1,False,2020.0
-NeonPunch,2018,4th,girl,A100,False,6.0,2.0,1,False,2020.0
-K/DA,2018,4th,unknown,Riot Games,False,6.0,2.0,1,True,2020.0
-Maywish,2018,4th,girl,J9,False,4.0,1.0,1,False,2019.0
-Ateez,2018,4th,boy,KQ,False,8.0,8.0,0,False,
-D-Crunch,2018,4th,boy,"All-S Company, Ai Grand Korea",False,9.0,4.0,1,False,2022.0
-Dream Note,2018,4th,girl,iMe Korea,False,8.0,7.0,1,False,2025.0
-Fromis 9,2018,4th,girl,Stone,False,9.0,8.0,0,False,
-(G)I-dle,2018,4th,girl,Cube,False,9.0,8.0,0,False,
-Girlkind,2018,4th,girl,Nextlevel,False,5.0,4.0,1,False,2022.0
-Nature (band),2018,4th,girl,n.CH,False,10.0,6.0,1,False,2024.0
-GWSN,2018,4th,girl,The Wave,False,8.0,5.0,1,False,2023.0
-Honey Popcorn,2018,4th,girl,Kyun Create,False,6.0,3.0,1,False,2021.0
-Iz*One,2018,4th,girl,Off the Record,False,13.0,3.0,1,False,2021.0
-JBJ95,2018,4th,unknown,Star Road,False,2.0,8.0,0,False,
-Loona,2018,4th,girl,Blockberry Creative,False,12.0,5.0,1,False,2023.0
-Gugudan SeMiNa,2018,4th,girl,Jellyfish,False,3.0,2.0,1,False,2020.0
-MustB,2019,4th,boy,MustM,False,7.0,4.0,1,True,2023.0
-Newkidd,2019,4th,boy,J-Flo,False,8.0,7.0,0,False,
-Oneus,2019,4th,boy,B.Wave,False,6.0,7.0,0,False,
-Onewe,2019,4th,boy,RBW,False,5.0,7.0,0,False,
-OnlyOneOf,2019,4th,boy,8D,False,7.0,7.0,0,False,
-Purple Rain (band),2019,4th,unknown,JTBC,False,5.0,1.0,1,False,2020.0
-Purplebeck,2019,4th,girl,Majesty,False,5.0,4.0,1,False,2023.0
-Teen Teen,2019,4th,boy,Maroo,False,3.0,2.0,1,False,2021.0
-SuperM,2019,4th,boy,SM,True,7.0,2.0,1,False,2021.0
-Tomorrow X Together,2019,4th,boy,HYBE,True,5.0,7.0,0,False,
-Vanner (band),2019,4th,boy,VT,False,5.0,6.0,1,False,2025.0
-Verivery,2019,4th,boy,Jellyfish,False,7.0,7.0,0,False,
-We in the Zone,2019,4th,boy,Choon,False,5.0,2.0,1,False,2021.0
-Jus2,2019,4th,boy,JYP,True,2.0,0.5,1,False,2019.0
-X1 (band),2019,4th,boy,Swing,False,11.0,0.5,1,False,2019.0
-Rocket Punch,2019,4th,girl,Woollim,False,6.0,5.0,1,False,2024.0
-Wooseok x Kuanlin,2019,4th,unknown,Cube,False,2.0,0.5,1,False,2019.0
-Itzy,2019,4th,girl,JYP,True,5.0,7.0,0,False,
-Hinapia,2019,4th,girl,OSR,False,5.0,1.0,1,False,2020.0
-Hoppipolla (band),2019,4th,unknown,Moss,False,4.0,2.0,1,False,2021.0
-1the9,2019,4th,boy,PocketDol,False,10.0,1.0,1,False,2020.0
-3YE,2019,4th,girl,GH,False,3.0,5.0,1,False,2024.0
-AB6IX,2019,4th,boy,Brand New,False,6.0,7.0,0,False,
-Ariaz,2019,4th,girl,Rising Star,False,6.0,5.0,1,False,2024.0
-Argon (band),2019,4th,boy,MSH,False,6.0,2.0,1,False,2021.0
-BDC (group),2019,4th,boy,Brand New,False,3.0,4.0,1,False,2023.0
-Bvndit,2019,4th,girl,MNH,False,5.0,3.0,1,False,2022.0
-1Team,2019,4th,boy,Live Works,False,5.0,1.0,1,False,2020.0
-CIX (band),2019,4th,boy,C9,False,5.0,7.0,1,False,2026.0
-D1CE,2019,4th,boy,Dreamcatcher,False,5.0,4.0,1,False,2023.0
-DKZ,2019,4th,boy,,False,8.0,7.0,1,False,2026.0
-ENOi,2019,4th,boy,KiTheWhale,False,7.0,2.0,1,False,2021.0
-Everglow,2019,4th,girl,YH,False,6.0,7.0,0,False,
-Exo-SC,2019,4th,boy,SM,True,2.0,1.0,1,False,2020.0
-Fanatics (group),2019,4th,girl,FENT,False,8.0,5.0,1,False,2024.0
-Cherry Bullet,2019,4th,girl,FNC,False,10.0,5.0,1,False,2024.0
-MCND,2020,4th,boy,TOP,False,5.0,6.0,0,False,
-NiziU,2020,4th,girl,JYP,True,10.0,6.0,0,False,
-P1Harmony,2020,4th,boy,FNC,False,6.0,6.0,0,False,
-Redsquare,2020,4th,girl,Iconic MnE,False,6.0,2.0,1,False,2022.0
-Red Velvet – Irene & Seulgi,2020,4th,girl,SM,True,2.0,6.0,0,False,
-Refund Sisters,2020,4th,unknown,MBC,False,4.0,0.5,1,False,2020.0
-Secret Number,2020,4th,girl,Vine,False,11.0,6.0,0,False,
-Treasure (band),2020,4th,boy,YG,True,12.0,6.0,0,False,
-STAYC,2020,4th,girl,High Up,False,6.0,6.0,0,False,
-TO1,2020,4th,boy,WakeOne,False,13.0,3.0,1,False,2023.0
-Wooah,2020,4th,girl,H,False,6.0,6.0,0,False,
-Weeekly,2020,4th,girl,IST,False,7.0,5.0,1,False,2025.0
-WEi,2020,4th,boy,Oui,False,6.0,6.0,0,False,
-Lunarsolar,2020,4th,girl,JPlanet,False,4.0,2.0,1,False,2022.0
-SSAK3,2020,4th,mixed,MBC,False,3.0,0.5,1,False,2020.0
-H&D,2020,4th,boy,Pocketdol,False,2.0,0.5,1,False,2020.0
-UNVS,2020,4th,boy,Chitwn,False,8.0,2.0,1,False,2022.0
-Day6 (Even of Day),2020,4th,boy,Studio J,True,3.0,6.0,0,False,
-Ghost9,2020,4th,boy,Maroo,False,9.0,6.0,0,False,
-Aespa,2020,4th,girl,SM,True,4.0,6.0,0,False,
-Moonbin & Sanha,2020,4th,boy,Fantagio,False,2.0,3.0,1,False,2023.0
-BAE173,2020,4th,boy,PocketDol,False,9.0,6.0,1,False,2026.0
-Blackswan,2020,4th,girl,DR,False,5.0,6.0,0,False,
-Botopass,2020,4th,girl,"WKS ENE, JMG",False,8.0,2.0,1,False,2022.0
-BtoB 4U,2020,4th,boy,Cube,False,4.0,1.0,1,False,2021.0
-B.O.Y,2020,4th,boy,Music Works,False,2.0,1.0,1,False,2021.0
-Cravity,2020,4th,boy,Starship,False,9.0,6.0,0,False,
-Craxy,2020,4th,girl,Level ENM,False,5.0,6.0,0,False,
-DKB (band),2020,4th,boy,Brave,False,9.0,6.0,0,False,
-Drippin,2020,4th,boy,Woollim,False,7.0,6.0,0,False,
-E'Last,2020,4th,boy,E,False,8.0,6.0,1,False,2026.0
-Enhypen,2020,4th,boy,Belift,True,7.0,6.0,0,False,
-Cignature,2020,4th,girl,J9,False,9.0,4.0,1,False,2024.0
-NTX (group),2021,4th,boy,Victory,False,10.0,5.0,0,False,
-Omega X,2021,4th,boy,Spire,False,11.0,5.0,0,False,
-Pixy (group),2021,4th,girl,Allart,False,7.0,3.0,1,False,2024.0
-Purple Kiss,2021,4th,girl,RBW,False,7.0,4.0,1,False,2025.0
-Tri.be,2021,4th,girl,TR,False,7.0,3.0,1,False,2024.0
-The KingDom,2021,4th,boy,GF,False,8.0,5.0,0,False,
-Xdinary Heroes,2021,4th,unknown,Studio J,True,6.0,5.0,0,False,
-Mirae (band),2021,4th,boy,DSP,False,7.0,3.0,1,False,2024.0
-TFN (group),2021,4th,boy,MLD/Sony Korea,False,9.0,3.0,1,False,2024.0
-Luminous (group),2021,4th,boy,SE,False,4.0,4.0,1,False,2025.0
-Ive (group),2021,4th,girl,Starship,False,6.0,5.0,0,False,
-Just B,2021,4th,boy,Bluedot,False,6.0,5.0,0,False,
-Isegye Idol,2021,4th,unknown,,False,6.0,5.0,0,False,
-Ichillin',2021,4th,girl,KM,False,8.0,5.0,0,False,
-Hot Issue (group),2021,4th,girl,S2,False,7.0,1.0,1,False,2022.0
-Epex,2021,4th,boy,C9,False,8.0,5.0,0,False,
-Ciipher,2021,4th,boy,R.A.I.N.,False,7.0,4.0,1,False,2025.0
-BugAboo,2021,4th,girl,A Team,False,6.0,1.0,1,False,2022.0
-Blitzers,2021,4th,boy,Wuzo,False,7.0,5.0,0,False,
-Billlie,2021,4th,girl,Mystic Story,False,7.0,5.0,0,False,
-Lightsum,2021,4th,girl,Cube,False,8.0,5.0,0,False,
-Mimiirose,2022,4th,girl,Pocket7,False,7.0,4.0,1,False,2026.0
-NewJeans,2022,4th,girl,ADOR,True,5.0,4.0,0,False,
-Nmixx,2022,4th,girl,JYP,True,7.0,4.0,0,False,
-Superkind,2022,4th,boy,Deep,False,7.0,3.0,1,False,2025.0
-TAN (group),2022,4th,boy,Think,False,7.0,2.0,1,False,2024.0
-WSG Wannabe,2022,4th,unknown,MBC,False,12.0,0.5,1,False,2022.0
-TNX (group),2022,4th,boy,P Nation,False,6.0,4.0,0,False,
-Trendz (group),2022,4th,boy,Interpark Music Plus,False,7.0,4.0,0,False,
-Viviz,2022,4th,girl,BPM,False,3.0,4.0,0,False,
-Younite,2022,4th,boy,Brand New,False,9.0,4.0,0,False,
-Mamamoo+,2022,4th,unknown,RBW,False,2.0,4.0,0,False,
-Tempest (South Korean band),2022,4th,boy,YH,False,7.0,4.0,1,False,2026.0
-Le Sserafim,2022,4th,girl,Source,True,6.0,4.0,0,False,
-Jinjin & Rocky,2022,4th,boy,Fantagio,False,2.0,1.0,1,False,2023.0
-Kep1er,2022,4th,girl,WakeOne,False,9.0,4.0,0,False,
-Lapillus (group),2022,4th,girl,MLD,False,6.0,3.0,1,False,2025.0
-&Team,2022,4th,boy,YX,True,9.0,4.0,0,False,
-Aimers (band),2022,4th,boy,Hyper Rhythm,False,6.0,4.0,0,False,
-Blank2y,2022,4th,boy,Keystone,False,9.0,1.0,1,False,2023.0
-Classy (group),2022,4th,girl,M25,False,7.0,4.0,0,False,
-ATBO,2022,4th,boy,IST,False,7.0,3.0,1,False,2025.0
-Fifty Fifty (group),2022,4th,girl,Attrakt,False,8.0,4.0,0,False,
-Got the Beat,2022,4th,girl,SM,True,7.0,1.0,1,False,2023.0
-H1-Key,2022,4th,girl,GLG,False,5.0,4.0,0,False,
-ILY:1,2022,4th,girl,FC ENM & Newways,False,6.0,2.0,1,False,2024.0
-Irris,2022,4th,girl,Justice,False,4.0,0.5,1,False,2022.0
-CSR (group),2022,4th,girl,A2Z,False,7.0,4.0,0,False,
-Riize,2023,5th,boy,SM,True,7.0,3.0,0,False,
-Zerobaseone,2023,5th,boy,WakeOne,False,9.0,3.0,0,False,
-Plave,2023,5th,boy,Vlast,False,5.0,3.0,0,False,
-Pow (band),2023,5th,boy,Grid,False,5.0,3.0,0,False,
-Primrose (group),2023,5th,girl,A.O,False,5.0,3.0,0,False,
-Shownu X Hyungwon,2023,5th,boy,Starship,False,2.0,3.0,0,False,
-Young Posse,2023,5th,girl,DSP,False,5.0,3.0,0,False,
-TIOT,2023,5th,boy,Redstart ENM,False,5.0,3.0,0,False,
-TripleS,2023,5th,girl,Modhaus,False,1.0,3.0,0,False,
-Xikers,2023,5th,boy,KQ,False,10.0,3.0,0,False,
-X:IN,2023,5th,girl,BeBy,False,7.0,3.0,0,False,
-Xodiac (band),2023,5th,boy,One Cool Jacso,False,9.0,3.0,0,False,
-Nexz,2023,5th,boy,JYP,True,7.0,3.0,0,False,
-The Wind (South Korean band),2023,5th,boy,PPangStar,False,7.0,3.0,0,False,
-NCT Wish,2023,5th,boy,SM,True,6.0,3.0,0,False,
-One Pact,2023,5th,boy,Armada,False,5.0,3.0,0,False,
-N.SSign,2023,5th,boy,n.CH,False,10.0,3.0,0,False,
-NCT DoJaeJung,2023,5th,boy,SM,True,3.0,0.5,1,False,2023.0
-8Turn,2023,5th,boy,MNH,False,8.0,3.0,0,False,
-Ampers&One,2023,5th,boy,FNC,False,7.0,3.0,0,False,
-Babymonster,2023,5th,girl,YG,True,7.0,3.0,0,False,
-BoyNextDoor,2023,5th,boy,KOZ,True,6.0,3.0,0,False,
-BXB (group),2023,5th,boy,APR,False,6.0,3.0,1,False,2026.0
-El7z Up,2023,5th,girl,Apple Monster,False,7.0,0.5,1,False,2023.0
-82Major,2023,5th,boy,Great M,False,6.0,3.0,0,False,
-Fantasy Boys (group),2023,5th,boy,PocketDol,False,11.0,3.0,0,False,
-Hori7on,2023,5th,boy,MLD,False,8.0,3.0,0,False,
-Kiss of Life (group),2023,5th,girl,S2,False,4.0,3.0,0,False,
-Loossemble,2023,5th,girl,CTDENM,False,5.0,1.0,1,False,2024.0
-Lun8,2023,5th,boy,Fantagio,False,9.0,3.0,0,False,
-Mave:,2023,5th,girl,Metaverse,False,4.0,3.0,0,False,
-Evnne,2023,5th,boy,Jellyfish,False,7.0,3.0,0,False,
-Mytro,2024,5th,boy,SM,True,5.0,1.0,1,False,2025.0
-NOMAD (group),2024,5th,boy,Nomad,False,5.0,2.0,1,False,2026.0
-Nowz,2024,5th,boy,Cube,False,5.0,2.0,0,False,
-Rescene,2024,5th,girl,The Muze,False,5.0,2.0,0,False,
-Say My Name (group),2024,5th,girl,Inkode,False,8.0,2.0,0,False,
-VVUP,2024,5th,girl,EgoENT,False,5.0,2.0,0,False,
-Unis (group),2024,5th,girl,F&F,False,8.0,2.0,1,False,2026.0
-Waker,2024,5th,boy,Howling,False,6.0,2.0,0,False,
-Waterfire (band),2024,5th,boy,"Waterfire Co., Ltd",False,4.0,0.5,1,False,2024.0
-Meovv,2024,5th,girl,The Black,False,5.0,2.0,0,False,
-TWS (group),2024,5th,boy,Pledis,True,6.0,2.0,0,False,
-Madein,2024,5th,girl,143,False,7.0,2.0,0,False,
-Genblue,2024,5th,girl,Ten,False,6.0,2.0,0,False,
-Illit,2024,5th,unknown,Belift,True,5.0,2.0,0,False,
-Izna,2024,5th,girl,WakeOne,False,7.0,2.0,0,False,
-ARrC,2024,5th,boy,Mystic Story,False,8.0,2.0,1,False,2026.0
-Artms,2024,5th,girl,Modhaus,False,5.0,2.0,0,False,
-B.D.U,2024,5th,boy,Orca,False,4.0,2.0,1,False,2026.0
-Badvillain,2024,5th,girl,BPM,False,7.0,2.0,0,False,
-All(H)Ours,2024,5th,boy,Eden,False,7.0,2.0,0,False,
-Candy Shop (group),2024,5th,girl,Brave,False,5.0,2.0,0,False,
-Dragon Pony,2024,5th,unknown,Antenna,False,4.0,2.0,0,False,
-Dxmon,2024,5th,boy,H,False,6.0,2.0,0,False,
-Geenius,2024,5th,girl,HOMe,False,5.0,2.0,0,False,
-Big Ocean,2024,5th,boy,Parastar,False,3.0,2.0,0,False,
-Ifeye,2025,5th,girl,Hi-Hat,False,6.0,1.0,0,False,
-KickFlip,2025,5th,boy,JYP,True,7.0,1.0,0,False,
-KiiiKiii,2025,5th,girl,Starship,False,5.0,1.0,0,False,
-Kiiras,2025,5th,girl,LeanBranding,False,6.0,1.0,0,False,
-Newbeat,2025,5th,boy,Beat Interactive,False,7.0,1.0,0,False,
-S.Coups X Mingyu,2025,5th,unknown,Pledis,True,2.0,1.0,0,False,
-UAU (group),2025,5th,unknown,Dreamcatcher,False,3.0,1.0,0,False,
-Xlov,2025,5th,boy,StrangeLab,False,4.0,1.0,0,False,
-VVS (group),2025,5th,girl,MZMC Inc,False,6.0,1.0,1,False,2026.0
-Idntt,2025,5th,boy,Modhaus,False,1.0,1.0,0,False,
-Nouera,2025,5th,boy,Nouer,False,7.0,1.0,0,False,
-Idid (group),2025,5th,boy,Starship,False,8.0,1.0,0,False,
-Ablume,2025,5th,girl,Massive E&C,False,3.0,1.0,0,False,
-Hitgs,2025,5th,girl,H,False,5.0,1.0,0,False,
-Hoshi X Woozi,2025,5th,unknown,Pledis,True,2.0,0.5,1,False,2025.0
-AHOF,2025,5th,boy,F&F,False,9.0,1.0,0,False,
-AllDay Project,2025,5th,mixed,The Black,False,5.0,1.0,0,False,
-Am8ic,2025,5th,boy,TOV,False,5.0,1.0,0,False,
-AtHeart,2025,5th,girl,Titan,False,7.0,1.0,0,False,
-1Verse,2025,5th,boy,Singing Beetle,False,5.0,1.0,0,False,
-Baby Dont Cry,2025,5th,girl,P Nation,False,4.0,1.0,0,False,
-Close Your Eyes (group),2025,5th,boy,Uncore,False,7.0,1.0,0,False,
-Cortis,2025,5th,boy,HYBE,True,5.0,1.0,0,False,
-Hearts2Hearts,2025,5th,girl,SM,True,8.0,1.0,0,False,
-AxMxP,2025,5th,boy,FNC,False,4.0,1.0,0,False,
-Latency (band),2026,5th,girl,Oddinary,False,8.0,0.5,0,False,
-Unchild,2026,5th,girl,High Up,False,6.0,0.5,0,False,
-Tuide,2026,5th,girl,ABD HYBE IHYBE,False,7.0,0.5,0,False,
-OWIS,2026,5th,girl,AMA,False,5.0,0.5,0,False,
-Ourbirthday,2026,5th,girl,Innit,False,7.0,0.5,0,False,
-NCT JNJM,2026,5th,boy,SM,True,2.0,0.5,0,False,
-Modyssey,2026,5th,boy,Onecead,False,7.0,0.5,0,False,
-Lngshot,2026,5th,boy,More Vision,False,4.0,0.5,0,False,
-Keyveatz,2026,5th,girl,AOMG,False,5.0,0.5,0,False,
-And2ble,2026,5th,boy,YH,False,5.0,0.5,0,False,
-Flare U,2026,5th,boy,FNC,False,2.0,0.5,0,False,
-Dodree,2026,5th,unknown,Innit,False,2.0,0.5,0,False,
-DK X Seungkwan,2026,5th,boy,Pledis,True,2.0,0.5,0,False,
-Daily:Direction,2026,5th,boy,Oddwave,False,6.0,0.5,0,False,
-Alpha Drive One,2026,5th,boy,WakeOne,False,8.0,0.5,0,False,
-AEN (group),2026,5th,boy,Starship,False,7.0,0.5,0,False,
-A2O Lite,2026,5th,girl,A2O,False,9.0,0.5,0,False,
-Yuhz,2026,5th,boy,Pinnacle,False,8.0,0.5,0,False,
-Hiipe Princess,2026,5th,girl,Chapter-I,False,7.0,0.5,0,False,
-V8_(duo),2026,5th,boy,Pledis,True,2.0,0.5,0,False,
+title,name_ko,debut_year,generation,gender,debut_label,big4,n_members,duration,event,reunited,first_end_year,last_end_year,disband_year,spinoff,parent_group,from_show,pageid,resolved_title
+Seo Taiji and Boys,서태지와 아이들,1992,1st,unknown,Bando Eumban,False,3.0,4.0,1,False,1996.0,1996.0,1996.0,False,,False,817675,Seo Taiji and Boys
+Deux (band),듀스,1993,1st,boy,Jigu,False,2.0,2.0,1,True,1995.0,,1995.0,False,,False,5916906,Deux (band)
+Cool (band),쿨,1994,1st,mixed,,,5.0,11.0,1,False,2005.0,2005.0,,False,,False,43385786,Cool (band)
+DJ DOC,DJ DOC,1994,1st,boy,,,4.0,24.0,1,True,2018.0,2024.0,,False,,False,42494214,DJ DOC
+Roo'ra,룰라,1994,1st,mixed,,,6.0,7.0,1,True,2001.0,2009.0,,False,,False,21582280,Roo'ra
+Two Two,Two Two,1994,1st,unknown,"Oasis , BMG Korea",False,,2.0,1,False,1996.0,1996.0,,False,,False,20497967,Two Two
+R.ef,R.ef,1995,1st,unknown,,,3.0,4.0,1,True,1999.0,2004.0,,False,,False,2399472,R.ef
+Turbo (South Korean band),터보,1995,1st,unknown,GM,False,3.0,6.0,1,True,2001.0,2017.0,,False,,False,5166800,Turbo (South Korean band)
+Goofy (band),구피,1996,1st,unknown,,,5.0,30.0,0,False,,,,False,,False,26109787,Goofy (band)
+H.O.T.,에이치오티,1996,1st,boy,SM,True,5.0,5.0,1,True,2001.0,2019.0,2001.0,False,,False,795016,H.O.T.
+Uptown (band),업타운,1996,1st,unknown,,,8.0,4.0,1,True,2000.0,2010.0,,False,,False,2150113,Uptown (band)
+Baby Vox,베이비복스,1997,1st,girl,DR,False,9.0,9.0,1,True,2006.0,,2006.0,False,,False,629891,Baby Vox
+Diva (South Korean group),디바,1997,1st,girl,Cream,False,4.0,8.0,1,False,2005.0,2005.0,2005.0,False,,False,42242438,Diva (South Korean group)
+Jinusean,지누션,1997,1st,unknown,YG,True,2.0,7.0,1,True,2004.0,2020.0,2004.0,False,,False,2737760,Jinusean
+NRG (South Korean band),엔알지,1997,1st,boy,Music Factory,False,5.0,9.0,1,True,2006.0,2022.0,2006.0,False,,False,4254473,NRG (South Korean band)
+Sechs Kies,젝스키스,1997,1st,boy,DSP,False,6.0,3.0,1,True,2000.0,2021.0,2000.0,False,,False,4939357,Sechs Kies
+S.E.S. (group),에스이에스,1997,1st,girl,SM,True,3.0,5.0,1,True,2002.0,2017.0,2002.0,False,,False,30874395,S.E.S. (group)
+U-BeS,유비스,1997,1st,boy,,,4.0,1.0,1,False,1998.0,1998.0,1998.0,False,,False,67776780,U-BeS
+1TYM,원타임,1998,1st,boy,YG,True,4.0,8.0,1,True,2006.0,2008.0,,False,,False,3537370,1TYM
+4Men,포맨,1998,1st,boy,Major9,False,11.0,21.0,1,True,2019.0,,,False,,False,48531889,4Men
+Fin.K.L,핑클,1998,1st,girl,DSP,False,4.0,4.0,1,True,2002.0,,2002.0,False,,False,631264,Fin.K.L
+Koyote,코요태,1998,1st,mixed,Trifecta,False,7.0,28.0,0,False,,,,False,,False,3978794,Koyote
+Sharp (South Korean band),샵,1998,1st,mixed,World,False,7.0,4.0,1,False,2002.0,2002.0,2002.0,False,,False,3014217,Sharp (South Korean band)
+Shinhwa,신화,1998,1st,boy,SM,True,6.0,28.0,0,False,,,,False,,False,899907,Shinhwa
+As One (musical duo),애즈원,1999,1st,unknown,Rock,False,2.0,18.0,1,True,2017.0,2025.0,,False,,False,1569610,As One (musical duo)
+Cleo (group),클레오,1999,1st,girl,Doremi Media StarMade,False,8.0,6.0,1,True,2005.0,,2005.0,False,,False,51166433,Cleo (group)
+Click-B,클릭비,1999,1st,boy,DSP,False,7.0,7.0,1,True,2006.0,2015.0,2002.0,False,,False,4996223,Click-B
+Fly to the Sky,플라이 투 더 스카이,1999,1st,boy,SM,True,2.0,10.0,1,True,2009.0,2019.0,,False,,False,3284771,Fly to the Sky
+g.o.d,지오디,1999,1st,boy,SidusHQ,False,5.0,6.0,1,True,2005.0,,,False,,False,4996373,G.o.d
+T.T.MA,티티마,1999,1st,girl,Music Factory,False,7.0,3.0,1,True,2002.0,2007.0,2002.0,False,,False,11250914,T.T.Ma
+Chakra (group),샤크라,2000,1st,girl,Cream,False,5.0,6.0,1,False,2006.0,2006.0,2006.0,False,,False,18629454,Chakra (group)
+Papaya (group),파파야,2000,1st,girl,Winsome,False,5.0,1.0,1,False,2001.0,2001.0,2001.0,False,,False,12791106,Papaya (group)
+UN (band),최정원,2000,1st,boy,NH Planning,False,2.0,5.0,1,False,2005.0,2005.0,2005.0,False,,False,6922580,UN (band)
+5tion,오션,2001,1st,boy,JT Corea,False,17.0,25.0,0,False,,,,False,,False,35297401,5tion
+Epik High,에픽하이,2001,1st,unknown,Ours,False,3.0,25.0,0,False,,,,False,,False,2510753,Epik High
+Jewelry (group),쥬얼리,2001,1st,girl,Star Empire,False,10.0,14.0,1,True,2015.0,2026.0,2015.0,False,,False,4692204,Jewelry (group)
+jtL,jtL,2001,1st,boy,Yejeon,False,3.0,3.0,1,False,2004.0,2004.0,2005.0,False,,False,5148243,JtL
+K'Pop (band),케이팝,2001,1st,boy,,,5.0,3.0,1,True,2004.0,2018.0,,False,,False,6016417,K-pop (band)
+Kiss (South Korean group),Kiss,2001,1st,girl,J-Entercom,False,3.0,1.0,1,True,2002.0,2016.0,2002.0,False,,False,4913046,Kiss (South Korean group)
+Milk (South Korean group),밀크,2001,1st,girl,BM,False,4.0,2.0,1,False,2003.0,2003.0,2003.0,False,,False,9221038,Milk (South Korean group)
+Sugar (South Korean group),슈가,2001,1st,girl,Starworld,False,5.0,5.0,1,False,2006.0,2006.0,2006.0,False,,False,4664424,Sugar (South Korean group)
+Shinvi,신비,2001,1st,girl,SM,True,3.0,3.0,1,False,2004.0,2004.0,2002.0,False,,False,4249041,Shinvi
+Black Beat,Black Beat,2002,1st,boy,SM,True,5.0,5.0,1,False,2007.0,2007.0,2007.0,False,,False,4248909,Black Beat
+F-iV,파이브,2002,1st,boy,,,4.0,2.0,1,True,2004.0,2016.0,,False,,False,60180198,F-iV
+Isak N Jiyeon,Isak N Jiyeon,2002,1st,girl,SM,True,2.0,2.0,1,False,2004.0,2004.0,2004.0,False,,False,4251421,Isak N Jiyeon
+Luv (group),러브,2002,1st,girl,SidusHQ,False,3.0,1.0,1,False,2003.0,2003.0,2003.0,False,,False,22725524,Luv (group)
+MC the Max,엠씨 더 맥스,2002,1st,boy,Music&NEW,False,4.0,24.0,0,False,,,,False,,False,6987806,M.C the Max
+Noel (band),노을,2002,1st,boy,JYP,True,4.0,4.0,1,True,2006.0,,,False,,False,46403888,Noel (band)
+Brown Eyed Soul (band),브라운 아이드 소울,2003,2nd,boy,,,4.0,23.0,0,False,,,,False,,False,6987684,Brown Eyed Soul (band)
+Take (band),테이크,2003,2nd,unknown,CI,False,5.0,23.0,0,False,,,,False,,False,55838131,Take (band)
+TVXQ,동방신기,2003,2nd,boy,SM,True,5.0,23.0,0,False,,,,False,,False,2103628,TVXQ
+TraxX,트랙스,2004,2nd,unknown,SM,True,5.0,8.0,1,True,2012.0,2024.0,2019.0,False,,False,3856881,TRAX (band)
+V.O.S (band),브이오에스,2004,2nd,boy,Star Empire,False,3.0,22.0,0,False,,,,False,,False,42455267,V.O.S (band)
+Gavy NJ,가비엔제이,2005,2nd,girl,DSP,False,11.0,17.0,1,True,2022.0,,,False,,False,37278874,Gavy NJ
+LPG (South Korean group),엘피지,2005,2nd,girl,Aquagro,False,19.0,11.0,1,False,2016.0,2016.0,,False,,False,6102475,LPG (South Korean group)
+Paran (band),파란,2005,2nd,boy,NH,False,5.0,6.0,1,False,2011.0,2011.0,,False,,False,38605246,Paran (band)
+SS501,SS501,2005,2nd,unknown,DSP,False,5.0,5.0,1,True,2010.0,,,False,,False,4161823,SS501
+Super Junior,슈퍼주니어,2005,2nd,boy,SM,True,13.0,21.0,0,False,,,,False,,False,3474480,Super Junior
+The Grace (group),천상지희 더 그레이스,2005,2nd,girl,SM,True,4.0,5.0,1,False,2010.0,2010.0,,False,,False,4184680,The Grace (group)
+2NB,투앤비,2006,2nd,girl,Donuts Culture,False,5.0,6.0,1,True,2012.0,,2012.0,False,,False,17670872,2NB
+Big Bang (band),빅뱅,2006,2nd,boy,YG,True,5.0,12.0,1,True,2018.0,,,False,,False,6207376,BigBang (South Korean band)
+Brown Eyed Girls,브라운 아이드 걸스,2006,2nd,girl,Nega Network,False,4.0,9.0,1,True,2015.0,2020.0,,False,,False,17625369,Brown Eyed Girls
+Kangta & Vanness,강타와 & 바네스,2006,2nd,unknown,SM,True,2.0,1.0,1,False,2007.0,2007.0,,False,,False,17744884,Kangta & Vanness
+SeeYa,씨야,2006,2nd,girl,Mnet,False,4.0,5.0,1,True,2011.0,,2011.0,False,,False,6714300,SeeYa
+Super Junior-K.R.Y.,Super Junior-K.R.Y.,2006,2nd,boy,SM,True,3.0,20.0,0,False,,,,True,Super Junior,False,15108288,Super Junior-K.R.Y.
+Untouchable (band),언터쳐블,2006,2nd,unknown,TS,False,2.0,13.0,1,False,2019.0,2019.0,,False,,False,26183110,Untouchable (band)
+Baby Vox Re.V,베이비복스 리브,2007,2nd,girl,DR,False,7.0,2.0,1,False,2009.0,2009.0,2009.0,True,Baby Vox,False,10808018,Baby Vox Re.V
+Black Pearl (South Korean group),블랙펄,2007,2nd,girl,Core Contents,False,5.0,5.0,1,False,2012.0,2012.0,2012.0,False,,False,54533868,Black Pearl (South Korean group)
+F.T. Island,에프티 아일랜드,2007,2nd,boy,FNC,False,6.0,19.0,0,False,,,,False,,False,10952024,F.T. Island
+Girls' Generation,소녀시대,2007,2nd,girl,SM,True,9.0,10.0,1,True,2017.0,,,False,,False,12330092,Girls' Generation
+Kara (South Korean group),카라,2007,2nd,girl,DSP,False,7.0,9.0,1,True,2016.0,,2016.0,False,,False,16176403,Kara (South Korean group)
+Sunny Hill,써니힐,2007,2nd,mixed,My,False,7.0,19.0,0,False,,,,False,,False,5533680,Sunny Hill
+Super Junior-T,슈퍼주니어-트,2007,2nd,boy,SM,True,6.0,1.0,1,True,2008.0,2015.0,,True,Super Junior,False,14223397,Super Junior-T
+Supernova (South Korean group),초신성,2007,2nd,boy,SV,False,6.0,15.0,1,False,2022.0,2022.0,,False,,False,18536770,Supernova (South Korean group)
+T-max,티 맥스,2007,2nd,boy,Planet 905,False,5.0,5.0,1,False,2012.0,2012.0,2012.0,False,,False,29458458,T-max
+Tritops,트리탑스,2007,2nd,boy,Joo Paramount,False,4.0,19.0,0,False,,,,False,,False,43409979,Tritops
+Wonder Girls,원더걸스,2007,2nd,girl,JYP,True,7.0,10.0,1,False,2017.0,2017.0,2017.0,False,,False,9844488,Wonder Girls
+2AM (band),투에이엠,2008,2nd,boy,HYBE,False,4.0,6.0,1,True,2014.0,,,False,,False,19515872,2AM (band)
+2PM,투피엠,2008,2nd,boy,JYP,True,7.0,9.0,1,True,2017.0,,,False,,False,19515908,2PM
+Davichi,다비치,2008,2nd,unknown,Core Contents,False,2.0,18.0,0,False,,,,False,,False,22822532,Davichi
+Miss S,미스에스,2008,2nd,girl,Brand New,False,4.0,18.0,0,False,,,,False,,False,53969389,Miss S
+Shinee,샤이니,2008,2nd,boy,SM,True,5.0,18.0,0,False,,,,False,,False,17549610,Shinee
+Super Junior-H,슈퍼주니어-해피,2008,2nd,boy,SM,True,6.0,0.5,1,False,2008.0,2008.0,,True,Super Junior,False,17684664,Super Junior-H
+Super Junior-M,Super Junior-M,2008,2nd,boy,SM,True,9.0,1.0,1,True,2009.0,2015.0,,True,Super Junior,False,16819410,Super Junior-M
+U-KISS,유키스,2008,2nd,boy,NH,False,10.0,18.0,0,False,,,,False,,False,20275057,U-KISS
+2NE1,투애니원,2009,2nd,girl,YG,True,4.0,7.0,1,True,2016.0,,2017.0,False,,False,22711766,2NE1
+4Minute,포미닛,2009,2nd,girl,Cube,False,5.0,7.0,1,False,2016.0,2016.0,2016.0,False,,False,23184259,4Minute
+After School (group),애프터스쿨,2009,2nd,girl,Pledis,False,11.0,6.0,1,False,2015.0,2015.0,,False,,False,25576384,After School (group)
+Highlight (band),하이라이트,2009,2nd,boy,Around Us,False,6.0,17.0,0,False,,,,False,,False,24758720,Highlight (band)
+CNBLUE,씨엔블루,2009,2nd,boy,FNC,False,5.0,17.0,0,False,,,,False,,False,25725242,CNBLUE
+F(x) (musical group),에프엑스,2009,2nd,girl,SM,True,5.0,7.0,1,True,2016.0,2019.0,,False,,False,24161098,F(x) (group)
+JQT (group),제이큐티,2009,2nd,girl,GP,False,5.0,3.0,1,False,2012.0,2012.0,2012.0,False,,False,33505033,JQT (group)
+MBLAQ,엠블랙,2009,2nd,boy,J. Tune Camp,False,5.0,6.0,1,False,2015.0,2015.0,,False,,False,24701749,MBLAQ
+Rainbow (girl group),레인보우,2009,2nd,girl,DSP,False,7.0,7.0,1,True,2016.0,2019.0,2016.0,False,,False,25055125,Rainbow (girl group)
+Secret (South Korean group),시크릿,2009,2nd,girl,TS,False,5.0,9.0,1,True,2018.0,,2018.0,False,,False,27390158,Secret (South Korean group)
+T-ara,티아라,2009,2nd,girl,MBK,False,10.0,8.0,1,True,2017.0,,,False,,False,23833267,T-ara
+Urban Zakapa,어반자카파,2009,2nd,mixed,Fluxus,False,9.0,17.0,0,False,,,,False,,False,42485278,Urban Zakapa
+Coed School,남녀공학,2010,2nd,mixed,Core Contents,False,10.0,3.0,1,False,2013.0,2013.0,,False,,False,29499986,Coed School
+DMTN,디엠티엔,2010,2nd,boy,Monkey Funch,False,7.0,3.0,1,True,2013.0,2020.0,2013.0,False,,False,38289841,DMTN
+F.Cuz,포커즈,2010,2nd,boy,CAN&J,False,6.0,16.0,0,False,,,2016.0,False,,False,25509948,F.Cuz
+Girl's Day,걸스데이,2010,2nd,girl,Dream T,False,7.0,9.0,1,False,2019.0,2019.0,,False,,False,30126246,Girl's Day
+GD & TOP,GD & TOP,2010,2nd,boy,YG,True,,0.5,1,True,2010.0,2015.0,,True,BigBang (South Korean band),False,50164898,GD & TOP
+GP Basic,지피 베이직,2010,2nd,girl,Jacyhan International,False,7.0,5.0,1,False,2015.0,2015.0,2015.0,False,,False,29748206,GP Basic
+Homme (duo),옴므,2010,2nd,boy,HYBE,False,2.0,8.0,1,False,2018.0,2018.0,,False,,False,49999963,Homme (duo)
+Infinite (group),인피니트,2010,2nd,boy,Woollim,False,7.0,16.0,0,False,,,,False,,False,30838328,Infinite (band)
+JYJ,JYJ,2010,2nd,boy,C-JeS,False,3.0,6.0,1,False,2016.0,2016.0,,True,TVXQ,False,29139026,JYJ
+Led Apple,레드애플,2010,2nd,boy,StarKim,False,13.0,6.0,1,False,2016.0,2016.0,2016.0,False,,False,34715127,Led Apple
+Miss A,미쓰에이,2010,2nd,girl,AQ,True,4.0,7.0,1,False,2017.0,2017.0,2017.0,False,,False,4055974,Miss A
+Nine Muses (group),나인뮤지스,2010,2nd,girl,Star Empire,False,14.0,9.0,1,True,2019.0,2025.0,,False,,False,30693980,Nine Muses (group)
+One Way (South Korean band),원웨이,2010,2nd,boy,independent,False,3.0,6.0,1,False,2016.0,2016.0,,False,,False,26581705,One Way (South Korean band)
+Orange Caramel,오렌지 캬라멜,2010,2nd,girl,Pledis,False,3.0,6.0,1,False,2016.0,2016.0,,True,After School (band),False,30073391,Orange Caramel
+Rooftop Moonlight,옥상달빛,2010,2nd,unknown,WOWSANRECORD,False,2.0,16.0,0,False,,,,False,,False,56154188,Rooftop Moonlight
+Rhythm Power,리듬파워,2010,2nd,unknown,Amoeba Culture,False,3.0,16.0,0,False,,,,False,,False,55133720,Rhythm Power
+Sistar,씨스타,2010,2nd,girl,Starship,False,4.0,7.0,1,False,2017.0,2017.0,2017.0,False,,False,29541147,Sistar
+Standing Egg,스탠딩 에그,2010,2nd,unknown,Von,False,3.0,16.0,0,False,,,,False,,False,52388179,Standing Egg
+Teen Top,틴탑,2010,2nd,boy,TOP,False,6.0,16.0,0,False,,,,False,,False,28494764,Teen Top
+Touch (South Korean group),터치,2010,2nd,boy,YYJ,False,11.0,6.0,1,False,2016.0,2016.0,,False,,False,53679242,Touch (South Korean group)
+The Boss (band),대국남아,2010,2nd,boy,Open World,False,5.0,12.0,1,False,2022.0,2022.0,,False,,False,29151038,The Boss (band)
+ZE:A,제국의 아이들,2010,2nd,boy,Star Empire,False,9.0,7.0,1,False,2017.0,2017.0,,False,,False,25885437,ZE:A
+AA (band),더블에이,2011,2nd,boy,Wellmade Yedang,False,6.0,4.0,1,False,2015.0,2015.0,2014.0,False,,False,34601918,AA (band)
+Apeace,에이피스,2011,2nd,boy,Golden Goose,False,,10.0,1,False,2021.0,2021.0,,False,,False,35656954,Apeace
+Apink,에이핑크,2011,2nd,girl,IST,False,7.0,15.0,0,False,,,,False,,False,47894952,Apink
+B1A4,비원에이포,2011,2nd,boy,B1A4,False,5.0,15.0,0,False,,,,False,,False,31736954,B1A4
+Blady,블레이디,2011,2nd,girl,SY6,False,13.0,6.0,1,False,2017.0,2017.0,,False,,False,41229739,Blady
+Block B,블락비,2011,2nd,boy,Seven Seasons,False,7.0,15.0,0,False,,,,False,,False,31707869,Block B
+Boyfriend (band),보이프렌드,2011,2nd,boy,Starship,False,6.0,8.0,1,True,2019.0,,2019.0,False,,False,33037655,Boyfriend (band)
+BB Girls,브브걸,2011,2nd,girl,Brave,False,,2.0,1,True,2013.0,,2023.0,False,,False,32806254,BB Girls
+C-REAL,씨리얼,2011,2nd,girl,N.A.P,False,5.0,3.0,1,False,2014.0,2014.0,2014.0,False,,False,35860979,C-REAL
+Chocolat (group),쇼콜라,2011,2nd,girl,HBO,False,5.0,6.0,1,False,2017.0,2017.0,2013.0,False,,False,33120586,Chocolat (group)
+Clover (musical trio),클로버,2011,2nd,unknown,GYM,False,3.0,3.0,1,False,2014.0,2014.0,,False,,False,56396778,Clover (group)
+Dal Shabet,달샤벳,2011,2nd,girl,Dreamcatcher,False,7.0,6.0,1,True,2017.0,2019.0,,False,,False,31338078,Dal Shabet
+F-ve Dolls,파이브돌스,2011,2nd,girl,Core Contents,False,8.0,4.0,1,False,2015.0,2015.0,2015.0,True,Coed School,False,39931427,F-ve Dolls
+Geeks (musical duo),긱스,2011,2nd,unknown,"Grandline Entertainment, Rainbow Bridge World",False,2.0,15.0,0,False,,,,False,,False,43238706,Geeks (musical duo)
+Kim Heechul & Kim Jungmo,김희철&김정모,2011,2nd,unknown,SM,True,2.0,0.5,1,True,2011.0,2019.0,,False,,False,32159864,Kim Heechul & Kim Jungmo
+M.I.B (band),엠아이비,2011,2nd,unknown,Jungle,False,4.0,6.0,1,False,2017.0,2017.0,2017.0,False,,False,33593915,M.I.B (band)
+Myname,마이네임,2011,2nd,boy,H2,False,5.0,8.0,1,True,2019.0,,,False,,False,35644809,Myname
+N-Sonic,N-Sonic,2011,2nd,boy,C2K,False,9.0,5.0,1,False,2016.0,2016.0,,False,,False,50614213,N-Sonic
+N-Train,엔트레인,2011,2nd,boy,Media Line,False,5.0,2.0,1,False,2013.0,2013.0,2013.0,False,,False,32402495,N-Train
+Rania (band),블랙스완,2011,2nd,girl,DR,False,,15.0,0,False,,,,False,,False,31632966,Blackswan
+Sistar19,씨스타19,2011,2nd,girl,Starship,False,2.0,2.0,1,True,2013.0,2024.0,,True,Sistar,False,34741659,Sistar19
+Stellar (group),스텔라,2011,2nd,girl,The Entertainment Pascal,False,8.0,7.0,1,False,2018.0,2018.0,2018.0,False,,False,41925696,Stellar (group)
+Super Junior-D&E,슈퍼주니어-동해&은혁,2011,2nd,boy,SM,True,2.0,4.0,1,True,2015.0,,,True,Super Junior,False,38710669,Super Junior-D&E
+Trouble Maker (duo),트러블 메이커,2011,2nd,mixed,Cube,False,2.0,3.0,1,False,2014.0,2014.0,2021.0,False,,False,38072338,Trouble Maker (duo)
+Ulala Session,울랄라 세션,2011,2nd,boy,Ulala,False,7.0,15.0,0,False,,,,False,,False,37751354,Ulala Session
+100% (band),백퍼센트,2012,3rd,boy,TOP,False,7.0,9.0,1,False,2021.0,2021.0,2021.0,False,,False,37183548,100% (band)
+15&,피프틴앤드,2012,3rd,girl,JYP,True,2.0,3.0,1,False,2015.0,2015.0,,False,,False,37254217,15&
+24K (band),투포케이+,2012,3rd,boy,Choeun,False,19.0,14.0,0,False,,,,False,,False,48094275,24K+
+A.cian,에이션,2012,3rd,boy,Wings,False,11.0,8.0,1,False,2020.0,2020.0,,False,,False,53188293,A.cian
+A-Jax (band),에이젝스,2012,3rd,boy,DSP,False,8.0,6.0,1,False,2018.0,2018.0,2019.0,False,,False,36115549,A-Jax (band)
+A-Prince,에이프린스,2012,3rd,boy,New Planet,False,5.0,3.0,1,False,2015.0,2015.0,2015.0,False,,False,56385022,A-Prince
+AOA (group),에이오에이,2012,3rd,girl,FNC,False,8.0,8.0,1,False,2020.0,2020.0,,False,,False,36560483,AOA (group)
+B.A.P (South Korean band),비에이피,2012,3rd,boy,TS,False,6.0,7.0,1,True,2019.0,2024.0,,False,,False,34455054,B.A.P (South Korean band)
+Big Star (South Korean band),빅스타,2012,3rd,boy,Brave,False,5.0,7.0,1,False,2019.0,2019.0,,False,,False,42504786,Big Star (South Korean band)
+BtoB (band),비투비,2012,3rd,boy,Cube,False,7.0,14.0,0,False,,,,False,,False,35195954,BtoB (band)
+C-Clown,씨클라운,2012,3rd,boy,Yedang,False,6.0,3.0,1,False,2015.0,2015.0,2015.0,False,,False,37665362,C-Clown
+Crayon Pop,크레용팝,2012,3rd,girl,Chrome,False,5.0,7.0,1,False,2019.0,2019.0,,False,,False,37804859,Crayon Pop
+Cross Gene,크로스진,2012,3rd,boy,Amuse Korea,False,7.0,9.0,1,True,2021.0,,,False,,False,36247172,Cross Gene
+D-Unit,디유닛,2012,3rd,girl,D-Business,False,4.0,1.0,1,False,2013.0,2013.0,2014.0,False,,False,36822248,D-Unit
+EvoL,이블,2012,3rd,girl,Stardom,False,5.0,3.0,1,False,2015.0,2015.0,2015.0,False,,False,36693060,EvoL
+EXID,이엑스아이디,2012,3rd,girl,AB,False,8.0,8.0,1,True,2020.0,,2020.0,False,,False,35035986,EXID
+Exo,엑소,2012,3rd,boy,SM,True,12.0,14.0,0,False,,,,False,,False,34434172,Exo
+Fiestar,피에스타,2012,3rd,girl,Kakao M,False,6.0,6.0,1,True,2018.0,,2018.0,False,,False,37385746,Fiestar
+Gangkiz,갱키즈,2012,3rd,girl,Core Contents,False,7.0,2.0,1,False,2014.0,2014.0,2014.0,False,,False,35632200,Gangkiz
+Girls' Generation-TTS,소녀시대-태티서,2012,3rd,girl,SM,True,3.0,5.0,1,False,2017.0,2017.0,,True,Girls' Generation,False,35562907,Girls' Generation-TTS
+Glam (group),글램,2012,3rd,girl,Source,False,5.0,3.0,1,False,2015.0,2015.0,2015.0,False,,False,39839575,Glam (group)
+Hello Venus,헬로비너스,2012,3rd,girl,Fantagio,False,8.0,7.0,1,False,2019.0,2019.0,2019.0,False,,False,35525195,Hello Venus
+Honey G (band),소울사람들,2012,3rd,boy,"Chungchun Music, CJ E&M",False,3.0,14.0,0,False,,,,False,,False,42485404,Soul People (band)
+JJ Project,JJ 프로젝트,2012,3rd,boy,JYP,True,2.0,0.5,1,True,2012.0,2017.0,,False,,False,35843264,JJ Project
+Lunafly,루나플라이,2012,3rd,boy,Nega Network,False,5.0,4.0,1,False,2016.0,2016.0,,False,,False,39111200,Lunafly
+Mr.Mr (band),미스터미스터,2012,3rd,boy,,,9.0,9.0,1,False,2021.0,2021.0,,False,,False,41979032,Mr.Mr (band)
+NU'EST,뉴이스트,2012,3rd,boy,Pledis,False,5.0,10.0,1,False,2022.0,2022.0,2022.0,False,,False,35031732,NU'EST
+Phantom (band),팬텀,2012,3rd,unknown,Brand New,False,3.0,3.0,1,False,2015.0,2015.0,2017.0,False,,False,34023791,Phantom (band)
+Puretty,퓨리티,2012,3rd,girl,DSP,False,5.0,2.0,1,False,2014.0,2014.0,2014.0,False,,False,36399507,Puretty
+She'z,쉬즈,2012,3rd,girl,"Line Entertainment, Sony Music Entertainment Korea",False,4.0,2.0,1,False,2014.0,2014.0,,False,,False,36011885,She'z
+Skarf,스카프,2012,3rd,girl,Alpha Entertainment Korea,False,6.0,2.0,1,False,2014.0,2014.0,2014.0,False,,False,36718109,Skarf
+Speed (South Korean band),스피드,2012,3rd,boy,MBK,False,10.0,3.0,1,False,2015.0,2015.0,2015.0,True,Coed School,False,34815963,Speed (South Korean band)
+Spica (group),스피카,2012,3rd,girl,CJ E&M,False,5.0,5.0,1,False,2017.0,2017.0,2017.0,False,,False,34957878,Spica (group)
+Sunny Days (group),써니데이즈,2012,3rd,girl,Haeun,False,12.0,4.0,1,False,2016.0,2016.0,2016.0,False,,False,42901247,Sunny Days (group)
+Tahiti (group),타히티,2012,3rd,girl,JLine,False,10.0,6.0,1,False,2018.0,2018.0,,False,,False,39142481,Tahiti (group)
+Tasty (band),테이스티,2012,3rd,boy,Woollim,False,2.0,3.0,1,False,2015.0,2015.0,,False,,False,40460819,Tasty (band)
+The SeeYa,더 씨야,2012,3rd,girl,MBK,False,4.0,3.0,1,False,2015.0,2015.0,2015.0,False,,False,37618093,The SeeYa
+Tiny-G,타이니지,2012,3rd,girl,"GNG Production, LOEN",False,4.0,3.0,1,False,2015.0,2015.0,2015.0,False,,False,36808007,Tiny-G
+Two X,투엑스,2012,3rd,girl,J. Tune Camp,False,5.0,5.0,1,False,2017.0,2017.0,,False,,False,36841020,Two X
+VIXX,빅스,2012,3rd,boy,Jellyfish,False,6.0,14.0,0,False,,,,False,,True,36131718,VIXX
+Wonder Boyz,원더보이즈,2012,3rd,boy,Ent102,False,4.0,2.0,1,False,2014.0,2014.0,2015.0,False,,False,56450076,Wonder Boyz
+2Eyes,투아이즈,2013,3rd,girl,SidusHQ/LOEN,False,5.0,2.0,1,False,2015.0,2015.0,,False,,False,55807333,2Eyes
+2Yoon,투윤,2013,3rd,girl,Cube,False,2.0,0.5,1,False,2013.0,2013.0,2016.0,True,4Minute,False,38478097,2Yoon
+5urprise,서프라이즈,2013,3rd,boy,Fantagio,False,5.0,7.0,1,False,2020.0,2020.0,2020.0,False,,False,42830743,5urprise
+AlphaBat,알파벳,2013,3rd,boy,Simtong,False,11.0,13.0,0,False,,,,False,,False,44231768,AlphaBat
+AOA Black,AOA Black,2013,3rd,girl,FNC,False,5.0,1.0,1,False,2014.0,2014.0,2016.0,True,AOA (band),False,50286311,AOA Black
+Bestie (group),베스티,2013,3rd,girl,YNB,False,4.0,5.0,1,True,2018.0,,2018.0,False,,False,39819992,Bestie (group)
+Boys Republic (band),소년공화국,2013,3rd,boy,Universal,False,5.0,5.0,1,False,2018.0,2018.0,2018.0,False,,False,42984866,Boys Republic (band)
+BTS,방탄소년단,2013,3rd,boy,HYBE,False,7.0,13.0,0,False,,,,False,,False,39862325,BTS
+GI (group),지아이,2013,3rd,girl,Simtong,False,11.0,3.0,1,True,2016.0,,2016.0,False,,False,38869682,GI (group)
+History (band),히스토리,2013,3rd,boy,LOEN,False,5.0,4.0,1,False,2017.0,2017.0,,False,,False,41439869,History (band)
+Infinite H,인피니트H,2013,3rd,boy,Woollim,False,2.0,4.0,1,False,2017.0,2017.0,,True,Infinite (group),False,38515235,Infinite H
+Ladies' Code,레이디스 코드,2013,3rd,girl,Polaris,False,5.0,7.0,1,False,2020.0,2020.0,,False,,False,38789740,Ladies' Code
+LC9 (band),엘씨나인,2013,3rd,boy,Nega Network,False,6.0,2.0,1,False,2015.0,2015.0,2015.0,False,,False,39549969,LC9 (band)
+M.Pire,엠파이어,2013,3rd,boy,Benjamin,False,7.0,2.0,1,False,2015.0,2015.0,,False,,False,40909794,M.Pire
+QBS (band),QBS,2013,3rd,girl,EMI Japan,False,3.0,0.5,1,False,2013.0,2013.0,,True,T-ara,False,21568548,QBS (group)
+Royal Pirates,로열 파이럿츠,2013,3rd,unknown,Apple of the Eye,False,4.0,3.0,1,False,2016.0,2016.0,,False,,False,25323433,Royal Pirates
+Soohyun & Hoon,수현&훈,2013,3rd,boy,Tango,False,2.0,13.0,0,False,,,,True,U-KISS,False,66205922,Soohyun & Hoon
+T-ara N4,티아라 엔포,2013,3rd,girl,MBK,False,4.0,0.5,1,False,2013.0,2013.0,,True,T-ara,False,39153817,T-ara N4
+Xeno-T,탑독,2013,3rd,boy,Stardom,False,13.0,8.0,1,False,2021.0,2021.0,,False,,False,41622401,Topp Dogg
+Wassup (band),와썹,2013,3rd,girl,Mafia,False,7.0,6.0,1,False,2019.0,2019.0,2019.0,False,,False,40261700,Wassup (group)
+2000 Won,이천원,2014,3rd,boy,Reve,False,2.0,12.0,0,False,,,,False,,False,42230468,2000 Won
+4L (group),포엘,2014,3rd,girl,Jade Contents,False,4.0,2.0,1,False,2016.0,2016.0,2016.0,False,,False,43443849,4L (group)
+4Ten,포텐,2014,3rd,girl,Jungle,False,7.0,2.0,1,False,2016.0,2016.0,,False,,False,45128868,4Ten
+AKMU,악뮤,2014,3rd,mixed,YG,True,2.0,12.0,0,False,,,,False,,False,39049726,AKMU
+Almeng,알맹,2014,3rd,unknown,,,2.0,12.0,0,False,,,,False,,True,44296777,Almeng
+B.I.G (band),비아이지,2014,3rd,boy,GH,False,6.0,10.0,1,False,2024.0,2024.0,,False,,False,52316807,B.I.G
+Badkiz,배드키즈,2014,3rd,girl,US,False,,6.0,1,True,2020.0,2024.0,,False,,False,48548707,Badkiz
+Be.A,비에이,2014,3rd,boy,Chrome,False,6.0,4.0,1,False,2018.0,2018.0,,False,,False,41649726,Be.A
+Beatwin,비트윈,2014,3rd,boy,Elen,False,7.0,3.0,1,False,2017.0,2017.0,,False,,False,53166707,Beatwin
+Berry Good,베리굿,2014,3rd,girl,Asia Bridge,False,9.0,7.0,1,False,2021.0,2021.0,2021.0,False,,False,49077913,Berry Good
+Bigflo,빅플로,2014,3rd,boy,HO,False,9.0,6.0,1,True,2020.0,,,False,,False,49163213,Bigflo
+Bob Girls,단발머리,2014,3rd,girl,"Chrome Entertainment, Sony",False,4.0,1.0,1,False,2015.0,2015.0,2015.0,False,,False,43015216,Bob Girls
+Bursters,버스터즈,2014,3rd,unknown,Evermore,False,6.0,12.0,0,False,,,,False,,False,56292880,Bursters
+D.Holic,디홀릭,2014,3rd,girl,Star Road,False,9.0,3.0,1,False,2017.0,2017.0,2017.0,False,,False,51221488,D.Holic
+GD X Taeyang,GD X Taeyang,2014,3rd,boy,YG,True,2.0,1.0,1,False,2015.0,2015.0,,True,Big Bang (band),False,51039923,GD X Taeyang
+Got7,갓세븐,2014,3rd,boy,JYP,True,7.0,12.0,0,False,,,,False,,False,41551915,Got7
+HALO (South Korean group),헤일로,2014,3rd,boy,Histar,False,6.0,5.0,1,False,2019.0,2019.0,,False,,False,53179069,HALO (South Korean group)
+HeartB,하트비,2014,3rd,boy,MarblePop,False,4.0,1.0,1,False,2015.0,2015.0,,False,,False,48251442,HeartB
+Hi Suhyun,하이 수현,2014,3rd,girl,YG,True,2.0,0.5,1,False,2014.0,2014.0,2014.0,False,,False,46458091,Hi Suhyun
+High4 (band),하이포,2014,3rd,boy,N.A.P,False,4.0,3.0,1,False,2017.0,2017.0,2017.0,False,,False,44913892,High4
+Hotshot (band),핫샷,2014,3rd,boy,Star Crew,False,6.0,7.0,1,False,2021.0,2021.0,2021.0,False,,False,52828748,Hotshot (band)
+Infinite F,인피니트F,2014,3rd,boy,Woollim,False,3.0,5.0,1,False,2019.0,2019.0,,True,Infinite (group),False,44696396,Infinite F
+JJCC,제이제이씨씨,2014,3rd,boy,Jackie Chan Group Korea,False,7.0,7.0,1,False,2021.0,2021.0,,False,,False,42299479,JJCC
+Laboum,라붐,2014,3rd,girl,Global H,False,6.0,8.0,1,False,2022.0,2022.0,,False,,False,44188530,Laboum
+Lip Service (group),립서비스,2014,3rd,girl,Chorok,False,4.0,3.0,1,False,2017.0,2017.0,2017.0,False,,False,53751432,Lip Service (group)
+Lovelyz,러블리즈,2014,3rd,girl,Woollim,False,8.0,7.0,1,True,2021.0,2025.0,,False,,False,44354213,Lovelyz
+Madtown,매드타운,2014,3rd,boy,J. Tune Camp,False,7.0,3.0,1,False,2017.0,2017.0,,False,,False,44929279,Madtown
+Mamamoo,마마무,2014,3rd,girl,RBW,False,4.0,12.0,0,False,,,,False,,False,43105897,Mamamoo
+Melody Day (group),멜로디데이,2014,3rd,girl,Cre.ker,False,4.0,4.0,1,False,2018.0,2018.0,,False,,False,42606186,Melody Day (group)
+Minx (band),드림캐쳐,2014,3rd,girl,Dreamcatcher,False,7.0,12.0,0,False,,,,False,,False,47033239,Dreamcatcher (group)
+Nasty Nasty (band),Nasty Nasty,2014,3rd,mixed,Star Empire,False,3.0,0.5,1,False,2014.0,2014.0,,False,,False,43787446,Nasty Nasty (band)
+Play the Siren,플레이 더 사이렌,2014,3rd,mixed,Baljunso,False,6.0,1.0,1,False,2015.0,2015.0,2015.0,False,,False,44065754,Play the Siren
+Red Velvet (group),레드벨벳,2014,3rd,girl,SM,True,5.0,12.0,0,False,,,,False,,False,43447134,Red Velvet (group)
+Sonamoo,소나무,2014,3rd,girl,TS,False,7.0,7.0,1,False,2021.0,2021.0,,False,,False,44866928,Sonamoo
+The Barberettes,바버렛츠,2014,3rd,girl,EggPlant,False,4.0,5.0,1,False,2019.0,2019.0,,False,,False,46263147,The Barberettes
+The Legend (band),전설,2014,3rd,boy,SS,False,5.0,3.0,1,False,2017.0,2017.0,2017.0,False,,False,53168085,The Legend (band)
+Toheart (band),투하트,2014,3rd,boy,SM,True,2.0,0.5,1,False,2014.0,2014.0,2014.0,False,,False,42300621,Toheart (band)
+Troy (band),트로이,2014,3rd,boy,Brand New,False,4.0,12.0,0,False,,,,False,,False,56178302,Troy (band)
+Uniq (band),유니크,2014,3rd,boy,Yuehua,False,5.0,4.0,1,False,2018.0,2018.0,,False,,False,44262142,Uniq (band)
+Wings (duo),윙스,2014,3rd,girl,Sony Music Korea,False,2.0,4.0,1,False,2018.0,2018.0,,False,,False,43435079,Wings (duo)
+Winner (band),위너,2014,3rd,boy,YG,True,5.0,12.0,0,False,,,,False,,False,40901645,Winner (band)
+Year 7 Class 1,칠학년일반,2014,3rd,girl,DRB,False,7.0,4.0,1,False,2018.0,2018.0,,False,,False,56384801,Year 7 Class 1
+1Punch,원펀치,2015,3rd,unknown,Brave,False,2.0,0.5,1,False,2015.0,2015.0,,False,,False,56284687,1Punch
+April (band),에이프릴,2015,3rd,girl,DSP,False,8.0,7.0,1,False,2022.0,2022.0,2022.0,False,,False,47280519,April (girl group)
+Bastarz,바스타즈,2015,3rd,boy,KQ,False,3.0,11.0,0,False,,,,True,Block B,False,52271415,Bastarz
+CLC (group),씨엘씨,2015,3rd,girl,Cube,False,7.0,6.0,1,True,2021.0,,,False,,False,45715517,CLC (group)
+Day6,데이식스,2015,3rd,unknown,Studio J,True,6.0,11.0,0,False,,,,False,,False,47691123,Day6
+DIA (group),다이아,2015,3rd,girl,MBK,False,10.0,7.0,1,False,2022.0,2022.0,2022.0,False,,False,47867751,DIA (group)
+GFriend,여자친구,2015,3rd,girl,Source,False,6.0,6.0,1,True,2021.0,2025.0,2021.0,False,,False,45016897,GFriend
+IKon,아이콘,2015,3rd,boy,YG,True,7.0,11.0,0,False,,,,False,,False,43829936,IKon
+MAP6 (band),맵식스,2015,3rd,boy,All-S,False,5.0,4.0,1,False,2019.0,2019.0,,False,,False,55226301,MAP6 (band)
+MAS (band),원위,2015,3rd,boy,RBW,False,5.0,11.0,0,False,,,,False,,False,55516691,Onewe
+Monsta X,몬스타엑스,2015,3rd,boy,Starship,False,7.0,11.0,0,False,,,,False,,True,45409264,Monsta X
+MyB,마이비,2015,3rd,girl,Maroo,False,6.0,1.0,1,False,2016.0,2016.0,2016.0,False,,False,56384675,MyB
+N.Flying,엔플라잉,2015,3rd,boy,FNC,False,6.0,11.0,0,False,,,,False,,False,41536545,N.Flying
+Oh My Girl,오마이걸,2015,3rd,girl,WM,False,8.0,11.0,0,False,,,,False,,False,46621949,Oh My Girl
+Playback (South Korean group),플레이백,2015,3rd,girl,Coridel,False,5.0,2.0,1,False,2017.0,2017.0,,False,,False,47551824,Playback (South Korean group)
+Romeo (band),로미오,2015,3rd,boy,Pony Canyon Korea,False,7.0,2.0,1,False,2017.0,2017.0,,False,,False,49783880,Romeo (band)
+Rubber Soul (group),러버소울,2015,3rd,girl,Universal,False,3.0,11.0,0,False,,,,False,,False,49584362,Rubber Soul (group)
+Seventeen (South Korean band),세븐틴,2015,3rd,boy,Pledis,False,13.0,11.0,0,False,,,,False,,False,46703097,Seventeen (South Korean band)
+Snuper,스누퍼,2015,3rd,boy,Widmay,False,6.0,8.0,1,False,2023.0,2023.0,,False,,False,50011357,Snuper
+Twice,트와이스,2015,3rd,girl,JYP,True,9.0,11.0,0,False,,,,False,,False,46657634,Twice
+Unicorn (South Korean group),유니콘,2015,3rd,girl,Show Brothers,False,5.0,2.0,1,False,2017.0,2017.0,,False,,False,47703004,Unicorn (South Korean group)
+Up10tion,업텐션,2015,3rd,boy,TOP,False,10.0,7.0,1,False,2022.0,2022.0,,False,,False,49167804,Up10tion
+VAV (band),브이에이브이,2015,3rd,boy,A Team,False,10.0,9.0,1,False,2024.0,2024.0,2024.0,False,,False,53157085,VAV (band)
+VIXX LR,빅스 LR,2015,3rd,boy,Jellyfish,False,2.0,2.0,1,False,2017.0,2017.0,,True,VIXX,False,47547189,VIXX LR
+AOA Cream,AOA Cream,2016,3rd,girl,FNC,False,3.0,0.5,1,False,2016.0,2016.0,,True,AOA (group),False,49327592,AOA Cream
+Astro (South Korean band),아스트로,2016,3rd,boy,Fantagio,False,6.0,10.0,0,False,,,,False,,False,49596116,Astro (South Korean band)
+Blackpink,블랙핑크,2016,3rd,girl,YG,True,4.0,10.0,0,False,,,,False,,False,50949525,Blackpink
+Bolbbalgan4,볼빨간 사춘기,2016,3rd,girl,Shofar,False,2.0,10.0,0,False,,,,False,,False,53068515,BOL4
+Boys24,소년24,2016,3rd,boy,MMO/CJ E&M,False,,1.0,1,False,2017.0,2017.0,,False,,True,51159244,Boys24
+BtoB Blue,비투비-블루,2016,3rd,boy,Cube,False,4.0,0.5,1,True,2016.0,2018.0,,True,BtoB (band),False,65834157,BtoB Blue
+CocoSori,코코소리,2016,3rd,unknown,Mole,False,2.0,3.0,1,False,2019.0,2019.0,,False,,False,56784053,CocoSori
+Double S 301,Double S 301,2016,3rd,boy,DSP,False,3.0,1.0,1,False,2017.0,2017.0,,True,SS501,False,50752733,Double S 301
+Exo-CBX,엑소-첸백시,2016,3rd,boy,SM,True,3.0,10.0,0,False,,,,True,Exo,False,52079774,Exo-CBX
+Gugudan,구구단,2016,3rd,girl,Jellyfish,False,9.0,4.0,1,False,2020.0,2020.0,2020.0,False,,False,50841575,Gugudan
+I.B.I,아이비아이,2016,3rd,girl,LOEN,False,5.0,0.5,1,False,2016.0,2016.0,,False,,True,51372932,I.B.I (group)
+I.O.I,아이오아이,2016,3rd,girl,YMC,False,11.0,1.0,1,True,2017.0,,2017.0,False,,True,50016621,I.O.I
+Imfact,임팩트,2016,3rd,boy,Star Empire,False,5.0,4.0,1,False,2020.0,2020.0,,False,,False,49610686,Imfact
+KNK (band),크나큰,2016,3rd,boy,220,False,7.0,10.0,0,False,,,,False,,False,49599724,KNK (band)
+MASC (band),세븐어스,2016,3rd,boy,JJ Holic,False,8.0,4.0,1,True,2020.0,,2020.0,False,,False,52163986,Sevenus
+MOBB,MOBB,2016,3rd,boy,YG,True,2.0,3.0,1,False,2019.0,2019.0,,True,Winner (band),False,51516268,MOBB
+Momoland,모모랜드,2016,3rd,girl,MLD,False,9.0,7.0,1,True,2023.0,,2023.0,False,,True,52456788,Momoland
+NCT (group),엔시티,2016,3rd,boy,SM,True,,10.0,0,False,,,,False,,False,50060760,NCT (group)
+NCT 127,엔시티 127,2016,3rd,boy,SM,True,10.0,10.0,0,False,,,,True,NCT (group),False,50991434,NCT 127
+NCT Dream,엔시티 드림,2016,3rd,boy,SM,True,7.0,10.0,0,False,,,,True,NCT (group),False,53329329,NCT Dream
+Nine Muses A,나인뮤지스A,2016,3rd,girl,Star Empire,False,4.0,1.0,1,False,2017.0,2017.0,,True,Nine Muses (group),False,51172268,Nine Muses A
+Pentagon (South Korean band),펜타곤,2016,3rd,boy,Cube,False,10.0,10.0,0,False,,,,False,,False,50362615,Pentagon (South Korean band)
+SF9,에스에프나인,2016,3rd,boy,FNC,False,9.0,10.0,0,False,,,,False,,False,52076032,SF9
+The East Light,더 이스트라이트,2016,3rd,boy,Media Line,False,6.0,2.0,1,False,2018.0,2018.0,,False,,False,54804367,The East Light
+Victon,빅톤,2016,3rd,boy,IST,False,7.0,10.0,0,False,,,,False,,False,52202697,Victon
+Vromance,브로맨스,2016,3rd,boy,RBW,False,4.0,8.0,1,False,2024.0,2024.0,2024.0,False,,False,50953777,Vromance
+Cosmic Girls,우주소녀,2016,3rd,girl,Starship,False,13.0,7.0,1,True,2023.0,,,False,,False,48972813,WJSN
+14U,원포유,2017,3rd,boy,BG,False,15.0,2.0,1,False,2019.0,2019.0,,False,,False,56784002,14U
+Stray Kids,스트레이 키즈,2017,3rd,boy,JYP,True,9.0,9.0,0,False,,,,False,,False,56048389,Stray Kids
+A.C.E (South Korean band),에이스,2017,3rd,boy,Beat Interactive,False,5.0,9.0,0,False,,,,False,,False,54177809,A.C.E (South Korean band)
+Boy Story,Boy Story,2017,3rd,boy,JYP,True,6.0,9.0,0,False,,,,False,,False,58857915,Boy Story
+Busters (group),버스터즈,2017,3rd,girl,Marbling E&M Inc,False,14.0,8.0,1,False,2025.0,2025.0,,False,,False,56361537,Busters (group)
+Duetto (duo),듀에토,2017,3rd,unknown,Starship,False,2.0,9.0,0,False,,,,False,,False,55193060,Duetto (duo)
+Elris,앨리스,2017,3rd,girl,Hunus,False,7.0,7.0,1,False,2024.0,2024.0,,False,,False,54027717,Alice (group)
+Favorite (group),페이버릿,2017,3rd,girl,Astory,False,6.0,7.0,1,False,2024.0,2024.0,,False,,False,55192516,Favorite (group)
+Golden Child (band),골든차일드,2017,3rd,boy,Woollim,False,11.0,9.0,0,False,,,,False,,False,55191272,Golden Child (band)
+Good Day (band),굿데이,2017,3rd,girl,C9,False,10.0,2.0,1,False,2019.0,2019.0,,False,,False,55073837,Good Day (group)
+GreatGuys,멋진녀석들,2017,3rd,boy,DNA,False,9.0,8.0,1,False,2025.0,2025.0,2025.0,False,,False,62417960,GreatGuys
+HashTag (group),해시태그,2017,3rd,girl,Luk Factory,False,7.0,7.0,1,False,2024.0,2024.0,,False,,False,55589077,HashTag (group)
+Honeyst,허니스트,2017,3rd,boy,FNC,False,4.0,2.0,1,False,2019.0,2019.0,,False,,False,54560837,Honeyst
+Hyeongseop X Euiwoong,형섭x의웅,2017,3rd,boy,Yuehua,False,2.0,1.0,1,False,2018.0,2018.0,,False,,False,55819373,Hyeongseop X Euiwoong
+In2It,스카이,2017,3rd,boy,MMO,False,8.0,8.0,1,False,2025.0,2025.0,,False,,True,55497622,Skye (group)
+IZ (band),아이즈,2017,3rd,boy,Music K,False,4.0,9.0,0,False,,,,False,,False,55192056,IZ (band)
+JBJ (band),정말 바람직한 조합,2017,3rd,boy,Fave,False,6.0,1.0,1,False,2018.0,2018.0,,False,,True,55159120,JBJ (band)
+Kard (band),카드,2017,3rd,mixed,DSP,False,4.0,9.0,1,False,2026.0,2026.0,,False,,False,52571994,Kard (group)
+Longguo & Shihyun,용국 & 시현,2017,3rd,boy,Choon,False,2.0,1.0,1,False,2018.0,2018.0,,False,,False,55190800,Longguo & Shihyun
+M.O.N.T,몬트,2017,3rd,boy,FM,False,3.0,9.0,0,False,,,,False,,False,62222666,M.O.N.T
+Mind U,마인드유,2017,3rd,unknown,Starship,False,2.0,9.0,0,False,,,,False,,False,55811276,Mind U
+MXM (musical duo),MXM,2017,3rd,boy,Brand New,False,2.0,1.0,1,False,2018.0,2018.0,2018.0,False,,False,54673730,MXM (musical duo)
+Myteen,마이틴,2017,3rd,boy,Music Works,False,7.0,2.0,1,False,2019.0,2019.0,,False,,False,54475867,Myteen
+NU'EST W,NU'EST W,2017,3rd,boy,Pledis,False,4.0,1.0,1,False,2018.0,2018.0,2018.0,True,NU'EST,False,54775135,NU'EST W
+ONF (band),온앤오프,2017,3rd,boy,WM,False,7.0,9.0,0,False,,,,False,,False,54749021,ONF (band)
+P.O.P (band),피오피,2017,3rd,girl,DWM,False,6.0,1.0,1,False,2018.0,2018.0,2018.0,False,,False,55150383,P.O.P (group)
+Pristin,프리스틴,2017,3rd,girl,Pledis,False,10.0,1.0,1,False,2018.0,2018.0,2019.0,False,,False,51385200,Pristin
+Rainz (band),레인즈,2017,3rd,boy,Kiss,False,7.0,1.0,1,False,2018.0,2018.0,,False,,True,55675777,Rainz
+S.I.S (group),에스아이에스,2017,3rd,girl,Double X,False,6.0,3.0,1,False,2020.0,2020.0,,False,,False,55192295,S.I.S (group)
+Seven O'Clock,세븐어클락,2017,3rd,boy,Staro,False,8.0,4.0,1,False,2021.0,2021.0,2021.0,False,,False,55193288,Seven O'Clock
+The Boyz (South Korean band),더보이즈,2017,3rd,boy,IST,False,12.0,9.0,0,False,,,,False,,False,55510592,The Boyz (South Korean band)
+The Rose (band),더로즈,2017,3rd,unknown,J&Star,False,4.0,9.0,0,False,,,,False,,False,56171067,The Rose (band)
+TRCNG,티알씨엔지,2017,3rd,boy,TS,False,10.0,5.0,1,False,2022.0,2022.0,2022.0,False,,False,55675588,TRCNG
+Triple H (band),트리플 H,2017,3rd,mixed,Cube,False,3.0,1.0,1,False,2018.0,2018.0,2018.0,False,,False,53748257,Triple H (band)
+TST (band),일급비밀,2017,3rd,boy,KJ,False,7.0,3.0,1,False,2020.0,2020.0,,False,,False,55192778,TST (band)
+Varsity (group),바시티,2017,3rd,boy,"CSO, Jungle",False,12.0,3.0,1,False,2020.0,2020.0,,False,,False,55675929,Varsity (group)
+Wanna One,워너원,2017,3rd,boy,YMC,False,11.0,2.0,1,True,2019.0,,2019.0,False,,True,54320602,Wanna One
+Weki Meki,위키미키,2017,3rd,girl,Fantagio,False,8.0,7.0,1,False,2024.0,2024.0,2024.0,False,,False,54476709,Weki Meki
+Ateez,에이티즈,2018,4th,boy,KQ,False,8.0,8.0,0,False,,,,False,,False,58609653,Ateez
+D-Crunch,디크런치,2018,4th,boy,"All-S Company, Ai Grand Korea",False,9.0,4.0,1,False,2022.0,2022.0,,False,,False,58419303,D-Crunch
+Dream Note,드림노트,2018,4th,girl,iMe Korea,False,8.0,7.0,1,False,2025.0,2025.0,,False,,False,59221598,DreamNote
+Fromis 9,프로미스나인,2018,4th,girl,Stone,False,9.0,8.0,0,False,,,,False,,False,55386854,Fromis 9
+(G)I-dle,아이들,2018,4th,girl,Cube,False,6.0,8.0,0,False,,,,False,,False,57057212,I-dle
+Girlkind,걸카인드,2018,4th,girl,Nextlevel,False,5.0,4.0,1,False,2022.0,2022.0,2022.0,False,,False,68106436,Girlkind
+Gugudan SeMiNa,구구단 세미나,2018,4th,girl,Jellyfish,False,3.0,2.0,1,False,2020.0,2020.0,2020.0,True,Gugudan,False,57935197,Gugudan SeMiNa
+GWSN,공원소녀,2018,4th,girl,The Wave,False,7.0,5.0,1,False,2023.0,2023.0,2023.0,False,,False,58423240,GWSN
+Honey Popcorn,허니팝콘,2018,4th,girl,Kyun Create,False,6.0,3.0,1,False,2021.0,2021.0,,False,,False,57104695,Honey Popcorn
+Iz*One,아이즈원,2018,4th,girl,Off the Record,False,12.0,3.0,1,False,2021.0,2021.0,2021.0,False,,True,58346822,Iz*One
+JBJ95,JBJ95,2018,4th,unknown,Star Road,False,2.0,8.0,0,False,,,,False,,False,58997448,Kenta Sanggyun
+K/DA,K/DA,2018,4th,unknown,Riot Games,False,6.0,2.0,1,True,2020.0,,,False,,False,60576944,K/DA
+Loona,이달의 소녀,2018,4th,girl,Blockberry Creative,False,12.0,5.0,1,False,2023.0,2023.0,,False,,False,52582547,Loona
+Maywish,메이위시,2018,4th,girl,J9,False,4.0,1.0,1,False,2019.0,2019.0,,False,,False,59448951,Maywish
+Nature (band),네이처,2018,4th,girl,n.CH,False,10.0,6.0,1,False,2024.0,2024.0,2024.0,False,,False,58419359,Nature (group)
+NeonPunch,네온펀치,2018,4th,girl,A100,False,6.0,2.0,1,False,2020.0,2020.0,2020.0,False,,False,57759667,NeonPunch
+Noir (band),느와르,2018,4th,boy,Luk Factory,False,9.0,5.0,1,False,2023.0,2023.0,,False,,False,57383205,Noir (band)
+NTB (band),엔티비,2018,4th,boy,High Choice,False,6.0,3.0,1,True,2021.0,,,False,,False,57673502,NTB (band)
+Oh!GG,소녀시대-Oh!GG,2018,4th,girl,SM,True,5.0,8.0,0,False,,,,True,Girls' Generation,False,58314164,Oh!GG
+Pink Fantasy,핑크판타지,2018,4th,girl,Play Maker E&M,False,12.0,6.0,1,False,2024.0,2024.0,2024.0,False,,False,68703786,Pink Fantasy
+Pristin V,프리스틴 V,2018,4th,girl,Pledis,False,5.0,0.5,1,False,2018.0,2018.0,2019.0,True,Pristin,False,57488034,Pristin V
+Saturday (group),Saturday,2018,4th,girl,"SD Entertainment, Yoonso",False,9.0,6.0,1,False,2024.0,2024.0,,False,,False,62035745,Saturday (group)
+Spectrum (group),Spectrum,2018,4th,boy,WYNN,False,7.0,2.0,1,False,2020.0,2020.0,2020.0,False,,False,59974118,Spectrum (group)
+Target (South Korean band),타겟,2018,4th,boy,JSL,False,7.0,2.0,1,False,2020.0,2020.0,,False,,False,56530148,Target (South Korean band)
+UNB (group),유앤비,2018,4th,boy,,,9.0,1.0,1,True,2019.0,,,False,,True,56860619,UNB (group)
+Uni.T,유니티,2018,4th,girl,PocketDol,False,9.0,0.5,1,False,2018.0,2018.0,2018.0,True,Dal Shabet,True,56861466,Uni.T
+W24 (band),더블유24,2018,4th,unknown,Favor,False,5.0,8.0,0,False,,,,False,,False,65786829,W24 (band)
+We Girls,위걸스,2018,4th,girl,Aftermoon,False,,4.0,1,False,2022.0,2022.0,,False,,False,58790347,We Girls
+WJMK (band),우주미키,2018,4th,girl,Starship,False,4.0,0.5,1,False,2018.0,2018.0,,True,,False,57578040,WJMK (group)
+1Team,원팀,2019,4th,boy,Live Works,False,5.0,1.0,1,False,2020.0,2020.0,,False,,False,60469277,1Team
+1the9,원더나인,2019,4th,boy,PocketDol,False,9.0,1.0,1,False,2020.0,2020.0,,False,,True,59476402,1the9
+3YE,써드아이,2019,4th,girl,GH,False,3.0,5.0,1,False,2024.0,2024.0,,False,,False,64504166,3YE
+AB6IX,에이비식스,2019,4th,boy,Brand New,False,5.0,7.0,0,False,,,,False,,False,60653625,AB6IX
+Ariaz,아리아즈,2019,4th,girl,Rising Star,False,6.0,5.0,1,False,2024.0,2024.0,,False,,False,62345549,Ariaz
+Argon (band),아르곤,2019,4th,boy,MSH,False,6.0,2.0,1,False,2021.0,2021.0,,False,,False,63891244,Argon (band)
+BDC (group),비디씨,2019,4th,boy,Brand New,False,3.0,4.0,1,False,2023.0,2023.0,2023.0,False,,False,62288674,BDC (group)
+Bvndit,밴디트,2019,4th,girl,MNH,False,5.0,3.0,1,False,2022.0,2022.0,2022.0,False,,False,60476355,Bvndit
+Cherry Bullet,체리블렛,2019,4th,girl,FNC,False,10.0,5.0,1,False,2024.0,2024.0,2024.0,False,,False,59710911,Cherry Bullet
+CIX (band),씨아이엑스,2019,4th,boy,C9,False,5.0,7.0,1,False,2026.0,2026.0,2026.0,False,,False,61238443,CIX (band)
+D1CE,디원스,2019,4th,boy,Dreamcatcher,False,5.0,4.0,1,False,2023.0,2023.0,2023.0,False,,False,60980306,D1ce
+DKZ,디케이지,2019,4th,boy,Dongyo,False,8.0,7.0,1,False,2026.0,2026.0,2026.0,False,,False,62452787,DKZ
+ENOi,이엔오아이,2019,4th,boy,KiTheWhale,False,7.0,2.0,1,False,2021.0,2021.0,2021.0,False,,False,63064231,ENOi
+Everglow,에버글로우,2019,4th,girl,YH,False,6.0,7.0,0,False,,,,False,,False,60182186,Everglow
+Exo-SC,세훈&찬열,2019,4th,boy,SM,True,2.0,1.0,1,False,2020.0,2020.0,,True,Exo,False,61161642,Exo-SC
+Fanatics (group),파나틱스,2019,4th,girl,FENT,False,8.0,5.0,1,False,2024.0,2024.0,2024.0,False,,False,59974246,Fanatics (group)
+Hinapia,Hinapia,2019,4th,girl,OSR,False,5.0,1.0,1,False,2020.0,2020.0,2020.0,False,,False,62817397,Hinapia
+Hoppipolla (band),호피폴라,2019,4th,unknown,Moss,False,4.0,2.0,1,False,2021.0,2021.0,,False,,True,63634959,Hoppipolla (band)
+Itzy,있지,2019,4th,girl,JYP,True,5.0,7.0,0,False,,,,False,,False,59721167,Itzy
+Jus2,저스투,2019,4th,boy,JYP,True,2.0,0.5,1,False,2019.0,2019.0,,False,,False,60131460,Jus2
+MustB,머스트비,2019,4th,boy,MustM,False,7.0,4.0,1,True,2023.0,,,False,,False,74387853,MustB
+Newkidd,뉴키드,2019,4th,boy,J-Flo,False,8.0,7.0,0,False,,,,False,,False,60976620,Newkidd
+Oneus,원어스,2019,4th,boy,B.Wave,False,6.0,7.0,0,False,,,,False,,False,59621520,Oneus
+OnlyOneOf,온리원오브,2019,4th,boy,8D,False,7.0,7.0,0,False,,,2025.0,False,,False,61310429,OnlyOneOf
+Purple Rain (band),퍼플레인,2019,4th,unknown,JTBC,False,5.0,1.0,1,False,2020.0,2020.0,,False,,False,63933849,Purple Rain (band)
+Purplebeck,퍼플백,2019,4th,girl,Majesty,False,5.0,4.0,1,False,2023.0,2023.0,,False,,False,61615324,Purplebeck
+Rocket Punch,로켓펀치,2019,4th,girl,Woollim,False,6.0,5.0,1,False,2024.0,2024.0,,False,,False,61345257,Rocket Punch
+SuperM,슈퍼엠,2019,4th,boy,SM,True,7.0,2.0,1,False,2021.0,2021.0,,True,Shinee,False,61466735,SuperM
+Teen Teen,Teen Teen,2019,4th,boy,Maroo,False,3.0,2.0,1,False,2021.0,2021.0,,False,,False,62035339,Teen Teen
+Tomorrow X Together,투모로우바이투게더,2019,4th,boy,HYBE,True,5.0,7.0,0,False,,,,False,,False,59626257,Tomorrow X Together
+Vanner (band),배너,2019,4th,boy,VT,False,5.0,6.0,1,False,2025.0,2025.0,,False,,False,59974798,Vanner (band)
+Verivery,베리베리,2019,4th,boy,Jellyfish,False,7.0,7.0,0,False,,,,False,,False,59974017,Verivery
+We in the Zone,위인더존,2019,4th,boy,Choon,False,5.0,2.0,1,False,2021.0,2021.0,,False,,False,60878192,We in the Zone
+Wooseok x Kuanlin,Wooseok x Kuanlin,2019,4th,unknown,Cube,False,2.0,0.5,1,False,2019.0,2019.0,,False,,False,60470517,Wooseok x Kuanlin
+X1 (band),엑스원,2019,4th,boy,Swing,False,11.0,0.5,1,False,2019.0,2019.0,2020.0,False,,True,61314944,X1 (band)
+Aespa,에스파,2020,4th,girl,SM,True,4.0,6.0,0,False,,,,False,,False,65714104,Aespa
+Moonbin & Sanha,문빈 & 산하,2020,4th,boy,Fantagio,False,2.0,3.0,1,False,2023.0,2023.0,2023.0,True,Astro (South Korean band),False,68183675,Moonbin & Sanha
+B.O.Y,비오브유,2020,4th,boy,Music Works,False,2.0,1.0,1,False,2021.0,2021.0,2021.0,True,Myteen,False,61816136,B.O.Y
+BAE173,비에이이173,2020,4th,boy,PocketDol,False,9.0,6.0,1,False,2026.0,2026.0,,False,,False,66046952,BAE173
+Botopass,보토패스,2020,4th,girl,"WKS ENE, JMG",False,8.0,2.0,1,False,2022.0,2022.0,,False,,False,65286278,Botopass
+BtoB 4U,비투비 포유,2020,4th,boy,Cube,False,4.0,1.0,1,False,2021.0,2021.0,,True,BtoB (band),False,65876348,BtoB 4U
+Cignature,시그니처,2020,4th,girl,J9,False,9.0,4.0,1,False,2024.0,2024.0,,False,,False,62906261,Cignature
+Cravity,크래비티,2020,4th,boy,Starship,False,9.0,6.0,0,False,,,,False,,False,63387936,Cravity
+Craxy,크랙시,2020,4th,girl,Level ENM,False,5.0,6.0,0,False,,,,False,,False,73958238,Craxy
+DKB (band),다크비,2020,4th,boy,Brave,False,9.0,6.0,0,False,,,,False,,False,63384864,DKB (band)
+Drippin,드리핀,2020,4th,boy,Woollim,False,7.0,6.0,0,False,,,,False,,False,54183610,Drippin
+E'Last,엘라스트,2020,4th,boy,E,False,8.0,6.0,1,False,2026.0,2026.0,2026.0,False,,False,64280390,E'Last
+Enhypen,엔하이픈,2020,4th,boy,Belift,True,7.0,6.0,0,False,,,,False,,False,65835238,Enhypen
+Day6 (Even of Day),Day6 (Even of Day),2020,4th,boy,Studio J,True,3.0,6.0,0,False,,,,True,Day6,False,68074889,Day6 (Even of Day)
+Ghost9,고스트나인,2020,4th,boy,Maroo,False,9.0,6.0,0,False,,,,False,,False,65253639,Ghost9
+H&D,"한결,도현",2020,4th,boy,Pocketdol,False,2.0,0.5,1,False,2020.0,2020.0,,False,,False,63798412,H&D
+Lunarsolar,루나솔라,2020,4th,girl,JPlanet,False,4.0,2.0,1,False,2022.0,2022.0,,False,,False,65195162,Lunarsolar
+MCND,엠씨엔디,2020,4th,boy,TOP,False,5.0,6.0,0,False,,,,False,,False,61780311,MCND
+NiziU,니쥬,2020,4th,girl,JYP,True,9.0,6.0,0,False,,,,False,,True,64413644,NiziU
+P1Harmony,피원하모니,2020,4th,boy,FNC,False,6.0,6.0,0,False,,,,False,,False,65567974,P1Harmony
+Redsquare,레드스퀘어,2020,4th,girl,Iconic MnE,False,6.0,2.0,1,False,2022.0,2022.0,2022.0,True,Good Day (group),False,64159513,Redsquare
+Red Velvet – Irene & Seulgi,레드벨벳-아이린&슬기,2020,4th,girl,SM,True,2.0,0.5,1,True,2020.0,,,True,Red Velvet (group),False,64475581,Red Velvet – Irene & Seulgi
+Refund Sisters,환불원정대,2020,4th,unknown,MBC,False,4.0,0.5,1,False,2020.0,2020.0,,True,SSAK3,True,65570232,Refund Sisters
+Secret Number,시크릿넘버,2020,4th,girl,Vine,False,11.0,6.0,0,False,,,,False,,False,64191029,Secret Number
+SSAK3,싹쓰리,2020,4th,mixed,MBC,False,3.0,0.5,1,False,2020.0,2020.0,,False,,True,64695564,SSAK3
+STAYC,스테이씨,2020,4th,girl,High Up,False,6.0,6.0,0,False,,,,False,,False,65980370,STAYC
+TO1,티오원,2020,4th,boy,WakeOne,False,13.0,3.0,1,False,2023.0,2023.0,2023.0,False,,True,63183599,TO1
+Treasure (band),트레저,2020,4th,boy,YG,True,12.0,6.0,0,False,,,,False,,False,63186848,Treasure (band)
+UNVS,유엔브이에스,2020,4th,boy,Chitwn,False,8.0,2.0,1,False,2022.0,2022.0,,False,,False,63287799,UNVS
+Weeekly,위클리,2020,4th,girl,IST,False,7.0,5.0,1,False,2025.0,2025.0,,False,,False,64438582,Weeekly
+WEi,위아이,2020,4th,boy,Oui,False,6.0,6.0,0,False,,,,False,,False,65489324,WEi
+Wooah,우아,2020,4th,girl,H,False,6.0,6.0,0,False,,,,False,,False,63971405,Wooah
+Billlie,빌리,2021,4th,girl,Mystic Story,False,7.0,5.0,0,False,,,,False,,False,69308009,Billlie
+Blitzers,블리처스,2021,4th,boy,Wuzo,False,7.0,5.0,0,False,,,,False,,False,70287161,Blitzers
+BugAboo,버가부,2021,4th,girl,A Team,False,6.0,1.0,1,False,2022.0,2022.0,2022.0,False,,False,71106845,BugAboo
+Ciipher,싸이퍼,2021,4th,boy,R.A.I.N.,False,7.0,4.0,1,False,2025.0,2025.0,,False,,False,66965335,Ciipher
+Epex,이펙스,2021,4th,boy,C9,False,8.0,5.0,0,False,,,,False,,False,67621348,Epex
+Hot Issue (group),핫이슈,2021,4th,girl,S2,False,7.0,1.0,1,False,2022.0,2022.0,2022.0,False,,False,67525906,Hot Issue (group)
+Ichillin',아이칠린,2021,4th,girl,KM,False,8.0,5.0,0,False,,,,False,,False,72097996,Ichillin'
+Isegye Idol,이세계 아이돌,2021,4th,unknown,,,6.0,5.0,0,False,,,,False,,False,75454172,Isegye Idol
+Ive (group),아이브,2021,4th,girl,Starship,False,6.0,5.0,0,False,,,,False,,False,69225186,Ive (group)
+Just B,저스트비,2021,4th,boy,Bluedot,False,6.0,5.0,0,False,,,,False,,False,67796945,Just B
+Lightsum,라잇썸,2021,4th,girl,Cube,False,8.0,5.0,0,False,,,,False,,False,67356209,Lightsum
+Luminous (group),루미너스,2021,4th,boy,SE,False,4.0,4.0,1,False,2025.0,2025.0,2025.0,False,,False,72172770,Luminous (group)
+Mirae (band),미래소년,2021,4th,boy,DSP,False,7.0,3.0,1,False,2024.0,2024.0,2024.0,False,,False,66579127,Mirae (band)
+NTX (group),엔티엑스,2021,4th,boy,Victory,False,10.0,5.0,0,False,,,,False,,False,70296613,NTX (group)
+Omega X,오메가엑스,2021,4th,boy,Spire,False,11.0,5.0,0,False,,,,False,,False,68409720,Omega X
+Pixy (group),픽시,2021,4th,girl,Allart,False,7.0,3.0,1,False,2024.0,2024.0,,False,,False,67335573,Pixy (group)
+Purple Kiss,퍼플키스,2021,4th,girl,RBW,False,7.0,4.0,1,False,2025.0,2025.0,2025.0,False,,False,65712674,Purple Kiss
+TFN (group),티에프엔,2021,4th,boy,MLD/Sony Korea,False,9.0,3.0,1,False,2024.0,2024.0,2024.0,False,,False,66876991,TFN (group)
+The KingDom,더킹덤,2021,4th,boy,GF,False,8.0,5.0,0,False,,,,False,,False,67306256,The KingDom
+Tri.be,트라이비,2021,4th,girl,TR,False,7.0,3.0,1,False,2024.0,2024.0,,False,,False,66801212,Tri.be
+Xdinary Heroes,엑스디너리 히어로즈,2021,4th,unknown,Studio J,True,6.0,5.0,0,False,,,,False,,False,69617806,Xdinary Heroes
+&Team,&Team,2022,4th,boy,YX,True,9.0,4.0,0,False,,,,False,,False,71665115,&Team
+Aimers (band),에이머스,2022,4th,boy,Hyper Rhythm,False,6.0,4.0,0,False,,,,False,,False,73832679,Aimers (band)
+Jinjin & Rocky,진진&라키,2022,4th,boy,Fantagio,False,2.0,1.0,1,False,2023.0,2023.0,2023.0,True,Astro (South Korean band),False,69825220,Jinjin & Rocky
+ATBO,에이티비오,2022,4th,boy,IST,False,7.0,3.0,1,False,2025.0,2025.0,2025.0,False,,True,71475819,ATBO
+Blank2y,블랭키,2022,4th,boy,Keystone,False,9.0,1.0,1,False,2023.0,2023.0,,False,,False,71157292,Blank2y
+Classy (group),클라씨,2022,4th,girl,M25,False,7.0,4.0,0,False,,,,False,,True,70189263,Classy (group)
+CSR (group),첫사랑,2022,4th,girl,A2Z,False,7.0,4.0,0,False,,,,False,,False,71410589,CSR (group)
+Fifty Fifty (group),피프티 피프티,2022,4th,girl,Attrakt,False,8.0,4.0,0,False,,,,False,,False,72951874,Fifty Fifty (group)
+Got the Beat,갓더비트,2022,4th,girl,SM,True,7.0,1.0,1,False,2023.0,2023.0,,True,Girls' Generation,False,69703912,Got the Beat
+H1-Key,하이키,2022,4th,girl,GLG,False,5.0,4.0,0,False,,,,False,,False,69711201,H1-Key
+ILY:1,아일리원,2022,4th,girl,FC ENM & Newways,False,6.0,2.0,1,False,2024.0,2024.0,,False,,False,70225337,ILY:1
+Irris,아이리스,2022,4th,girl,Justice,False,4.0,0.5,1,False,2022.0,2022.0,,False,,False,71246816,Irris
+Kep1er,케플러,2022,4th,girl,WakeOne,False,9.0,4.0,0,False,,,,False,,True,69089347,Kep1er
+Lapillus (group),라필루스,2022,4th,girl,MLD,False,6.0,3.0,1,False,2025.0,2025.0,,False,,False,71053372,Lapillus (group)
+Le Sserafim,르세라핌,2022,4th,girl,Source,True,6.0,4.0,0,False,,,,False,,False,70404946,Le Sserafim
+Mamamoo+,마마무+,2022,4th,unknown,RBW,False,2.0,4.0,0,False,,,,True,Mamamoo,False,71577560,Mamamoo+
+Mimiirose,미미로즈,2022,4th,girl,Pocket7,False,7.0,4.0,1,False,2026.0,2026.0,2026.0,False,,False,71423156,Mimiirose
+NewJeans,뉴진스,2022,4th,girl,ADOR,True,5.0,4.0,0,False,,,,False,,False,71357738,NewJeans
+Nmixx,엔믹스,2022,4th,girl,JYP,True,7.0,4.0,0,False,,,,False,,False,69883490,Nmixx
+Superkind,슈퍼카인드,2022,4th,boy,Deep,False,7.0,3.0,1,False,2025.0,2025.0,2025.0,False,,False,75109993,Superkind
+TAN (group),티에이엔,2022,4th,boy,Think,False,7.0,2.0,1,False,2024.0,2024.0,,False,,True,69526294,TAN (group)
+Tempest (South Korean band),템페스트,2022,4th,boy,YH,False,7.0,4.0,1,False,2026.0,2026.0,2026.0,False,,False,68920018,Tempest (South Korean band)
+TNX (group),티엔엑스,2022,4th,boy,P Nation,False,6.0,4.0,0,False,,,,False,,True,70415264,TNX (group)
+Trendz (group),트렌드지,2022,4th,boy,Interpark Music Plus,False,7.0,4.0,0,False,,,,False,,False,71089491,Trendz (group)
+Viviz,비비지,2022,4th,girl,BPM,False,3.0,4.0,0,False,,,,False,,False,69863179,Viviz
+WSG Wannabe,WSG워너비,2022,4th,unknown,MBC,False,12.0,0.5,1,False,2022.0,2022.0,,False,,True,70872483,WSG Wannabe
+Younite,유나이트,2022,4th,boy,Brand New,False,9.0,4.0,0,False,,,,False,,False,70318525,Younite
+8Turn,에잇턴,2023,5th,boy,MNH,False,8.0,3.0,0,False,,,,False,,False,72657326,8Turn
+82Major,에이티투메이저,2023,5th,boy,Great M,False,6.0,3.0,0,False,,,,False,,False,77334760,82Major
+Ampers&One,앰퍼샌드원,2023,5th,boy,FNC,False,7.0,3.0,0,False,,,,False,,False,75080317,Ampers&One
+Babymonster,베이비몬스터,2023,5th,girl,YG,True,7.0,3.0,0,False,,,,False,,False,72628700,Babymonster
+BoyNextDoor,보이넥스트도어,2023,5th,boy,KOZ,True,6.0,3.0,0,False,,,,False,,False,73931068,BoyNextDoor
+BXB (group),비엑스비,2023,5th,boy,APR,False,6.0,3.0,1,False,2026.0,2026.0,2026.0,False,,False,78311024,BXB (group)
+El7z Up,엘즈업,2023,5th,girl,Apple Monster,False,7.0,0.5,1,False,2023.0,2023.0,,True,Lovelyz,True,74600319,El7z Up
+Evnne,이븐,2023,5th,boy,Jellyfish,False,7.0,3.0,0,False,,,,False,,False,74524141,Evnne
+Fantasy Boys (group),판타지 보이즈,2023,5th,boy,PocketDol,False,11.0,3.0,0,False,,,,False,,True,73987941,Fantasy Boys (group)
+Hori7on,호라이즌,2023,5th,boy,MLD,False,7.0,3.0,0,False,,,,False,,False,73012958,Hori7on
+Kiss of Life (group),키스 오브 라이프,2023,5th,girl,S2,False,4.0,3.0,0,False,,,,False,,False,73778565,Kiss of Life (group)
+Loossemble,루셈블,2023,5th,girl,CTDENM,False,5.0,1.0,1,False,2024.0,2024.0,,True,Loona,False,74497887,Loossemble
+Lun8,루네이트,2023,5th,boy,Fantagio,False,9.0,3.0,0,False,,,,False,,False,73447103,Lun8
+Mave:,메이브,2023,5th,girl,Metaverse,False,4.0,3.0,0,False,,,,False,,False,73008727,Mave:
+N.SSign,엔싸인,2023,5th,boy,n.CH,False,10.0,3.0,0,False,,,,False,,True,75058550,N.SSign
+NCT DoJaeJung,엔시티 도재정,2023,5th,boy,SM,True,3.0,0.5,1,False,2023.0,2023.0,,True,NCT (group),False,73390376,NCT DoJaeJung
+NCT Wish,NCT Wish,2023,5th,boy,SM,True,6.0,3.0,0,False,,,,True,NCT (group),False,72745573,NCT Wish
+Nexz,넥스지,2023,5th,boy,JYP,True,7.0,3.0,0,False,,,,False,,False,75569472,Nexz
+One Pact,원팩트,2023,5th,boy,Armada,False,5.0,3.0,0,False,,,,False,,False,75662563,One Pact
+Plave,플레이브,2023,5th,boy,Vlast,False,5.0,3.0,0,False,,,,False,,False,73942613,Plave
+Pow (band),파우,2023,5th,boy,Grid,False,5.0,3.0,0,False,,,,False,,False,74514869,Pow (band)
+Primrose (group),프림로즈,2023,5th,girl,A.O,False,5.0,3.0,0,False,,,,False,,False,74473366,Primrose (group)
+Riize,라이즈,2023,5th,boy,SM,True,7.0,3.0,0,False,,,,False,,False,74536351,Riize
+Shownu X Hyungwon,셔누 X 형원,2023,5th,boy,Starship,False,2.0,3.0,0,False,,,,True,Monsta X,False,74154669,Shownu X Hyungwon
+The Wind (South Korean band),더윈드,2023,5th,boy,PPangStar,False,7.0,3.0,0,False,,,,False,,False,77199436,The Wind (band)
+TIOT,티아이오티,2023,5th,boy,Redstart ENM,False,5.0,3.0,0,False,,,,False,,False,74495020,TIOT
+TripleS,트리플에스,2023,5th,girl,Modhaus,False,,3.0,0,False,,,,False,,False,71089778,TripleS
+Xikers,싸이커스,2023,5th,boy,KQ,False,10.0,3.0,0,False,,,,False,,False,73418773,Xikers
+X:IN,엑신,2023,5th,girl,BeBy,False,7.0,3.0,0,False,,,,False,,False,78286483,X:IN
+Xodiac (band),소디엑,2023,5th,boy,One Cool Jacso,False,9.0,3.0,0,False,,,,False,,False,74087970,Xodiac (band)
+Young Posse,영파씨,2023,5th,girl,DSP,False,5.0,3.0,0,False,,,,False,,False,74186769,Young Posse
+Zerobaseone,제로베이스원,2023,5th,boy,WakeOne,False,9.0,3.0,0,False,,,,False,,True,73600963,Zerobaseone
+All(H)Ours,올아워즈,2024,5th,boy,Eden,False,7.0,2.0,0,False,,,,False,,False,76411373,All(H)Ours
+ARrC,아크,2024,5th,boy,Mystic Story,False,8.0,2.0,1,False,2026.0,2026.0,,False,,False,77653755,ARrC
+Artms,아르테미스,2024,5th,girl,Modhaus,False,5.0,2.0,0,False,,,,True,Loona,False,77051250,Artms
+B.D.U,비디유,2024,5th,boy,Orca,False,4.0,2.0,1,False,2026.0,2026.0,,False,,True,76470720,B.D.U
+Badvillain,배드빌런,2024,5th,girl,BPM,False,7.0,2.0,0,False,,,,False,,False,77081799,Badvillain
+Big Ocean,빅오션,2024,5th,boy,Parastar,False,3.0,2.0,0,False,,,,False,,False,76741990,Big Ocean
+Candy Shop (group),캔디샵,2024,5th,girl,Brave,False,5.0,2.0,0,False,,,,False,,False,76093294,Candy Shop (group)
+Dragon Pony,드래곤포니,2024,5th,unknown,Antenna,False,4.0,2.0,0,False,,,,False,,False,77953001,Dragon Pony
+Dxmon,다이몬,2024,5th,boy,H,False,6.0,2.0,0,False,,,,False,,False,78038513,Dxmon
+Geenius,지니어스,2024,5th,girl,HOMe,False,5.0,2.0,0,False,,,,False,,False,75733784,Geenius
+Genblue,젠블루,2024,5th,girl,Ten,False,6.0,2.0,0,False,,,,False,,False,77779154,Genblue
+Illit,아일릿,2024,5th,unknown,Belift,True,5.0,2.0,0,False,,,,False,,False,74723118,Illit
+Izna,이즈나,2024,5th,girl,WakeOne,False,7.0,2.0,0,False,,,,False,,True,77284571,Izna
+Madein,메이딘,2024,5th,girl,143,False,7.0,2.0,0,False,,,,False,,False,71537973,Madein
+Meovv,미야오,2024,5th,girl,The Black,False,5.0,2.0,0,False,,,,False,,False,77089418,Meovv
+Mytro,마이트로,2024,5th,boy,SM,True,5.0,1.0,1,False,2025.0,2025.0,,False,,False,78257584,Mytro
+NOMAD (group),노매드,2024,5th,boy,Nomad,False,5.0,2.0,1,False,2026.0,2026.0,2026.0,False,,False,76202763,NOMAD (group)
+Nowz,나우즈,2024,5th,boy,Cube,False,5.0,2.0,0,False,,,,False,,False,76389475,Nowz
+Rescene,리센느,2024,5th,girl,The Muze,False,5.0,2.0,0,False,,,,False,,False,76400327,Rescene
+Say My Name (group),세이마이네임,2024,5th,girl,Inkode,False,8.0,2.0,0,False,,,,False,,False,78174364,Say My Name (group)
+TWS (group),투어스,2024,5th,boy,Pledis,True,6.0,2.0,0,False,,,,False,,False,75389508,TWS (group)
+Unis (group),유니스,2024,5th,girl,F&F,False,8.0,2.0,1,False,2026.0,2026.0,2026.0,False,,True,75833785,Unis (group)
+VVUP,비비업,2024,5th,girl,EgoENT,False,5.0,2.0,0,False,,,,False,,False,80270638,VVUP
+Waker,웨이커,2024,5th,boy,Howling,False,6.0,2.0,0,False,,,,False,,False,77224266,Waker
+Waterfire (band),워터파이어,2024,5th,boy,"Waterfire Co., Ltd",False,4.0,0.5,1,False,2024.0,2024.0,,False,,True,77051641,Waterfire (band)
+1Verse,유니버스,2025,5th,boy,Singing Beetle,False,5.0,1.0,0,False,,,,False,,False,79238111,1Verse
+Ablume,어블룸,2025,5th,girl,Massive E&C,False,3.0,1.0,0,False,,,,False,,False,78125192,Ablume
+AHOF,아홉,2025,5th,boy,F&F,False,9.0,1.0,0,False,,,,False,,True,78981798,AHOF
+AllDay Project,올데이 프로젝트,2025,5th,mixed,The Black,False,5.0,1.0,0,False,,,,False,,False,80166590,AllDay Project
+Am8ic,엠빅,2025,5th,boy,TOV,False,5.0,1.0,0,False,,,,False,,False,81715603,Am8ic
+AtHeart,앳하트,2025,5th,girl,Titan,False,7.0,1.0,0,False,,,,False,,False,79482975,AtHeart
+AxMxP,에이엠피,2025,5th,boy,FNC,False,4.0,1.0,0,False,,,,False,,False,81715607,AxMxP
+Baby Dont Cry,베이비돈크라이,2025,5th,girl,P Nation,False,4.0,1.0,0,False,,,,False,,False,81709807,Baby Dont Cry
+Close Your Eyes (group),클로즈 유어 아이즈,2025,5th,boy,Uncore,False,7.0,1.0,0,False,,,,False,,True,78748436,Close Your Eyes (group)
+Cortis,코르티스,2025,5th,boy,HYBE,True,5.0,1.0,0,False,,,,False,,False,79633866,Cortis
+Hearts2Hearts,하츠투하츠,2025,5th,girl,SM,True,8.0,1.0,0,False,,,,False,,False,78867536,Hearts2Hearts
+Hitgs,힛지스,2025,5th,girl,H,False,5.0,1.0,0,False,,,,False,,False,79984699,HITGS
+Idid (group),아이딧,2025,5th,boy,Starship,False,8.0,1.0,0,False,,,,False,,True,80113792,Idid (group)
+Idntt,아이덴티티,2025,5th,boy,Modhaus,False,,1.0,0,False,,,,False,,False,81045519,Idntt
+Ifeye,이프아이,2025,5th,girl,Hi-Hat,False,6.0,1.0,0,False,,,,False,,False,79877517,Ifeye
+KickFlip,킥플립,2025,5th,boy,JYP,True,7.0,1.0,0,False,,,,False,,True,78421302,KickFlip
+KiiiKiii,키키,2025,5th,girl,Starship,False,5.0,1.0,0,False,,,,False,,False,79245313,KiiiKiii
+Kiiras,키라스,2025,5th,girl,LeanBranding,False,6.0,1.0,0,False,,,,False,,False,79894356,Kiiras
+Newbeat,뉴비트,2025,5th,boy,Beat Interactive,False,7.0,1.0,0,False,,,,False,,False,79627657,Newbeat
+Nouera,누에라,2025,5th,boy,Nouer,False,7.0,1.0,0,False,,,,False,,True,77546716,Nouera
+S.Coups X Mingyu,에스쿱스 X 민규,2025,5th,unknown,Pledis,True,2.0,1.0,0,False,,,,True,Seventeen (South Korean band),False,80954111,S.Coups X Mingyu
+UAU (group),유아유,2025,5th,unknown,Dreamcatcher,False,3.0,1.0,0,False,,,,True,Dreamcatcher (band),False,80185624,UAU (group)
+VVS (group),븨븨에스,2025,5th,girl,MZMC Inc,False,6.0,1.0,1,False,2026.0,2026.0,2026.0,False,,False,80113487,VVS (group)
+Xlov,엑스러브,2025,5th,boy,StrangeLab,False,4.0,1.0,0,False,,,,False,,False,79374280,Xlov
+A2O Lite,에이투오 라이트,2026,5th,girl,A2O,False,9.0,0.5,0,False,,,,False,,False,84481849,A2O Lite
+AEN (group),에이엔,2026,5th,boy,Starship,False,7.0,0.5,0,False,,,,False,,False,83575755,AEN (group)
+Alpha Drive One,알파드라이브원,2026,5th,boy,WakeOne,False,8.0,0.5,0,False,,,,False,,True,81181906,Alpha Drive One
+And2ble,앤더블,2026,5th,boy,YH,False,5.0,0.5,0,False,,,,False,,False,82712389,And2ble
+Daily:Direction,데일리:디렉션,2026,5th,boy,Oddwave,False,6.0,0.5,0,False,,,,False,,False,82540858,Daily:Direction
+DK X Seungkwan,도겸X승관,2026,5th,boy,Pledis,True,2.0,0.5,0,False,,,,True,Seventeen (South Korean band),False,82185670,DK X Seungkwan
+Dodree,도드리,2026,5th,unknown,Innit,False,2.0,0.5,0,False,,,,False,,False,82272716,Dodree
+Flare U,플레어 유,2026,5th,boy,FNC,False,2.0,0.5,0,False,,,,False,,False,83025747,Flare U
+Hiipe Princess,Hiipe Princess,2026,5th,girl,Chapter-I,False,7.0,0.5,0,False,,,,False,,False,83218550,Hiipe Princess
+Keyveatz,키비츠,2026,5th,girl,AOMG,False,5.0,0.5,0,False,,,,False,,False,83169468,Keyveatz
+Latency (band),레이턴시,2026,5th,girl,Oddinary,False,8.0,0.5,0,False,,,,False,,False,81627524,Latency (band)
+Lngshot,롱샷,2026,5th,boy,More Vision,False,4.0,0.5,0,False,,,,False,,False,82126698,Lngshot
+Modyssey,모디세이,2026,5th,boy,Onecead,False,7.0,0.5,0,False,,,,False,,True,81962533,Modyssey
+NCT JNJM,엔시티 제노재민,2026,5th,boy,SM,True,2.0,0.5,0,False,,,,True,NCT (group),False,82226750,NCT JNJM
+Ourbirthday,아워벌스데이,2026,5th,girl,Innit,False,7.0,0.5,0,False,,,,False,,False,83938992,Ourbirthday
+OWIS,오위스,2026,5th,girl,AMA,False,5.0,0.5,0,False,,,,False,,False,82785059,OWIS
+Tuide,튜이드,2026,5th,girl,ABD HYBE IHYBE,False,7.0,0.5,0,False,,,,False,,False,83848192,Tuide
+Unchild,언차일드,2026,5th,girl,High Up,False,6.0,0.5,0,False,,,,False,,False,83004429,Unchild
+Yuhz,유어즈,2026,5th,boy,Pinnacle,False,8.0,0.5,0,False,,,,False,,True,80933720,Yuhz
+V8_(duo),V8_,2026,5th,boy,Pledis,True,2.0,0.5,0,False,,,,True,Seventeen (South Korean band),False,83316354,V8 (duo)

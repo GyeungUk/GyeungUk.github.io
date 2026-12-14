@@ -1,0 +1,39 @@
+{# 생존곡선 탐색기. 곡선과 숫자는 build_tutorial.py의 km_explorer()가 계산해 둔 값이고 page.js가 그린다. #}
+<section class="widget" id="km-explorer" aria-labelledby="km-title">
+  <p class="widget-eyebrow">직접 나눠 보기</p>
+  <h3 id="km-title">생존곡선 탐색기</h3>
+  <p class="fallback">이 자리에는 조건을 골라 생존곡선을 다시 그려 보는 탐색기가 있습니다. 자바스크립트가 꺼져 있어 표시하지 못했습니다. 바로 위의 그림이 같은 내용을 담은 정적인 판입니다.</p>
+  <div class="live">
+    <p class="widget-note">조건을 고르면 그 조건에 맞는 팀만으로 추정한 카플란–마이어 곡선을 보여 줍니다. 곡선은 페이지를 만들 때 노트북과 같은 <code>lifelines</code> 계산으로 구해 둔 값입니다. 그래프에 마우스를 올리거나 화면을 짚으면 그 연차의 값이 나옵니다. 그래프를 선택하고 좌우 화살표 키를 눌러도 됩니다.</p>
+    <form class="km-controls" aria-label="표본 조건">
+      {% for name, group in resources.km.filters.items() %}
+      <fieldset>
+        <legend>{{ group.legend }}</legend>
+        <div class="segmented">
+          {% for value, label in group.options.items() %}
+          <input class="sr-only" type="radio" name="km-{{ name }}" id="km-{{ name }}-{{ value }}" value="{{ value }}"{% if loop.first %} checked{% endif %}>
+          <label for="km-{{ name }}-{{ value }}">{{ label }}</label>
+          {% endfor %}
+        </div>
+      </fieldset>
+      {% endfor %}
+    </form>
+    <dl class="km-stats"></dl>
+    <p class="km-legend"></p>
+    <div class="km-plot">
+      <svg role="group" tabindex="0" aria-label="카플란–마이어 생존곡선"></svg>
+      <div class="km-tip" role="status" hidden></div>
+    </div>
+    <p class="km-insight"></p>
+    <details class="km-table">
+      <summary>표로 보기</summary>
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th>연차</th><th>남아 있던 팀</th><th>그해 종료</th><th>종료 위험</th><th>이어질 확률</th><th>95% 구간</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </details>
+  </div>
+</section>
+<script type="application/json" id="km-data">{{ resources.km_json }}</script>

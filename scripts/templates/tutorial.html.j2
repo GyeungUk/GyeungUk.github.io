@@ -1,0 +1,122 @@
+{% extends 'lab/base.html.j2' %}
+
+{# 그림 하나: 번호가 붙은 캡션과 '크게 보기' 버튼을 함께 낸다. #}
+{% macro figure(cell, source) -%}
+<figure class="chart">
+<div class="chart-scroll"><img src="{{ source }}" alt="{{ cell.metadata.get('figure_alt', '') | e }}" decoding="async"></div>
+<figcaption><span><b>그림 {{ resources.figure_numbers[cell.id] }}</b>{{ cell.metadata.get('figure_caption', '') | e }}</span><button type="button" hidden aria-haspopup="dialog">크게 보기</button></figcaption>
+</figure>
+{%- endmacro %}
+
+{% block header %}
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ nb.metadata.title | e }}</title>
+<meta name="description" content="{{ resources.description | e }}">
+<meta name="theme-color" content="#0b645c">
+<link rel="canonical" href="{{ resources.site_url }}">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:url" content="{{ resources.site_url }}">
+<meta property="og:title" content="{{ nb.metadata.title | e }}">
+<meta property="og:description" content="{{ resources.description | e }}">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b645c'/%3E%3Ctext x='16' y='24' font-family='Georgia,serif' font-size='23' font-weight='700' text-anchor='middle' fill='white'%3E7%3C/text%3E%3C/svg%3E">
+<script>document.documentElement.className = 'js';</script>
+<style>
+{{ resources.code_css }}
+{{ resources.page_css }}
+</style>
+</head>
+{% endblock header %}
+
+{% block body_header %}
+<body>
+<a class="skip-link" href="#s1">본문으로 건너뛰기</a>
+<header class="topbar">
+<nav aria-label="튜토리얼 탐색">
+<a class="brand" href="#top">{{ nb.metadata.title | e }}</a>
+<a class="toc-link" href="#contents">목차</a>
+<a href="#s7">7년 차 분석</a>
+<a class="optional" href="#s10">예측</a>
+<a href="#s11">결론</a>
+<button type="button" id="toggle-code" hidden>코드 모두 펼치기</button>
+</nav>
+<div class="progress" aria-hidden="true"></div>
+</header>
+<main id="top">
+<header class="hero">
+{% endblock body_header %}
+
+{% block markdowncell scoped %}
+{% set tags = cell.metadata.get('tags', []) %}
+{% if 'story-lead' in tags %}
+<section class="lead-spread">
+<div class="lead-copy">{{ cell.source | markdown2html | strip_files_prefix }}</div>
+{% include 'risk_chart.html.j2' %}
+</section>
+{% elif 'story-guide' in tags %}
+<section class="guide-section">{{ cell.source | markdown2html | strip_files_prefix }}</section>
+{% elif 'story-contents' in tags %}
+{# 노트북의 목차 셀 자리에서 첫 화면을 닫고, 왼쪽 목차와 본문으로 이루어진 틀을 연다. #}
+</header>
+<div class="page">
+<nav class="toc-side" aria-label="목차">
+<p>목차</p>
+<ol>
+{% for section in resources.toc %}
+<li><a href="#{{ section.id }}"><span>{{ section.number }}</span>{{ section.title | e }}</a></li>
+{% endfor %}
+</ol>
+</nav>
+<article class="story">
+<details class="toc-inline">
+<summary id="contents">전체 목차 · {{ resources.toc | length }}개 절</summary>
+<ol>
+{% for section in resources.toc %}
+<li><a href="#{{ section.id }}">{{ section.title | e }}</a></li>
+{% endfor %}
+</ol>
+</details>
+{% elif 'widget-finder' in tags %}
+{% include 'group_finder.html.j2' %}
+{% elif 'widget-km' in tags %}
+{% include 'km_explorer.html.j2' %}
+{% else %}
+<div class="prose">{{ cell.source | markdown2html | strip_files_prefix }}</div>
+{% endif %}
+{% endblock markdowncell %}
+
+{# 설명하는 코드는 펼쳐 두고, 그래프를 그리는 코드(fold 태그)는 접어 둔다. #}
+{% block input_group %}
+<details class="code"{% if 'fold' not in cell.metadata.get('tags', []) %} open{% endif %}>
+<summary><span class="code-kind">Python</span><span class="code-title">{{ cell.metadata.get('code_title', '코드') | e }}</span></summary>
+{{ super() }}
+</details>
+{% endblock input_group %}
+
+{% block data_svg scoped %}
+{{ figure(cell, output.data['image/svg+xml'] | svg_data_uri) }}
+{% endblock data_svg %}
+
+{% block data_png scoped %}
+{{ figure(cell, 'data:image/png;base64,' ~ (output.data['image/png'] | trim)) }}
+{% endblock data_png %}
+
+{% block body_footer %}
+</article>
+</div>
+</main>
+<footer class="site-footer"><div>
+<p>숭실대학교 21501755 AI and Data Analysis Practice 기말 튜토리얼로 작성한 글입니다.</p>
+<p>자료는 <a href="https://en.wikipedia.org/wiki/List_of_South_Korean_idol_groups">영어 위키백과</a>에서 가져왔고 <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.ko">CC BY-SA 4.0</a>에 따라 출처를 밝히고 같은 조건으로 공유합니다. 노트북과 코드, 정제한 데이터는 <a href="{{ resources.repository_url }}">GitHub 저장소</a>에 있습니다.</p>
+</div></footer>
+<dialog class="zoom" aria-label="그래프 크게 보기"><form method="dialog"><button autofocus>닫기</button></form><div class="full-chart" tabindex="0" role="region" aria-label="확대한 그래프"></div></dialog>
+<script>
+{{ resources.page_js }}
+</script>
+</body>
+</html>
+{% endblock body_footer %}

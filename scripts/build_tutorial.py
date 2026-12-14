@@ -1,0 +1,333 @@
+"""저장된 원자료로 노트북을 실행하고 GitHub Pages용 HTML을 만든다.
+
+    python scripts/build_tutorial.py
+
+노트북을 처음부터 실행한 뒤 세 파일을 함께 바꾼다. 실행이나 변환이 실패하면 기존 파일은 그대로 남는다.
+
+    data/processed/survival_table.csv   노트북이 저장한 생존 테이블
+    notebooks/kpop_survival.ipynb       실행 결과가 담긴 노트북 (그림은 PNG)
+    docs/index.html                     GitHub Pages가 내보내는 페이지 (그림은 SVG, 탐색기 포함)
+
+페이지의 탐색기에 들어가는 숫자도 여기서 생존 테이블로 계산한다. 브라우저의 스크립트는
+이미 계산된 값을 그리기만 하므로, 본문과 탐색기의 숫자가 서로 어긋나지 않는다.
+"""
+
+import json
+import math
+import os
+import re
+from itertools import product
+from pathlib import Path
+from tempfile import TemporaryDirectory
+from urllib.parse import quote
+
+import nbformat
+import numpy as np
+import pandas as pd
+from latex2mathml.converter import convert
+from lifelines import KaplanMeierFitter
+from nbclient import NotebookClient
+from nbconvert import HTMLExporter
+from nbconvert.filters.markdown_mistune import IPythonRenderer, MarkdownWithMath
+from pygments.formatters import HtmlFormatter
+
+ROOT = Path(__file__).resolve().parents[1]
+NOTEBOOK = ROOT / "notebooks" / "kpop_survival.ipynb"
+TEMPLATES = Path(__file__).resolve().parent / "templates"
+SITE_URL = "https://gyeunguk.github.io/"
+REPOSITORY_URL = "https://github.com/GyeungUk/GyeungUk.github.io"
+
+NEARBY_YEARS = (5, 6, 8, 9)   # 7년 지점과 비교하는 이웃 연차. 노트북의 NEARBY_YEARS와 같다.
+KM_MAX_YEAR = 15              # 생존곡선 탐색기의 가로축 범위
+KM_FILTERS = {
+    "gender": {"legend": "그룹 분류", "options": {"all": "전체", "boy": "보이그룹", "girl": "걸그룹"}},
+    "label": {"legend": "데뷔 소속사", "options": {"all": "전체", "big4": "빅4", "other": "그 외 소속사"}},
+    "units": {"legend": "유닛·파생 그룹", "options": {"with": "포함", "without": "제외"}},
+}
+GENDER_KO = {"boy": "보이그룹", "girl": "걸그룹", "mixed": "혼성 그룹"}
+DISAMBIGUATOR = re.compile(r"\s*\((?:[^()]*\s)?(?:band|group|duo|trio)\)$")   # "Ive (group)" -> "Ive"
+SECTION = re.compile(r'<a id="(s\d+)"></a>\s*\n##\s+(?:(\d+)\.\s+)?(.+)')
+
+
+class MathMLRenderer(IPythonRenderer):
+    """수식을 빌드할 때 변환해 독자의 브라우저에서 외부 스크립트 없이 표시한다."""
+
+    def inline_math(self, body):
+        return convert(body)
+
+    def block_math(self, body):
+        return convert(body, display="block")
+
+
+# ── 생존 테이블에서 만드는 숫자 ─────────────────────────────────────────────────
+
+def read_table(processed_csv):
+    """노트북이 저장한 생존 테이블을 읽고 소속사 구분 열을 붙인다."""
+    data = pd.read_csv(processed_csv)
+    # big4 열은 True / False / 빈칸(소속사를 추정하지 못한 팀)이다.
+    kinds = {True: "big4", False: "other", "True": "big4", "False": "other"}
+    data["label_kind"] = data["big4"].map(kinds) if "big4" in data else None
+    return data
+
+
+def risk_counts(events, at_risk):
+    return {"events": events, "at_risk": at_risk, "pct": 100 * events / at_risk if at_risk else None}
+
+
+def year_counts(data, year):
+    """노트북의 hazard_table과 같은 정의로 한 연차의 종료 수와 위험집합을 센다.
+
+    데뷔한 해에 첫 구간이 끝난 그룹의 기간은 0.5로 기록되어 있다.
+    """
+    t = 0.5 if year == 0 else year
+    events = int((data["duration"].eq(t) & data["event"].eq(1)).sum())
+    return risk_counts(events, int(data["duration"].ge(t).sum()))
+
+
+def pooled(rows):
+    return risk_counts(sum(row["events"] for row in rows), sum(row["at_risk"] for row in rows))
+
+
+def risk_series(processed_csv):
+    """노트북과 같은 연도 차이로 위험집합을 만들고, 이웃 연차의 팀-연도를 합산한다."""
+    data = pd.read_csv(processed_csv, usecols=["gender", "duration", "event"])
+    groups = [("전체", data), ("걸그룹", data[data.gender == "girl"]), ("보이그룹", data[data.gender == "boy"])]
+    series = []
+    for name, group in groups:
+        annual = [{"year": year, **year_counts(group, year)} for year in range(1, 11)]
+        neighbors = pooled([row for row in annual if row["year"] in NEARBY_YEARS])
+        series.append({"name": name, "annual": annual, "neighbors": neighbors})
+    return series
+
+
+def km_filter(data, gender, label, units):
+    """탐색기의 세 가지 조건으로 표본을 고른다. 노트북 8절의 집단 정의와 같다."""
+    if gender != "all":
+        data = data[data["gender"].eq(gender)]
+    if label != "all":
+        data = data[data["label_kind"].eq(label)]      # 소속사를 추정하지 못한 팀은 빠진다
+    if units == "without":
+        data = data[~data["spinoff"].astype(bool)]
+    return data
+
+
+def km_curve(data, max_year=KM_MAX_YEAR):
+    """한 집단의 카플란–마이어 곡선과 연차별 위험집합을 연 단위 배열로 요약한다.
+
+    배열의 0번은 데뷔한 해(T = 0.5), k번은 데뷔 후 k년이다. survival[k]는 그 연차의 종료를
+    반영한 직후의 값이고 at_risk[k]는 반영하기 직전에 남아 있던 팀 수다.
+    """
+    fit = KaplanMeierFitter().fit(data["duration"], data["event"])
+    times = [0.5, *range(1, max_year + 1)]
+    survival = fit.survival_function_at_times(times).to_numpy()
+    interval = fit.confidence_interval_survival_function_.reindex(times, method="ffill").to_numpy()
+    # 생존확률이 0이 되면 구간이 정의되지 않는다. 그때는 추정값을 그대로 쓴다.
+    low, high = (np.where(np.isnan(side), survival, side) for side in interval.T)
+    annual = [year_counts(data, year) for year in range(max_year + 1)]
+    nearby = pooled([annual[year] for year in NEARBY_YEARS])
+    # 중앙값은 곡선이 처음 0.5 이하가 되는 시점이다. 곡선은 곱셈을 거듭해 구하므로 정확히
+    # 0.5여야 할 값이 0.5000000000000001로 계산될 수 있다. 그 오차로 중앙값이 한 해 밀리지
+    # 않도록 작은 여유를 두고 비교한다. 노트북의 km_median과 같은 규칙이다.
+    curve = fit.survival_function_["KM_estimate"]
+    reached = curve.index[curve <= 0.5 + 1e-9]
+    return {
+        "teams": len(data),
+        "events": int(data["event"].sum()),
+        "median": float(reached[0]) if len(reached) else None,
+        "last": float(min(data["duration"].max(), max_year)),   # 곡선을 그릴 수 있는 마지막 시점
+        "survival": [round(float(value), 4) for value in survival],
+        "low": [round(float(value), 4) for value in low],
+        "high": [round(float(value), 4) for value in high],
+        "at_risk": [row["at_risk"] for row in annual],
+        "ended": [row["events"] for row in annual],
+        "nearby": {"events": nearby["events"], "at_risk": nearby["at_risk"]},
+    }
+
+
+def km_explorer(processed_csv, max_year=KM_MAX_YEAR):
+    """생존곡선 탐색기가 쓰는 조건 조합별 곡선. 브라우저는 이 값을 그리기만 한다."""
+    data = read_table(processed_csv)
+    curves = {}
+    for key in product(*(group["options"] for group in KM_FILTERS.values())):
+        subset = km_filter(data, *key)
+        if len(subset):
+            curves["|".join(key)] = km_curve(subset, max_year)
+    return {"max_year": max_year, "nearby": list(NEARBY_YEARS), "filters": KM_FILTERS, "curves": curves}
+
+
+def finder_data(processed_csv):
+    """그룹 검색기가 쓰는 팀별 요약과 전체 표본의 생존확률."""
+    data = read_table(processed_csv)
+    fit = KaplanMeierFitter().fit(data["duration"], data["event"])
+    longest = int(data["duration"].max())
+    survival = fit.survival_function_at_times([0.5, *range(1, longest + 1)])
+    censored = data[data["event"].eq(0)]
+    observed = censored if len(censored) else data
+    groups = []
+    for row in data.sort_values(["name_ko", "debut_year"]).itertuples():
+        english = DISAMBIGUATOR.sub("", row.title)
+        groups.append({
+            "ko": row.name_ko if isinstance(row.name_ko, str) else english,
+            "en": english,
+            "debut": int(row.debut_year),
+            "years": int(row.duration),                 # 연도 차이. 데뷔한 해에 끝났으면 0
+            "ended": bool(row.event),
+            "back": bool(row.reunited),
+            "kind": GENDER_KO.get(row.gender, ""),
+            "label": row.debut_label if isinstance(row.debut_label, str) else None,
+            "unit": bool(row.spinoff),
+        })
+    return {
+        "teams": len(data),
+        "observed_until": int((observed["debut_year"] + observed["duration"]).max()),
+        "seven": year_counts(data, 7),
+        "survival": [round(float(value), 4) for value in survival],   # 0번은 데뷔한 해, k번은 k년
+        "groups": groups,
+    }
+
+
+# ── 노트북에서 읽는 구조 ───────────────────────────────────────────────────────
+
+def table_of_contents(notebook):
+    """`<a id="s7"></a>` 다음 줄의 2단계 제목을 절 목록으로 읽는다."""
+    return [
+        {"id": match.group(1), "number": match.group(2) or "", "title": match.group(3).strip()}
+        for cell in notebook.cells if cell.cell_type == "markdown"
+        for match in SECTION.finditer(cell.source)
+    ]
+
+
+def is_figure(output):
+    return bool({"image/svg+xml", "image/png"} & set(output.get("data", {})))
+
+
+def figure_numbers(notebook):
+    """그림이 있는 코드 셀에 본문 순서대로 번호를 붙인다. {셀 id: 번호}"""
+    cells = (cell for cell in notebook.cells if cell.cell_type == "code")
+    figures = [cell for cell in cells if any(is_figure(output) for output in cell.get("outputs", []))]
+    return {cell["id"]: number for number, cell in enumerate(figures, start=1)}
+
+
+def check_outputs(notebook):
+    """페이지에 그대로 드러나는 문제를 찾는다: 경고 출력, 설명이 빠진 그림, 한 셀의 여러 그림."""
+    problems = []
+    for index, cell in enumerate(notebook.cells):
+        if cell.cell_type != "code":
+            continue
+        outputs = cell.get("outputs", [])
+        if any(output.get("output_type") == "stream" and output.get("name") == "stderr" for output in outputs):
+            problems.append(f"셀 {index}: 경고나 오류 메시지가 출력됐습니다.")
+        figures = sum(is_figure(output) for output in outputs)
+        if figures > 1:
+            problems.append(f"셀 {index}: 그림이 {figures}개입니다. 그림 하나에 셀 하나를 씁니다.")
+        if figures and not (cell.metadata.get("figure_alt") and cell.metadata.get("figure_caption")):
+            problems.append(f"셀 {index}: 그림의 대체 텍스트(figure_alt)나 캡션(figure_caption)이 없습니다.")
+    if problems:
+        raise ValueError("노트북 출력을 페이지로 옮길 수 없습니다.\n" + "\n".join(problems))
+
+
+def strip_svg(notebook):
+    """저장하는 노트북에는 PNG만 남긴다. GitHub의 노트북 화면이 그리는 형식이고 파일도 가벼워진다."""
+    for cell in notebook.cells:
+        for output in cell.get("outputs", []):
+            output.get("data", {}).pop("image/svg+xml", None)
+
+
+# ── HTML 조각 ────────────────────────────────────────────────────────────────
+
+def svg_data_uri(svg):
+    """Matplotlib SVG를 <img src>에 넣을 data URI로 바꾼다.
+
+    base64보다 짧고 gzip으로 훨씬 잘 줄어든다. 글자는 이미 도형(path)이라 글꼴이 없어도 같게 보인다.
+    """
+    svg = re.sub(r"<\?xml.*?\?>|<!DOCTYPE.*?>|<metadata>.*?</metadata>|<!--.*?-->", "", svg, flags=re.S)
+    svg = re.sub(r">\s+<", "><", re.sub(r"\s+", " ", svg)).strip()
+    if "'" not in svg:
+        svg = svg.replace('"', "'")                     # 큰따옴표는 %22로 늘어나므로 작은따옴표로 바꾼다
+    return "data:image/svg+xml," + quote(svg, safe=" =:;,/'()!*~-._+")
+
+
+def check_links(html):
+    """페이지 안에서 `#id`로 가는 링크가 모두 실제 요소를 가리키는지 확인한다."""
+    targets = set(re.findall(r'\bid="([^"]+)"', html))
+    broken = sorted(set(re.findall(r'href="#([^"]+)"', html)) - targets)
+    if broken:
+        raise ValueError("가리키는 곳이 없는 페이지 내부 링크: " + ", ".join("#" + name for name in broken))
+
+
+def json_for_html(value):
+    """<script type="application/json"> 안에 그대로 넣을 수 있는 JSON 문자열."""
+    text = json.dumps(value, ensure_ascii=False, separators=(",", ":"), allow_nan=False)
+    return text.replace("<", "\\u003c").replace(">", "\\u003e").replace("&", "\\u0026")
+
+
+def render_html(notebook, processed_csv=ROOT / "data/processed/survival_table.csv"):
+    check_outputs(notebook)
+    exporter = HTMLExporter(
+        template_name="lab",
+        template_file="tutorial.html.j2",
+        extra_template_paths=[str(TEMPLATES)],
+        exclude_input_prompt=True,
+        exclude_output_prompt=True,
+    )
+    markdown = MarkdownWithMath(renderer=MathMLRenderer(escape=False, exclude_anchor_links=True))
+    exporter.register_filter("markdown2html", markdown.render)
+    exporter.register_filter("svg_data_uri", svg_data_uri)
+    explorer = km_explorer(processed_csv)
+    finder = finder_data(processed_csv)
+    description = (
+        f"데뷔 7년 무렵 아이돌 그룹이 흩어진다는 ‘마의 7년’ 속설을 한국 아이돌 그룹 {finder['teams']}팀의 기록으로 확인합니다. "
+        "위키백과 API 수집부터 카플란–마이어 추정, 가설 검정, 예측 모형까지 따라가는 생존 분석 튜토리얼입니다."
+    )
+    resources = {
+        "description": description,
+        "site_url": SITE_URL,
+        "repository_url": REPOSITORY_URL,
+        "page_css": (TEMPLATES / "page.css").read_text(encoding="utf-8"),
+        "page_js": (TEMPLATES / "page.js").read_text(encoding="utf-8"),
+        "code_css": HtmlFormatter(style="friendly").get_style_defs(".highlight"),
+        "toc": table_of_contents(notebook),
+        "figure_numbers": figure_numbers(notebook),
+        "risk_series": risk_series(processed_csv),
+        "km": explorer,
+        "km_json": json_for_html(explorer),
+        "finder": finder,
+        "finder_json": json_for_html(finder),
+    }
+    html, _ = exporter.from_notebook_node(notebook, resources=resources)
+    check_links(html)
+    return html
+
+
+def main():
+    notebook = nbformat.read(NOTEBOOK, as_version=4)
+    for cell in notebook.cells:
+        cell.metadata.pop("execution", None)  # 이전 커널이 기록한 실행 시각을 제거한다.
+    # 같은 파일시스템에 준비한 뒤 교체해 실행·변환 오류가 기존 결과물을 덮지 않게 한다.
+    with TemporaryDirectory(dir=ROOT) as directory:
+        stage = Path(directory)
+        print("저장된 원자료로 노트북을 실행합니다.", flush=True)
+        executor = NotebookClient(
+            notebook, timeout=600, kernel_name="python3", record_timing=False, coalesce_streams=True
+        )
+        executor.execute(
+            cwd=str(NOTEBOOK.parent),
+            env={**os.environ, "KPOP_PROCESSED_DIR": str(stage)},
+        )
+        nbformat.validate(notebook)
+        # 페이지에는 SVG 그림을 쓰고, 저장하는 노트북에는 PNG만 남긴다.
+        (stage / "index.html").write_text(render_html(notebook, stage / "survival_table.csv"), encoding="utf-8")
+        strip_svg(notebook)
+        nbformat.write(notebook, stage / NOTEBOOK.name)
+        targets = [ROOT / "data/processed/survival_table.csv", NOTEBOOK, ROOT / "docs/index.html"]
+        for target in targets:
+            if not (stage / target.name).is_file():
+                raise FileNotFoundError(f"분석 결과 파일을 찾을 수 없습니다: {target.name}")
+        for target in targets:
+            target.parent.mkdir(parents=True, exist_ok=True)
+            (stage / target.name).replace(target)
+            print(target.relative_to(ROOT))
+
+
+if __name__ == "__main__":
+    main()

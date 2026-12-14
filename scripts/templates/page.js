@@ -1,0 +1,551 @@
+/* K-pop 생존 분석 튜토리얼 페이지의 동작. build_tutorial.py가 <script>에 그대로 넣는다.
+   외부 라이브러리를 쓰지 않는다. 스크립트가 꺼져 있어도 본문·그림·코드는 모두 읽을 수 있다.
+   탐색기의 숫자는 빌드할 때 파이썬(lifelines)으로 계산해 JSON으로 넣어 둔 값이고, 여기서는 그리기만 한다. */
+(() => {
+  'use strict';
+
+  const $ = (selector, root = document) => root.querySelector(selector);
+  const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
+  const SVG_NS = 'http://www.w3.org/2000/svg';
+  const percent = (value, digits = 0) => (100 * value).toFixed(digits) + '%';
+
+  // 자료에서 온 문자열은 항상 텍스트 노드로 넣는다. innerHTML은 쓰지 않는다.
+  function el(tag, attributes = {}, ...children) {
+    const node = document.createElement(tag);
+    for (const [name, value] of Object.entries(attributes)) {
+      if (name === 'text') node.textContent = value;
+      else if (value != null && value !== false) node.setAttribute(name, value);
+    }
+    node.append(...children.filter(child => child != null && child !== false && child !== ''));
+    return node;
+  }
+
+  function svgEl(tag, attributes = {}, text) {
+    const node = document.createElementNS(SVG_NS, tag);
+    for (const [name, value] of Object.entries(attributes)) node.setAttribute(name, value);
+    if (text != null) node.textContent = text;
+    return node;
+  }
+
+  // ── 목차: 좁은 화면에서는 접힌 목차를 상단의 '목차' 링크로 연다 ──
+  function contents() {
+    const inline = $('.toc-inline');
+    const link = $('.topbar .toc-link');
+    if (!inline || !link) return;
+    const open = () => { inline.open = true; };
+    link.addEventListener('click', open);
+    if (location.hash === '#contents') open();
+    inline.addEventListener('click', event => { if (event.target.closest('a')) inline.open = false; });
+  }
+
+  // ── 코드 모두 펼치기 / 접기 ──
+  function codeToggle() {
+    const cells = $$('details.code');
+    const button = $('#toggle-code');
+    const story = $('.story');
+    if (!button || !story || !cells.length) return;
+    const label = () => { button.textContent = cells.every(cell => cell.open) ? '코드 모두 접기' : '코드 모두 펼치기'; };
+    button.hidden = false;
+    label();
+    button.addEventListener('click', () => {
+      // 펼치거나 접으면 본문 길이가 달라진다. 화면 위쪽에 보이던 요소를 기준으로 읽던 자리를 지킨다.
+      const anchor = [...story.children].find(node => node.getBoundingClientRect().bottom > 90);
+      const before = anchor ? anchor.getBoundingClientRect().top : 0;
+      const expand = cells.some(cell => !cell.open);
+      cells.forEach(cell => { cell.open = expand; });
+      if (anchor) scrollBy(0, anchor.getBoundingClientRect().top - before);
+      label();
+    });
+    cells.forEach(cell => cell.addEventListener('toggle', label));
+  }
+
+  // ── 읽은 만큼 채워지는 막대와, 지금 읽는 절의 목차 표시 ──
+  function reading() {
+    const bar = $('.progress');
+    const anchors = $$('.story a[id]').filter(anchor => /^s\d+$/.test(anchor.id));
+    const links = new Map($$('.toc-side a').map(link => [link.getAttribute('href').slice(1), link]));
+    let queued = false;
+    function update() {
+      queued = false;
+      const scrollable = document.documentElement.scrollHeight - innerHeight;
+      if (bar) bar.style.transform = `scaleX(${scrollable > 0 ? Math.min(1, scrollY / scrollable) : 0})`;
+      let current = null;
+      for (const anchor of anchors) {
+        if (anchor.getBoundingClientRect().top > 130) break;
+        current = anchor.id;
+      }
+      for (const [id, link] of links) {
+        if (id === current) link.setAttribute('aria-current', 'location');
+        else link.removeAttribute('aria-current');
+      }
+    }
+    const request = () => { if (!queued) { queued = true; requestAnimationFrame(update); } };
+    addEventListener('scroll', request, {passive: true});
+    addEventListener('resize', request);
+    update();
+  }
+
+  // ── 출력 표: 글자가 든 칸은 왼쪽으로 맞춘다 (숫자 칸은 오른쪽 정렬) ──
+  function alignTableCells() {
+    const numeric = /^[\s\d.,%+\-–−~()/:×<>=eE]*$/;
+    const empty = new Set(['', 'NaN', '<NA>', 'None', '–']);
+    for (const table of $$('table.dataframe')) {
+      const columns = new Map();        // 오른쪽에서 센 열 번호 -> 그 열의 칸들
+      for (const row of $$('tbody tr', table)) {
+        const cells = [...row.children];
+        cells.forEach((cell, index) => {
+          if (cell.tagName !== 'TD') return;
+          const key = cells.length - index;
+          if (!columns.has(key)) columns.set(key, []);
+          columns.get(key).push(cell);
+        });
+      }
+      // 값의 절반 넘게 글인 열은 열 이름까지 통째로 왼쪽에 맞춘다. 한 열 안에서 정렬이 섞이지 않게 한다.
+      const head = $('thead tr', table);
+      const names = head ? [...head.children] : [];
+      for (const [key, cells] of columns) {
+        const filled = cells.filter((cell) => !empty.has(cell.textContent.trim()));
+        const texts = filled.filter((cell) => !numeric.test(cell.textContent.trim()));
+        if (!filled.length || texts.length * 2 <= filled.length) continue;
+        for (const cell of cells) cell.classList.add('text');
+        const name = names[names.length - key];
+        if (name) name.classList.add('text');
+      }
+    }
+  }
+
+  // ── 가로로 넘치는 표: 키보드로도 넘겨 볼 수 있게 초점을 받도록 한다 ──
+  function scrollableTables() {
+    const mark = () => {
+      for (const box of $$('.jp-RenderedHTML')) {
+        if (box.scrollWidth > box.clientWidth + 1) {
+          box.tabIndex = 0;
+          box.setAttribute('role', 'region');
+          box.setAttribute('aria-label', '표 (좌우로 넘겨 볼 수 있습니다)');
+        } else {
+          box.removeAttribute('tabindex');
+          box.removeAttribute('role');
+          box.removeAttribute('aria-label');
+        }
+      }
+    };
+    mark();
+    addEventListener('resize', mark, { passive: true });
+  }
+
+  // ── 본문 표: 아주 짧은 칸은 줄을 바꾸지 않는다 ("5–6"이나 "정제·관리"가 두 줄로 갈라지지 않게) ──
+  function shortCells() {
+    for (const cell of $$('.prose td, .prose th')) {
+      if (cell.textContent.trim().length <= 7) cell.classList.add('short');
+    }
+  }
+
+  // ── 그림 크게 보기 ──
+  function zoom() {
+    const viewer = $('dialog.zoom');
+    if (!viewer || typeof viewer.showModal !== 'function') return;
+    const region = $('.full-chart', viewer);
+    const full = new Image();
+    for (const figure of $$('figure.chart')) {
+      const button = $('button', figure);
+      const image = $('img', figure);
+      if (!button || !image) continue;
+      const open = () => {
+        const natural = image.naturalWidth || image.width;
+        full.src = image.src;
+        full.alt = image.alt;
+        full.style.width = Math.round(Math.max(natural, Math.min(natural * 1.6, innerWidth * 0.9))) + 'px';
+        region.replaceChildren(full);
+        viewer.showModal();
+        region.scrollTo(0, 0);
+      };
+      button.hidden = false;
+      button.addEventListener('click', open);
+      image.addEventListener('click', open);
+      image.style.cursor = 'zoom-in';
+    }
+    viewer.addEventListener('click', event => { if (event.target === viewer) viewer.close(); });
+  }
+
+  // ── 생존곡선 탐색기 ──
+  function kmExplorer() {
+    const root = $('#km-explorer');
+    const source = $('#km-data');
+    if (!root || !source) return;
+    const data = JSON.parse(source.textContent);
+    const form = $('form', root);
+    const plot = $('.km-plot', root);
+    const chart = $('svg', plot);
+    const tip = $('.km-tip', plot);
+    const stats = $('.km-stats', root);
+    const legend = $('.km-legend', root);
+    const insight = $('.km-insight', root);
+    const rows = $('.km-table tbody', root);
+    const X = data.max_year;
+    const REFERENCE = 'all|all|with';
+    const reference = data.curves[REFERENCE];
+    const COLORS = {all: '#0b645c', boy: '#2a6fbb', girl: '#d9622b', big4: '#8a5cc2', reference: '#9fb1ab'};
+    const time = index => (index === 0 ? 0.5 : index);          // 0번은 데뷔한 해에 끝난 그룹(T = 0.5)
+    const yearName = index => (index === 0 ? '데뷔한 해' : `데뷔 후 ${index}년`);
+    let view = null;
+    let hover = null;
+    let drawnWidth = 0;
+
+    function selection() {
+      const [gender, label, units] = Object.keys(data.filters).map(name => form.elements['km-' + name].value);
+      const names = [];
+      if (gender !== 'all') names.push(data.filters.gender.options[gender]);
+      if (label !== 'all') names.push(data.filters.label.options[label]);
+      if (units === 'without') names.push('유닛·파생 그룹 제외');
+      const key = [gender, label, units].join('|');
+      const color = gender !== 'all' ? COLORS[gender] : label === 'big4' ? COLORS.big4 : COLORS.all;
+      return {key, curve: data.curves[key], name: names.join(' · ') || '전체', color};
+    }
+
+    // 계단 모양 곡선의 꼭짓점. values[k]는 time(k)에서 종료를 반영한 직후의 값이다.
+    function steps(values, last) {
+      const points = [[0, 1]];
+      let previous = 1;
+      for (let k = 0; k <= X && time(k) <= last; k++) {
+        points.push([time(k), previous], [time(k), values[k]]);
+        previous = values[k];
+      }
+      points.push([Math.min(last, X), previous]);
+      return points;
+    }
+
+    function draw() {
+      const {key, curve, name, color} = selection();
+      const width = Math.max(280, Math.round(plot.clientWidth));
+      const height = Math.round(Math.min(380, Math.max(240, width * 0.54)));
+      const margin = {top: 18, right: 14, bottom: 42, left: 44};
+      const x = t => margin.left + (width - margin.left - margin.right) * t / X;
+      const y = s => margin.top + (height - margin.top - margin.bottom) * (1 - s);
+      const line = points => 'M' + points.map(([t, s]) => `${x(t).toFixed(1)},${y(s).toFixed(1)}`).join('L');
+      drawnWidth = Math.round(plot.clientWidth);
+      view = {x, y, width, margin, key, curve, name, color};
+      chart.setAttribute('viewBox', `0 0 ${width} ${height}`);
+      chart.replaceChildren();
+
+      for (const level of [0, 0.25, 0.5, 0.75, 1]) {
+        chart.append(
+          svgEl('line', {x1: margin.left, x2: width - margin.right, y1: y(level), y2: y(level),
+                         class: level === 0 ? 'axis' : level === 0.5 ? 'half' : 'grid'}),
+          svgEl('text', {x: margin.left - 8, y: y(level) + 4, 'text-anchor': 'end'}, percent(level)));
+      }
+      const every = width < 460 ? 5 : 1;
+      for (let t = 0; t <= X; t++) {
+        if (t % every && t !== 7) continue;
+        chart.append(svgEl('text', {x: x(t), y: y(0) + 18, 'text-anchor': 'middle', class: t === 7 ? 'seven-label' : 'tick'}, String(t)));
+      }
+      chart.append(
+        svgEl('text', {x: (margin.left + width - margin.right) / 2, y: height - 5, 'text-anchor': 'middle'}, '데뷔 후 경과 연수'),
+        svgEl('line', {x1: x(7), x2: x(7), y1: margin.top - 6, y2: y(0), class: 'seven'}),
+        svgEl('text', {x: x(7) + 6, y: margin.top + 6, class: 'seven-label'}, '7년'));
+
+      if (curve) {
+        const band = [...steps(curve.high, curve.last), ...steps(curve.low, curve.last).reverse()];
+        chart.append(svgEl('path', {d: line(band) + 'Z', fill: color, 'fill-opacity': 0.14}));
+        if (key !== REFERENCE) {
+          chart.append(svgEl('path', {d: line(steps(reference.survival, reference.last)), fill: 'none',
+                                      stroke: COLORS.reference, 'stroke-width': 1.8}));
+        }
+        chart.append(svgEl('path', {d: line(steps(curve.survival, curve.last)), fill: 'none', stroke: color,
+                                    'stroke-width': 2.6, 'stroke-linejoin': 'round'}));
+      } else {
+        chart.append(svgEl('text', {x: width / 2, y: height / 2, 'text-anchor': 'middle'}, '이 조건에 맞는 팀이 없습니다.'));
+      }
+      const layer = svgEl('g', {class: 'hover', visibility: 'hidden'});
+      layer.append(
+        svgEl('line', {class: 'crosshair', y1: margin.top, y2: y(0)}),
+        svgEl('circle', {r: 4, fill: COLORS.reference, stroke: '#fff', 'stroke-width': 2}),
+        svgEl('circle', {r: 5, fill: color, stroke: '#fff', 'stroke-width': 2}));
+      chart.append(layer);
+      describe();
+      setHover(hover);
+    }
+
+    // 곡선 아래의 범례, 요약 칸, 해설 문장, 표를 지금 고른 집단으로 다시 쓴다.
+    function describe() {
+      const {key, curve, name, color} = view;
+      legend.replaceChildren();
+      stats.replaceChildren();
+      rows.replaceChildren();
+      if (!curve) {
+        insight.textContent = '이 조건에 맞는 팀이 없습니다. 조건을 바꿔 보세요.';
+        chart.setAttribute('aria-label', '조건에 맞는 팀이 없습니다.');
+        return;
+      }
+      legend.append(el('span', {class: 'key'}, el('i', {style: `background:${color}`}), `${name} ${curve.teams}팀`));
+      if (key !== REFERENCE) {
+        legend.append(el('span', {class: 'key'}, el('i', {style: `background:${COLORS.reference}`}), `전체 ${reference.teams}팀`));
+      }
+      legend.append(el('span', {class: 'key band'}, el('i', {style: `background:${color}`}), '95% 신뢰구간'));
+
+      const seven = {teams: curve.at_risk[7], ended: curve.ended[7]};
+      const reached = curve.median != null;
+      const tiles = [
+        ['팀 수', `${curve.teams}팀`, `첫 구간 종료 ${curve.events}팀`],
+        ['추정 중앙값', !reached ? '–' : curve.median < 1 ? '1년 미만' : `${curve.median}년`,
+         reached ? '절반이 첫 구간을 마친 시점' : '곡선이 50% 아래로 내려가지 않음'],
+        ['5년 뒤에도 이어질 확률', curve.last >= 5 ? percent(curve.survival[5]) : '–',
+         curve.last >= 5 ? `95% 구간 ${percent(curve.low[5])}–${percent(curve.high[5])}` : '5년까지 관찰된 팀 없음'],
+        ['7년 차의 종료 위험', seven.teams ? percent(seven.ended / seven.teams, 1) : '–',
+         seven.teams ? `${seven.teams}팀 중 ${seven.ended}팀` : '7년까지 관찰된 팀 없음'],
+      ];
+      for (const [term, value, note] of tiles) {
+        stats.append(el('div', {}, el('dt', {text: term}), el('dd', {text: value}), el('dd', {class: 'note', text: note})));
+      }
+
+      if (!seven.teams) {
+        insight.textContent = '이 조건에서는 7년 차까지 관찰된 팀이 없습니다.';
+      } else {
+        const near = curve.nearby;
+        let text = `7년 차까지 첫 구간이 이어진 ${seven.teams}팀 가운데 ${seven.ended}팀(${percent(seven.ended / seven.teams, 1)})이 그해에 첫 구간을 마쳤습니다.`;
+        if (near.at_risk) {
+          text += ` 이웃한 네 해(${data.nearby.join('·')}년)를 합치면 ${near.at_risk}팀-연도 중 ${near.events}건(${percent(near.events / near.at_risk, 1)})입니다.`;
+        }
+        if (seven.teams < 30) text += ' 7년 차에 남은 팀이 30팀이 안 되므로 한두 팀 차이로도 비율이 크게 달라집니다.';
+        insight.textContent = text;
+      }
+
+      for (let k = 0; k <= X && curve.at_risk[k]; k++) {
+        rows.append(el('tr', {class: k === 7 ? 'seven' : null},
+          el('td', {text: k === 0 ? '데뷔한 해' : `${k}년`}),
+          el('td', {text: curve.at_risk[k]}),
+          el('td', {text: curve.ended[k]}),
+          el('td', {text: percent(curve.ended[k] / curve.at_risk[k], 1)}),
+          el('td', {text: percent(curve.survival[k], 1)}),
+          el('td', {text: `${percent(curve.low[k], 1)}–${percent(curve.high[k], 1)}`})));
+      }
+      chart.setAttribute('aria-label',
+        `${name} ${curve.teams}팀의 카플란–마이어 생존곡선. ${insight.textContent} 좌우 화살표 키로 연차를 옮길 수 있습니다.`);
+    }
+
+    function setHover(year) {
+      hover = year;
+      const layer = $('.hover', chart);
+      if (year == null || !layer || !view || !view.curve) {
+        if (layer) layer.setAttribute('visibility', 'hidden');
+        tip.hidden = true;
+        return;
+      }
+      const {x, y, width, key, curve, name, color} = view;
+      const observed = time(year) <= curve.last;
+      const position = x(time(year));
+      const [crosshair, referenceDot, dot] = layer.children;
+      layer.setAttribute('visibility', 'visible');
+      crosshair.setAttribute('x1', position);
+      crosshair.setAttribute('x2', position);
+      dot.setAttribute('cx', position);
+      dot.setAttribute('cy', y(curve.survival[year]));
+      dot.setAttribute('visibility', observed ? 'inherit' : 'hidden');
+      referenceDot.setAttribute('cx', position);
+      referenceDot.setAttribute('cy', y(reference.survival[year]));
+      referenceDot.setAttribute('visibility', key === REFERENCE ? 'hidden' : 'inherit');
+
+      tip.replaceChildren(el('strong', {text: yearName(year)}));
+      if (observed) {
+        tip.append(el('span', {class: 'row'}, el('i', {style: `background:${color}`}),
+          `${name} ${percent(curve.survival[year])} (${percent(curve.low[year])}–${percent(curve.high[year])})`));
+      } else {
+        tip.append(el('span', {class: 'row', text: `${name}: 이 연차까지 관찰된 팀이 없습니다`}));
+      }
+      if (key !== REFERENCE) {
+        tip.append(el('span', {class: 'row'}, el('i', {style: `background:${COLORS.reference}`}), `전체 ${percent(reference.survival[year])}`));
+      }
+      if (observed && curve.at_risk[year]) {
+        tip.append(el('span', {class: 'detail', text:
+          `남아 있던 ${curve.at_risk[year]}팀 중 ${curve.ended[year]}팀 종료 · 위험 ${percent(curve.ended[year] / curve.at_risk[year], 1)}`}));
+      }
+      tip.hidden = false;
+      const scale = plot.clientWidth / width;
+      const onLeft = position > width * 0.58;
+      tip.style.left = onLeft ? '' : `${position * scale + 12}px`;
+      tip.style.right = onLeft ? `${(width - position) * scale + 12}px` : '';
+    }
+
+    function yearAt(event) {
+      const box = chart.getBoundingClientRect();
+      const {margin, width} = view;
+      const pointer = (event.clientX - box.left) * width / box.width;
+      return Math.max(0, Math.min(X, Math.round((pointer - margin.left) / (width - margin.left - margin.right) * X)));
+    }
+
+    chart.addEventListener('pointermove', event => setHover(yearAt(event)));
+    chart.addEventListener('pointerdown', event => setHover(yearAt(event)));
+    chart.addEventListener('pointerleave', () => { if (document.activeElement !== chart) setHover(null); });
+    chart.addEventListener('focus', () => { if (hover == null) setHover(7); });
+    chart.addEventListener('blur', () => setHover(null));
+    chart.addEventListener('keydown', event => {
+      const move = {ArrowLeft: -1, ArrowRight: 1}[event.key];
+      if (move) {
+        setHover(Math.max(0, Math.min(X, (hover == null ? 7 : hover) + move)));
+        event.preventDefault();
+      } else if (event.key === 'Escape') {
+        setHover(null);
+      }
+    });
+    form.addEventListener('change', draw);
+    new ResizeObserver(() => { if (Math.round(plot.clientWidth) !== drawnWidth) draw(); }).observe(plot);
+    draw();
+  }
+
+  // ── 그룹 검색기 ──
+  function groupFinder() {
+    const root = $('#group-finder');
+    const source = $('#finder-data');
+    if (!root || !source) return;
+    const data = JSON.parse(source.textContent);
+    const input = $('#finder-input', root);
+    const list = $('#finder-list', root);
+    const empty = $('.finder-empty', root);
+    const card = $('.finder-card', root);
+    // 띄어쓰기·기호·대소문자를 무시하고 비교한다: "f(x)" -> "fx", "2NE1" -> "2ne1"
+    const fold = text => text.normalize('NFKC').toLowerCase().replace(/[^0-9a-zㄱ-ㆎ가-힣]/g, '');
+    const keys = data.groups.map(group => [fold(group.ko), fold(group.en)]);
+    let matches = [];
+    let active = -1;
+    let enterPending = false;
+
+    function search(query) {
+      const q = fold(query);
+      if (!q) return [];
+      const ranked = [];
+      keys.forEach((pair, index) => {
+        const rank = pair.includes(q) ? 0 : pair.some(key => key.startsWith(q)) ? 1 : pair.some(key => key.includes(q)) ? 2 : 3;
+        if (rank < 3) ranked.push([rank, index]);
+      });
+      return ranked.sort((a, b) => a[0] - b[0] || a[1] - b[1]).slice(0, 8).map(([, index]) => data.groups[index]);
+    }
+
+    function renderList() {
+      list.replaceChildren(...matches.map((group, index) =>
+        el('li', {role: 'option', id: `finder-option-${index}`, 'aria-selected': String(index === active)},
+          el('span', {text: group.ko}), el('small', {text: `${group.en} · ${group.debut}년 데뷔`}))));
+      list.hidden = !matches.length;
+      input.setAttribute('aria-expanded', String(matches.length > 0));
+      if (matches.length && active >= 0) input.setAttribute('aria-activedescendant', `finder-option-${active}`);
+      else input.removeAttribute('aria-activedescendant');
+    }
+
+    function close() {
+      matches = [];
+      active = -1;
+      renderList();
+    }
+
+    function show(group) {
+      const now = data.observed_until;
+      const end = group.debut + group.years;
+      const seventh = group.debut + 7;
+      const span = Math.max(12, group.years + 2);
+      const state = !group.ended ? 'ongoing' : group.years === 7 ? 'seven' : 'ended';
+      const endAt = 100 * Math.max(group.years, 0.3) / span;
+      const endLabel = group.ended ? `${end}년 첫 구간 종료` : `${now}년 수집 시점 · 진행 중`;
+      const timeline = el('div', {
+        class: `timeline ${state}`, role: 'img',
+        style: `--end:${endAt.toFixed(2)}%;--seven:${(700 / span).toFixed(2)}%`,
+        'aria-label': `${group.debut}년 데뷔, ${endLabel}, 7년 지점은 ${seventh}년`,
+      },
+        el('span', {class: 'track'}), el('span', {class: 'span'}), el('span', {class: 'mark'}),
+        el('span', {class: 'label start', text: `${group.debut} 데뷔`}),
+        el('span', {class: 'label at-seven', text: `7년 지점 · ${seventh}`}),
+        el('span', {class: `label end ${endAt < 45 ? 'left' : 'right'}`, text: endLabel}));
+
+      let verdict;
+      if (group.ended) {
+        if (group.years === 7) {
+          verdict = `첫 활동 구간이 ${end}년에 끝났습니다. 데뷔 연도와의 차이가 정확히 7년으로, 이 글이 ‘7년 지점의 종료’로 센 ${data.seven.events}팀 가운데 하나입니다.`;
+        } else if (group.years === 0) {
+          verdict = `데뷔한 ${group.debut}년에 첫 활동 구간이 끝났습니다.`;
+        } else if (group.years < 7) {
+          verdict = `첫 활동 구간이 ${end}년에 끝났습니다. 데뷔 ${group.years}년 뒤로, 7년 지점(${seventh}년)에 이르기 전입니다.`;
+        } else {
+          verdict = `7년 지점(${seventh}년)을 넘긴 뒤 ${end}년에 첫 활동 구간이 끝났습니다. 데뷔 ${group.years}년 뒤입니다.`;
+        }
+        if (group.back) verdict += ' 그 뒤에 활동이 다시 기록되어 있습니다.';
+      } else if (group.years === 0) {
+        verdict = `${now}년에 데뷔해 관찰이 막 시작된 팀입니다. 7년 지점은 ${seventh}년입니다.`;
+      } else if (group.years < 7) {
+        verdict = `수집 시점(${now}년)까지 첫 활동 구간이 이어지고 있습니다. 7년 지점은 ${seventh}년입니다. 분석에서는 ‘적어도 ${group.years}년은 이어졌다’는 정보만 쓰는 중도절단 자료입니다.`;
+      } else if (group.years === 7) {
+        verdict = `수집 시점(${now}년)까지 첫 활동 구간이 이어지고 있습니다. 올해가 바로 7년 지점입니다. 끝이 관찰되지 않았으므로 중도절단 자료로 들어갑니다.`;
+      } else {
+        verdict = `7년 지점(${seventh}년)을 넘겨, 데뷔 ${group.years}년 뒤인 수집 시점(${now}년)까지 첫 활동 구간이 이어지고 있습니다. 끝이 관찰되지 않은 중도절단 자료입니다.`;
+      }
+
+      let context = '';
+      if (group.ended) {
+        context = `전체 ${data.teams}팀의 카플란–마이어 추정으로 보면, 첫 구간이 이보다 오래 이어지는 팀은 약 ${percent(data.survival[group.years])}입니다.`;
+      } else if (group.years > 0) {
+        context = `전체 ${data.teams}팀의 카플란–마이어 추정으로 보면, 첫 구간이 ${group.years}년 차까지 이어지는 팀은 약 ${percent(data.survival[group.years - 1])}입니다.`;
+      }
+      const tags = [group.kind, `${group.debut}년 데뷔`, group.unit && '유닛·파생 그룹', group.label && `데뷔 소속사(추정) ${group.label}`];
+      card.replaceChildren(
+        el('h4', {}, group.ko, group.en !== group.ko && el('span', {text: group.en})),
+        el('p', {class: 'finder-tags', text: tags.filter(Boolean).join(' · ')}),
+        timeline,
+        el('p', {text: verdict}));
+      if (context) card.append(el('p', {class: 'finder-context', text: context}));
+    }
+
+    function choose(group) {
+      input.value = group.ko;
+      empty.hidden = true;
+      close();
+      show(group);
+    }
+
+    input.addEventListener('input', () => {
+      matches = search(input.value);
+      active = matches.length ? 0 : -1;
+      renderList();
+      empty.hidden = !(fold(input.value) && !matches.length);
+    });
+    input.addEventListener('keydown', event => {
+      if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
+        if (!matches.length) return;
+        active = (active + (event.key === 'ArrowDown' ? 1 : matches.length - 1)) % matches.length;
+        renderList();
+        event.preventDefault();
+      } else if (event.key === 'Enter') {
+        event.preventDefault();
+        if (event.isComposing) enterPending = true;            // 한글 조합이 끝난 뒤에 고른다
+        else if (matches[active]) choose(matches[active]);
+      } else if (event.key === 'Escape') {
+        close();
+      }
+    });
+    input.addEventListener('compositionend', () => {
+      if (!enterPending) return;
+      enterPending = false;
+      setTimeout(() => {
+        const found = search(input.value);
+        if (found.length) choose(found[0]);
+      }, 0);
+    });
+    input.addEventListener('blur', close);
+    list.addEventListener('mousedown', event => event.preventDefault());   // 목록을 눌러도 입력 칸의 초점을 유지한다
+    list.addEventListener('click', event => {
+      const item = event.target.closest('li');
+      if (item) choose(matches[[...list.children].indexOf(item)]);
+    });
+    for (const chip of $$('.finder-examples button[data-name]', root)) {
+      const group = data.groups.find(item => item.ko === chip.dataset.name);
+      if (group) chip.addEventListener('click', () => choose(group));
+      else chip.hidden = true;
+    }
+    $('#finder-random', root).addEventListener('click', () => choose(data.groups[Math.floor(Math.random() * data.groups.length)]));
+    show(data.groups.find(group => group.ko === root.dataset.initial) || data.groups[0]);
+  }
+
+  for (const start of [contents, codeToggle, reading, alignTableCells, scrollableTables, shortCells, zoom, kmExplorer, groupFinder]) {
+    try {
+      start();
+    } catch (error) {
+      document.documentElement.classList.remove('js');          // 탐색기 대신 정적인 안내문을 보여 준다
+      console.error(error);
+    }
+  }
+})();

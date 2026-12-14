@@ -1,0 +1,25 @@
+{# 그룹 검색기. 팀별 요약은 build_tutorial.py의 finder_data()가 생존 테이블에서 만들고 page.js가 보여 준다. #}
+<section class="widget" id="group-finder" aria-labelledby="finder-title" data-initial="러블리즈">
+  <p class="widget-eyebrow">직접 찾아보기</p>
+  <h3 id="finder-title">내가 아는 그룹은 어디에 있을까</h3>
+  <p class="fallback">이 자리에는 그룹 이름으로 생존 테이블을 찾아보는 검색기가 있습니다. 자바스크립트가 꺼져 있어 표시하지 못했습니다. 저장소의 <code>data/processed/survival_table.csv</code>에서 같은 값을 볼 수 있습니다.</p>
+  <div class="live">
+    <p class="widget-note">위 그림의 가로선 {{ resources.finder.teams }}개 가운데 하나를 꺼내 봅니다. 이름은 한글이나 영어로 입력할 수 있습니다. 여기 나오는 연도는 위키백과 문서에 적힌 활동 구간에서 읽은 값입니다.</p>
+    <div class="finder-search">
+      <div class="finder-field">
+        <label class="sr-only" for="finder-input">그룹 이름</label>
+        <input id="finder-input" type="search" role="combobox" autocomplete="off" spellcheck="false" aria-expanded="false" aria-controls="finder-list" aria-autocomplete="list" placeholder="그룹 이름 (예: 소녀시대, Seventeen)">
+        <ul class="finder-list" id="finder-list" role="listbox" aria-label="검색 결과" hidden></ul>
+      </div>
+      <button type="button" id="finder-random">아무 그룹이나</button>
+    </div>
+    <p class="finder-empty" role="status" hidden>목록에서 찾지 못했습니다. 영어 위키백과의 아이돌 그룹 목록에 없는 팀일 수 있습니다.</p>
+    <p class="finder-examples">바로 보기
+      {% for name in ['러블리즈', '투애니원', '소녀시대', '방탄소년단', '신화', '뉴진스'] %}
+      <button type="button" data-name="{{ name }}">{{ name }}</button>
+      {% endfor %}
+    </p>
+    <div class="finder-card" aria-live="polite"></div>
+  </div>
+</section>
+<script type="application/json" id="finder-data">{{ resources.finder_json }}</script>
