@@ -48,6 +48,11 @@ KM_FILTERS = {
 GENDER_KO = {"boy": "보이그룹", "girl": "걸그룹", "mixed": "혼성 그룹"}
 DISAMBIGUATOR = re.compile(r"\s*\((?:[^()]*\s)?(?:band|group|duo|trio)\)$")   # "Ive (group)" -> "Ive"
 SECTION = re.compile(r'<a id="(s\d+)"></a>\s*\n##\s+(?:(\d+)\.\s+)?(.+)')
+# 본문 HTML을 읽기 좋게 다듬을 때 찾는 세 가지 모양 (polish 참고)
+NUMBERED_HEADING = re.compile(r"<h2>(\d+)\.\s+")
+SUMMARY_QUOTE = re.compile(r"<blockquote>\s*<p><strong>([^<]+)</strong>\s*·\s*")
+LINK = r'<a href="https?://[^"]+">(?:(?!</a>).)+</a>'
+TRAILING_LINKS = re.compile(rf"(?<=[.?!]) ({LINK}(?: · {LINK})*)</p>")
 
 
 class MathMLRenderer(IPythonRenderer):
@@ -58,6 +63,18 @@ class MathMLRenderer(IPythonRenderer):
 
     def block_math(self, body):
         return convert(body, display="block")
+
+
+def polish(html):
+    """마크다운을 옮긴 HTML에 읽기를 돕는 표시를 붙인다. 글자는 바꾸지 않는다.
+
+    - `<h2>7. 제목` 의 절 번호를 따로 감싸 제목 위에 작게 올린다.
+    - `> **7절 정리** · …` 인용문은 머리말과 내용을 나눠 요약 상자로 만든다.
+    - 문장이 끝난 뒤 문단 끝에 나열한 바깥 링크는 한 줄 아래의 참고 목록으로 내린다.
+    """
+    html = NUMBERED_HEADING.sub(r'<h2><span class="section-number">\1<span class="sr-only">.</span></span> ', html)
+    html = SUMMARY_QUOTE.sub(r'<blockquote class="summary"><p class="summary-label">\1</p><p>', html)
+    return TRAILING_LINKS.sub(r' <span class="references">\1</span></p>', html)
 
 
 # ── 생존 테이블에서 만드는 숫자 ─────────────────────────────────────────────────
@@ -301,7 +318,7 @@ def render_html(notebook, processed_csv=ROOT / "data/processed/survival_table.cs
         exclude_output_prompt=True,
     )
     markdown = MarkdownWithMath(renderer=MathMLRenderer(escape=False, exclude_anchor_links=True))
-    exporter.register_filter("markdown2html", markdown.render)
+    exporter.register_filter("markdown2html", lambda source: polish(markdown.render(source)))
     exporter.register_filter("svg_data_uri", svg_data_uri)
     explorer = km_explorer(processed_csv)
     finder = finder_data(processed_csv)

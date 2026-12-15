@@ -93,16 +93,21 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
 .highlight .il { color: #40A070 } /* Literal.Number.Integer.Long */
 /* K-pop 생존 분석 튜토리얼 페이지의 스타일. build_tutorial.py가 <style>에 그대로 넣는다. */
 :root {
-  --ink:#202626; --muted:#4c5c59; --teal:#0b645c; --peak:#a23a28; --bar:#78938b; --neutral:#9fb1ab;
+  --ink:#151c1b; --body:#2b3433; --muted:#51605d; --teal:#0b645c; --peak:#a23a28; --bar:#78938b; --neutral:#9fb1ab;
   --rule:#ccd9d5; --wash:#edf4f1; --soft:#f5f7f6; --paper:#fff;
-  --text:44rem; --wide:66rem; --side:13.5rem; --frame:82.5rem;
-  --sans:"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR","Segoe UI",system-ui,sans-serif;
+  --text:40rem; --wide:66rem; --side:13rem; --frame:80rem;
+  --sans:"Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR","Segoe UI",system-ui,sans-serif;
   --mono:"SFMono-Regular","Cascadia Mono",Consolas,"D2Coding",monospace;
   color-scheme:light;
 }
 * { box-sizing:border-box; }
+/* 본문 한 줄에 한글 마흔 자 안팎이 들어가게 한다. 넓은 화면에서는 바탕 글자를 17px로 키운다. */
 html { scroll-padding-top:4.6rem; -webkit-text-size-adjust:100%; }
-body { margin:0; color:var(--ink); background:var(--paper); font:1rem/1.85 var(--sans); word-break:keep-all; overflow-wrap:anywhere; }
+@media (min-width:881px) { html { font-size:106.25%; } }
+body { margin:0; color:var(--body); background:var(--paper); font:1rem/1.8 var(--sans); letter-spacing:-.006em; word-break:keep-all; overflow-wrap:anywhere; text-rendering:optimizeLegibility; }
+h1, h2, h3, h4, strong, b, th { color:var(--ink); }
+a, button, summary, label, .toc-side a { transition:color .15s, background-color .15s, border-color .15s; }
+@media (prefers-reduced-motion:reduce) { * { transition:none !important; } }
 [hidden] { display:none !important; }
 a { color:var(--teal); text-underline-offset:.19em; text-decoration-thickness:.06em; }
 a:hover { text-decoration-thickness:.13em; }
@@ -139,13 +144,17 @@ button { font:inherit; }
 .guide-section li a:hover { text-decoration:underline; }
 .shortcuts { display:flex; flex-wrap:wrap; gap:.5rem 1.6rem; margin-top:1.2rem; padding-top:1rem; border-top:1px solid var(--rule); font-size:.9rem; }
 .shortcuts a { color:var(--muted); }
-.route-step { display:flex; align-items:baseline; justify-content:space-between; flex-wrap:wrap; gap:.3rem 1rem; padding:.8rem 0; margin-block:2rem; border-block:1px solid var(--rule); font-size:.93rem; }
+.route-step { display:flex; align-items:baseline; justify-content:space-between; flex-wrap:wrap; gap:.3rem 1rem; padding:.9rem 1.1rem; margin-block:2.4rem; background:var(--soft); border-radius:8px; font-size:.93rem; }
+.route-step a { text-decoration:none; }
+.route-step a:hover { text-decoration:underline; }
 .route-step a:first-child { color:var(--muted); font-size:.9em; }
 .route-step a:last-child { font-weight:750; }
-.deep-dive, .checkpoint { margin-block:1rem; }
-.deep-dive { border:1px solid var(--rule); border-radius:.45rem; }
-.deep-dive > summary, .checkpoint > summary { cursor:pointer; font-weight:700; line-height:1.55; color:var(--teal); padding:.85rem 1rem; }
-.deep-dive > summary span { font-size:.8rem; margin-right:.75rem; color:var(--muted); font-weight:500; }
+.deep-dive, .checkpoint { margin-block:1.1rem; }
+.deep-dive { border:1px solid var(--rule); border-radius:8px; }
+.deep-dive[open] { margin-block:2rem; }
+.deep-dive > summary, .checkpoint > summary { cursor:pointer; font-weight:700; line-height:1.55; color:var(--teal); padding:.9rem 1.1rem; }
+.deep-dive > summary span { padding:.2rem .45rem; margin-right:.7rem; color:var(--teal); font-size:.72rem; font-weight:700; letter-spacing:.04em; background:var(--wash); border-radius:4px; }
+.deep-dive > summary:hover span, .deep-dive[open] > summary span { background:var(--paper); }
 .deep-dive > summary:hover, .deep-dive[open] > summary, .checkpoint { background:var(--wash); border-radius:.4rem; }
 .dive-body { padding:.15rem clamp(.7rem,2vw,1.4rem) .5rem; }
 .dive-body .prose:first-child h3:first-of-type { margin-top:1rem; }
@@ -170,36 +179,53 @@ button { font:inherit; }
 .toc-inline ol { margin:.2rem 0 .9rem; padding-left:2.4rem; }
 .toc-inline li { margin:.3rem 0; }
 .toc-inline a { text-decoration:none; }
-.story { min-width:0; padding:.6rem 0 6rem; }
-.story > * { max-width:var(--text); }
+.story { min-width:0; padding:.6rem 0 7rem; }
+/* 글 기둥은 목차 오른쪽 공간의 가운데에 선다. 한쪽으로 붙으면 반대쪽이 비어 글이 밀려 보인다. */
+.story > * { max-width:var(--text); margin-inline:auto; }
 /* 코드 셀은 글 폭을 지키되, 넓은 표와 넓은 그림(wide 태그)만 오른쪽 여백으로 넘어간다. */
 .story > .jp-CodeCell { max-width:none; }
 .jp-CodeCell > details.code, .jp-CodeCell .jp-RenderedText, .jp-CodeCell figure.chart { max-width:var(--text); }
 .jp-CodeCell .jp-RenderedHTML { width:fit-content; min-width:min(100%, var(--text)); max-width:100%; }
+.jp-CodeCell > details.code, .jp-CodeCell .jp-RenderedText, .jp-CodeCell .jp-RenderedHTML, .jp-CodeCell figure.chart, .jp-CodeCell figcaption { margin-inline:auto; }
 .jp-CodeCell.celltag_wide figure.chart { max-width:none; }
 
 /* ── 글 ── */
-.prose h2 { margin:0 0 1rem; padding-top:1.4rem; font-size:clamp(1.6rem,2.7vw,2.05rem); font-weight:800; line-height:1.35; letter-spacing:-.04em; text-wrap:balance; border-top:2px solid var(--teal); }
-.prose:has(> h2) { margin-top:4.2rem; }
+/* 절 제목: 번호를 제목 위에 작게 올리고, 절 사이를 넉넉히 띄운다. */
+.prose h2 { margin:0 0 1.3rem; padding-top:1.5rem; font-size:clamp(1.65rem,2.7vw,2.15rem); font-weight:800; line-height:1.32; letter-spacing:-.04em; text-wrap:balance; border-top:2px solid var(--teal); }
+.prose h2 .section-number { display:block; margin-bottom:.5rem; color:var(--teal); font-size:.9rem; font-weight:800; line-height:1; letter-spacing:.02em; }
+.prose h2 .section-number::after { content:"절"; }
+.prose:has(> h2) { margin-top:6.5rem; }
 .prose > p:has(> a[id]:only-child) { height:0; margin:0; }
-.prose h3 { margin:2.5rem 0 .6rem; font-size:1.22rem; font-weight:800; line-height:1.45; letter-spacing:-.025em; }
-.prose p { margin:.8rem 0 1rem; }
-.prose ul, .prose ol { padding-left:1.45rem; }
-.prose li { margin-bottom:.4rem; }
+/* 절을 여는 첫 문단은 조금 크게 써서 무엇을 묻는 절인지 먼저 읽히게 한다. */
+.prose h2 + p { font-size:1.1em; line-height:1.75; }
+.prose h3 { margin:3.2rem 0 .9rem; font-size:1.3rem; font-weight:800; line-height:1.42; letter-spacing:-.03em; text-wrap:balance; }
+.prose h2 + h3, .prose > p:has(> a[id]:only-child) + h3 { margin-top:1.8rem; }
+/* 문단 사이는 줄 사이보다 뚜렷하게 넓어야 문단이 한 덩어리로 붙어 보이지 않는다. */
+.prose p { margin:0 0 1.3em; text-wrap:pretty; }
+.prose ul, .prose ol { margin:0 0 1.3em; padding-left:1.35rem; }
+.prose li { margin-bottom:.6em; padding-left:.15rem; }
+.prose li::marker { color:var(--teal); font-weight:700; }
 .prose li > p { margin:.2rem 0; }
-.prose strong { font-weight:750; }
-.prose blockquote { margin:1.5rem 0; padding:.3rem 1.2rem; background:var(--wash); border-left:3px solid var(--teal); border-radius:0 6px 6px 0; }
-.prose blockquote p { margin:.7rem 0; }
-.prose hr { margin:2rem 0; border:0; border-top:1px solid var(--rule); }
-table { width:100%; margin:1rem 0 1.4rem; font-size:.9rem; line-height:1.6; border-collapse:collapse; }
-th, td { padding:.5rem .65rem; text-align:left; vertical-align:top; border-bottom:1px solid var(--rule); }
-thead th { background:var(--wash); border-top:2px solid var(--teal); }
+.prose strong { font-weight:700; }
+.prose .references { display:block; margin-top:.4em; color:var(--muted); font-size:.84em; line-height:1.6; }
+.prose .references::before { content:"참고 · "; font-weight:700; }
+.prose .references a { color:var(--muted); }
+.prose .references a:hover { color:var(--teal); }
+.prose blockquote { margin:2.2rem 0; padding:1.1rem 1.35rem 1.15rem; background:var(--wash); border-left:4px solid var(--teal); border-radius:0 8px 8px 0; }
+.prose blockquote p { margin:0 0 .6em; }
+.prose blockquote p:last-child { margin-bottom:0; }
+.prose .summary-label { margin-bottom:.35rem; color:var(--teal); font-size:.8rem; font-weight:800; letter-spacing:.06em; }
+.prose hr { margin:2.6rem 0; border:0; border-top:1px solid var(--rule); }
+table { width:100%; margin:1.4rem 0 1.8rem; font-size:.92rem; line-height:1.6; border-collapse:collapse; }
+th, td { padding:.6rem .7rem; text-align:left; vertical-align:top; border-bottom:1px solid var(--rule); }
+thead th { font-size:.86em; font-weight:700; background:var(--wash); border-top:2px solid var(--teal); }
+tbody tr:hover > * { background:var(--soft); }
 .prose table code, .prose .short { white-space:nowrap; }
 code, pre { font-family:var(--mono); }
 code { padding:.1em .3em; font-size:.86em; background:var(--wash); border-radius:3px; }
-pre { margin:0; padding:.8rem .9rem; overflow-x:auto; font-size:.78rem; line-height:1.62; white-space:pre; tab-size:4; }
+pre { margin:0; padding:.9rem 1rem; overflow-x:auto; font-size:.8rem; line-height:1.68; letter-spacing:0; white-space:pre; tab-size:4; }
 pre code { padding:0; font-size:inherit; background:none; }
-.prose .highlight { margin:1rem 0; background:var(--soft); border:1px solid var(--rule); border-radius:6px; }
+.prose .highlight { margin:1.2rem 0 1.5rem; background:var(--soft); border:1px solid var(--rule); border-radius:6px; }
 .practice-tools { display:flex; align-items:center; justify-content:flex-end; gap:.6rem; font-size:.82rem; padding:0 .9rem; color:var(--muted); border-bottom:1px solid var(--rule); }
 .practice-tools button { padding:.5rem 0; border:0; background:none; font-weight:700; color:var(--teal); cursor:pointer; }
 .practice-tools button:hover { text-decoration:underline; }
@@ -207,34 +233,37 @@ math[display="block"] { display:block math; margin:1.1rem auto; overflow-x:auto;
 .anchor-link { display:none; }
 
 /* ── 코드와 출력 ── */
-.jp-CodeCell { margin:1.3rem 0 1.7rem; }
-details.code { overflow:hidden; border:1px solid var(--rule); border-radius:6px; }
-details.code > summary { display:flex; align-items:center; gap:.65rem; min-height:2.75rem; padding:.3rem .9rem; font-size:.86rem; line-height:1.4; list-style:none; cursor:pointer; user-select:none; }
+.jp-CodeCell { margin-block:1.8rem 2.4rem; }
+/* 접어 둔 코드는 얇은 띠로만 남겨 글과 결과 사이를 끊지 않게 한다. */
+details.code { overflow:hidden; border:1px solid var(--rule); border-radius:8px; }
+details.code:not([open]) { background:var(--soft); border-color:transparent; }
+details.code > summary { display:flex; align-items:center; gap:.65rem; min-height:2.6rem; padding:.3rem .9rem; font-size:.84rem; line-height:1.4; list-style:none; cursor:pointer; user-select:none; }
 details.code > summary::-webkit-details-marker { display:none; }
 details.code > summary:hover { background:var(--wash); }
 details.code > summary::after { flex:none; margin-left:auto; color:var(--teal); font-size:.8rem; font-weight:650; content:"코드 보기"; }
 details.code[open] > summary { background:var(--soft); border-bottom:1px solid var(--rule); }
 details.code[open] > summary::after { content:"접기"; }
 .code-kind { flex:none; padding:.28rem .42rem; color:var(--teal); font:700 .66rem/1 var(--mono); letter-spacing:.05em; background:var(--wash); border:1px solid var(--rule); border-radius:3px; }
-.code-title { color:var(--ink); font-weight:700; }
+.code-title { color:var(--ink); font-weight:650; }
+details.code:not([open]) .code-title { color:var(--muted); }
 .highlight { background:#fbfcfb; }
-.jp-OutputArea-child { margin-top:.6rem; }
+.jp-OutputArea-child { margin-top:.8rem; }
 /* 출력한 글은 긴 줄을 접어 보여 준다. 표는 낱말 중간에서 끊지 않고, 넘치면 가로로 넘겨 본다. */
-.jp-RenderedText pre { padding:.65rem .95rem; color:#2c3533; white-space:pre-wrap; overflow-wrap:anywhere; background:var(--soft); border-left:3px solid var(--rule); border-radius:0 4px 4px 0; }
+.jp-RenderedText pre { padding:.75rem 1rem; color:var(--body); font-size:.82rem; line-height:1.75; white-space:pre-wrap; overflow-wrap:anywhere; background:var(--soft); border-left:3px solid var(--rule); border-radius:0 4px 4px 0; }
 .jp-RenderedHTML { overflow-x:auto; background:linear-gradient(to right, var(--paper) 40%, transparent) left / 2.2rem 100% no-repeat local, linear-gradient(to left, var(--paper) 40%, transparent) right / 2.2rem 100% no-repeat local, linear-gradient(to right, rgb(32 38 38 / 14%), transparent) left / .7rem 100% no-repeat scroll, linear-gradient(to left, rgb(32 38 38 / 14%), transparent) right / .7rem 100% no-repeat scroll; }
 table { overflow-wrap:normal; }
-.dataframe { width:auto; min-width:min(100%,22rem); margin:.2rem 0 .4rem; font-size:.86rem; line-height:1.55; font-variant-numeric:tabular-nums; border:0; }
-.dataframe th, .dataframe td { padding:.42rem .7rem; border-width:0 0 1px; }
+.dataframe { width:auto; min-width:min(100%,22rem); margin:.2rem 0 .4rem; font-size:.88rem; line-height:1.55; font-variant-numeric:tabular-nums; letter-spacing:0; border:0; }
+.dataframe th, .dataframe td { padding:.5rem .8rem; border-width:0 0 1px; }
 .dataframe th { white-space:nowrap; }
 .dataframe td { text-align:right; }
 .dataframe td.text, .dataframe thead th.text, .dataframe thead th:first-child, .dataframe tbody th { text-align:left; }
 .dataframe tbody th { font-weight:650; }
 
 /* ── 그림 ── */
-figure.chart { margin:.9rem 0 .3rem; }
+figure.chart { margin-block:1.1rem .4rem; }
 .chart-scroll { overflow-x:auto; }
 figure.chart img { display:block; width:100%; height:auto; }
-figure.chart figcaption { display:flex; align-items:flex-start; gap:1rem; max-width:var(--text); margin-top:.45rem; color:var(--muted); font-size:.86rem; line-height:1.65; }
+figure.chart figcaption { display:flex; align-items:flex-start; gap:1rem; max-width:var(--text); margin-top:.7rem; padding-top:.6rem; color:var(--muted); font-size:.86rem; line-height:1.65; border-top:1px solid var(--rule); }
 figure.chart figcaption b { margin-right:.3rem; color:var(--ink); }
 .chart button, dialog button, .widget button { min-height:2.4rem; padding:.3rem .8rem; color:var(--teal); font-size:.84rem; background:var(--paper); border:1px solid var(--rule); border-radius:6px; cursor:pointer; }
 .chart button { flex:none; margin-left:auto; white-space:nowrap; }
@@ -340,10 +369,6 @@ dialog.zoom img { display:block; max-width:none; }
   .toc-side { display:none; }
   .toc-inline { display:block; }
   .topbar .toc-link { display:inline; }
-  .story > * { margin-inline:auto; }
-  .story > .jp-CodeCell { margin-block:1.3rem 1.7rem; }
-  .story > .widget { margin-block:2rem 2.2rem; }
-  .jp-CodeCell > details.code, .jp-CodeCell .jp-RenderedText, .jp-CodeCell .jp-RenderedHTML, .jp-CodeCell figure.chart, .jp-CodeCell figcaption { margin-inline:auto; }
 }
 @media (max-width:880px) {
   .lead-spread { grid-template-columns:1fr; gap:1.5rem; max-width:var(--text); margin:auto; }
@@ -354,6 +379,10 @@ dialog.zoom img { display:block; max-width:none; }
   .celltag_wide .chart-scroll img { min-width:46rem; }
 }
 @media (max-width:640px) {
+  body { line-height:1.75; }
+  .prose p, .prose ul, .prose ol { margin-bottom:1.15em; }
+  .prose:has(> h2) { margin-top:4.6rem; }
+  .prose h3 { margin-top:2.6rem; }
   .lead-copy h1 { font-size:clamp(1.8rem,9.2vw,2.6rem); }
   .topbar nav, .hero, .page, .site-footer div { width:calc(100% - 2rem); }
   .topbar nav { gap:.45rem; font-size:clamp(.78rem,3.4vw,.88rem); }
@@ -1126,14 +1155,15 @@ dialog.zoom.fitted img { width:100%; max-height:inherit; object-fit:contain; }
 </ol>
 </details>
 <div class="prose"><p><a id="s1"></a></p>
-<h2>1. 서론: ‘마의 7년’이라는 속설</h2>
-<p>‘마의 7년’이라는 말이 팬들 사이에 퍼진 데는 이유가 있습니다. 2009년에 데뷔한 투애니원과 포미닛은 2016년에, 2010년에 데뷔한 미쓰에이와 씨스타는 2017년에 해체했습니다. 네 팀 모두 데뷔한 해와 활동을 마친 해의 차이가 7입니다. 언론은 이 현상을 ‘7년 차 징크스’라 불렀고 팬들은 ‘마의 7년’이라 불렀습니다. <a href="https://sports.khan.co.kr/article/201705241147003">스포츠경향의 2017년 보도</a> · <a href="https://www.etoday.co.kr/news/view/1342751">이투데이의 2016년 보도</a></p>
-<p>7이라는 숫자에는 제도적 배경이 있습니다. 공정거래위원회가 2009년에 내놓은 가수 표준전속계약서는 계약 기간이 7년을 넘으면 가수가 해지를 요구할 수 있게 했습니다. 문화체육관광부의 2024년 개정본은 최초 전속계약 기간이 7년을 넘지 못하게 했습니다. 전속계약을 7년으로 맺은 그룹이라면 데뷔 7년 무렵에 첫 재계약 시점을 맞습니다. <a href="https://www.khan.co.kr/article/20090707131325A/">2009년 제정 당시 보도</a> · <a href="https://www.korea.kr/news/policyNewsView.do?newsId=156633934">문화체육관광부의 2024년 개정 안내</a></p>
+<h2><span class="section-number">1<span class="sr-only">.</span></span> 서론: ‘마의 7년’이라는 속설</h2>
+<p>‘마의 7년’이라는 말이 팬들 사이에 퍼진 데는 이유가 있습니다. 2009년에 데뷔한 투애니원과 포미닛은 2016년에, 2010년에 데뷔한 미쓰에이와 씨스타는 2017년에 해체했습니다. 네 팀 모두 데뷔한 해와 활동을 마친 해의 차이가 7입니다. 언론은 이 현상을 ‘7년 차 징크스’라 불렀고 팬들은 ‘마의 7년’이라 불렀습니다. <span class="references"><a href="https://sports.khan.co.kr/article/201705241147003">스포츠경향의 2017년 보도</a> · <a href="https://www.etoday.co.kr/news/view/1342751">이투데이의 2016년 보도</a></span></p>
+<p>7이라는 숫자에는 제도적 배경이 있습니다. 공정거래위원회가 2009년에 내놓은 가수 표준전속계약서는 계약 기간이 7년을 넘으면 가수가 해지를 요구할 수 있게 했습니다. 문화체육관광부의 2024년 개정본은 최초 전속계약 기간이 7년을 넘지 못하게 했습니다. 전속계약을 7년으로 맺은 그룹이라면 데뷔 7년 무렵에 첫 재계약 시점을 맞습니다. <span class="references"><a href="https://www.khan.co.kr/article/20090707131325A/">2009년 제정 당시 보도</a> · <a href="https://www.korea.kr/news/policyNewsView.do?newsId=156633934">문화체육관광부의 2024년 개정 안내</a></span></p>
 <p>그런데 사례를 모으는 것만으로는 속설을 확인할 수 없습니다. 7년에 멈춘 유명한 그룹은 기사가 되지만, 3년 만에 조용히 사라진 그룹이나 10년을 넘겨 활동하는 그룹은 그 목록에 오르지 않습니다. 7이라는 숫자가 정말 두드러지는지 알려면 <strong>그해까지 활동을 이어 와서 멈출 기회가 있었던 그룹</strong>을 해마다 다시 세야 합니다. 그 가운데 몇 팀이 멈췄는지를 다른 해와 비교해야 합니다.</p>
 <h3>왜 중요한가</h3>
 <p>그룹이 얼마나 오래가는지는 여러 사람의 문제입니다. 멤버에게는 십 대 후반부터 이십 대까지의 경력이 걸려 있습니다. 기획사에는 연습생 시절부터 들인 비용을 회수할 수 있는 기간입니다. 팬에게는 좋아하는 팀을 내년에도 볼 수 있느냐는 질문입니다. 전속계약 기간을 몇 년으로 묶을지는 2009년부터 지금까지 정책의 쟁점이기도 합니다. 그런데 ‘보통 몇 년이나 활동하는가’, ‘7년째에 정말 더 많이 멈추는가’ 같은 질문은 대개 기억에 남는 몇몇 사례로 이야기됩니다.</p>
 <h3>왜 데이터 과학 문제인가</h3>
-<p>지금까지 데뷔한 그룹의 평균 수명을 계산하려는 순간 문제가 생깁니다. 활동 중인 팀은 최종 활동 기간을 아직 모릅니다. 이 팀들을 빼면 일찍 끝난 팀만 남아 수명이 짧게 나옵니다. 수집한 날을 종료일로 채우면 활동 중인 팀에 일어나지 않은 종료가 생깁니다. 2023년에 데뷔한 팀은 이번 자료에서 7년 지점을 관찰할 기회가 없었지만, 초기 1~2년의 위험을 계산하는 데에는 쓸 수 있습니다. 계산 방법에 따른 차이는 작지 않습니다. 이 글의 자료에서 끝난 팀만 세면 활동 기간의 중앙값이 4년이고, 활동 중인 팀까지 제대로 반영하면 6년입니다(<a href="#s6">6절</a>).</p>
+<p>지금까지 데뷔한 그룹의 평균 수명을 계산하려는 순간 문제가 생깁니다. 활동 중인 팀은 최종 활동 기간을 아직 모릅니다. 이 팀들을 빼면 일찍 끝난 팀만 남아 수명이 짧게 나옵니다. 수집한 날을 종료일로 채우면 활동 중인 팀에 일어나지 않은 종료가 생깁니다. 2023년에 데뷔한 팀은 이번 자료에서 7년 지점을 관찰할 기회가 없었지만, 초기 1~2년의 위험을 계산하는 데에는 쓸 수 있습니다.</p>
+<p>계산 방법에 따른 차이는 작지 않습니다. 이 글의 자료에서 끝난 팀만 세면 활동 기간의 중앙값이 4년이고, 활동 중인 팀까지 제대로 반영하면 6년입니다(<a href="#s6">6절</a>).</p>
 <p><strong>생존 분석</strong>은 이렇게 끝까지 지켜보지 못한 대상을 포함해 사건이 언제 일어나는지를 추정하는 방법입니다. 이 튜토리얼은 그룹의 <strong>첫 활동 구간이 이어진 시간</strong>에 이 방법을 적용합니다. 무기한 활동 중단이나 훗날의 재결성이 있을 수 있으므로, 문서에 적힌 첫 구간의 끝과 공식 해체 발표는 구분해서 읽어야 합니다.</p>
 <h3>분석 순서</h3>
 <table>
@@ -1186,7 +1216,7 @@ dialog.zoom.fitted img { width:100%; max-height:inherit; object-fit:contain; }
 </table>
 <p>생존 분석을 처음 접하는 독자를 위해 <a href="#s2">2절</a>에서 열 팀짜리 예제로 핵심 개념을 먼저 익힙니다. 용어가 낯설면 <a href="#s12">12절의 용어 풀이</a>를 참고하세요.</p>
 <h3>따라 하기</h3>
-<p>Python 3.11에서 실행했고, 필요한 패키지와 버전은 저장소의 <code>requirements.txt</code>에 있습니다. 수집한 원자료가 저장소에 들어 있어 분석 중에는 인터넷 연결이 필요하지 않습니다. 아래 셀은 저장소 위치와 한글 글꼴을 찾고 그래프 모양을 정합니다. 같은 대상에는 모든 그림에서 같은 색을 씁니다. 보이그룹은 파랑, 걸그룹은 주황, 7년 지점은 벽돌색입니다. <a href="https://github.com/GyeungUk/GyeungUk.github.io">프로젝트 저장소</a> · <a href="https://matplotlib.org/stable/users/explain/text/fonts.html">Matplotlib 글꼴 안내</a></p>
+<p>Python 3.11에서 실행했고, 필요한 패키지와 버전은 저장소의 <code>requirements.txt</code>에 있습니다. 수집한 원자료가 저장소에 들어 있어 분석 중에는 인터넷 연결이 필요하지 않습니다. 아래 셀은 저장소 위치와 한글 글꼴을 찾고 그래프 모양을 정합니다. 같은 대상에는 모든 그림에서 같은 색을 씁니다. 보이그룹은 파랑, 걸그룹은 주황, 7년 지점은 벽돌색입니다. <span class="references"><a href="https://github.com/GyeungUk/GyeungUk.github.io">프로젝트 저장소</a> · <a href="https://matplotlib.org/stable/users/explain/text/fonts.html">Matplotlib 글꼴 안내</a></span></p>
 </div>
 <div class="jp-Cell jp-CodeCell jp-Notebook-cell celltag_fold" id="cell-id=01_intro-a4a2d603">
 <details class="code">
@@ -1310,7 +1340,7 @@ dialog.zoom.fitted img { width:100%; max-height:inherit; object-fit:contain; }
 </div>
 </div>
 <div class="prose"><p><a id="s2"></a></p>
-<h2>2. 5분 만에 배우는 생존 분석</h2>
+<h2><span class="section-number">2<span class="sr-only">.</span></span> 5분 만에 배우는 생존 분석</h2>
 <p>2016년에 데뷔한 아이오아이는 2017년에 첫 활동이 끝났습니다. 2021년에 데뷔한 아이브는 자료를 모은 2026년 10월에도 첫 활동이 이어졌습니다. 두 팀의 기록을 표에 넣을 때 아이브의 종료 연도는 어떻게 해야 할까요?</p>
 <h3>끝을 모르는 팀을 표에 넣는 법</h3>
 <table>
@@ -1542,7 +1572,8 @@ dialog.zoom.fitted img { width:100%; max-height:inherit; object-fit:contain; }
 <h3>생존함수와 카플란–마이어 추정량</h3>
 <p><strong>생존함수</strong> <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>S</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo>=</mo><mi>P</mi><mo stretchy="false">(</mo><mi>T</mi><mo>&gt;</mo><mi>t</mi><mo stretchy="false">)</mo></mrow></math>는 실제 첫 활동 구간이 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>t</mi></mrow></math>를 넘어 이어질 확률입니다. <a href="https://ko.wikipedia.org/wiki/%EC%B9%B4%ED%94%8C%EB%9E%80-%EB%A7%88%EC%9D%B4%EC%96%B4_%EC%83%9D%EC%A1%B4%EB%B6%84%EC%84%9D"><strong>카플란–마이어(KM) 추정량</strong></a>은 이 확률을 다음과 같이 계산합니다. 사건이 일어나는 시점마다, 그 직전까지 활동하던 그룹(<strong>위험집합</strong>) 가운데 활동이 <strong>이어진</strong> 비율을 지금까지의 생존 확률에 곱합니다.</p>
 <p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mover><mi>S</mi><mo stretchy="false">^</mo></mover><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo>=</mo><munder><mo>∏</mo><mrow><msub><mi>t</mi><mi>i</mi></msub><mo>≤</mo><mi>t</mi></mrow></munder><mrow><mo fence="true" form="prefix" stretchy="true">(</mo><mn>1</mn><mo>−</mo><mfrac><mrow><msub><mi>d</mi><mi>i</mi></msub></mrow><mrow><msub><mi>n</mi><mi>i</mi></msub></mrow></mfrac><mo fence="true" form="postfix" stretchy="true">)</mo></mrow></mrow></math></p>
-<p>여기서 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>d</mi><mi>i</mi></msub></mrow></math>는 시점 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>t</mi><mi>i</mi></msub></mrow></math>에 첫 구간이 끝난 그룹 수, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>n</mi><mi>i</mi></msub></mrow></math>는 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>t</mi><mi>i</mi></msub></mrow></math> 직전까지 활동 중이면서 관찰되고 있던 그룹 수입니다. 중도절단된 그룹은 관찰이 끝나기 전까지 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>n</mi><mi>i</mi></msub></mrow></math>에 포함되다가 그 뒤에는 분모에서 빠집니다. 이것이 핵심입니다. 곡선이 처음 0.5 이하로 내려가는 시점은 <strong>중앙 생존 시간</strong>이라 부릅니다. 절반이 끝나는 데 걸린 시간입니다. 곱셈 기호 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo>∏</mo></mrow></math>는 괄호 안의 값을 종료 시점마다 한 번씩 곱하라는 뜻입니다. 열 팀으로 직접 계산하고, 생존 분석 라이브러리 <a href="https://lifelines.readthedocs.io/"><code>lifelines</code></a>의 결과와 비교하겠습니다.</p>
+<p>여기서 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>d</mi><mi>i</mi></msub></mrow></math>는 시점 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>t</mi><mi>i</mi></msub></mrow></math>에 첫 구간이 끝난 그룹 수, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>n</mi><mi>i</mi></msub></mrow></math>는 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>t</mi><mi>i</mi></msub></mrow></math> 직전까지 활동 중이면서 관찰되고 있던 그룹 수입니다. 중도절단된 그룹은 관찰이 끝나기 전까지 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>n</mi><mi>i</mi></msub></mrow></math>에 포함되다가 그 뒤에는 분모에서 빠집니다. 이것이 핵심입니다.</p>
+<p>곡선이 처음 0.5 이하로 내려가는 시점은 <strong>중앙 생존 시간</strong>이라 부릅니다. 절반이 끝나는 데 걸린 시간입니다. 곱셈 기호 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo>∏</mo></mrow></math>는 괄호 안의 값을 종료 시점마다 한 번씩 곱하라는 뜻입니다. 열 팀으로 직접 계산하고, 생존 분석 라이브러리 <a href="https://lifelines.readthedocs.io/"><code>lifelines</code></a>의 결과와 비교하겠습니다.</p>
 </div>
 <div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=02_primer-06e05865">
 <details class="code" open="">
@@ -1752,7 +1783,7 @@ dialog.zoom.fitted img { width:100%; max-height:inherit; object-fit:contain; }
 </div>
 </div></details>
 <div class="prose"><p><a id="s3"></a></p>
-<h2>3. 데이터 수집: 위키백과 API로 목록과 그룹 문서 읽기</h2>
+<h2><span class="section-number">3<span class="sr-only">.</span></span> 데이터 수집: 위키백과 API로 목록과 그룹 문서 읽기</h2>
 <h3>데이터의 출처</h3>
 <p>영어 위키백과에는 편집자들이 직접 관리하는 목록 문서가 네 개 있습니다. <em>List of South Korean idol groups (1990s / 2000s / 2010s / 2020s)</em>입니다. 각 문서는 연도 제목 아래에 그룹 문서로 가는 링크를 나열한 단순한 목록입니다. 링크된 그룹 문서에는 <code>{{Infobox musical artist}}</code>라는 정보 상자가 있고, 거기에 필요한 항목이 들어 있습니다.</p>
 <table>
@@ -2320,7 +2351,7 @@ dialog.zoom.fitted img { width:100%; max-height:inherit; object-fit:contain; }
 <div class="prose"><p>이 비율의 분모에는 정보를 얻지 못한 목록 제목도 들어갑니다. 활동 기간과 소속사는 거의 모든 문서에 있습니다. ‘현재 멤버’와 ‘과거 멤버’는 한쪽만 적힌 문서가 많습니다. <code>spinoff_of</code>의 비율이 낮은 것은 결측 때문이 아니라, 유닛이 아닌 그룹에는 이 항목이 없기 때문입니다.</p>
 </div>
 <div class="prose"><p><a id="s4"></a></p>
-<h2>4. 데이터 정제: 위키텍스트에서 생존 테이블로</h2>
+<h2><span class="section-number">4<span class="sr-only">.</span></span> 데이터 정제: 위키텍스트에서 생존 테이블로</h2>
 <p>위키백과의 원본 항목은 수많은 편집자가 정해진 형식 없이 쓴 글입니다. 이것을 생존 테이블로 바꾸려면 몇 가지 결정을 내려야 하고, 결정 하나하나가 답을 바꿀 수 있습니다. 그래서 모두 적어 둡니다.</p>
 <h3>4.1 ‘데뷔’와 ‘끝’의 정의</h3>
 <ul>
@@ -2502,7 +2533,8 @@ dialog.zoom.fitted img { width:100%; max-height:inherit; object-fit:contain; }
 <div class="prose"><p>제외한 10개 제목과 사유를 위 표에 모두 남겼습니다. 같은 문서로 연결된 5개는 유닛이 모그룹 문서로 넘어가거나(딸기우유 → 크레용팝, NCT U → NCT) 한 그룹이 다른 이름으로 한 번 더 실린 경우입니다. 3개는 활동 구간을 읽을 수 없었고, 1개는 문서를 받지 못했으며, 1개는 첫 종료 연도가 목록의 데뷔 연도보다 빨랐습니다.</p>
 <h3>4.2 성별</h3>
 <p>수집기는 문서에 붙은 위키백과 분류의 이름을 봅니다. 이름에 <em>boy bands</em>, <em>girl groups</em>, <em>co-ed</em>가 들어 있으면 각각 보이그룹, 걸그룹, 혼성으로 적습니다. 대부분 <code>South Korean boy bands</code>, <code>South Korean girl groups</code>, <code>South Korean co-ed groups</code>로 잡히고, 여섯 팀은 <code>Japanese boy bands</code> 같은 다른 나라의 분류로 잡혔습니다. 이것만으로 분석 대상 581팀 가운데 533팀(92%)에 성별이 붙습니다. 보이그룹 290팀, 걸그룹 228팀, 혼성 15팀입니다.</p>
-<p>분류가 없는 48팀은 추측하지 않고 <code>unknown</code>으로 둡니다. 다른 항목으로 채울 수 있는지도 확인했습니다. 정보 상자의 <code>genre</code> 항목에 <em>boy band</em>나 <em>girl group</em>이라고 적은 문서는 이 가운데 없습니다. 소개 첫 문장에 이 말이 나오는 문서는 여덟 개인데, 다섯은 SS501이나 아일릿처럼 스스로를 소개하는 문장이고 셋은 ‘걸그룹 마마무의 첫 유닛’처럼 모그룹을 소개하는 문장입니다. 자유롭게 쓴 문장에서는 이렇게 다른 팀 이야기까지 걸리므로 이 글에서는 분류 하나만 기준으로 삼았습니다. 혼성 그룹과 <code>unknown</code> 그룹은 전체 분석에는 들어가고 보이그룹과 걸그룹을 직접 비교하는 분석에서 빠집니다.</p>
+<p>분류가 없는 48팀은 추측하지 않고 <code>unknown</code>으로 둡니다. 다른 항목으로 채울 수 있는지도 확인했습니다. 정보 상자의 <code>genre</code> 항목에 <em>boy band</em>나 <em>girl group</em>이라고 적은 문서는 이 가운데 없습니다. 소개 첫 문장에 이 말이 나오는 문서는 여덟 개인데, 다섯은 SS501이나 아일릿처럼 스스로를 소개하는 문장이고 셋은 ‘걸그룹 마마무의 첫 유닛’처럼 모그룹을 소개하는 문장입니다.</p>
+<p>자유롭게 쓴 문장에서는 이렇게 다른 팀 이야기까지 걸리므로 이 글에서는 분류 하나만 기준으로 삼았습니다. 혼성 그룹과 <code>unknown</code> 그룹은 전체 분석에는 들어가고 보이그룹과 걸그룹을 직접 비교하는 분석에서 빠집니다.</p>
 </div>
 <div class="jp-Cell jp-CodeCell jp-Notebook-cell celltag_fold" id="cell-id=04_clean-c4b9257b">
 <details class="code">
@@ -2588,7 +2620,9 @@ dialog.zoom.fitted img { width:100%; max-height:inherit; object-fit:contain; }
 </div>
 </div>
 <div class="prose"><h3>4.3 소속사와 ‘빅4’</h3>
-<p><code>label</code> 항목에는 그룹이 거쳐 간 국내외 레이블이 대체로 시간순으로 적혀 있습니다(<code>SM | Avex Trax</code>, <code>JYP | Warner Japan | Republic</code>). 여기서 <strong>첫 번째</strong> 이름으로 데뷔 소속사를 근사하고, <code>SM Entertainment</code>와 <code>SM</code>이 하나로 합쳐지도록 회사 접미사를 떼어 냅니다. 수집기가 목록 틀은 풀어 두었지만 <code>&lt;small&gt;(2012–2015)&lt;/small&gt;</code> 같은 태그와 기간 표기, 외부 링크 문법은 남아 있어서 이것부터 걸러야 합니다. 걸러 내지 않으면 테이스티의 <code>Woollim Entertainment &lt;small&gt;(2012–2015)&lt;/small&gt;</code>와 러블리즈의 <code>Woollim</code>이 서로 다른 회사로 세어집니다. 쉼표로 나열한 회사도 구분합니다. 예를 들어 단발머리의 <code>Chrome Entertainment, Sony</code>에서는 첫 회사인 <code>Chrome</code>을 남기고, <code>Waterfire Co., Ltd.</code>처럼 법인명 안에 들어가는 쉼표는 유지합니다.</p>
+<p><code>label</code> 항목에는 그룹이 거쳐 간 국내외 레이블이 대체로 시간순으로 적혀 있습니다(<code>SM | Avex Trax</code>, <code>JYP | Warner Japan | Republic</code>). 여기서 <strong>첫 번째</strong> 이름으로 데뷔 소속사를 근사하고, <code>SM Entertainment</code>와 <code>SM</code>이 하나로 합쳐지도록 회사 접미사를 떼어 냅니다.</p>
+<p>수집기가 목록 틀은 풀어 두었지만 <code>&lt;small&gt;(2012–2015)&lt;/small&gt;</code> 같은 태그와 기간 표기, 외부 링크 문법은 남아 있어서 이것부터 걸러야 합니다. 걸러 내지 않으면 테이스티의 <code>Woollim Entertainment &lt;small&gt;(2012–2015)&lt;/small&gt;</code>와 러블리즈의 <code>Woollim</code>이 서로 다른 회사로 세어집니다.</p>
+<p>쉼표로 나열한 회사도 구분합니다. 예를 들어 단발머리의 <code>Chrome Entertainment, Sony</code>에서는 첫 회사인 <code>Chrome</code>을 남기고, <code>Waterfire Co., Ltd.</code>처럼 법인명 안에 들어가는 쉼표는 유지합니다.</p>
 <p>그다음 업계의 <strong>빅4</strong>, 즉 SM·YG·JYP·HYBE(옛 빅히트) 소속 여부를 표시합니다. 이 분석은 데뷔 시점의 특성과 이후의 활동 기간을 비교하므로, 계열 관계도 그룹의 데뷔 연도를 기준으로 분류합니다.</p>
 <ul>
 <li>빅4의 사내 레이블이나 자회사, 합작 레이블 가운데 아래 코드의 <code>BIG4_SINCE</code>에 적은 아홉 곳에서 데뷔한 그룹은 빅4로 셉니다. 예: Studio J(JYP)의 데이식스, ADOR(HYBE)의 뉴진스, Belift Lab(빅히트와 CJ ENM의 합작 레이블)의 엔하이픈.</li>
@@ -3236,7 +3270,7 @@ dialog.zoom.fitted img { width:100%; max-height:inherit; object-fit:contain; }
 </table>
 </div>
 <div class="prose"><p><a id="s5"></a></p>
-<h2>5. 탐색적 데이터 분석</h2>
+<h2><span class="section-number">5<span class="sr-only">.</span></span> 탐색적 데이터 분석</h2>
 <p>생존 모형을 돌리기 전에 어떤 모집단을 다루는지부터 알아야 합니다. 다섯 가지를 봅니다. 이 그룹들은 언제 데뷔했는가, 581팀의 기록은 한 장에 놓으면 어떤 모양인가, 누가 만들었고 몇 명인가, 이미 끝난 그룹은 얼마나 활동했는가, 그리고 해마다 비교에 참여할 수 있는 팀은 몇이나 되는가.</p>
 <h3>5.1 언제 데뷔했는가</h3>
 </div>
@@ -3720,7 +3754,7 @@ dialog.zoom.fitted img { width:100%; max-height:inherit; object-fit:contain; }
 <div class="prose"><p>두 시점의 종료 건수가 같더라도 위험집합이 작은 쪽의 위험은 더 높습니다. <strong>몇 팀이 끝났는지</strong>, <strong>전체에서 몇 팀이 남는지</strong>, <strong>지금까지 계속 활동한 팀 중 몇 팀이 이번에 끝나는지</strong>는 서로 다른 질문입니다. 다음 두 절에서 분모를 바꿔 가며 같은 기록을 다시 읽습니다.</p>
 </div>
 <div class="prose"><p><a id="s6"></a></p>
-<h2>6. 첫 활동 구간은 대개 얼마나 이어졌을까?</h2>
+<h2><span class="section-number">6<span class="sr-only">.</span></span> 첫 활동 구간은 대개 얼마나 이어졌을까?</h2>
 <p>이제 중도절단된 그룹을 다시 넣습니다. 카플란–마이어 추정량은 정제한 표본 전체를 사용합니다. 첫 구간이 끝난 그룹은 자기 활동 기간에 해당하는 시점에 사건으로 들어가고, 활동 중인 그룹은 ‘적어도 이만큼은 이어졌다’는 정보를 준 뒤 위험집합에서 빠집니다. 2절에서 10팀을 놓고 손으로 한 계산을 581팀에 적용하는 것입니다.</p>
 </div>
 <div class="jp-Cell jp-CodeCell jp-Notebook-cell celltag_fold" id="cell-id=06_km-d98ea858">
@@ -4071,7 +4105,7 @@ dialog.zoom.fitted img { width:100%; max-height:inherit; object-fit:contain; }
 <div class="prose"><p>끝난 350팀만 세면 오래 이어지는 팀 상당수가 빠져 중앙값이 4년으로 짧아집니다. 활동 중인 팀을 수집일에 끝난 것으로 처리해도 4년입니다. 아직 일어나지 않은 종료를 만들어 낸 셈입니다. 관찰한 만큼 반영한 카플란–마이어 추정 중앙값은 <strong>6년</strong>입니다.</p>
 </div>
 <div class="prose"><p><a id="s7"></a></p>
-<h2>7. 7년 무렵에 활동 종료가 몰렸을까?</h2>
+<h2><span class="section-number">7<span class="sr-only">.</span></span> 7년 무렵에 활동 종료가 몰렸을까?</h2>
 <p><strong>먼저 예상해 보세요.</strong> 활동을 멈춘 팀이 가장 많은 해와, 그해까지 활동한 팀 중 멈춘 비율이 가장 높은 해는 왜 달라질까요?</p>
 <p>6절의 생존곡선은 사건이 있는 해마다 내려갑니다. 7년의 하락 폭이 유난히 큰지 알아보려면 2절에서 다룬 <strong>연차별 종료 위험</strong>을 계산합니다.</p>
 <p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mover><mi>h</mi><mo stretchy="false">^</mo></mover><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo>=</mo><mfrac><mrow><msub><mi>d</mi><mi>t</mi></msub></mrow><mrow><msub><mi>n</mi><mi>t</mi></msub></mrow></mfrac></mrow></math></p>
@@ -5188,7 +5222,9 @@ dialog.zoom.fitted img { width:100%; max-height:inherit; object-fit:contain; }
 <summary><span>더 보기</span>연차별 추세를 보정하면? 이산시간 위험 모형</summary>
 <div class="dive-body">
 <div class="prose"><h3>연차의 흐름을 모형으로 표현하면</h3>
-<p>지금까지는 실제로 관찰된 이웃 연차를 기준으로 삼았습니다. 이번에는 1~12년의 위험이 매끄러운 곡선을 따른다고 가정하고, 7년이 그 곡선에서 얼마나 벗어나는지 봅니다. 그룹 하나가 한 줄이던 표를 <strong>그룹×연차</strong> 표로 펼칩니다. 2절의 아이즈원은 3년 차에 첫 활동이 끝났습니다. 데뷔한 해를 뺀 1·2·3년 차의 종료 표시는 각각 0, 0, 1입니다. 4년 차에는 이미 관찰이 끝났으므로 행을 만들지 않습니다. 이 한 줄 한 줄이 앞에서 말한 ‘팀-연도’입니다. 각 행은 ‘이 팀이 이 연차에 끝났는가’를 묻는 0/1 자료가 되고, 여기에 <a href="https://ko.wikipedia.org/wiki/%EB%A1%9C%EC%A7%80%EC%8A%A4%ED%8B%B1_%ED%9A%8C%EA%B7%80">로지스틱 회귀</a>를 적합합니다. 이것이 <a href="https://en.wikipedia.org/wiki/Discrete-time_proportional_hazards">이산시간 위험 모형</a>입니다. 생존 자료를 이렇게 펼쳐 보통의 로지스틱 회귀로 분석해도 된다는 것은 <a href="https://doi.org/10.2307/270718">Allison (1982)</a>이 정리했고, <a href="https://grodri.github.io/glms/notes/c7s6">Rodríguez의 강의 노트</a>에 짧은 유도가 있습니다.</p>
+<p>지금까지는 실제로 관찰된 이웃 연차를 기준으로 삼았습니다. 이번에는 1~12년의 위험이 매끄러운 곡선을 따른다고 가정하고, 7년이 그 곡선에서 얼마나 벗어나는지 봅니다.</p>
+<p>그룹 하나가 한 줄이던 표를 <strong>그룹×연차</strong> 표로 펼칩니다. 2절의 아이즈원은 3년 차에 첫 활동이 끝났습니다. 데뷔한 해를 뺀 1·2·3년 차의 종료 표시는 각각 0, 0, 1입니다. 4년 차에는 이미 관찰이 끝났으므로 행을 만들지 않습니다. 이 한 줄 한 줄이 앞에서 말한 ‘팀-연도’입니다.</p>
+<p>각 행은 ‘이 팀이 이 연차에 끝났는가’를 묻는 0/1 자료가 되고, 여기에 <a href="https://ko.wikipedia.org/wiki/%EB%A1%9C%EC%A7%80%EC%8A%A4%ED%8B%B1_%ED%9A%8C%EA%B7%80">로지스틱 회귀</a>를 적합합니다. 이것이 <a href="https://en.wikipedia.org/wiki/Discrete-time_proportional_hazards">이산시간 위험 모형</a>입니다. 생존 자료를 이렇게 펼쳐 보통의 로지스틱 회귀로 분석해도 된다는 것은 <a href="https://doi.org/10.2307/270718">Allison (1982)</a>이 정리했고, <a href="https://grodri.github.io/glms/notes/c7s6">Rodríguez의 강의 노트</a>에 짧은 유도가 있습니다.</p>
 <p>로지스틱 회귀의 결과는 확률이 아니라 <strong>오즈</strong>(odds)로 읽습니다. 오즈는 ‘일어날 확률 ÷ 일어나지 않을 확률’입니다. 이웃 연차의 위험 12.3%는 오즈로 0.14이고 7년의 19.0%는 0.23입니다. 두 오즈의 비 1.67이 <a href="https://ko.wikipedia.org/wiki/%EC%98%A4%EC%A6%88%EB%B9%84">오즈비</a>입니다. 아래 모형은 같은 비교를 ‘이웃 네 해의 평균’ 대신 ‘매끄러운 추세가 예상하는 값’을 기준으로 다시 합니다.</p>
 <p>표준오차는 팀 단위로 묶어 구합니다(<a href="https://en.wikipedia.org/wiki/Clustered_standard_errors">군집 표준오차</a>). 한 팀이 여러 행을 차지하기 때문에 넣은 안전장치입니다. 다만 사건이 팀마다 한 번뿐인 자료에서는 묶지 않아도 결과가 거의 같습니다. 아래 출력에서 두 방법의 표준오차를 나란히 확인합니다.</p>
 </div>
@@ -5329,7 +5365,8 @@ dialog.zoom.fitted img { width:100%; max-height:inherit; object-fit:contain; }
 </div>
 </div>
 </div>
-<div class="prose"><p>추세를 연차의 2차식으로 두면 7년의 종료 오즈는 추세가 예상하는 값의 <strong>1.72배</strong>(95% 구간 1.12–2.63)입니다. 굴곡을 한 번 더 허용한 3차 추세에서는 <strong>1.57배</strong>(0.99–2.50)로 줄고 구간이 1에 걸칩니다. 곡선이 유연해질수록 7년 근처의 높은 위험을 추세 자체가 일부 흡수하기 때문입니다. 어느 추세가 자료에 더 맞는지는 값이 작을수록 좋은 <a href="https://ko.wikipedia.org/wiki/%EC%95%84%EC%B9%B4%EC%9D%B4%EC%BC%80_%EC%A0%95%EB%B3%B4_%EA%B8%B0%EC%A4%80">AIC</a>로 견줄 수 있는데, 2차가 1961.7, 3차가 1962.7로 차이가 1뿐이어서 자료가 둘 중 하나를 고르지 못합니다. 표준오차는 팀 단위로 묶으면 0.219, 묶지 않으면 0.217로 사실상 같습니다.</p>
+<div class="prose"><p>추세를 연차의 2차식으로 두면 7년의 종료 오즈는 추세가 예상하는 값의 <strong>1.72배</strong>(95% 구간 1.12–2.63)입니다. 굴곡을 한 번 더 허용한 3차 추세에서는 <strong>1.57배</strong>(0.99–2.50)로 줄고 구간이 1에 걸칩니다. 곡선이 유연해질수록 7년 근처의 높은 위험을 추세 자체가 일부 흡수하기 때문입니다.</p>
+<p>어느 추세가 자료에 더 맞는지는 값이 작을수록 좋은 <a href="https://ko.wikipedia.org/wiki/%EC%95%84%EC%B9%B4%EC%9D%B4%EC%BC%80_%EC%A0%95%EB%B3%B4_%EA%B8%B0%EC%A4%80">AIC</a>로 견줄 수 있는데, 2차가 1961.7, 3차가 1962.7로 차이가 1뿐이어서 자료가 둘 중 하나를 고르지 못합니다. 표준오차는 팀 단위로 묶으면 0.219, 묶지 않으면 0.217로 사실상 같습니다.</p>
 <p>앞의 +6.7%p는 이웃 네 해와의 차이이고, 여기의 오즈비는 모형이 추정한 추세와의 비교입니다. 7년은 추세보다 높지만, 얼마나 높은지는 기준을 어떻게 잡느냐에 따라 달라집니다.</p>
 </div>
 </div></details>
@@ -5340,7 +5377,8 @@ dialog.zoom.fitted img { width:100%; max-height:inherit; object-fit:contain; }
 <p>여기까지의 결과를 줄이면 이렇습니다. 차이는 +6.7%p이고, 구간의 하한은 0 바로 위에 있고, 조건을 조금 바꾸면 구간이 0에 걸칩니다. 이럴 때 물어야 할 것이 두 가지 있습니다. 봉우리가 <strong>없는데도</strong> 이 방법이 봉우리를 찾았다고 말하는 일은 얼마나 잦을까요? 봉우리가 <strong>있는데도</strong> 놓치는 일은 얼마나 잦을까요? 실제 자료로는 답할 수 없습니다. 정답을 모르기 때문입니다.</p>
 <p>그래서 정답을 아는 가상 자료를 만드는 <strong>모의실험</strong>(simulation)을 합니다. 581팀의 데뷔 연도는 실제 그대로 두고, 첫 구간이 끝나는 연차만 새로 뽑습니다. 수집 시점 뒤에 끝나는 팀은 중도절단됩니다. 각 조건에서 자료를 1,000번씩 만들고, 앞에서 쓴 함수로 차이와 구간을 구합니다. <a href="https://doi.org/10.1002/sim.8086">Morris 외 (2019)</a>는 이런 모의실험을 설계하는 방법을 설명합니다.</p>
 <p>여기서 정답은 <strong>7년 차 위험에서 5·6·8·9년 차를 합친 위험을 뺀 값</strong>입니다. 7년 차를 따로 표시하지 않고 2차 추세만 적합해도 이 차이는 +0.238%p입니다. 추세가 휘어 있고 이웃 연차마다 위험집합의 크기가 다르기 때문입니다.</p>
-<p>원하는 차이를 정확히 설정하려면 7년 차 위험을 바꿀 때 8·9년 차까지 남는 팀 수도 다시 계산해야 합니다. 각 연차에 관찰 가능한 팀 수에 직전까지 이어질 확률을 곱하면 기대 위험집합 크기가 됩니다. 이 값을 가중치로 이웃 연차의 위험을 평균합니다. 즉, 이웃 연차의 기대 종료 건수를 기대 팀-연도로 나눈 값입니다. 7년 차 위험에서 이 값을 뺀 결과가 목표 차이에 맞도록 7년 차 위험을 조정합니다. 예를 들어 차이가 0일 때의 7년 차 위험은 12.99%, 차이가 +6.7%p일 때는 19.75%입니다. 마지막으로 각 구간이 설정한 참값을 포함하는지, 구간 전체가 0보다 위나 아래에 놓이는지 따로 셉니다.</p>
+<p>원하는 차이를 정확히 설정하려면 7년 차 위험을 바꿀 때 8·9년 차까지 남는 팀 수도 다시 계산해야 합니다. 각 연차에 관찰 가능한 팀 수에 직전까지 이어질 확률을 곱하면 기대 위험집합 크기가 됩니다. 이 값을 가중치로 이웃 연차의 위험을 평균합니다. 즉, 이웃 연차의 기대 종료 건수를 기대 팀-연도로 나눈 값입니다.</p>
+<p>7년 차 위험에서 이 값을 뺀 결과가 목표 차이에 맞도록 7년 차 위험을 조정합니다. 예를 들어 차이가 0일 때의 7년 차 위험은 12.99%, 차이가 +6.7%p일 때는 19.75%입니다. 마지막으로 각 구간이 설정한 참값을 포함하는지, 구간 전체가 0보다 위나 아래에 놓이는지 따로 셉니다.</p>
 </div>
 <div class="jp-Cell jp-CodeCell jp-Notebook-cell celltag_fold" id="cell-id=07_hazard-7de875e8">
 <details class="code">
@@ -5720,19 +5758,20 @@ dialog.zoom.fitted img { width:100%; max-height:inherit; object-fit:contain; }
 <div class="prose"><p>결과는 한쪽으로 깔끔하게 정리되지 않습니다.</p>
 <p><strong>나눠 계산하면 차이가 큽니다.</strong> 2020~2022년에 7년 차였던 38팀 가운데 10팀(26.3%)이 그해에 끝났습니다. 같은 3년 동안 5·6·8·9년 차였던 팀-연도의 위험은 8.8%(148 가운데 13건)여서 차이가 +17.5%p(95% 구간 +3.1 ~ +32.9)입니다. 그 밖의 해에는 17.0%(141팀 중 24팀)와 13.2%로 차이가 +3.8%p(−2.8 ~ +10.7)이고 구간이 0을 포함합니다. 전체 차이 +6.7%p 가운데 큰 몫이 이 3년에서 나왔습니다.</p>
 <p>이 3년에 이웃 연차의 위험은 오르지 않았다는 점도 눈여겨볼 만합니다. 8.8%는 그 밖의 해의 13.2%보다 오히려 낮습니다. 공연 중단이 중견 팀 모두의 종료를 앞당겼다면 5·6·8·9년 차의 위험도 함께 올랐을 것입니다. 오른 것은 7년 차입니다.</p>
-<p><strong>모형의 답은 더 조심스럽습니다.</strong> 2020~2022년 전체의 종료 오즈는 다른 해의 1.19배로 추정되지만 구간(0.88–1.60)이 1을 포함합니다. 달력 시간을 2020~2022년 표시, 다섯 개의 기간, 연도별 절편(2000년 이후)으로 바꿔 가며 넣어도 7년 차 오즈비는 보정 전의 1.72에서 1.67~1.71로 거의 움직이지 않습니다. 이 방법은 달력 시간이 모든 연차에 똑같이 작용한다고 가정하기 때문에, 7년 차에만 나타난 변화는 걸러 내지 못합니다. ‘7년 차 효과가 2020~2022년에 더 컸는가’를 직접 묻는 상호작용 항을 넣으면, 7년 차 오즈비는 2020~2022년에 다른 해의 1.54배(95% 구간 0.62–3.80, p = 0.35)로 추정됩니다. 점추정치는 크지만 38팀으로는 두 시기가 다르다고 확인할 수 없습니다.</p>
-<p>그래서 여기까지만 말할 수 있습니다. 7년 지점의 초과 위험은 2020~2022년에 특히 크게 관찰됐고, 그 밖의 해에는 방향만 같고 뚜렷하지 않습니다. 두 시기의 차이가 우연인지는 이 자료로 가릴 수 없습니다. 그리고 연차·달력 연도·데뷔 연도 세 가지의 효과를 완전히 분리하는 것은 원리적으로 불가능합니다. 셋 중 둘을 알면 나머지가 정해지기 때문입니다(<a href="https://en.wikipedia.org/wiki/Cohort_effect">코호트 효과</a>). 위의 모형이 달력 시간을 넣을 수 있었던 것은 데뷔 연도 자체의 효과가 없다고 가정했기 때문입니다. 2020~2022년에 7년 차였던 팀은 곧 2013~2015년에 데뷔한 팀이어서, ‘그 시기의 효과’와 ‘그때 데뷔한 팀의 특성’은 이 자료에서 구별되지 않습니다.</p>
+<p><strong>모형의 답은 더 조심스럽습니다.</strong> 2020~2022년 전체의 종료 오즈는 다른 해의 1.19배로 추정되지만 구간(0.88–1.60)이 1을 포함합니다. 달력 시간을 2020~2022년 표시, 다섯 개의 기간, 연도별 절편(2000년 이후)으로 바꿔 가며 넣어도 7년 차 오즈비는 보정 전의 1.72에서 1.67~1.71로 거의 움직이지 않습니다. 이 방법은 달력 시간이 모든 연차에 똑같이 작용한다고 가정하기 때문에, 7년 차에만 나타난 변화는 걸러 내지 못합니다.</p>
+<p>‘7년 차 효과가 2020~2022년에 더 컸는가’를 직접 묻는 상호작용 항을 넣으면, 7년 차 오즈비는 2020~2022년에 다른 해의 1.54배(95% 구간 0.62–3.80, p = 0.35)로 추정됩니다. 점추정치는 크지만 38팀으로는 두 시기가 다르다고 확인할 수 없습니다.</p>
+<p>그래서 여기까지만 말할 수 있습니다. 7년 지점의 초과 위험은 2020~2022년에 특히 크게 관찰됐고, 그 밖의 해에는 방향만 같고 뚜렷하지 않습니다. 두 시기의 차이가 우연인지는 이 자료로 가릴 수 없습니다.</p>
+<p>그리고 연차·달력 연도·데뷔 연도 세 가지의 효과를 완전히 분리하는 것은 원리적으로 불가능합니다. 셋 중 둘을 알면 나머지가 정해지기 때문입니다(<a href="https://en.wikipedia.org/wiki/Cohort_effect">코호트 효과</a>). 위의 모형이 달력 시간을 넣을 수 있었던 것은 데뷔 연도 자체의 효과가 없다고 가정했기 때문입니다. 2020~2022년에 7년 차였던 팀은 곧 2013~2015년에 데뷔한 팀이어서, ‘그 시기의 효과’와 ‘그때 데뷔한 팀의 특성’은 이 자료에서 구별되지 않습니다.</p>
 </div>
 </div></details>
-<div class="prose"><blockquote>
-<p><strong>7절 정리</strong> · 7년 차에는 이웃 연차보다 첫 구간 종료가 6.7%p 더 많았습니다. 하지만 일곱 가지 조건 변경 중 네 가지에서 구간이 0을 포함합니다. 특히 첫 구간의 끝과 해체 분류는 서로 다른 사건입니다.</p>
+<div class="prose"><blockquote class="summary"><p class="summary-label">7절 정리</p><p>7년 차에는 이웃 연차보다 첫 구간 종료가 6.7%p 더 많았습니다. 하지만 일곱 가지 조건 변경 중 네 가지에서 구간이 0을 포함합니다. 특히 첫 구간의 끝과 해체 분류는 서로 다른 사건입니다.</p>
 </blockquote>
 </div>
 <div class="prose"><p><a id="s8"></a></p>
-<h2>8. 어떤 그룹에서 차이가 두드러졌을까?</h2>
+<h2><span class="section-number">8<span class="sr-only">.</span></span> 어떤 그룹에서 차이가 두드러졌을까?</h2>
 <p>지금까지는 581팀을 한 덩어리로 보았습니다. 이제 표본을 세 가지 기준으로 나눕니다. 그룹 분류(보이그룹·걸그룹), 데뷔 소속사(빅4·그 외), 데뷔 세대입니다. 먼저 생존곡선 전체를 비교하고, 그다음 7년 지점으로 질문을 좁힙니다.</p>
 <h3>누가 더 오래 이어졌는가</h3>
-<p>곡선 두 개가 다르게 생겼다고 해서 집단이 다르다고 말할 수는 없습니다. 표본이 작으면 우연만으로도 곡선은 벌어집니다. <strong>로그순위 검정</strong>은 ‘두 집단의 생존함수가 같다’는 귀무가설 아래에서 각 시점에 기대되는 종료 수와 실제 종료 수를 비교합니다. 세대처럼 집단이 셋 이상이면 여러 집단용 확장판을 씁니다. <a href="https://lifelines.readthedocs.io/en/latest/lifelines.statistics.html">lifelines의 로그순위 검정</a></p>
+<p>곡선 두 개가 다르게 생겼다고 해서 집단이 다르다고 말할 수는 없습니다. 표본이 작으면 우연만으로도 곡선은 벌어집니다. <strong>로그순위 검정</strong>은 ‘두 집단의 생존함수가 같다’는 귀무가설 아래에서 각 시점에 기대되는 종료 수와 실제 종료 수를 비교합니다. 세대처럼 집단이 셋 이상이면 여러 집단용 확장판을 씁니다. <span class="references"><a href="https://lifelines.readthedocs.io/en/latest/lifelines.statistics.html">lifelines의 로그순위 검정</a></span></p>
 </div>
 <div class="jp-Cell jp-CodeCell jp-Notebook-cell celltag_fold" id="cell-id=08_groups-5c3562b5">
 <details class="code">
@@ -6053,7 +6092,9 @@ dialog.zoom.fitted img { width:100%; max-height:inherit; object-fit:contain; }
 <summary><span>더 보기</span>오래간 팀이 목록에 더 잘 남았을까? 데뷔 시기별 표본 점검</summary>
 <div class="dive-body">
 <div class="prose"><h3>세대 비교를 읽기 전에: 누가 목록에 실렸는가</h3>
-<p>세대 비교에는 함정이 하나 있습니다. 이 글의 표본은 ‘데뷔한 모든 그룹’이 아니라 ‘2026년의 영어 위키백과 목록에 실린 그룹’입니다. 최근에 데뷔한 팀은 활동하는 동안 문서가 만들어지고, 일찍 끝나도 문서는 남습니다. 오래전에 데뷔한 팀은 사정이 다를 수 있습니다. 금방 사라진 팀이라면 한참 뒤에 누군가 영어 문서를 새로 써 줄 가능성이 낮습니다. 그렇다면 오래된 세대는 <strong>오래간 팀 위주로</strong> 목록에 남아 실제보다 수명이 길어 보입니다. 남아 있는 것만 보고 전체를 판단하게 되는 <a href="https://ko.wikipedia.org/wiki/%EC%83%9D%EC%A1%B4_%ED%8E%B8%ED%96%A5">생존자 편향</a>입니다. 이 자료만으로 증명할 수는 없지만 흔적은 찾아볼 수 있습니다. 데뷔 뒤 5년을 넘겼는지가 이미 정해진 2020년까지의 데뷔 팀을 데뷔 시기로 묶어, 목록에 몇 팀이 실려 있고 그 가운데 일찍 끝난 팀이 얼마나 되는지 봅니다.</p>
+<p>세대 비교에는 함정이 하나 있습니다. 이 글의 표본은 ‘데뷔한 모든 그룹’이 아니라 ‘2026년의 영어 위키백과 목록에 실린 그룹’입니다.</p>
+<p>최근에 데뷔한 팀은 활동하는 동안 문서가 만들어지고, 일찍 끝나도 문서는 남습니다. 오래전에 데뷔한 팀은 사정이 다를 수 있습니다. 금방 사라진 팀이라면 한참 뒤에 누군가 영어 문서를 새로 써 줄 가능성이 낮습니다. 그렇다면 오래된 세대는 <strong>오래간 팀 위주로</strong> 목록에 남아 실제보다 수명이 길어 보입니다. 남아 있는 것만 보고 전체를 판단하게 되는 <a href="https://ko.wikipedia.org/wiki/%EC%83%9D%EC%A1%B4_%ED%8E%B8%ED%96%A5">생존자 편향</a>입니다.</p>
+<p>이 자료만으로 증명할 수는 없지만 흔적은 찾아볼 수 있습니다. 데뷔 뒤 5년을 넘겼는지가 이미 정해진 2020년까지의 데뷔 팀을 데뷔 시기로 묶어, 목록에 몇 팀이 실려 있고 그 가운데 일찍 끝난 팀이 얼마나 되는지 봅니다.</p>
 </div>
 <div class="jp-Cell jp-CodeCell jp-Notebook-cell celltag_fold" id="cell-id=08_groups-65c436b1">
 <details class="code">
@@ -6564,12 +6605,12 @@ dialog.zoom.fitted img { width:100%; max-height:inherit; object-fit:contain; }
 </div>
 </div></details>
 <div class="prose"><p><a id="s9"></a></p>
-<h2>9. 성별·소속사·세대를 함께 고려하면?</h2>
+<h2><span class="section-number">9<span class="sr-only">.</span></span> 성별·소속사·세대를 함께 고려하면?</h2>
 <p>걸그룹이 특정 세대에 더 많이 데뷔했거나 빅4가 보이그룹을 더 많이 냈다면, 8절에서 본 차이에 여러 요인이 섞였을 수 있습니다. <strong>Cox 비례위험 모형</strong>에 세 요인을 함께 넣어 다른 두 조건이 같을 때의 연관성을 추정합니다.</p>
 <p>전체 581팀에서 그룹 분류를 모르는 48팀과 혼성 15팀을 제외했습니다. 남은 보이그룹·걸그룹 518팀 중 데뷔 소속사를 추정할 수 없는 6팀을 더 빼면 <strong>512팀</strong>입니다. 카플란–마이어로 추정한 5년 지속 확률은 분석에 포함한 팀에서 53.4%, 제외한 69팀에서 56.8%입니다. 아래 위험비는 이 512팀을 대상으로 해석합니다.</p>
 <p>세대는 2세대를 기준 범주로 둡니다. 관찰 기간이 길수록 커지는 누적 멤버 수는 넣지 않습니다.</p>
 <p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>λ</mi><mo stretchy="false">(</mo><mi>t</mi><mo>∣</mo><mi>x</mi><mo stretchy="false">)</mo><mo>=</mo><msub><mi>λ</mi><mn>0</mn></msub><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mi>exp</mi><mrow><mo fence="true" form="prefix" stretchy="true">(</mo><msub><mi>β</mi><mn>1</mn></msub><msub><mi>x</mi><mrow><mi mathvariant="normal">g</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">l</mi></mrow></msub><mo>+</mo><msub><mi>β</mi><mn>2</mn></msub><msub><mi>x</mi><mrow><mi mathvariant="normal">b</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">g</mi><mn>4</mn></mrow></msub><mo>+</mo><msub><mo>∑</mo><mi>g</mi></msub><msub><mi>β</mi><mi>g</mi></msub><msub><mi>x</mi><mi>g</mi></msub><mo fence="true" form="postfix" stretchy="true">)</mo></mrow></mrow></math></p>
-<p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>λ</mi><mn>0</mn></msub><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo></mrow></math>는 모든 그룹이 공유하는 기저 위험률입니다. 7년 지점의 봉우리 같은 시간의 굴곡은 모두 여기에 담깁니다. Cox 모형은 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>λ</mi><mn>0</mn></msub><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo></mrow></math>의 모양을 가정하지 않고 계수만 추정합니다. 계수를 지수화한 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msup><mi>e</mi><mrow><mi>β</mi></mrow></msup></mrow></math>가 위험비입니다. 예를 들어 1.5라면 다른 조건이 같을 때 첫 구간이 끝나는 순간 위험률이 기준 집단의 1.5배라는 뜻입니다. 연 단위 기록에 같은 종료 시점이 많아, 아래에서는 연차별 로지스틱 회귀와도 대조합니다. <a href="https://lifelines.readthedocs.io/en/latest/Survival%20Regression.html">lifelines의 생존 회귀 안내</a></p>
+<p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>λ</mi><mn>0</mn></msub><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo></mrow></math>는 모든 그룹이 공유하는 기저 위험률입니다. 7년 지점의 봉우리 같은 시간의 굴곡은 모두 여기에 담깁니다. Cox 모형은 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>λ</mi><mn>0</mn></msub><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo></mrow></math>의 모양을 가정하지 않고 계수만 추정합니다. 계수를 지수화한 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msup><mi>e</mi><mrow><mi>β</mi></mrow></msup></mrow></math>가 위험비입니다. 예를 들어 1.5라면 다른 조건이 같을 때 첫 구간이 끝나는 순간 위험률이 기준 집단의 1.5배라는 뜻입니다. 연 단위 기록에 같은 종료 시점이 많아, 아래에서는 연차별 로지스틱 회귀와도 대조합니다. <span class="references"><a href="https://lifelines.readthedocs.io/en/latest/Survival%20Regression.html">lifelines의 생존 회귀 안내</a></span></p>
 </div>
 <div class="jp-Cell jp-CodeCell jp-Notebook-cell celltag_fold" id="cell-id=09_cox-113cdc8b">
 <details class="code">
@@ -6773,7 +6814,7 @@ n = 512, 사건 = 311, 일치 지수(C-index) = 0.595
 <p>1·3·4세대의 위험비는 2세대의 1.4~1.7배입니다. 8절에서 본 목록의 선택 편향도 이 비교에 영향을 줄 수 있습니다.</p>
 <p>출력된 <strong>일치 지수(<a href="https://lifelines.readthedocs.io/en/latest/lifelines.utils.html#lifelines.utils.concordance_index">C-index</a>) 0.595</strong>도 봐야 합니다. 순서를 비교할 수 있는 두 그룹을 골랐을 때 모형이 먼저 끝난 쪽에 더 높은 위험 점수를 준 비율입니다. 0.5가 동전 던지기이고 1이 완벽한 순위입니다. 세 요인의 위험비가 뚜렷한데도 0.595에 그칩니다. 집단의 <strong>평균</strong> 차이는 분명하지만 개별 그룹의 순서는 거의 맞히지 못한다는 뜻입니다. 이 값은 적합에 쓴 표본에서 잰 것이라 새 그룹에 대한 예측 성적은 더 낮을 수 있습니다. 10절에서 따로 확인합니다.</p>
 <h3>비례위험 가정 점검</h3>
-<p>Cox 모형은 위험비가 시간이 지나도 일정하다고 가정합니다. 그런데 8절의 그림에서 보이그룹과 걸그룹의 곡선은 4년까지 겹치다가 그 뒤에 벌어졌습니다. 그림만으로는 위험비가 일정한지 판단하기 어렵습니다. 아래 검정은 모형의 잔차와 시간 사이에 관계가 남아 있는지 확인합니다. <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>p</mi></mrow></math>-값이 작으면 위험비 하나로 전 기간을 요약하기에 부족하다는 신호입니다. <a href="https://lifelines.readthedocs.io/en/latest/jupyter_notebooks/Proportional%20hazard%20assumption.html">lifelines의 비례위험 가정 안내</a></p>
+<p>Cox 모형은 위험비가 시간이 지나도 일정하다고 가정합니다. 그런데 8절의 그림에서 보이그룹과 걸그룹의 곡선은 4년까지 겹치다가 그 뒤에 벌어졌습니다. 그림만으로는 위험비가 일정한지 판단하기 어렵습니다. 아래 검정은 모형의 잔차와 시간 사이에 관계가 남아 있는지 확인합니다. <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>p</mi></mrow></math>-값이 작으면 위험비 하나로 전 기간을 요약하기에 부족하다는 신호입니다. <span class="references"><a href="https://lifelines.readthedocs.io/en/latest/jupyter_notebooks/Proportional%20hazard%20assumption.html">lifelines의 비례위험 가정 안내</a></span></p>
 </div>
 <div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=09_cox-269fb28c">
 <details class="code" open="">
@@ -7040,7 +7081,8 @@ n = 512, 사건 = 311, 일치 지수(C-index) = 0.595
 <summary><span>더 보기</span>빅4의 범위와 공변량을 바꾼 네 모형</summary>
 <div class="dive-body">
 <div class="prose"><h3>모형과 정의를 바꿔도 유지되는가</h3>
-<p>네 가지를 바꿔 봅니다. 첫째, 성별로 <strong>층화</strong>합니다. 성별마다 기저 위험 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>λ</mi><mn>0</mn></msub><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo></mrow></math>를 따로 두어, 방금 확인한 걸그룹 변수의 비례위험 가정 위반을 피하는 방법입니다. 둘째, 빅4를 산하 레이블 없이 SM·YG·JYP·HYBE 네 이름만 세는 좁은 정의로 바꿉니다. 셋째, 반대로 4.3절에서 정한 2019년이라는 경계를 없애고 빅히트를 처음부터 빅4로 셉니다. 2019년 전에 빅히트에서 데뷔한 세 팀(2AM, 옴므, 방탄소년단)이 빅4에 들어갑니다. 넷째, 4.5절에서 만든 유닛·방송 프로그램 출신 표시를 변수로 추가합니다.</p>
+<p>네 가지를 바꿔 봅니다. 첫째, 성별로 <strong>층화</strong>합니다. 성별마다 기저 위험 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>λ</mi><mn>0</mn></msub><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo></mrow></math>를 따로 두어, 방금 확인한 걸그룹 변수의 비례위험 가정 위반을 피하는 방법입니다. 둘째, 빅4를 산하 레이블 없이 SM·YG·JYP·HYBE 네 이름만 세는 좁은 정의로 바꿉니다.</p>
+<p>셋째, 반대로 4.3절에서 정한 2019년이라는 경계를 없애고 빅히트를 처음부터 빅4로 셉니다. 2019년 전에 빅히트에서 데뷔한 세 팀(2AM, 옴므, 방탄소년단)이 빅4에 들어갑니다. 넷째, 4.5절에서 만든 유닛·방송 프로그램 출신 표시를 변수로 추가합니다.</p>
 </div>
 <div class="jp-Cell jp-CodeCell jp-Notebook-cell celltag_fold" id="cell-id=09_cox-6edd511d">
 <details class="code">
@@ -7608,12 +7650,11 @@ n = 512, 사건 = 311, 일치 지수(C-index) = 0.595
 <p>읽을 때 조심할 점이 있습니다. 여기서 ‘돌아왔다’는 문서의 활동 기간에 구간이 하나 더 적혔다는 뜻입니다. 정식 재결합일 수도 있고 기념 음반 한 장일 수도 있습니다. 오래 활동한 팀이나 큰 회사의 팀은 문서를 돌보는 편집자가 많아서 복귀가 더 꼼꼼하게 기록됐을 수도 있습니다. 그리고 첫 구간이 길었다는 사실이 복귀를 <strong>일으킨다</strong>고 말할 수는 없습니다.</p>
 </div>
 </div></details>
-<div class="prose"><blockquote>
-<p><strong>9절 정리</strong> · 걸그룹의 상대적인 종료 위험은 5~10년 차에 더 높고, 빅4의 상대적인 종료 위험은 초반과 후반에 방향이 바뀝니다. 첫 구간이 끝난 뒤에도 10년 안에 25%의 활동이 다시 기록되는 것으로 추정됩니다.</p>
+<div class="prose"><blockquote class="summary"><p class="summary-label">9절 정리</p><p>걸그룹의 상대적인 종료 위험은 5~10년 차에 더 높고, 빅4의 상대적인 종료 위험은 초반과 후반에 방향이 바뀝니다. 첫 구간이 끝난 뒤에도 10년 안에 25%의 활동이 다시 기록되는 것으로 추정됩니다.</p>
 </blockquote>
 </div>
 <div class="prose"><p><a id="s10"></a></p>
-<h2>10. 데뷔할 때 5년 뒤 활동을 예측할 수 있을까?</h2>
+<h2><span class="section-number">10<span class="sr-only">.</span></span> 데뷔할 때 5년 뒤 활동을 예측할 수 있을까?</h2>
 <p>새 그룹이 데뷔하는 날, 5년 뒤에도 활동할지 얼마나 잘 맞힐 수 있을까요? 나중에 데뷔한 283팀으로 시험해 보니 <strong>유닛·파생 그룹인지</strong>가 순위를 구별하는 데 가장 유용했습니다. 이 표시를 뺐을 때 한 모형의 ROC-AUC가 0.629에서 0.533으로 낮아졌습니다.</p>
 <p>이 결과를 믿으려면 예측 시점과 입력을 먼저 정해야 합니다. 데뷔 뒤에 알게 될 정보가 들어가면 점수가 얼마나 달라지는지도 <a href="#leak">직접 비교합니다</a>.</p>
 <ul>
@@ -7801,7 +7842,7 @@ n = 512, 사건 = 311, 일치 지수(C-index) = 0.595
 </div>
 <div class="prose"><h3>시간 순서를 지키는 평가</h3>
 <p>데뷔 시점의 예측력을 평가하려면 학습과 시험의 시간 순서를 지켜야 합니다. 무작위로 나누면 2018년 데뷔 팀으로 학습해 2012년 데뷔 팀을 맞히는 일이 생깁니다. 데뷔 연도로 나누는 것만으로는 부족합니다. 2016년에 새 팀을 예측할 때 2015년 데뷔 팀이 5년을 버틸지는 아직 모릅니다.</p>
-<p>그래서 실제 예측 상황을 해마다 재현합니다. 이 방식을 <strong>워크포워드 평가</strong>라고 부릅니다. 2010년 말까지의 기록으로 모형을 학습해 2011년에 새 팀이 데뷔할 때마다 예측합니다. 다음에는 2011년 말까지의 기록으로 모형을 다시 학습해 2012년 데뷔 팀에 적용합니다. 이렇게 2020년 데뷔 팀까지 열 번 반복해 예측을 모으고, 한꺼번에 채점합니다. 같은 해에 데뷔한 팀의 묶음은 <strong>코호트</strong>라고 부르겠습니다. <a href="https://scikit-learn.org/stable/common_pitfalls.html#data-leakage">scikit-learn의 데이터 누출 안내</a></p>
+<p>그래서 실제 예측 상황을 해마다 재현합니다. 이 방식을 <strong>워크포워드 평가</strong>라고 부릅니다. 2010년 말까지의 기록으로 모형을 학습해 2011년에 새 팀이 데뷔할 때마다 예측합니다. 다음에는 2011년 말까지의 기록으로 모형을 다시 학습해 2012년 데뷔 팀에 적용합니다. 이렇게 2020년 데뷔 팀까지 열 번 반복해 예측을 모으고, 한꺼번에 채점합니다. 같은 해에 데뷔한 팀의 묶음은 <strong>코호트</strong>라고 부르겠습니다. <span class="references"><a href="https://scikit-learn.org/stable/common_pitfalls.html#data-leakage">scikit-learn의 데이터 누출 안내</a></span></p>
 </div>
 <div class="jp-Cell jp-CodeCell jp-Notebook-cell celltag_fold" id="cell-id=10_ml-024e909a">
 <details class="code">
@@ -7865,7 +7906,8 @@ n = 512, 사건 = 311, 일치 지수(C-index) = 0.595
 </div>
 </div>
 <div class="prose"><h3>5년을 채우지 못한 기록도 쓸 수 있을까?</h3>
-<p>그림에서 2016년 데뷔 팀을 예측하는 줄을 봅시다. 옅은 구간은 2011~2015년에 데뷔한 팀입니다. 학습 자료를 마감한 2015년 말에도 활동 중이던 팀은 5년을 버틸지 아직 알 수 없었습니다. 이미 끝난 팀만 골라 넣으면 일찍 끝난 팀만 배우게 되므로, 일반적인 분류기는 이 다섯 해의 팀을 통째로 학습에서 뺍니다. 하지만 이 팀들이 쓸모없는 것은 아닙니다. 2013년 데뷔 팀이 2015년 말까지 활동 중이라면 ‘2년은 버텼다’는 사실은 이미 알고 있습니다. 중도절단된 자료입니다. 생존 분석이 바로 이런 자료를 위한 도구였습니다.</p>
+<p>그림에서 2016년 데뷔 팀을 예측하는 줄을 봅시다. 옅은 구간은 2011~2015년에 데뷔한 팀입니다. 학습 자료를 마감한 2015년 말에도 활동 중이던 팀은 5년을 버틸지 아직 알 수 없었습니다. 이미 끝난 팀만 골라 넣으면 일찍 끝난 팀만 배우게 되므로, 일반적인 분류기는 이 다섯 해의 팀을 통째로 학습에서 뺍니다.</p>
+<p>하지만 이 팀들이 쓸모없는 것은 아닙니다. 2013년 데뷔 팀이 2015년 말까지 활동 중이라면 ‘2년은 버텼다’는 사실은 이미 알고 있습니다. 중도절단된 자료입니다. 생존 분석이 바로 이런 자료를 위한 도구였습니다.</p>
 <p>네 가지 전략을 같은 조건에서 비교합니다.</p>
 <ol>
 <li><strong>기준선.</strong> 결과가 확정된 과거 팀의 5년 지속 비율을 모든 신규 팀에 똑같이 줍니다. 팀을 구별하지 않습니다.</li>
@@ -8004,7 +8046,9 @@ n = 512, 사건 = 311, 일치 지수(C-index) = 0.595
 </tbody>
 </table>
 <p>순서는 같아도 B팀에 80%를 준 첫 번째 모형의 오차가 큽니다. 그래서 두 가지 지표를 함께 봅니다.</p>
-<p><strong>ROC-AUC</strong>는 5년을 버틴 팀과 그러지 못한 팀을 하나씩 무작위로 골랐을 때 모형이 버틴 팀에 더 높은 확률을 준 비율입니다. 동점은 절반으로 셉니다. 0.5면 동전 던지기이고 1이면 완벽한 순위입니다. <a href="https://scikit-learn.org/stable/modules/model_evaluation.html#brier-score-loss"><strong>브라이어 점수</strong></a>는 예측 확률과 실제 결과(0 또는 1)의 차이를 제곱해 평균한 값이고 낮을수록 좋습니다. 순위는 잘 매기지만 확률의 수준이 틀린 모형을 가려냅니다. AUC의 95% 구간은 시험 팀을 복원추출해 구합니다. AUC는 5년을 버틴 팀들의 예측 순위를 더한 값으로도 계산할 수 있어서(<a href="https://en.wikipedia.org/wiki/Mann%E2%80%93Whitney_U_test#Area-under-curve_%28AUC%29_statistic_for_ROC_curves">Mann–Whitney U와의 관계</a>), 재표집 1만 번을 한 번에 계산합니다. 이미 얻은 예측값을 고정하고 시험 팀만 다시 뽑으므로, 모형을 새로 학습하거나 다른 데뷔 연도를 만났을 때의 불확실성까지 담지는 못합니다. <a href="https://scikit-learn.org/stable/modules/model_evaluation.html#roc-metrics">scikit-learn의 ROC 지표 안내</a></p>
+<p><strong>ROC-AUC</strong>는 5년을 버틴 팀과 그러지 못한 팀을 하나씩 무작위로 골랐을 때 모형이 버틴 팀에 더 높은 확률을 준 비율입니다. 동점은 절반으로 셉니다. 0.5면 동전 던지기이고 1이면 완벽한 순위입니다.</p>
+<p><a href="https://scikit-learn.org/stable/modules/model_evaluation.html#brier-score-loss"><strong>브라이어 점수</strong></a>는 예측 확률과 실제 결과(0 또는 1)의 차이를 제곱해 평균한 값이고 낮을수록 좋습니다. 순위는 잘 매기지만 확률의 수준이 틀린 모형을 가려냅니다.</p>
+<p>AUC의 95% 구간은 시험 팀을 복원추출해 구합니다. AUC는 5년을 버틴 팀들의 예측 순위를 더한 값으로도 계산할 수 있어서(<a href="https://en.wikipedia.org/wiki/Mann%E2%80%93Whitney_U_test#Area-under-curve_%28AUC%29_statistic_for_ROC_curves">Mann–Whitney U와의 관계</a>), 재표집 1만 번을 한 번에 계산합니다. 이미 얻은 예측값을 고정하고 시험 팀만 다시 뽑으므로, 모형을 새로 학습하거나 다른 데뷔 연도를 만났을 때의 불확실성까지 담지는 못합니다. <span class="references"><a href="https://scikit-learn.org/stable/modules/model_evaluation.html#roc-metrics">scikit-learn의 ROC 지표 안내</a></span></p>
 </div>
 <div class="jp-Cell jp-CodeCell jp-Notebook-cell celltag_fold" id="cell-id=10_ml-b2c5db7b">
 <details class="code">
@@ -8155,7 +8199,8 @@ n = 512, 사건 = 311, 일치 지수(C-index) = 0.595
 <li><strong>Cox 모형</strong>이 0.644로 가장 높았습니다. 5년을 넘긴 팀과 일찍 멈춘 팀을 한 팀씩 뽑으면 100쌍 중 약 64쌍의 순서를 맞히는 수준입니다.</li>
 </ul>
 <p>점수 순서만 보고 더 나은 방법을 고르기는 어렵습니다. 이산시간 로지스틱 회귀와 결과가 확정된 팀만 쓴 분류기의 AUC 차이는 +0.031이고, 95% 구간은 −0.024 ~ +0.085로 0을 포함합니다.</p>
-<p>브라이어 점수는 견줄 값이 있어야 읽을 수 있습니다. 모든 팀에 실제 5년 지속 비율 47.7%를 똑같이 준 예측의 브라이어 점수가 0.249입니다. 이 값은 시험 결과를 이미 알아야 줄 수 있는 참고값입니다. Cox 모형(0.242)과 이산시간 로지스틱 회귀(0.246)가 이보다 조금 낮습니다. 결과가 확정된 팀만 쓴 분류기는 0.271로 기준선(0.263)보다도 나쁩니다. 순위와 별개로 <strong>기준선을 포함한 다섯 예측 모두</strong> 5년 지속 비율을 과대평가했습니다. 예측 평균은 58.3%에서 62.2%로 실제 47.7%보다 적어도 10%p 높았습니다. 과거 팀의 지속 비율이 최근보다 높았다는 점이 한 가지 단서입니다.</p>
+<p>브라이어 점수는 견줄 값이 있어야 읽을 수 있습니다. 모든 팀에 실제 5년 지속 비율 47.7%를 똑같이 준 예측의 브라이어 점수가 0.249입니다. 이 값은 시험 결과를 이미 알아야 줄 수 있는 참고값입니다. Cox 모형(0.242)과 이산시간 로지스틱 회귀(0.246)가 이보다 조금 낮습니다. 결과가 확정된 팀만 쓴 분류기는 0.271로 기준선(0.263)보다도 나쁩니다.</p>
+<p>순위와 별개로 <strong>기준선을 포함한 다섯 예측 모두</strong> 5년 지속 비율을 과대평가했습니다. 예측 평균은 58.3%에서 62.2%로 실제 47.7%보다 적어도 10%p 높았습니다. 과거 팀의 지속 비율이 최근보다 높았다는 점이 한 가지 단서입니다.</p>
 <p>AUC라는 숫자가 무엇을 재는지는 그림으로 보는 편이 쉽습니다. 예측 확률이 어떤 값을 넘으면 ‘버틴다’고 판정하기로 하고 그 기준을 높은 값에서 낮은 값으로 차츰 내리면, 실제로 버틴 팀을 맞힌 비율과 끝난 팀을 잘못 짚은 비율이 함께 올라갑니다. 이 궤적이 <a href="https://ko.wikipedia.org/wiki/%EC%88%98%EC%8B%A0%EC%9E%90_%EC%A1%B0%EC%9E%91_%ED%8A%B9%EC%84%B1"><strong>ROC 곡선</strong></a>이고, 곡선 아래의 넓이가 AUC입니다. 아무 정보 없이 순위를 매기면 대각선이 나옵니다.</p>
 </div>
 <div class="jp-Cell jp-CodeCell jp-Notebook-cell celltag_fold" id="cell-id=10_ml-0462a5f0">
@@ -8278,7 +8323,8 @@ n = 512, 사건 = 311, 일치 지수(C-index) = 0.595
 </div>
 </div>
 </div>
-<div class="prose"><p>가장 좋은 Cox 모형의 곡선도 대각선에서 멀지 않습니다. 그림 아래의 표는 같은 내용을 팀 수로 옮긴 것입니다. Cox 모형이 지속 확률을 가장 낮게 본 4분의 1에서는 25%가 실제로 5년을 넘겼고, 가장 높게 본 4분의 1에서는 63%가 넘겼습니다. 모형은 위와 아래를 어느 정도 가릅니다. 하지만 가장 유망하다고 본 팀도 열에 넷은 5년 안에 첫 구간이 끝났고, 셋째 묶음과 넷째 묶음의 실제 비율 차이는 6%p입니다. 예측 평균이 네 묶음 모두에서 실제 비율보다 10%p쯤 높다는 점도 보입니다. 이 문제는 뒤에서 다시 다룹니다.</p>
+<div class="prose"><p>가장 좋은 Cox 모형의 곡선도 대각선에서 멀지 않습니다. 그림 아래의 표는 같은 내용을 팀 수로 옮긴 것입니다. Cox 모형이 지속 확률을 가장 낮게 본 4분의 1에서는 25%가 실제로 5년을 넘겼고, 가장 높게 본 4분의 1에서는 63%가 넘겼습니다. 모형은 위와 아래를 어느 정도 가릅니다.</p>
+<p>하지만 가장 유망하다고 본 팀도 열에 넷은 5년 안에 첫 구간이 끝났고, 셋째 묶음과 넷째 묶음의 실제 비율 차이는 6%p입니다. 예측 평균이 네 묶음 모두에서 실제 비율보다 10%p쯤 높다는 점도 보입니다. 이 문제는 뒤에서 다시 다룹니다.</p>
 </div>
 <details class="deep-dive">
 <summary><span>더 보기</span>같은 AUC, 다른 순위 · 19,980쌍 비교와 점수 차이 검정</summary>
@@ -8787,7 +8833,9 @@ n = 512, 사건 = 311, 일치 지수(C-index) = 0.595
 </div>
 </div>
 </div>
-<div class="prose"><p>코호트별 평균 예측은 46%에서 74% 사이이고, 실제 비율은 32%에서 73% 사이를 해마다 크게 오르내리며 대체로 예측보다 낮습니다. 세 모형 모두 열 개 코호트 가운데 여섯 개 이상에서 예측이 실제보다 10%p 넘게 높았습니다. 모형이 학습한 과거의 자료에는 오래간 팀이 많았습니다. 그 뒤로 5년을 버티는 비율이 낮아졌는데, 과거로만 학습한 모형은 이 변화를 늦게 따라갑니다. 8절에서 본 것처럼 ‘오래간 과거’의 일부는 목록이 오래간 팀 위주로 남은 탓일 수도 있습니다. 어느 쪽이든 모형이 배운 지속 비율은 시험 코호트의 실제 비율보다 높았습니다. 최근 팀을 관찰한 만큼 쓰는 이산시간 위험 모형의 오차가 조금 작지만(코호트별 절대 오차 평균 14%p, 다른 두 모형은 15%p와 16%p) 큰 차이는 아닙니다.</p>
+<div class="prose"><p>코호트별 평균 예측은 46%에서 74% 사이이고, 실제 비율은 32%에서 73% 사이를 해마다 크게 오르내리며 대체로 예측보다 낮습니다. 세 모형 모두 열 개 코호트 가운데 여섯 개 이상에서 예측이 실제보다 10%p 넘게 높았습니다.</p>
+<p>모형이 학습한 과거의 자료에는 오래간 팀이 많았습니다. 그 뒤로 5년을 버티는 비율이 낮아졌는데, 과거로만 학습한 모형은 이 변화를 늦게 따라갑니다. 8절에서 본 것처럼 ‘오래간 과거’의 일부는 목록이 오래간 팀 위주로 남은 탓일 수도 있습니다. 어느 쪽이든 모형이 배운 지속 비율은 시험 코호트의 실제 비율보다 높았습니다.</p>
+<p>최근 팀을 관찰한 만큼 쓰는 이산시간 위험 모형의 오차가 조금 작지만(코호트별 절대 오차 평균 14%p, 다른 두 모형은 15%p와 16%p) 큰 차이는 아닙니다.</p>
 <p>시간 순서를 지켜 평가하니 세 모형 모두 최근 데뷔 팀의 5년 지속 비율을 과대평가하는 경향이 드러났습니다. 학습 자료에 더 최근의 팀까지 섞으면 이 오차는 어떻게 달라질까요?</p>
 </div>
 </div></details>
@@ -9333,12 +9381,11 @@ n = 512, 사건 = 311, 일치 지수(C-index) = 0.595
 <div class="prose"><p>시험 283팀 중 <strong>8팀</strong>의 입력이 달라졌습니다. 하이라이트를 Cube로 옮기면 뒤에 데뷔한 Cube 소속 일곱 팀은 이전 데뷔 수가 하나씩 늘고, 원어스는 0에서 3으로 바뀝니다. 반올림하기 전 점수로 계산한 AUC 변화는 최대 0.012였습니다. 이 세 사례를 바꿔도 예측력이 제한적이라는 결론은 유지됐습니다. 다른 팀의 소속사 오류까지 모두 확인한 것은 아닙니다.</p>
 </div>
 </div></details>
-<div class="prose"><blockquote>
-<p><strong>10절 정리</strong> · 데뷔할 때 알 수 있다고 가정한 정보 다섯 가지로 5년 뒤 활동 여부를 예측하면 ROC-AUC는 0.60~0.64입니다. 이산시간 로지스틱 회귀에서 유닛·파생 그룹 표시를 빼면 0.63에서 0.53으로 낮아지고, 유닛도 방송 프로그램 출신도 아닌 그룹끼리는 순서를 거의 가리지 못합니다(0.56~0.59). 중도절단을 반영한 모형이 조금 더 나은 점수를 냈지만 차이가 뚜렷하지 않았고, 네 모형 모두 시험 팀의 실제 5년 지속 비율을 높게 예측했습니다. 데뷔 뒤의 정보를 넣거나 무작위로 나누면 점수가 오르지만, 두 경우 모두 데뷔 당시의 예측력을 평가하기에는 적절하지 않습니다.</p>
+<div class="prose"><blockquote class="summary"><p class="summary-label">10절 정리</p><p>데뷔할 때 알 수 있다고 가정한 정보 다섯 가지로 5년 뒤 활동 여부를 예측하면 ROC-AUC는 0.60~0.64입니다. 이산시간 로지스틱 회귀에서 유닛·파생 그룹 표시를 빼면 0.63에서 0.53으로 낮아지고, 유닛도 방송 프로그램 출신도 아닌 그룹끼리는 순서를 거의 가리지 못합니다(0.56~0.59). 중도절단을 반영한 모형이 조금 더 나은 점수를 냈지만 차이가 뚜렷하지 않았고, 네 모형 모두 시험 팀의 실제 5년 지속 비율을 높게 예측했습니다. 데뷔 뒤의 정보를 넣거나 무작위로 나누면 점수가 오르지만, 두 경우 모두 데뷔 당시의 예측력을 평가하기에는 적절하지 않습니다.</p>
 </blockquote>
 </div>
 <div class="prose"><p><a id="s11"></a></p>
-<h2>11. ‘마의 7년’에 대해 어디까지 말할 수 있을까?</h2>
+<h2><span class="section-number">11<span class="sr-only">.</span></span> ‘마의 7년’에 대해 어디까지 말할 수 있을까?</h2>
 <p><strong>데뷔 7년 뒤에는 첫 활동이 끝날 위험이 높았습니다.</strong> 하지만 첫 활동이 끝난 350팀 중 그해에 멈춘 팀은 34팀(9.7%)입니다. 같은 34팀을 그해까지 온 179팀으로 나누면 19.0%가 됩니다. 137팀은 7년 차를 넘겼고, 8팀은 2026년 10월 30일에 관찰이 끝나 연말의 상태를 모릅니다.</p>
 <table>
 <thead>
@@ -9388,7 +9435,7 @@ n = 512, 사건 = 311, 일치 지수(C-index) = 0.595
 <a href="#exercises">실습으로 확인하기 →</a>
 </nav>
 <div class="prose"><p><a id="s12"></a></p>
-<h2>12. 용어 풀이와 더 읽을거리</h2>
+<h2><span class="section-number">12<span class="sr-only">.</span></span> 용어 풀이와 더 읽을거리</h2>
 <h3>용어 풀이</h3>
 <table>
 <thead>
