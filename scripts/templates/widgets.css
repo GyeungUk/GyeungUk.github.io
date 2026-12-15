@@ -1,0 +1,36 @@
+/* 그림 확대 창은 버튼과 안내를 남겨 두고 그림 안에서만 스크롤한다. */
+dialog.zoom {
+  width:min(96vw, calc(var(--zoom-width, 90vw) + 1.5rem + 2px));
+  max-height:94dvh;
+  overscroll-behavior:contain;
+}
+dialog.zoom form { display:flex; gap:.5rem; align-items:center; }
+.zoom-label { margin-right:auto; font-size:.9rem; }
+dialog.zoom button { min-height:2.75rem; font-weight:650; }
+dialog.zoom .zoom-fit { color:#fff; background:var(--teal); border-color:var(--teal); }
+dialog.zoom .zoom-fit:hover { background:var(--ink); }
+.zoom-hint { margin:.5rem 0 0; color:var(--muted); font-size:.83rem; line-height:1.5; }
+dialog.zoom .full-chart {
+  max-width:100%;
+  max-height:calc(94vh - 8rem);
+  max-height:calc(94dvh - 8rem);
+  overscroll-behavior:contain;
+}
+dialog.zoom img { width:var(--zoom-width); margin:auto; }
+dialog.zoom.fitted img { width:100%; max-height:inherit; object-fit:contain; }
+
+/* 작은 화면에서도 결과 한 줄을 쉽게 누르고 긴 그룹의 연도 표기를 읽을 수 있게 한다. */
+.finder-list { max-height:min(19rem, 40dvh); overscroll-behavior:contain; }
+.finder-list li { min-height:2.75rem; align-items:center; line-height:1.45; }
+.finder-list li[aria-selected="true"] { box-shadow:inset 3px 0 var(--teal); }
+.finder-list small { flex-shrink:2; }
+.finder-card { container-type:inline-size; }
+.timeline .at-seven { left:max(3.8rem, var(--seven)); }
+@container (max-width:18rem) {
+  .timeline .end.left, .timeline .end.right { inset-inline:0; text-align:center; }
+  .timeline .at-seven { left:auto; right:0; padding:0; }
+}
+@media (max-width:640px) {
+  .widget .finder-examples button { min-height:2.75rem; }
+  .finder-search input { scroll-margin-top:5rem; }
+}

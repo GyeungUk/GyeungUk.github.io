@@ -198,6 +198,35 @@ def table_of_contents(notebook):
     ]
 
 
+def reading_guide(notebook):
+    """노트북의 읽기 순서와 웹 본문의 다음 단계가 서로 맞는지 확인한다."""
+    steps = []
+    stops = []
+    inside = False
+    for cell in notebook.cells:
+        meta = cell.metadata
+        if "story-guide" in meta.get("tags", []):
+            steps.extend({"title": title, "id": target} for title, target in
+                         re.findall(r"^\d+\.\s+\[([^\]]+)\]\(#([\w-]+)\)", cell.source, re.M))
+        if meta.get("dive_title"):
+            if inside or cell.cell_type != "markdown":
+                raise ValueError(f"심화 설명을 여는 위치 오류: {cell.id}")
+            inside = True
+        if inside and (SECTION.search(cell.source) or "reading_stop" in meta):
+            raise ValueError(f"절이나 핵심 읽기 경로가 심화 설명 안에 있습니다: {cell.id}")
+        if meta.get("dive_end"):
+            if not inside or cell.cell_type != "markdown":
+                raise ValueError(f"심화 설명을 닫는 위치 오류: {cell.id}")
+            inside = False
+        if "reading_stop" in meta:
+            stops.append(meta.reading_stop)
+    if inside:
+        raise ValueError("닫지 않은 심화 설명이 있습니다")
+    if stops != list(range(1, len(steps) + 1)):
+        raise ValueError("핵심 읽기 안내와 본문의 순서가 다릅니다")
+    return steps
+
+
 def is_figure(output):
     return bool({"image/svg+xml", "image/png"} & set(output.get("data", {})))
 
@@ -284,8 +313,11 @@ def render_html(notebook, processed_csv=ROOT / "data/processed/survival_table.cs
         "description": description,
         "site_url": SITE_URL,
         "repository_url": REPOSITORY_URL,
-        "page_css": (TEMPLATES / "page.css").read_text(encoding="utf-8"),
-        "page_js": (TEMPLATES / "page.js").read_text(encoding="utf-8"),
+        "page_css": "\n".join((TEMPLATES / name).read_text(encoding="utf-8")
+                              for name in ("page.css", "risk_chart.css", "widgets.css")),
+        "page_js": "\n".join((TEMPLATES / name).read_text(encoding="utf-8")
+                             for name in ("page.js", "risk_chart.js")),
+        "reading_guide": reading_guide(notebook),
         "code_css": HtmlFormatter(style="friendly").get_style_defs(".highlight"),
         "toc": table_of_contents(notebook),
         "figure_numbers": figure_numbers(notebook),

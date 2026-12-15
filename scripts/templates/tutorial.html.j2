@@ -39,10 +39,16 @@
 <nav aria-label="튜토리얼 탐색">
 <a class="brand" href="#top">{{ nb.metadata.title | e }}</a>
 <a class="toc-link" href="#contents">목차</a>
+{% if resources.reading_guide %}<a class="optional" href="#guide">핵심 읽기</a>{% endif %}
 <a href="#s7">7년 차 분석</a>
 <a class="optional" href="#s10">예측</a>
 <a href="#s11">결론</a>
-<button type="button" id="toggle-code" hidden>코드 모두 펼치기</button>
+<select id="code-mode" hidden aria-label="코드 표시 방식">
+<option value="key">핵심 코드</option>
+<option value="none">코드 모두 접기</option>
+<option value="all">코드 모두 펼치기</option>
+<option value="custom" disabled hidden>직접 선택</option>
+</select>
 </nav>
 <div class="progress" aria-hidden="true"></div>
 </header>
@@ -58,7 +64,18 @@
 {% include 'risk_chart.html.j2' %}
 </section>
 {% elif 'story-guide' in tags %}
-<section class="guide-section">{{ cell.source | markdown2html | strip_files_prefix }}</section>
+<nav class="guide-section" id="guide" aria-label="핵심 읽기">
+{{ cell.source | markdown2html | strip_files_prefix }}
+{% if resources.reading_guide %}
+<div class="shortcuts">
+<a href="#s1">처음부터 읽기</a>
+<a href="#group-finder">내 그룹 찾기</a>
+<a href="#km-explorer">생존곡선 탐색기</a>
+<a href="#exercises">실습 4문제</a>
+<a href="{{ resources.repository_url }}">코드와 데이터 ↗</a>
+</div>
+{% endif %}
+</nav>
 {% elif 'story-contents' in tags %}
 {# 노트북의 목차 셀 자리에서 첫 화면을 닫고, 왼쪽 목차와 본문으로 이루어진 틀을 연다. #}
 </header>
@@ -85,7 +102,25 @@
 {% elif 'widget-km' in tags %}
 {% include 'km_explorer.html.j2' %}
 {% else %}
+{% if cell.metadata.get('dive_title') %}
+<details class="deep-dive">
+<summary><span>더 보기</span>{{ cell.metadata.dive_title | e }}</summary>
+<div class="dive-body">
+{% endif %}
 <div class="prose">{{ cell.source | markdown2html | strip_files_prefix }}</div>
+{% if cell.metadata.get('dive_end') %}</div></details>{% endif %}
+{% set step = cell.metadata.get('reading_stop') %}
+{% if step %}
+<nav class="route-step" aria-label="핵심 읽기 {{ step }}단계">
+<a href="#guide">핵심 읽기 {{ step }} / {{ resources.reading_guide | length }}</a>
+{% if step < resources.reading_guide | length %}
+{% set next_step = resources.reading_guide[step] %}
+<a href="#{{ next_step.id }}">{{ next_step.title | e }} →</a>
+{% else %}
+<a href="#exercises">실습으로 확인하기 →</a>
+{% endif %}
+</nav>
+{% endif %}
 {% endif %}
 {% endblock markdowncell %}
 

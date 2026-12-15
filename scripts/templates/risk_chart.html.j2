@@ -2,44 +2,87 @@
   {{ '%.1f%%' | format(value) if value is not none else '자료 없음' }}
 {%- endmacro %}
 
-{# 집단을 바꿔도 같은 높이가 같은 비율을 나타낸다. #}
-{% set scale = namespace(maximum=0) %}
+{# 집단을 바꿔도 눈금은 같다. 비율과 건수의 축은 따로 정한다. #}
+{% set scale = namespace(risk=0, count=0) %}
 {% for group in resources.risk_series %}
-  {% for row in group.annual if row.pct is not none %}
-    {% set scale.maximum = [scale.maximum, row.pct] | max %}
+  {% for row in group.annual %}
+    {% set scale.risk = [scale.risk, row.pct or 0] | max %}
+    {% set scale.count = [scale.count, row.events] | max %}
   {% endfor %}
 {% endfor %}
-{% set top = [20, (scale.maximum / 20) | round(0, 'ceil') | int * 20] | max %}
+{% set risk_top = [1, (scale.risk / 10) | round(0, 'ceil') | int] | max * 10 %}
+{% set count_top = [1, (scale.count / 10) | round(0, 'ceil') | int] | max * 10 %}
 <figure class="risk-chart" aria-labelledby="risk-title">
-  <figcaption id="risk-title">데뷔 후 연차별 위험: 그해에 첫 활동이 끝난 팀의 비율</figcaption>
-  <fieldset class="cohort-select">
-    <legend class="sr-only">표시할 그룹</legend>
-    {% for group in resources.risk_series %}
-    <input class="sr-only" type="radio" name="cohort" id="cohort-{{ loop.index }}" aria-controls="risk-{{ loop.index }}" {% if loop.first %}checked{% endif %}>
-    <label for="cohort-{{ loop.index }}">{{ group.name }}</label>
-    {% endfor %}
-    {% for group in resources.risk_series %}
-    {% set seven = group.annual[6] %}
-    <div class="risk-panel" id="risk-{{ loop.index }}">
-      <dl class="risk-comparison">
-        <div class="seven"><dt>7년 지점</dt><dd>{{ percent(seven.pct) }}</dd><dd class="counts">{{ seven.at_risk }}팀 중 {{ seven.events }}팀</dd></div>
-        <div><dt>이웃 연차 합산</dt><dd>{{ percent(group.neighbors.pct) }}</dd><dd class="counts">{{ group.neighbors.at_risk }}팀-연도 중 {{ group.neighbors.events }}건</dd></div>
-      </dl>
-      <div class="plot-grid">
-        <div class="scale" aria-hidden="true"><span>{{ top }}%</span><span>{{ top // 2 }}%</span><span>0%</span></div>
-        <ol class="year-bars" aria-label="{{ group.name }}의 데뷔 후 연차별 위험">
-        {% for row in group.annual %}
-          <li class="{{ 'peak' if row.year == 7 else '' }}" style="--height:{{ (row.pct or 0) * 100 / top }}%">
-            <span class="sr-only">{{ row.year }}년 지점 {{ percent(row.pct) }}, {{ row.at_risk }}팀 중 {{ row.events }}팀</span>
-            <span class="bar" aria-hidden="true" title="{{ row.year }}년 · {{ percent(row.pct) }} ({{ row.events }}/{{ row.at_risk }})"></span>
-            <span class="year" aria-hidden="true">{{ row.year }}</span>
-          </li>
+  <figcaption id="risk-title">첫 활동은 데뷔 몇 년 후에 끝났을까?</figcaption>
+  <div class="risk-controls">
+    <fieldset class="cohort-select">
+      <legend class="sr-only">표시할 그룹</legend>
+      {% for group in resources.risk_series %}
+      <input class="sr-only" type="radio" name="cohort" id="cohort-{{ loop.index }}" aria-controls="risk-{{ loop.index }}" {% if loop.first %}checked{% endif %}>
+      <label for="cohort-{{ loop.index }}">{{ group.name }}</label>
+      {% endfor %}
+    </fieldset>
+    <fieldset class="metric-select">
+      <legend class="sr-only">막대의 높이로 비교할 값</legend>
+      <input class="sr-only" type="radio" name="metric" id="metric-risk" checked>
+      <label for="metric-risk">종료 위험</label>
+      <input class="sr-only" type="radio" name="metric" id="metric-count">
+      <label for="metric-count">종료 건수</label>
+    </fieldset>
+  </div>
+
+  {% for group in resources.risk_series %}
+  {% set index = loop.index %}
+  {% set seven = group.annual[6] %}
+  {% set observed = group.annual | rejectattr('pct', 'none') | list %}
+  <div class="risk-panel" id="risk-{{ index }}">
+    <p class="risk-summary">
+{% if observed and observed | sum(attribute='events') %}
+{% set most = observed | max(attribute='events') %}
+{% set highest = observed | max(attribute='pct') %}
+{% set count_years = observed | selectattr('events', 'equalto', most.events) | map(attribute='year') | join('·') %}
+{% set risk_years = observed | selectattr('pct', 'equalto', highest.pct) | map(attribute='year') | join('·') %}
+      종료 건수는 <strong>{{ count_years }}년 후({{ '각 ' if '·' in count_years else '' }}{{ most.events }}건)</strong>에 가장 많고,
+      그해까지 온 팀 중 종료 비율은 <strong>{{ risk_years }}년 후({{ percent(highest.pct) }})</strong>에 가장 높습니다.
+{% else %}
+      이 집단에서는 데뷔 1~10년 후에 첫 활동이 끝난 기록이 없습니다.
+{% endif %}
+    </p>
+    <div class="plot-grid">
+      <div class="scale" aria-hidden="true">
+        {% for step in [2, 1, 0] %}
+        <span><span class="as-risk">{{ risk_top * step // 2 }}%</span><span class="as-count">{{ count_top * step // 2 }}건</span></span>
         {% endfor %}
-        </ol>
-        <span class="axis-title">데뷔 연도와의 차이 (년)</span>
+      </div>
+      <div class="year-bars" role="radiogroup" aria-label="{{ group.name }}의 데뷔 후 경과 연수" aria-describedby="risk-guide">
+        {% for row in group.annual %}
+        <label class="year-column{{ ' peak' if row.year == 7 else '' }}" style="--risk-height:{{ (row.pct or 0) * 100 / risk_top }}%;--count-height:{{ row.events * 100 / count_top }}%">
+          <input type="radio" name="risk-year-{{ index }}" value="{{ row.year }}" aria-label="데뷔 {{ row.year }}년 후, {{ row.at_risk }}팀 중 {{ row.events }}팀 종료, 위험 {{ percent(row.pct) }}" {% if row.year == 7 %}checked{% endif %}>
+          <span class="bar" aria-hidden="true">
+            <span class="bar-number as-risk">{{ '%.1f' | format(row.pct) if row.pct is not none else '–' }}</span>
+            <span class="bar-number as-count">{{ row.events }}</span>
+            <span class="year">{{ row.year }}</span>
+          </span>
+          <span class="year-detail" aria-hidden="true">
+            <b>데뷔 {{ row.year }}년 후</b> {{ row.at_risk }}팀 중 {{ row.events }}팀 종료 ({{ percent(row.pct) }})
+          </span>
+        </label>
+        {% endfor %}
       </div>
     </div>
-    {% endfor %}
-  </fieldset>
-  <p class="plot-note">각 막대는 그 연차까지 첫 활동이 이어진 팀 가운데 그해에 활동을 멈춘 팀의 비율입니다. 이웃 연차는 5·6·8·9년이고, 같은 팀이 여러 연차에 관찰되면 분모에 그 횟수만큼 들어갑니다. 계산 과정은 <a href="#s7">7절</a>에 있습니다.</p>
+    <dl class="risk-comparison">
+      <div class="seven">
+        <dt>7년 후 종료 위험</dt>
+        <dd>{{ percent(seven.pct) }}</dd>
+        <dd class="counts">{{ seven.at_risk }}팀 중 {{ seven.events }}팀</dd>
+      </div>
+      <div>
+        <dt>이웃 연차의 종료 위험</dt>
+        <dd>{{ percent(group.neighbors.pct) }}</dd>
+        <dd class="counts">{{ group.neighbors.at_risk }}팀-연도 중 {{ group.neighbors.events }}건</dd>
+      </div>
+    </dl>
+  </div>
+  {% endfor %}
+  <p class="plot-note" id="risk-guide">막대를 눌러 그해까지 활동한 팀 수를 확인하세요. 이웃 연차(5·6·8·9년)에서는 같은 팀도 연차마다 한 번씩 셉니다. <a href="#{{ "compare7" if resources.reading_guide else "s7" }}">7절에서 계산하기</a></p>
 </figure>

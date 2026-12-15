@@ -33,12 +33,120 @@ class BrowserTests(unittest.TestCase):
         self.search = self.page.locator("#finder-input")
         self.chart = self.page.locator(".km-plot svg")
 
+    def test_short_route_leads_to_each_calculation_then_exercises(self):
+        steps = self.page.locator(".route-step")
+        links = self.page.locator("#guide ol a")
+        links.first.click()
+        for index, target in enumerate(("s2", "compare7", "groups7", "leak", "s11")):
+            with self.subTest(target=target):
+                self.assertEqual(links.nth(index).get_attribute("href"), "#" + target)
+                self.assertTrue(self.page.url.endswith("#" + target))
+                top = self.page.locator("#" + target).bounding_box()["y"]
+                self.assertTrue(54 <= top <= 110, top)
+                steps.nth(index).locator("a").last.click()
+        self.assertTrue(self.page.url.endswith("#exercises"))
+        self.assertEqual(self.page.locator(".deep-dive[open]").count(), 0)
+        answers = self.page.locator(".prose:has(#exercises) details")
+        self.assertEqual(answers.count(), 4)
+        answers.nth(2).locator("summary").click()
+        self.assertTrue(answers.nth(2).locator("p").is_visible())
+
+    def test_changing_code_visibility_keeps_the_current_paragraph(self):
+        mode = self.page.locator("#code-mode")
+        defaults = self.page.locator("details.code[open]").count()
+        total = self.page.locator("details.code").count()
+        self.assertTrue(0 < defaults < total)
+        for width in (320, 390, 1280):
+            self.page.set_viewport_size({"width": width, "height": 840})
+            self.page.locator("#s10").evaluate("el => el.scrollIntoView()")
+            heading = self.page.locator(".prose:has(#s10) h2")
+            original_y = heading.bounding_box()["y"]
+            for value, count in [("all", total), ("none", 0), ("key", defaults)]:
+                with self.subTest(width=width, value=value):
+                    mode.select_option(value)
+                    self.page.evaluate("() => new Promise(done => requestAnimationFrame(() => requestAnimationFrame(done)))")
+                    self.assertEqual(self.page.locator("details.code[open]").count(), count)
+                    self.assertAlmostEqual(heading.bounding_box()["y"], original_y, delta=3)
+                    self.assertLessEqual(self.page.evaluate("document.documentElement.scrollWidth"), width)
+            self.assertEqual(self.page.locator(".deep-dive[open]").count(), 0)
+
+    def test_exercise_copy_includes_only_the_runnable_python(self):
+        # 실제 클립보드는 건드리지 않고 허용·거부 동작을 각각 확인한다.
+        self.page.evaluate("""() => Object.defineProperty(navigator, 'clipboard', {
+            configurable: true, value: {writeText: async value => { window.copied = value; }}
+        })""")
+        blocks = self.page.locator(".prose:has(#exercises) .highlight:has(+ .checkpoint)")
+        self.assertEqual(blocks.count(), 4)
+        for block in blocks.all():
+            block.locator("button").click()
+            source = self.page.evaluate("window.copied")
+            self.assertEqual(source, block.locator("pre").text_content())
+            compile(source, "<실습>", "exec")
+        self.page.evaluate("""() => {
+            navigator.clipboard.writeText = async () => { throw new Error('denied'); };
+        }""")
+        blocks.first.locator("button").click()
+        self.assertIn("선택된 코드", blocks.first.locator("[role=status]").inner_text())
+        self.assertEqual(self.page.evaluate("getSelection().toString().trimEnd()"),
+                         blocks.first.locator("pre").text_content().rstrip())
+
+    def test_direct_link_opens_the_relevant_analysis(self):
+        self.page.goto(self.page.url + "#label-check")
+        section = self.page.locator("details.deep-dive:has(#label-check)")
+        self.assertTrue(section.locator("h3").first.is_visible())
+        self.assertEqual(self.page.locator(".deep-dive[open]").count(), 1)
+        self.assertIn("AUC 최대 변화 0.012", section.inner_text())
+        self.assertTrue(54 <= self.page.locator("#label-check").bounding_box()["y"] <= 110)
+
     def test_exact_name_before_punctuation_free_match(self):
         for query, name in [("마마무+", "마마무+"), ("Mamamoo+", "마마무+"), ("Mamamoo", "마마무"), ("fx", "에프엑스")]:
             with self.subTest(query=query):
                 self.search.fill(query)
                 self.search.press("Enter")
                 self.assertEqual(self.search.input_value(), name)
+
+    def test_missing_group_hides_the_old_card_and_initials_find_a_new_one(self):
+        card = self.page.locator(".finder-card")
+        empty = self.page.locator(".finder-empty")
+        self.search.fill("2NE1")
+        self.search.press("Enter")
+        self.assertIn("투애니원", card.inner_text())
+        self.search.fill("소방차")
+        self.search.press("Enter")
+        self.assertTrue(empty.is_visible())
+        self.assertTrue(card.is_hidden())
+        self.search.fill("ㅂㅌㅅㄴㄷ")
+        self.search.press("Enter")
+        self.assertTrue(empty.is_hidden())
+        self.assertTrue(card.is_visible())
+        self.assertEqual(self.search.input_value(), "방탄소년단")
+        self.assertIn("BTS", card.locator("h4").inner_text())
+
+    def test_identical_korean_names_can_be_selected_and_reopened_by_keyboard(self):
+        self.search.fill("버스터즈")
+        results = self.page.locator("#finder-list")
+        self.assertEqual(results.get_by_role("option").count(), 2)
+        # 첫 항목은 Bursters(2014), 둘째는 Busters(2017)다.
+        self.search.press("ArrowDown")
+        self.search.press("Enter")
+        self.assertIn("Busters", self.page.locator(".finder-card h4").inner_text())
+        self.assertIn("2017년", self.page.locator(".finder-tags").inner_text())
+        self.assertEqual(self.search.get_attribute("aria-expanded"), "false")
+        self.search.press("ArrowDown")
+        self.assertEqual(self.search.get_attribute("aria-expanded"), "true")
+        selected = results.locator('[aria-selected="true"]')
+        self.assertEqual(self.search.get_attribute("aria-activedescendant"), selected.get_attribute("id"))
+        self.search.press("Enter")
+        self.assertIn("Bursters", self.page.locator(".finder-card h4").inner_text())
+        self.assertIn("2014년", self.page.locator(".finder-tags").inner_text())
+
+    def test_timeline_labels_do_not_overlap_on_small_screens(self):
+        self.page.set_viewport_size({"width": 320, "height": 680})
+        self.search.fill("구피")
+        self.search.press("Enter")
+        start = self.page.locator(".timeline .start").bounding_box()
+        seven = self.page.locator(".timeline .at-seven").bounding_box()
+        self.assertLess(start["x"] + start["width"], seven["x"])
 
     def test_group_cards_use_the_corrected_names_and_first_labels(self):
         for query, name, label in [("UN", "UN", "NH Planning"), ("JBJ", "제이비제이", "Fave"),
@@ -81,6 +189,69 @@ class BrowserTests(unittest.TestCase):
             self.page.mouse.move(dot["x"] + dot["width"] / 2 + 1, dot["y"] + dot["height"] / 2)
             self.assertEqual(self.page.locator(".km-tip strong").inner_text(), label)
             self.page.keyboard.press("ArrowRight")
+
+    def test_expanded_chart_scrolls_fits_and_returns_focus(self):
+        opener = self.page.locator("figure.chart:visible button").first
+        dialog = self.page.locator("dialog.zoom")
+        region = dialog.locator(".full-chart")
+        fit = dialog.locator(".zoom-fit")
+        opener.click()
+        self.assertTrue(dialog.locator(".zoom-hint").is_visible())
+        self.assertTrue(region.evaluate("e => e.scrollWidth > e.clientWidth"))
+        self.page.keyboard.press("ArrowRight")
+        self.page.wait_for_function("document.querySelector('.full-chart').scrollLeft > 0")
+        fit.click()
+        self.assertTrue(region.evaluate("e => e.scrollWidth <= e.clientWidth && e.scrollHeight <= e.clientHeight"))
+        self.assertTrue(dialog.locator(".zoom-hint").is_hidden())
+        fit.click()
+        self.assertTrue(region.evaluate("e => e.scrollWidth > e.clientWidth"))
+        self.page.keyboard.press("Escape")
+        self.assertTrue(dialog.is_hidden())
+        self.assertTrue(opener.evaluate("e => document.activeElement === e"))
+        opener.click()
+        dialog.get_by_role("button", name="닫기").click()
+        self.assertTrue(dialog.is_hidden())
+        self.assertTrue(opener.evaluate("e => document.activeElement === e"))
+
+    def test_metric_changes_the_tallest_bar_and_year_carries_over_between_groups(self):
+        overall = self.page.locator("#risk-1")
+        second = overall.locator('.year-column:has(input[value="2"]) .bar')
+        seventh = overall.locator('.year-column:has(input[value="7"]) .bar')
+        self.assertGreater(seventh.bounding_box()["height"], second.bounding_box()["height"])
+        self.assertIn("179팀 중 34팀", overall.locator(".year-detail:visible").inner_text())
+        self.page.locator('label[for="metric-count"]').click()
+        self.assertGreater(second.bounding_box()["height"], seventh.bounding_box()["height"])
+        self.assertEqual(second.locator(".bar-number:visible").inner_text(), "50")
+        overall.locator('.year-bars input[value="2"]').click()
+        self.assertIn("465팀 중 50팀", overall.locator(".year-detail:visible").inner_text())
+        self.page.locator('label[for="cohort-2"]').click()
+        girls = self.page.locator("#risk-2")
+        self.assertEqual(girls.locator(".year-bars input:checked").input_value(), "2")
+        self.page.locator('label[for="metric-risk"]').click()
+        self.assertIn("2년 후", girls.locator(".year-detail:visible").inner_text())
+        girls.locator(".year-bars input:checked").focus()
+        for key, year in [("End", "10"), ("Home", "1"), ("ArrowRight", "2")]:
+            self.page.keyboard.press(key)
+            self.assertEqual(girls.locator(".year-bars input:checked").input_value(), year)
+
+    def test_static_chart_and_article_remain_usable_without_javascript(self):
+        page = self.browser.new_page(java_script_enabled=False, viewport={"width": 390, "height": 844})
+        self.addCleanup(page.close)
+        page.set_default_timeout(5000)
+        page.goto(self.page.url)
+        self.assertTrue(page.locator(".story h2").first.is_visible())
+        self.assertTrue(page.locator("figure.chart img").first.is_visible())
+        self.assertTrue(page.locator("figure.chart button").first.is_hidden())
+        for widget in ("#group-finder", "#km-explorer"):
+            self.assertTrue(page.locator(widget + " .fallback").is_visible())
+            self.assertTrue(page.locator(widget + " .live").is_hidden())
+        page.locator('label[for="cohort-2"]').click()
+        girls = page.locator("#risk-2")
+        self.assertIn("55팀 중 22팀", girls.locator(".year-detail:visible").inner_text())
+        page.locator('label[for="metric-count"]').click()
+        self.assertEqual(girls.locator(".peak .bar-number:visible").inner_text(), "22")
+        girls.locator('.year-bars input[value="6"]').click()
+        self.assertIn("6년 후", girls.locator(".year-detail:visible").inner_text())
 
 
 if __name__ == "__main__":

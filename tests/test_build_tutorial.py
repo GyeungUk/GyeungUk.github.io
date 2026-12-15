@@ -205,6 +205,26 @@ class FinderTests(FixtureCase):
 
 
 class NotebookStructureTests(unittest.TestCase):
+    def test_guide_stops_match_the_links_in_order(self):
+        cells = [
+            new_markdown_cell("1. [기초](#s2)\n2. [계산](#compare7)", metadata={"tags": ["story-guide"]}),
+            new_markdown_cell('<a id="s2"></a>\n## 2. 기초', metadata={"reading_stop": 1}),
+            new_markdown_cell('<a id="compare7"></a>\n### 계산', metadata={"reading_stop": 2}),
+        ]
+        self.assertEqual(build.reading_guide(new_notebook(cells=cells)),
+                         [{"id": "s2", "title": "기초"}, {"id": "compare7", "title": "계산"}])
+        with self.assertRaisesRegex(ValueError, "순서"):
+            build.reading_guide(new_notebook(cells=cells[:2]))
+
+    def test_deep_dives_cannot_hide_sections_or_overlap(self):
+        start = new_markdown_cell("시작", metadata={"dive_title": "보충 자료"})
+        end = new_markdown_cell("끝", metadata={"dive_end": True})
+        section = new_markdown_cell('<a id="s2"></a>\n## 2. 기초')
+        other = new_markdown_cell("다음", metadata={"dive_title": "다음 자료"})
+        for cells in ([start], [end], [start, section, end], [start, other, end]):
+            with self.subTest(cells=cells), self.assertRaisesRegex(ValueError, "심화"):
+                build.reading_guide(new_notebook(cells=cells))
+
     def test_sections_are_read_from_anchored_headings(self):
         notebook = new_notebook(cells=[
             new_markdown_cell('<a id="s1"></a>\n## 1. 서론: ‘마의 7년’이라는 속설\n\n본문'),
@@ -359,17 +379,18 @@ class RenderTests(FixtureCase):
 
 class PageScriptTests(unittest.TestCase):
     def setUp(self):
-        self.path = build.TEMPLATES / "page.js"
+        self.paths = [build.TEMPLATES / name for name in ("page.js", "risk_chart.js")]
 
     @unittest.skipUnless(shutil.which("node"), "node가 없어 문법 검사를 건너뜁니다.")
     def test_script_parses(self):
-        result = subprocess.run(["node", "--check", str(self.path)], capture_output=True, text=True)
-
-        self.assertEqual(result.returncode, 0, result.stderr)
+        for path in self.paths:
+            with self.subTest(path=path):
+                result = subprocess.run(["node", "--check", str(path)], capture_output=True, text=True)
+                self.assertEqual(result.returncode, 0, result.stderr)
 
     def test_data_is_never_parsed_as_html(self):
         # 그룹 이름과 소속사 이름은 위키백과에서 온 글이다. 텍스트 노드로만 넣어야 한다.
-        script = self.path.read_text(encoding="utf-8")
+        script = "\n".join(path.read_text(encoding="utf-8") for path in self.paths)
 
         self.assertNotRegex(script, r"\.(innerHTML|outerHTML)\s*[+]?=|insertAdjacentHTML\s*\(|document\.write")
 
@@ -554,6 +575,31 @@ class PublishedFilesTests(unittest.TestCase):
                          ["#" + section["id"] for section in sections])
         figures = build.figure_numbers(self.notebook)
         self.assertEqual(len(self.page.select("figure.chart")), len(figures))
+
+    def test_short_route_is_visible_without_opening_supplements(self):
+        ids = [element["id"] for element in self.page.select("[id]")]
+        self.assertEqual(len(ids), len(set(ids)))
+        targets = [a["href"] for a in self.page.select("#guide ol a")]
+        self.assertEqual(targets, ["#s2", "#compare7", "#groups7", "#leak", "#s11"])
+        links = self.page.select(".route-step a:last-child")
+        self.assertEqual([link["href"] for link in links], targets[1:] + ["#exercises"])
+        for target in targets + ["#exercises"]:
+            self.assertIsNone(self.page.select_one(target).find_parent("details"))
+        self.assertFalse(self.page.select(".deep-dive .route-step, .deep-dive .deep-dive"))
+        expected = [c.metadata.dive_title for c in self.notebook.cells if "dive_title" in c.metadata]
+        self.assertEqual([s.get_text().removeprefix("더 보기") for s in self.page.select(".deep-dive > summary")],
+                         expected)
+
+    def test_lead_chart_answers_two_different_questions(self):
+        group = build.risk_series(self.table)[0]
+        self.assertEqual(max(group["annual"], key=lambda row: row["events"])["year"], 2)
+        self.assertEqual(max(group["annual"], key=lambda row: row["pct"])["year"], 7)
+        bars = self.page.select("#risk-1 .year-column")
+        self.assertEqual(len(bars), len(group["annual"]))
+        for bar, row in zip(bars, group["annual"]):
+            self.assertEqual(bar.select_one(".as-count").text, str(row["events"]))
+            self.assertEqual(bar.select_one(".as-risk").text, f'{row["pct"]:.1f}')
+            self.assertIn(f'{row["at_risk"]}팀 중 {row["events"]}팀', bar.select_one(".year-detail").text)
 
     def test_glossary_keeps_the_shape_its_narrow_layout_expects(self):
         # 좁은 화면에서는 page.css가 12절의 용어 풀이 표를 용어마다 한 덩어리로 쌓아 보여 준다.

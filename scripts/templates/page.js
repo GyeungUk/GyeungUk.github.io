@@ -38,25 +38,94 @@
     inline.addEventListener('click', event => { if (event.target.closest('a')) inline.open = false; });
   }
 
-  // ── 코드 모두 펼치기 / 접기 ──
+  // 심화 설명 안의 제목도 주소로 곧바로 찾아갈 수 있다.
+  function revealTarget() {
+    const reveal = () => {
+      const anchor = document.getElementById(location.hash.slice(1));
+      const parent = anchor?.closest('details.deep-dive');
+      if (parent && !parent.open) {
+        parent.open = true;
+        anchor.scrollIntoView();
+      }
+    };
+    addEventListener('hashchange', reveal);
+    reveal();
+  }
+
   function codeToggle() {
     const cells = $$('details.code');
-    const button = $('#toggle-code');
-    const story = $('.story');
-    if (!button || !story || !cells.length) return;
-    const label = () => { button.textContent = cells.every(cell => cell.open) ? '코드 모두 접기' : '코드 모두 펼치기'; };
-    button.hidden = false;
-    label();
-    button.addEventListener('click', () => {
-      // 펼치거나 접으면 본문 길이가 달라진다. 화면 위쪽에 보이던 요소를 기준으로 읽던 자리를 지킨다.
-      const anchor = [...story.children].find(node => node.getBoundingClientRect().bottom > 90);
-      const before = anchor ? anchor.getBoundingClientRect().top : 0;
-      const expand = cells.some(cell => !cell.open);
-      cells.forEach(cell => { cell.open = expand; });
+    const mode = $('#code-mode');
+    if (!mode || !cells.length) return;
+    const defaults = new Set(cells.filter(cell => cell.open));
+    const autoOpened = new Set();
+    const reflect = () => {
+      if (cells.every(cell => cell.open === defaults.has(cell))) mode.value = 'key';
+      else if (cells.every(cell => cell.open)) mode.value = 'all';
+      else if (cells.every(cell => !cell.open)) mode.value = 'none';
+      else mode.value = 'custom';
+    };
+    mode.hidden = false;
+    reflect();
+    mode.addEventListener('change', () => {
+      // 코드 높이가 달라져도 읽던 본문의 첫 줄을 같은 화면 위치에 둔다.
+      const top = $('.topbar').getBoundingClientRect().bottom;
+      const anchor = scrollY > 0 && $$('.story :is(h2,h3,p,summary,figure,table,.route-step,.widget,.jp-RenderedText)')
+        .find(node => {
+          // 일부 브라우저는 닫힌 details 안에서도 가상 레이아웃의 좌표를 반환한다.
+          if (node.closest('details:not([open]) > :not(summary)')) return false;
+          const rect = node.getBoundingClientRect();
+          return rect.height > 0 && rect.bottom > top && rect.top < innerHeight;
+        });
+      const before = anchor && anchor.getBoundingClientRect().top;
+      const all = mode.value === 'all';
+      if (!all) {
+        for (const section of autoOpened) {
+          if (!anchor || !section.contains(anchor)) section.open = false;
+        }
+        autoOpened.clear();
+      }
+      for (const cell of cells) {
+        if (all) {
+          const section = cell.closest('details.deep-dive:not([open])');
+          if (section) {
+            autoOpened.add(section);
+            section.open = true;
+          }
+        }
+        cell.open = all || (mode.value === 'key' && defaults.has(cell));
+      }
+      markScrollableTables();
       if (anchor) scrollBy(0, anchor.getBoundingClientRect().top - before);
-      label();
     });
-    cells.forEach(cell => cell.addEventListener('toggle', label));
+    for (const cell of cells) cell.addEventListener('toggle', reflect);
+  }
+
+  // 실습 코드만 복사한다. 클립보드를 쓸 수 없는 환경에서는 코드만 선택한다.
+  function practice() {
+    const lesson = $('#exercises')?.closest('.prose');
+    if (!lesson) return;
+    for (const [index, block] of $$('.highlight:has(+ .checkpoint) pre', lesson).entries()) {
+      const copy = el('button', {type:'button', text:'코드 복사', 'aria-label':(index + 1) + '번 실습 코드 복사'});
+      const message = el('span', {role:'status'});
+      const heading = el('div', {class:'practice-tools'}, message, copy);
+      block.before(heading);
+      let timer;
+      copy.addEventListener('click', async () => {
+        clearTimeout(timer);
+        try {
+          await navigator.clipboard.writeText(block.textContent);
+          message.textContent = '복사했습니다.';
+        } catch {
+          const range = document.createRange();
+          range.selectNodeContents(block);
+          const selection = getSelection();
+          selection.removeAllRanges();
+          selection.addRange(range);
+          message.textContent = '선택된 코드를 복사하세요.';
+        }
+        timer = setTimeout(() => { message.textContent = ''; }, 4000);
+      });
+    }
   }
 
   // ── 읽은 만큼 채워지는 막대와, 지금 읽는 절의 목차 표시 ──
@@ -82,6 +151,7 @@
     const request = () => { if (!queued) { queued = true; requestAnimationFrame(update); } };
     addEventListener('scroll', request, {passive: true});
     addEventListener('resize', request);
+    document.addEventListener('toggle', request, true);
     update();
   }
 
@@ -115,22 +185,41 @@
   }
 
   // ── 가로로 넘치는 표: 키보드로도 넘겨 볼 수 있게 초점을 받도록 한다 ──
-  function scrollableTables() {
-    const mark = () => {
-      for (const box of $$('.jp-RenderedHTML')) {
-        if (box.scrollWidth > box.clientWidth + 1) {
-          box.tabIndex = 0;
-          box.setAttribute('role', 'region');
-          box.setAttribute('aria-label', '표 (좌우로 넘겨 볼 수 있습니다)');
-        } else {
-          box.removeAttribute('tabindex');
-          box.removeAttribute('role');
-          box.removeAttribute('aria-label');
+  function markScrollableTables() {
+    for (const box of $$('.jp-RenderedHTML, .prose table, .km-table .table-scroll')) {
+      if (box.closest('details:not([open])')) continue;
+      let note = box.nextElementSibling;
+      if (!note?.classList.contains('scroll-note')) note = null;
+      if (box.scrollWidth > box.clientWidth + 1) {
+        if (!note) {
+          note = document.createElement('span');
+          note.className = 'scroll-note';
+          note.setAttribute('aria-hidden', 'true');
+          note.textContent = '표를 좌우로 넘기면 나머지 열을 볼 수 있습니다.';
+          box.after(note);
         }
+        box.tabIndex = 0;
+        box.setAttribute('role', 'region');
+        box.setAttribute('aria-label', '표 (좌우로 넘겨 볼 수 있습니다)');
+      } else {
+        note?.remove();
+        box.removeAttribute('tabindex');
+        box.removeAttribute('role');
+        box.removeAttribute('aria-label');
       }
+    }
+  }
+
+  function scrollableTables() {
+    markScrollableTables();
+    let queued = false;
+    const refresh = () => {
+      if (queued) return;
+      queued = true;
+      requestAnimationFrame(() => { queued = false; markScrollableTables(); });
     };
-    mark();
-    addEventListener('resize', mark, { passive: true });
+    addEventListener('resize', refresh, { passive: true });
+    document.addEventListener('toggle', refresh, true);
   }
 
   // ── 본문 표: 아주 짧은 칸은 줄을 바꾸지 않는다 ("5–6"이나 "정제·관리"가 두 줄로 갈라지지 않게) ──
@@ -145,19 +234,65 @@
     const viewer = $('dialog.zoom');
     if (!viewer || typeof viewer.showModal !== 'function') return;
     const region = $('.full-chart', viewer);
+    const title = el('strong', {class: 'zoom-label'});
+    const fit = el('button', {type: 'button', class: 'zoom-fit', 'aria-controls': 'zoom-chart'});
+    const hint = el('p', {class: 'zoom-hint', id: 'zoom-hint'});
+    $('form', viewer).prepend(title, fit);
+    region.before(hint);
+    region.id = 'zoom-chart';
     const full = new Image();
+    let opener = null;
+    let source = null;
+    let fitted = false;
+
+    function layout() {
+      if (!viewer.open || !source) return;
+      // 좁은 화면에서는 원본 해상도로 열고, 한 번에 전체를 볼 수도 있게 한다.
+      const natural = source.naturalWidth || source.width;
+      const large = Math.round(Math.max(natural, Math.min(natural * 1.6, innerWidth * 0.9)));
+      viewer.style.setProperty('--zoom-width', large + 'px');
+      const height = large * source.naturalHeight / natural;
+      const horizontal = large > region.clientWidth + 1;
+      const vertical = height > parseFloat(getComputedStyle(region).maxHeight) + 1;
+      fit.hidden = !horizontal && !vertical;
+      fit.textContent = fitted ? '확대하기' : '화면에 맞추기';
+      viewer.classList.toggle('fitted', fitted);
+      hint.hidden = fitted || fit.hidden;
+      if (hint.hidden) region.removeAttribute('aria-describedby');
+      else region.setAttribute('aria-describedby', hint.id);
+      const direction = horizontal ? (vertical ? '상하좌우' : '좌우') : '위아래';
+      hint.textContent = `그림을 ${direction}로 밀거나 방향키로 이동하세요.`;
+    }
+
+    fit.addEventListener('click', () => {
+      fitted = !fitted;
+      layout();
+      region.scrollTo(0, 0);
+    });
+    addEventListener('resize', layout);
+    viewer.addEventListener('close', () => {
+      opener?.focus({preventScroll: true});
+      opener = source = null;
+    });
     for (const figure of $$('figure.chart')) {
       const button = $('button', figure);
       const image = $('img', figure);
       if (!button || !image) continue;
+      const number = $('figcaption b', figure).textContent.trim();
+      button.setAttribute('aria-label', `${number} 크게 보기`);
       const open = () => {
-        const natural = image.naturalWidth || image.width;
+        opener = button;
+        source = image;
+        fitted = false;
+        title.textContent = number;
+        viewer.setAttribute('aria-label', `${number} 크게 보기`);
         full.src = image.src;
         full.alt = image.alt;
-        full.style.width = Math.round(Math.max(natural, Math.min(natural * 1.6, innerWidth * 0.9))) + 'px';
         region.replaceChildren(full);
         viewer.showModal();
+        layout();
         region.scrollTo(0, 0);
+        if (!fit.hidden) region.focus({preventScroll: true});
       };
       button.hidden = false;
       button.addEventListener('click', open);
@@ -411,9 +546,11 @@
     // ‘마마무+’와 ‘마마무’를 구별한 뒤, 기호를 생략한 검색도 허용한다.
     const normalize = text => text.normalize('NFKC').trim().toLowerCase();
     const fold = text => text.replace(/[^0-9a-zㄱ-ㆎ가-힣]/g, '');
+    // 한글을 자모로 풀면 초성은 U+1100~1112에 모인다. 받침은 다른 범위다.
+    const initials = text => text.normalize('NFD').replace(/[^\u1100-\u1112]/g, '');
     const keys = data.groups.map(group => {
       const names = [normalize(group.ko), normalize(group.en)];
-      return {names, folded: names.map(fold)};
+      return {names, folded: names.map(fold), initial: initials(names[0])};
     });
     let matches = [];
     let active = -1;
@@ -421,14 +558,16 @@
 
     function search(query) {
       const name = normalize(query);
-      const q = fold(name);
+      const consonants = /^[\u1100-\u1112]+$/.test(name.replace(/\s/g, ''));
+      const q = consonants ? initials(name) : fold(name);
       if (!q) return [];
       const ranked = [];
-      keys.forEach(({names, folded}, index) => {
+      keys.forEach(({names, folded, initial}, index) => {
+        const terms = consonants ? [initial] : folded;
         if (names.includes(name)) ranked.push([0, index]);
-        else if (folded.includes(q)) ranked.push([1, index]);
-        else if (folded.some(key => key.startsWith(q))) ranked.push([2, index]);
-        else if (folded.some(key => key.includes(q))) ranked.push([3, index]);
+        else if (terms.includes(q)) ranked.push([1, index]);
+        else if (terms.some(key => key.startsWith(q))) ranked.push([2, index]);
+        else if (terms.some(key => key.includes(q))) ranked.push([3, index]);
       });
       return ranked.sort((a, b) => a[0] - b[0] || a[1] - b[1]).slice(0, 8).map(([, index]) => data.groups[index]);
     }
@@ -490,9 +629,9 @@
       } else if (group.years === 0) {
         verdict = `${now}년에 데뷔해 관찰이 막 시작된 팀입니다. 7년 지점은 ${seventh}년입니다.`;
       } else if (group.years < 7) {
-        verdict = `수집 시점(${now}년)까지 첫 활동 구간이 이어지고 있습니다. 7년 지점은 ${seventh}년입니다. 분석에서는 ‘적어도 ${group.years}년은 이어졌다’는 정보만 쓰는 중도절단 자료입니다.`;
+        verdict = `수집 시점(${now}년)까지 첫 활동 구간이 이어지고 있습니다. 7년 지점은 ${seventh}년입니다. 분석에서는 ${group.years}년 차에 관찰이 끝난 중도절단 자료로 다룹니다.`;
       } else if (group.years === 7) {
-        verdict = `수집 시점(${now}년)까지 첫 활동 구간이 이어지고 있습니다. 올해가 바로 7년 지점입니다. 끝이 관찰되지 않았으므로 중도절단 자료로 들어갑니다.`;
+        verdict = `7년 지점인 ${now}년에 자료를 수집할 때까지 첫 활동 구간이 이어졌습니다. 그해 연말까지 활동했는지는 알 수 없어 중도절단 자료로 다룹니다.`;
       } else {
         verdict = `7년 지점(${seventh}년)을 넘겨, 데뷔 ${group.years}년 뒤인 수집 시점(${now}년)까지 첫 활동 구간이 이어지고 있습니다. 끝이 관찰되지 않은 중도절단 자료입니다.`;
       }
@@ -515,6 +654,7 @@
     function choose(group) {
       input.value = group.ko;
       empty.hidden = true;
+      card.hidden = false;
       close();
       show(group);
     }
@@ -523,19 +663,29 @@
       matches = search(input.value);
       active = matches.length ? 0 : -1;
       renderList();
-      empty.hidden = !(fold(normalize(input.value)) && !matches.length);
+      empty.hidden = !input.value.trim() || matches.length > 0;
+      card.hidden = !empty.hidden;
     });
     input.addEventListener('keydown', event => {
+      if (event.isComposing) {
+        // 한글을 조합 중일 때 화살표와 Enter는 입력기가 먼저 처리한다.
+        if (event.key === 'Enter') enterPending = true;
+        return;
+      }
       if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
+        if (!matches.length) {
+          matches = search(input.value);
+          active = event.key === 'ArrowDown' ? -1 : 0;
+        }
         if (!matches.length) return;
         active = (active + (event.key === 'ArrowDown' ? 1 : matches.length - 1)) % matches.length;
         renderList();
         event.preventDefault();
       } else if (event.key === 'Enter') {
         event.preventDefault();
-        if (event.isComposing) enterPending = true;            // 한글 조합이 끝난 뒤에 고른다
-        else if (matches[active]) choose(matches[active]);
-      } else if (event.key === 'Escape') {
+        if (matches[active]) choose(matches[active]);
+      } else if (event.key === 'Escape' && !list.hidden) {
+        event.preventDefault();
         close();
       }
     });
@@ -543,11 +693,12 @@
       if (!enterPending) return;
       enterPending = false;
       setTimeout(() => {
+        if (document.activeElement !== input) return;
         const found = search(input.value);
         if (found.length) choose(found[0]);
       }, 0);
     });
-    input.addEventListener('blur', close);
+    input.addEventListener('blur', () => { enterPending = false; close(); });
     list.addEventListener('mousedown', event => event.preventDefault());   // 목록을 눌러도 입력 칸의 초점을 유지한다
     list.addEventListener('click', event => {
       const item = event.target.closest('li');
@@ -562,7 +713,7 @@
     show(data.groups.find(group => group.ko === root.dataset.initial) || data.groups[0]);
   }
 
-  for (const start of [contents, codeToggle, reading, alignTableCells, scrollableTables, shortCells, zoom, kmExplorer, groupFinder]) {
+  for (const start of [contents, revealTarget, codeToggle, practice, reading, alignTableCells, shortCells, scrollableTables, zoom, kmExplorer, groupFinder]) {
     try {
       start();
     } catch (error) {
