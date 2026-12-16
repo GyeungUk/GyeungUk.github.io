@@ -47,11 +47,11 @@ button { font:inherit; }
 .guide-section ol { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:1rem; margin:0; padding:0; list-style:none; counter-reset:steps; }
 .guide-section li { counter-increment:steps; }
 .guide-section li a { display:flex; align-items:baseline; gap:.55em; line-height:1.5; font-weight:700; text-decoration:none; }
-.guide-section li a::before { content:counter(steps,decimal-leading-zero); color:var(--peak); font:600 .83em var(--mono); }
+.guide-section li a::before { content:counter(steps) "."; color:var(--muted); font-weight:400; }
 .guide-section li a:hover { text-decoration:underline; }
 .shortcuts { display:flex; flex-wrap:wrap; gap:.5rem 1.6rem; margin-top:1.2rem; padding-top:1rem; border-top:1px solid var(--rule); font-size:.9rem; }
 .shortcuts a { color:var(--muted); }
-.route-step { display:flex; align-items:baseline; justify-content:space-between; flex-wrap:wrap; gap:.3rem 1rem; padding:.9rem 1.1rem; margin-block:2.4rem; background:var(--soft); border-radius:8px; font-size:.93rem; }
+.route-step { display:flex; align-items:baseline; justify-content:space-between; flex-wrap:wrap; gap:.3rem 1rem; padding:.7rem 0; margin-block:2.4rem; border-block:1px solid var(--rule); font-size:.93rem; }
 .route-step a { text-decoration:none; }
 .route-step a:hover { text-decoration:underline; }
 .route-step a:first-child { color:var(--muted); font-size:.9em; }
@@ -60,8 +60,7 @@ button { font:inherit; }
 .deep-dive { border:1px solid var(--rule); border-radius:8px; }
 .deep-dive[open] { margin-block:2rem; }
 .deep-dive > summary, .checkpoint > summary { cursor:pointer; font-weight:700; line-height:1.55; color:var(--teal); padding:.9rem 1.1rem; }
-.deep-dive > summary span { padding:.2rem .45rem; margin-right:.7rem; color:var(--teal); font-size:.72rem; font-weight:700; letter-spacing:.04em; background:var(--wash); border-radius:4px; }
-.deep-dive > summary:hover span, .deep-dive[open] > summary span { background:var(--paper); }
+.deep-dive > summary span { margin-right:.6rem; color:var(--muted); font-weight:400; }
 .deep-dive > summary:hover, .deep-dive[open] > summary, .checkpoint { background:var(--wash); border-radius:.4rem; }
 .dive-body { padding:.15rem clamp(.7rem,2vw,1.4rem) .5rem; }
 .dive-body .prose:first-child h3:first-of-type { margin-top:1rem; }
@@ -97,14 +96,10 @@ button { font:inherit; }
 .jp-CodeCell.celltag_wide figure.chart { max-width:none; }
 
 /* ── 글 ── */
-/* 절 제목: 번호를 제목 위에 작게 올리고, 절 사이를 넉넉히 띄운다. */
-.prose h2 { margin:0 0 1.3rem; padding-top:1.5rem; font-size:clamp(1.65rem,2.7vw,2.15rem); font-weight:800; line-height:1.32; letter-spacing:-.04em; text-wrap:balance; border-top:2px solid var(--teal); }
-.prose h2 .section-number { display:block; margin-bottom:.5rem; color:var(--teal); font-size:.9rem; font-weight:800; line-height:1; letter-spacing:.02em; }
-.prose h2 .section-number::after { content:"절"; }
+/* 절 제목. 절 사이를 넉넉히 띄운다. */
+.prose h2 { margin:0 0 1.3rem; padding-top:1.5rem; font-size:clamp(1.65rem,2.7vw,2.15rem); font-weight:800; line-height:1.32; letter-spacing:-.04em; text-wrap:balance; border-top:1px solid var(--ink); }
 .prose:has(> h2) { margin-top:6.5rem; }
 .prose > p:has(> a[id]:only-child) { height:0; margin:0; }
-/* 절을 여는 첫 문단은 조금 크게 써서 무엇을 묻는 절인지 먼저 읽히게 한다. */
-.prose h2 + p { font-size:1.1em; line-height:1.75; }
 .prose h3 { margin:3.2rem 0 .9rem; font-size:1.3rem; font-weight:800; line-height:1.42; letter-spacing:-.03em; text-wrap:balance; }
 .prose h2 + h3, .prose > p:has(> a[id]:only-child) + h3 { margin-top:1.8rem; }
 /* 문단 사이는 줄 사이보다 뚜렷하게 넓어야 문단이 한 덩어리로 붙어 보이지 않는다. */
@@ -115,13 +110,12 @@ button { font:inherit; }
 .prose li > p { margin:.2rem 0; }
 .prose strong { font-weight:700; }
 .prose .references { display:block; margin-top:.4em; color:var(--muted); font-size:.84em; line-height:1.6; }
-.prose .references::before { content:"참고 · "; font-weight:700; }
+.prose .references::before { content:"참고: "; }
 .prose .references a { color:var(--muted); }
 .prose .references a:hover { color:var(--teal); }
-.prose blockquote { margin:2.2rem 0; padding:1.1rem 1.35rem 1.15rem; background:var(--wash); border-left:4px solid var(--teal); border-radius:0 8px 8px 0; }
+.prose blockquote { margin:1.6rem 0; padding:.1rem 0 .1rem 1.1rem; color:var(--muted); border-left:3px solid var(--rule); }
 .prose blockquote p { margin:0 0 .6em; }
 .prose blockquote p:last-child { margin-bottom:0; }
-.prose .summary-label { margin-bottom:.35rem; color:var(--teal); font-size:.8rem; font-weight:800; letter-spacing:.06em; }
 .prose hr { margin:2.6rem 0; border:0; border-top:1px solid var(--rule); }
 table { width:100%; margin:1.4rem 0 1.8rem; font-size:.92rem; line-height:1.6; border-collapse:collapse; }
 th, td { padding:.6rem .7rem; text-align:left; vertical-align:top; border-bottom:1px solid var(--rule); }
@@ -150,7 +144,6 @@ details.code > summary:hover { background:var(--wash); }
 details.code > summary::after { flex:none; margin-left:auto; color:var(--teal); font-size:.8rem; font-weight:650; content:"코드 보기"; }
 details.code[open] > summary { background:var(--soft); border-bottom:1px solid var(--rule); }
 details.code[open] > summary::after { content:"접기"; }
-.code-kind { flex:none; padding:.28rem .42rem; color:var(--teal); font:700 .66rem/1 var(--mono); letter-spacing:.05em; background:var(--wash); border:1px solid var(--rule); border-radius:3px; }
 .code-title { color:var(--ink); font-weight:650; }
 details.code:not([open]) .code-title { color:var(--muted); }
 .highlight { background:#fbfcfb; }
@@ -181,8 +174,7 @@ dialog.zoom .full-chart { max-width:92vw; max-height:78vh; margin-top:.6rem; ove
 dialog.zoom img { display:block; max-width:none; }
 
 /* ── 탐색기 공통 ── */
-.widget { margin:2rem 0 2.2rem; padding:1.15rem 1.3rem 1.3rem; background:#fafcfb; border:1px solid var(--rule); border-top:3px solid var(--teal); border-radius:0 0 8px 8px; }
-.widget-eyebrow { margin:0; color:var(--teal); font-size:.74rem; font-weight:750; letter-spacing:.08em; }
+.widget { margin:2rem 0 2.2rem; padding:1.15rem 1.3rem 1.3rem; border:1px solid var(--rule); border-radius:6px; }
 .widget h3 { margin:.1rem 0 .3rem; font-size:1.15rem; font-weight:800; line-height:1.45; letter-spacing:-.025em; }
 .widget-note { margin:.2rem 0 1rem; color:var(--muted); font-size:.9rem; line-height:1.7; }
 .widget .fallback { margin:0; font-size:.92rem; }
@@ -243,7 +235,7 @@ dialog.zoom img { display:block; max-width:none; }
 .finder-list small { color:var(--muted); text-align:right; }
 .finder-empty { margin:.5rem 0 0; color:var(--muted); font-size:.86rem; }
 .finder-examples { display:flex; flex-wrap:wrap; align-items:center; gap:.35rem; margin:.65rem 0 0; color:var(--muted); font-size:.84rem; }
-.widget .finder-examples button { min-height:2rem; padding:.15rem .75rem; border-radius:999px; }
+.widget .finder-examples button { min-height:2rem; padding:.15rem .75rem; }
 .finder-card { margin-top:1.1rem; padding:1rem 1.15rem 1.1rem; background:var(--paper); border:1px solid var(--rule); border-radius:8px; }
 .finder-card h4 { margin:0; font-size:1.3rem; font-weight:800; line-height:1.4; letter-spacing:-.02em; }
 .finder-card h4 span { margin-left:.45rem; color:var(--muted); font-size:.9rem; font-weight:500; letter-spacing:0; }
@@ -314,7 +306,7 @@ dialog.zoom img { display:block; max-width:none; }
   .prose:has(#s12) > table td:nth-child(2) { color:var(--muted); }
   .prose:has(#s12) > table td:nth-child(3) { flex-basis:100%; }
   .prose:has(#s12) > table td:nth-child(4) { flex-basis:100%; color:var(--muted); font-size:.92em; }
-  .prose:has(#s12) > table td:nth-child(4)::before { content:"설명하는 곳 · "; }
+  .prose:has(#s12) > table td:nth-child(4)::before { content:"설명하는 곳: "; }
   .widget { padding:1rem .9rem 1.1rem; }
   .km-stats { grid-template-columns:repeat(2,minmax(0,1fr)); }
   .km-tip { top:0; padding:.3rem .5rem; line-height:1.32; }

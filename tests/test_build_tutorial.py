@@ -305,25 +305,23 @@ class HtmlPieceTests(unittest.TestCase):
             build.check_links(page + '<a href="#s9">9절</a><a href="#s7">7절</a>')
 
     def test_polish_marks_up_the_text_without_changing_a_letter(self):
-        page = ('<h2>7. 7년 무렵</h2>\n<p>불렀습니다. <a href="https://a.example/1">당시 보도</a> · '
-                '<a href="https://b.example/2">개정 안내</a></p>\n'
-                '<blockquote>\n<p><strong>7절 정리</strong> · 차이는 6.7%p입니다.</p>\n</blockquote>')
-        polished = BeautifulSoup(build.polish(page), "html.parser")
+        heading = '<h2>7. 7년 무렵</h2>\n'
+        page = (heading + '<p>불렀습니다. <a href="https://a.example/1">당시 보도</a> · '
+                '<a href="https://b.example/2">개정 안내</a></p>')
+        polished = build.polish(page)
+        soup = BeautifulSoup(polished, "html.parser")
 
-        # 절 번호는 제목 위에 따로 놓지만, 읽어 주는 글자는 "7. 7년 무렵" 그대로다.
-        self.assertEqual(polished.h2.get_text(), "7. 7년 무렵")
-        self.assertEqual(polished.select_one("h2 .section-number").contents[0], "7")
         # 문단 끝의 바깥 링크 두 개는 참고 줄 하나로 묶인다.
-        self.assertEqual([a["href"] for a in polished.select(".references a")],
+        self.assertEqual([a["href"] for a in soup.select(".references a")],
                          ["https://a.example/1", "https://b.example/2"])
-        # '○절 정리' 인용문은 머리말과 내용이 나뉜다.
-        self.assertEqual(polished.select_one("blockquote.summary .summary-label").get_text(), "7절 정리")
-        self.assertEqual(polished.select("blockquote.summary p")[1].get_text(), "차이는 6.7%p입니다.")
+        # 절 제목은 건드리지 않고, 글자는 하나도 바뀌지 않는다.
+        self.assertTrue(polished.startswith(heading))
+        self.assertEqual(soup.get_text(), BeautifulSoup(page, "html.parser").get_text())
 
     def test_polish_leaves_links_inside_sentences_alone(self):
         for page in ('<p>문장 속 <a href="https://a.example">링크</a>는 그대로 둡니다.</p>',
                      '<p>다음 절을 보세요. <a href="#s7">7절</a></p>',
-                     '<h2>용어 풀이</h2><h3>4.1 정의</h3><blockquote>\n<p>그냥 인용문</p>\n</blockquote>'):
+                     '<h2>7. 용어 풀이</h2><h3>4.1 정의</h3><blockquote>\n<p><strong>정리</strong> · 인용문</p>\n</blockquote>'):
             with self.subTest(page=page):
                 self.assertEqual(build.polish(page), page)
 

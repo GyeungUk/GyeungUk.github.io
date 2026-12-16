@@ -13,7 +13,7 @@
 {% set risk_top = [1, (scale.risk / 10) | round(0, 'ceil') | int] | max * 10 %}
 {% set count_top = [1, (scale.count / 10) | round(0, 'ceil') | int] | max * 10 %}
 <figure class="risk-chart" aria-labelledby="risk-title">
-  <figcaption id="risk-title">첫 활동은 데뷔 몇 년 후에 끝났을까?</figcaption>
+  <figcaption id="risk-title">데뷔 후 연차별 첫 활동 종료</figcaption>
   <div class="risk-controls">
     <fieldset class="cohort-select">
       <legend class="sr-only">표시할 그룹</legend>

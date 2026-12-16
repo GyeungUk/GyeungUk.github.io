@@ -69,10 +69,10 @@
 {% if resources.reading_guide %}
 <div class="shortcuts">
 <a href="#s1">처음부터 읽기</a>
-<a href="#group-finder">내 그룹 찾기</a>
+<a href="#group-finder">그룹 검색기</a>
 <a href="#km-explorer">생존곡선 탐색기</a>
-<a href="#exercises">실습 4문제</a>
-<a href="{{ resources.repository_url }}">코드와 데이터 ↗</a>
+<a href="#exercises">연습 문제</a>
+<a href="{{ resources.repository_url }}">GitHub 저장소</a>
 </div>
 {% endif %}
 </nav>
@@ -90,7 +90,7 @@
 </nav>
 <article class="story">
 <details class="toc-inline">
-<summary id="contents">전체 목차 · {{ resources.toc | length }}개 절</summary>
+<summary id="contents">전체 목차 ({{ resources.toc | length }}개 절)</summary>
 <ol>
 {% for section in resources.toc %}
 <li><a href="#{{ section.id }}">{{ section.title | e }}</a></li>
@@ -115,9 +115,9 @@
 <a href="#guide">핵심 읽기 {{ step }} / {{ resources.reading_guide | length }}</a>
 {% if step < resources.reading_guide | length %}
 {% set next_step = resources.reading_guide[step] %}
-<a href="#{{ next_step.id }}">{{ next_step.title | e }} →</a>
+<a href="#{{ next_step.id }}">다음: {{ next_step.title | e }}</a>
 {% else %}
-<a href="#exercises">실습으로 확인하기 →</a>
+<a href="#exercises">다음: 연습 문제</a>
 {% endif %}
 </nav>
 {% endif %}
@@ -127,7 +127,7 @@
 {# 설명하는 코드는 펼쳐 두고, 그래프를 그리는 코드(fold 태그)는 접어 둔다. #}
 {% block input_group %}
 <details class="code"{% if 'fold' not in cell.metadata.get('tags', []) %} open{% endif %}>
-<summary><span class="code-kind">Python</span><span class="code-title">{{ cell.metadata.get('code_title', '코드') | e }}</span></summary>
+<summary><span class="code-title">{{ cell.metadata.get('code_title', '코드') | e }}</span></summary>
 {{ super() }}
 </details>
 {% endblock input_group %}
