@@ -47,7 +47,7 @@ class BrowserTests(unittest.TestCase):
         self.assertTrue(self.page.url.endswith("#exercises"))
         self.assertEqual(self.page.locator(".deep-dive[open]").count(), 0)
         answers = self.page.locator(".prose:has(#exercises) details")
-        self.assertEqual(answers.count(), 4)
+        self.assertEqual(answers.count(), 3)
         answers.nth(2).locator("summary").click()
         self.assertTrue(answers.nth(2).locator("p").is_visible())
 
@@ -76,7 +76,7 @@ class BrowserTests(unittest.TestCase):
             configurable: true, value: {writeText: async value => { window.copied = value; }}
         })""")
         blocks = self.page.locator(".prose:has(#exercises) .highlight:has(+ .checkpoint)")
-        self.assertEqual(blocks.count(), 4)
+        self.assertEqual(blocks.count(), 3)
         for block in blocks.all():
             block.locator("button").click()
             source = self.page.evaluate("window.copied")
@@ -91,12 +91,12 @@ class BrowserTests(unittest.TestCase):
                          blocks.first.locator("pre").text_content().rstrip())
 
     def test_direct_link_opens_the_relevant_analysis(self):
-        self.page.goto(self.page.url + "#label-check")
-        section = self.page.locator("details.deep-dive:has(#label-check)")
+        self.page.goto(self.page.url + "#units")
+        section = self.page.locator("details.deep-dive:has(#units)")
         self.assertTrue(section.locator("h3").first.is_visible())
         self.assertEqual(self.page.locator(".deep-dive[open]").count(), 1)
-        self.assertIn("AUC 최대 변화 0.012", section.inner_text())
-        self.assertTrue(54 <= self.page.locator("#label-check").bounding_box()["y"] <= 110)
+        self.assertIn("다섯 변수를 모두 쓴 ROC-AUC 0.629", section.inner_text())
+        self.assertTrue(54 <= self.page.locator("#units").bounding_box()["y"] <= 110)
 
     def test_exact_name_before_punctuation_free_match(self):
         for query, name in [("마마무+", "마마무+"), ("Mamamoo+", "마마무+"), ("Mamamoo", "마마무"), ("fx", "에프엑스")]:
