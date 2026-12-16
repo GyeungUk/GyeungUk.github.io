@@ -592,8 +592,10 @@ class PublishedFilesTests(unittest.TestCase):
         self.assertEqual(targets, ["#s2", "#compare7", "#groups7", "#leak", "#s11"])
         links = self.page.select(".route-step a:last-child")
         self.assertEqual([link["href"] for link in links], targets[1:] + ["#exercises"])
-        for target in targets + ["#exercises"]:
+        for target in targets:
             self.assertIsNone(self.page.select_one(target).find_parent("details"))
+        # 연습 문제는 '더 보기' 안에 접어 두고, 마지막 단계의 링크가 그 묶음을 연다.
+        self.assertIn("deep-dive", self.page.select_one("#exercises").find_parent("details")["class"])
         self.assertFalse(self.page.select(".deep-dive .route-step, .deep-dive .deep-dive"))
         expected = [c.metadata.dive_title for c in self.notebook.cells if "dive_title" in c.metadata]
         self.assertEqual([s.get_text().removeprefix("더 보기") for s in self.page.select(".deep-dive > summary")],

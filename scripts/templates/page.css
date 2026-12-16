@@ -51,7 +51,7 @@ button { font:inherit; }
 .guide-section li a:hover { text-decoration:underline; }
 .shortcuts { display:flex; flex-wrap:wrap; gap:.5rem 1.6rem; margin-top:1.2rem; padding-top:1rem; border-top:1px solid var(--rule); font-size:.9rem; }
 .shortcuts a { color:var(--muted); }
-.route-step { display:flex; align-items:baseline; justify-content:space-between; flex-wrap:wrap; gap:.3rem 1rem; padding:.7rem 0; margin-block:2.4rem; border-block:1px solid var(--rule); font-size:.93rem; }
+.route-step { display:flex; align-items:baseline; justify-content:space-between; flex-wrap:wrap; gap:.3rem 1rem; padding:.7rem 0; margin-block:1.6rem; border-block:1px solid var(--rule); font-size:.93rem; }
 .route-step a { text-decoration:none; }
 .route-step a:hover { text-decoration:underline; }
 .route-step a:first-child { color:var(--muted); font-size:.9em; }
@@ -96,9 +96,9 @@ button { font:inherit; }
 .jp-CodeCell.celltag_wide figure.chart { max-width:none; }
 
 /* ── 글 ── */
-/* 절 제목. 절 사이를 넉넉히 띄운다. */
+/* 절 제목. 절 사이는 띄우되 화면 반을 넘기지 않는다. */
 .prose h2 { margin:0 0 1.3rem; padding-top:1.5rem; font-size:clamp(1.65rem,2.7vw,2.15rem); font-weight:800; line-height:1.32; letter-spacing:-.04em; text-wrap:balance; border-top:1px solid var(--ink); }
-.prose:has(> h2) { margin-top:6.5rem; }
+.prose:has(> h2) { margin-top:4.6rem; }
 .prose > p:has(> a[id]:only-child) { height:0; margin:0; }
 .prose h3 { margin:3.2rem 0 .9rem; font-size:1.3rem; font-weight:800; line-height:1.42; letter-spacing:-.03em; text-wrap:balance; }
 .prose h2 + h3, .prose > p:has(> a[id]:only-child) + h3 { margin-top:1.8rem; }
@@ -134,7 +134,7 @@ math[display="block"] { display:block math; margin:1.1rem auto; overflow-x:auto;
 .anchor-link { display:none; }
 
 /* ── 코드와 출력 ── */
-.jp-CodeCell { margin-block:1.8rem 2.4rem; }
+.jp-CodeCell { margin-block:1.2rem 1.6rem; }
 /* 접어 둔 코드는 얇은 띠로만 남겨 글과 결과 사이를 끊지 않게 한다. */
 details.code { overflow:hidden; border:1px solid var(--rule); border-radius:8px; }
 details.code:not([open]) { background:var(--soft); border-color:transparent; }

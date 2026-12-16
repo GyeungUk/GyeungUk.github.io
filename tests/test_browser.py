@@ -45,7 +45,9 @@ class BrowserTests(unittest.TestCase):
                 self.assertTrue(54 <= top <= 110, top)
                 steps.nth(index).locator("a").last.click()
         self.assertTrue(self.page.url.endswith("#exercises"))
-        self.assertEqual(self.page.locator(".deep-dive[open]").count(), 0)
+        # 연습 문제가 접혀 있던 묶음 하나만 열린다.
+        self.assertEqual(self.page.locator(".deep-dive[open]").count(), 1)
+        self.assertEqual(self.page.locator("details.deep-dive[open]:has(#exercises)").count(), 1)
         answers = self.page.locator(".prose:has(#exercises) details")
         self.assertEqual(answers.count(), 2)
         answers.nth(1).locator("summary").click()
@@ -75,6 +77,7 @@ class BrowserTests(unittest.TestCase):
         self.page.evaluate("""() => Object.defineProperty(navigator, 'clipboard', {
             configurable: true, value: {writeText: async value => { window.copied = value; }}
         })""")
+        self.page.goto(self.page.url + "#exercises")      # 접혀 있는 연습 문제를 연다
         blocks = self.page.locator(".prose:has(#exercises) .highlight:has(+ .checkpoint)")
         self.assertEqual(blocks.count(), 2)
         for block in blocks.all():
