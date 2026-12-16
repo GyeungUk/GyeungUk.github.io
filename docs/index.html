@@ -4,14 +4,14 @@
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
-<title>‘마의 7년’은 진짜일까? K-pop 아이돌 그룹 581팀으로 배우는 생존 분석</title>
+<title>데이터로 본 ‘마의 7년’</title>
 <meta content="데뷔 7년 무렵 아이돌 그룹이 흩어진다는 ‘마의 7년’ 속설을 한국 아이돌 그룹 581팀의 기록으로 확인합니다. 위키백과 API 수집부터 카플란–마이어 추정, 가설 검정, 예측 모형까지 따라가는 생존 분석 튜토리얼입니다." name="description"/>
 <meta content="#0b645c" name="theme-color"/>
 <link href="https://gyeunguk.github.io/" rel="canonical"/>
 <meta content="article" property="og:type"/>
 <meta content="ko_KR" property="og:locale"/>
 <meta content="https://gyeunguk.github.io/" property="og:url"/>
-<meta content="‘마의 7년’은 진짜일까? K-pop 아이돌 그룹 581팀으로 배우는 생존 분석" property="og:title"/>
+<meta content="데이터로 본 ‘마의 7년’" property="og:title"/>
 <meta content="데뷔 7년 무렵 아이돌 그룹이 흩어진다는 ‘마의 7년’ 속설을 한국 아이돌 그룹 581팀의 기록으로 확인합니다. 위키백과 API 수집부터 카플란–마이어 추정, 가설 검정, 예측 모형까지 따라가는 생존 분석 튜토리얼입니다." property="og:description"/>
 <link href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b645c'/%3E%3Ctext x='16' y='24' font-family='Georgia,serif' font-size='23' font-weight='700' text-anchor='middle' fill='white'%3E7%3C/text%3E%3C/svg%3E" rel="icon"/>
 <script>document.documentElement.className = 'js';</script>
@@ -255,6 +255,7 @@ table { overflow-wrap:normal; }
 /* ── 그림 ── */
 figure.chart { margin-block:1.1rem .4rem; }
 .chart-scroll { overflow-x:auto; }
+figure.chart .scroll-note { margin-top:.4rem; }
 figure.chart img { display:block; width:100%; height:auto; }
 figure.chart figcaption { display:flex; align-items:flex-start; gap:1rem; max-width:var(--text); margin-top:.7rem; padding-top:.6rem; color:var(--muted); font-size:.86rem; line-height:1.65; border-top:1px solid var(--rule); }
 figure.chart figcaption b { margin-right:.3rem; color:var(--ink); }
@@ -615,7 +616,7 @@ dialog.zoom.fitted img { width:100%; max-height:inherit; object-fit:contain; }
 <a class="skip-link" href="#s1">본문으로 건너뛰기</a>
 <header class="topbar">
 <nav aria-label="튜토리얼 탐색">
-<a class="brand" href="#top">‘마의 7년’은 진짜일까? K-pop 아이돌 그룹 581팀으로 배우는 생존 분석</a>
+<a class="brand" href="#top">데이터로 본 ‘마의 7년’</a>
 <a class="toc-link" href="#contents">목차</a>
 <a class="optional" href="#guide">핵심 읽기</a>
 <a href="#s7">7년 차 분석</a>
@@ -633,7 +634,7 @@ dialog.zoom.fitted img { width:100%; max-height:inherit; object-fit:contain; }
 <main id="top">
 <header class="hero">
 <section class="lead-spread">
-<div class="lead-copy"><h1>‘마의 7년’은 진짜일까?</h1>
+<div class="lead-copy"><h1>데이터로 본 ‘마의 7년’</h1>
 <p class="subtitle">아이돌 581팀으로 배우는 생존 분석</p>
 <p><strong>작성자</strong> 김경욱 (20233121) · 숭실대학교 · 21501755 AI and Data Analysis Practice · 2026년 2학기 기말 튜토리얼</p>
 <p>영어 위키백과에 실린 아이돌 그룹 581팀의 활동 기록으로 ‘마의 7년’을 확인해 봤습니다. 데뷔 1년 후부터 10년 후까지 가운데 활동을 멈춘 팀이 가장 많은 때는 2년 후였습니다. 그런데 그해까지 남아 있던 팀 수로 나누면 7년 후의 비율이 가장 높았습니다.</p>
@@ -1398,11 +1399,13 @@ dialog.zoom.fitted img { width:100%; max-height:inherit; object-fit:contain; }
 
 <span class="c1"># 같은 계산을 lifelines에 맡긴 결과와 일치하는지 확인한다.</span>
 <span class="n">km_toy</span> <span class="o">=</span> <span class="n">KaplanMeierFitter</span><span class="p">()</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">toy</span><span class="p">[</span><span class="s2">"duration"</span><span class="p">],</span> <span class="n">toy</span><span class="p">[</span><span class="s2">"event"</span><span class="p">])</span>
-<span class="n">by_hand</span><span class="p">[</span><span class="s2">"S(t) lifelines"</span><span class="p">]</span> <span class="o">=</span> <span class="n">km_toy</span><span class="o">.</span><span class="n">survival_function_at_times</span><span class="p">(</span><span class="n">by_hand</span><span class="o">.</span><span class="n">index</span><span class="p">)</span><span class="o">.</span><span class="n">values</span>
+<span class="n">by_hand</span><span class="p">[</span><span class="s2">"S(t) lifelines"</span><span class="p">]</span> <span class="o">=</span> <span class="n">km_toy</span><span class="o">.</span><span class="n">survival_function_at_times</span><span class="p">(</span>
+    <span class="n">by_hand</span><span class="o">.</span><span class="n">index</span><span class="p">)</span><span class="o">.</span><span class="n">values</span>
 <span class="k">assert</span> <span class="n">np</span><span class="o">.</span><span class="n">allclose</span><span class="p">(</span><span class="n">by_hand</span><span class="p">[</span><span class="s2">"S(t) 직접 계산"</span><span class="p">],</span> <span class="n">by_hand</span><span class="p">[</span><span class="s2">"S(t) lifelines"</span><span class="p">])</span>
 
 <span class="n">ended_toy</span> <span class="o">=</span> <span class="n">toy</span><span class="p">[</span><span class="n">toy</span><span class="p">[</span><span class="s2">"event"</span><span class="p">]</span> <span class="o">==</span> <span class="mi">1</span><span class="p">]</span>
-<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"끝난 6팀만 센 중앙값                 </span><span class="si">{</span><span class="n">ended_toy</span><span class="p">[</span><span class="s1">'duration'</span><span class="p">]</span><span class="o">.</span><span class="n">median</span><span class="p">()</span><span class="si">:</span><span class="s2">.1f</span><span class="si">}</span><span class="s2">년"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"끝난 6팀만 센 중앙값                 "</span>
+      <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">ended_toy</span><span class="p">[</span><span class="s1">'duration'</span><span class="p">]</span><span class="o">.</span><span class="n">median</span><span class="p">()</span><span class="si">:</span><span class="s2">.1f</span><span class="si">}</span><span class="s2">년"</span><span class="p">)</span>
 <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"활동 중인 4팀도 2026년에 끝났다고 친 중앙값 </span><span class="si">{</span><span class="n">toy</span><span class="p">[</span><span class="s1">'duration'</span><span class="p">]</span><span class="o">.</span><span class="n">median</span><span class="p">()</span><span class="si">:</span><span class="s2">.1f</span><span class="si">}</span><span class="s2">년"</span><span class="p">)</span>
 <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"카플란–마이어 추정 중앙값              </span><span class="si">{</span><span class="n">km_toy</span><span class="o">.</span><span class="n">median_survival_time_</span><span class="si">:</span><span class="s2">.1f</span><span class="si">}</span><span class="s2">년"</span><span class="p">)</span>
 <span class="n">by_hand</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span>
@@ -1564,8 +1567,9 @@ dialog.zoom.fitted img { width:100%; max-height:inherit; object-fit:contain; }
 
 <span class="c1"># 저장소의 수집 스크립트를 모듈로 불러온다</span>
 <span class="n">sys</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">insert</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="nb">str</span><span class="p">(</span><span class="n">ROOT</span> <span class="o">/</span> <span class="s2">"scripts"</span><span class="p">))</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">collect_data</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span><span class="n">API</span><span class="p">,</span> <span class="n">clean_wikilinks</span><span class="p">,</span> <span class="n">count_members</span><span class="p">,</span> <span class="n">hangul_name</span><span class="p">,</span>
-                          <span class="n">lead_sentence</span><span class="p">,</span> <span class="n">musical_infobox</span><span class="p">,</span> <span class="n">parse_activity_spans</span><span class="p">)</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">collect_data</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span><span class="n">API</span><span class="p">,</span> <span class="n">clean_wikilinks</span><span class="p">,</span> <span class="n">count_members</span><span class="p">,</span>
+                          <span class="n">hangul_name</span><span class="p">,</span> <span class="n">lead_sentence</span><span class="p">,</span> <span class="n">musical_infobox</span><span class="p">,</span>
+                          <span class="n">parse_activity_spans</span><span class="p">)</span>
 
 <span class="n">params</span> <span class="o">=</span> <span class="p">{</span>
     <span class="c1"># 넘겨주기 문서는 대상 문서로 따라간다</span>
@@ -2926,8 +2930,8 @@ dialog.zoom.fitted img { width:100%; max-height:inherit; object-fit:contain; }
 <p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mover><mi>h</mi><mo stretchy="false">^</mo></mover><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo>=</mo><mfrac><mrow><msub><mi>d</mi><mi>t</mi></msub></mrow><mrow><msub><mi>n</mi><mi>t</mi></msub></mrow></mfrac></mrow></math></p>
 <p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>d</mi><mi>t</mi></msub></mrow></math>는 연도 차이가 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>t</mi></mrow></math>인 해에 첫 구간이 끝난 팀 수, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>n</mi><mi>t</mi></msub></mrow></math>는 그 직전까지 첫 구간이 이어지면서 관찰되고 있던 팀 수입니다. 구간은 표본이 작아도 0과 1 사이를 벗어나지 않는 <a href="https://en.wikipedia.org/wiki/Binomial_proportion_confidence_interval#Wilson_score_interval">윌슨 구간</a>으로 구했습니다.</p>
 </div>
-<div class="jp-Cell jp-CodeCell jp-Notebook-cell celltag_fold" id="cell-id=07_hazard-a366a9f4">
-<details class="code">
+<div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=07_hazard-a366a9f4">
+<details class="code" open="">
 <summary><span class="code-title">연차별 위험집합, 종료 수, 위험</span></summary>
 <div class="jp-Cell-inputWrapper">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
@@ -2952,8 +2956,8 @@ dialog.zoom.fitted img { width:100%; max-height:inherit; object-fit:contain; }
     <span class="n">out</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">rows</span><span class="p">)</span><span class="o">.</span><span class="n">set_index</span><span class="p">(</span><span class="s2">"year"</span><span class="p">)</span>
     <span class="n">out</span><span class="p">[</span><span class="s2">"hazard"</span><span class="p">]</span> <span class="o">=</span> <span class="n">out</span><span class="p">[</span><span class="s2">"events"</span><span class="p">]</span> <span class="o">/</span> <span class="n">out</span><span class="p">[</span><span class="s2">"at_risk"</span><span class="p">]</span>
     <span class="n">valid</span> <span class="o">=</span> <span class="n">out</span><span class="p">[</span><span class="s2">"at_risk"</span><span class="p">]</span><span class="o">.</span><span class="n">gt</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
-    <span class="n">low</span><span class="p">,</span> <span class="n">high</span> <span class="o">=</span> <span class="n">proportion_confint</span><span class="p">(</span><span class="n">out</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">valid</span><span class="p">,</span> <span class="s2">"events"</span><span class="p">],</span> <span class="n">out</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">valid</span><span class="p">,</span> <span class="s2">"at_risk"</span><span class="p">],</span>
-                                   <span class="n">method</span><span class="o">=</span><span class="s2">"wilson"</span><span class="p">)</span>
+    <span class="n">low</span><span class="p">,</span> <span class="n">high</span> <span class="o">=</span> <span class="n">proportion_confint</span><span class="p">(</span><span class="n">out</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">valid</span><span class="p">,</span> <span class="s2">"events"</span><span class="p">],</span>
+                                   <span class="n">out</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">valid</span><span class="p">,</span> <span class="s2">"at_risk"</span><span class="p">],</span> <span class="n">method</span><span class="o">=</span><span class="s2">"wilson"</span><span class="p">)</span>
     <span class="n">out</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">valid</span><span class="p">,</span> <span class="s2">"low"</span><span class="p">]</span> <span class="o">=</span> <span class="n">low</span>
     <span class="n">out</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">valid</span><span class="p">,</span> <span class="s2">"high"</span><span class="p">]</span> <span class="o">=</span> <span class="n">high</span>
     <span class="k">return</span> <span class="n">out</span>
@@ -2964,7 +2968,8 @@ dialog.zoom.fitted img { width:100%; max-height:inherit; object-fit:contain; }
 <span class="k">assert</span> <span class="p">(</span><span class="n">haz</span><span class="p">[</span><span class="s2">"at_risk"</span><span class="p">]</span><span class="o">.</span><span class="n">values</span> <span class="o">==</span> <span class="n">et</span><span class="p">[</span><span class="s2">"at_risk"</span><span class="p">]</span><span class="o">.</span><span class="n">values</span><span class="p">)</span><span class="o">.</span><span class="n">all</span><span class="p">()</span>
 <span class="k">assert</span> <span class="p">(</span><span class="n">haz</span><span class="p">[</span><span class="s2">"events"</span><span class="p">]</span><span class="o">.</span><span class="n">values</span> <span class="o">==</span> <span class="n">et</span><span class="p">[</span><span class="s2">"observed"</span><span class="p">]</span><span class="o">.</span><span class="n">values</span><span class="p">)</span><span class="o">.</span><span class="n">all</span><span class="p">()</span>
 
-<span class="p">(</span><span class="n">haz</span><span class="o">.</span><span class="n">loc</span><span class="p">[[</span><span class="mi">2</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">6</span><span class="p">,</span> <span class="mi">7</span><span class="p">,</span> <span class="mi">8</span><span class="p">,</span> <span class="mi">9</span><span class="p">]]</span><span class="o">.</span><span class="n">rename</span><span class="p">(</span><span class="n">columns</span><span class="o">=</span><span class="p">{</span><span class="s2">"at_risk"</span><span class="p">:</span> <span class="s2">"위험집합 n"</span><span class="p">,</span> <span class="s2">"events"</span><span class="p">:</span> <span class="s2">"첫 구간 종료 d"</span><span class="p">,</span>
+<span class="p">(</span><span class="n">haz</span><span class="o">.</span><span class="n">loc</span><span class="p">[[</span><span class="mi">2</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">6</span><span class="p">,</span> <span class="mi">7</span><span class="p">,</span> <span class="mi">8</span><span class="p">,</span> <span class="mi">9</span><span class="p">]]</span>
+    <span class="o">.</span><span class="n">rename</span><span class="p">(</span><span class="n">columns</span><span class="o">=</span><span class="p">{</span><span class="s2">"at_risk"</span><span class="p">:</span> <span class="s2">"위험집합 n"</span><span class="p">,</span> <span class="s2">"events"</span><span class="p">:</span> <span class="s2">"첫 구간 종료 d"</span><span class="p">,</span>
                      <span class="s2">"hazard"</span><span class="p">:</span> <span class="s2">"위험 d/n"</span><span class="p">,</span> <span class="s2">"low"</span><span class="p">:</span> <span class="s2">"95% 하한"</span><span class="p">,</span> <span class="s2">"high"</span><span class="p">:</span> <span class="s2">"95% 상한"</span><span class="p">})</span>
     <span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span><span class="o">.</span><span class="n">rename_axis</span><span class="p">(</span><span class="s2">"연도 차이"</span><span class="p">))</span>
 </pre></div>
@@ -3123,7 +3128,7 @@ dialog.zoom.fitted img { width:100%; max-height:inherit; object-fit:contain; }
 </div>
 </div>
 </div>
-<div class="prose"><p>멈춘 팀 수는 2년 차에 50팀, 7년 차에 34팀이었습니다. 그런데 2년 차에는 465팀이 남아 있었고 7년 차에는 179팀만 남아 있었습니다. 남아 있던 팀 수로 나누면 50/465 = 10.8%와 34/179 = 19.0%로 순서가 바뀌고, 0년부터 12년까지 가운데 7년 차의 위험이 가장 높았습니다. 다만 7년 차의 95% 구간(13.9~25.4%)과 6년 차의 구간(10.2~19.2%)이 겹쳐서, 아래에서 차이 자체의 구간을 구했습니다.</p>
+<div class="prose"><p>멈춘 팀 수는 2년 차에 50팀, 7년 차에 34팀이었습니다. 그런데 2년 차에는 465팀이 남아 있었고 7년 차에는 179팀만 남아 있었습니다. 남아 있던 팀 수로 나누면 10.8%와 19.0%로 순서가 바뀌고, 0년부터 12년까지 가운데 7년 차의 위험이 가장 높았습니다. 다만 7년 차와 6년 차의 95% 구간이 겹쳐서, 아래에서 차이 자체의 구간을 구했습니다.</p>
 </div>
 <details class="deep-dive">
 <summary><span>더 보기</span>7년 차에 멈춘 34팀과 다시 활동한 10팀</summary>
@@ -3556,11 +3561,6 @@ dialog.zoom.fitted img { width:100%; max-height:inherit; object-fit:contain; }
 <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"첫 구간 종료 뒤 해체 분류가 없는 팀 </span><span class="si">{</span><span class="n">missing_tag</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span><span class="si">}</span><span class="s2">팀"</span><span class="p">)</span>
 <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"해체 기준 7년 분모 </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">tag_risk</span><span class="p">)</span><span class="si">}</span><span class="s2">팀 중 첫 구간이 이미 끝난 팀 </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">ended_early</span><span class="p">)</span><span class="si">}</span><span class="s2">팀 "</span>
       <span class="sa">f</span><span class="s2">"(해체 분류 없음 </span><span class="si">{</span><span class="n">no_tag_count</span><span class="si">}</span><span class="s2">팀, 해체 연도가 7년 차 이후 </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">ended_early</span><span class="p">)</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">no_tag_count</span><span class="si">}</span><span class="s2">팀)"</span><span class="p">)</span>
-<span class="n">first_risk</span> <span class="o">=</span> <span class="nb">set</span><span class="p">(</span><span class="n">surv</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">surv</span><span class="p">[</span><span class="s2">"duration"</span><span class="p">]</span><span class="o">.</span><span class="n">ge</span><span class="p">(</span><span class="mi">7</span><span class="p">),</span> <span class="s2">"title"</span><span class="p">])</span>
-<span class="n">tagged_risk</span> <span class="o">=</span> <span class="nb">set</span><span class="p">(</span><span class="n">tag_risk</span><span class="p">[</span><span class="s2">"title"</span><span class="p">])</span>
-<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"두 분모에 모두 속한 팀 </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">first_risk</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">tagged_risk</span><span class="p">)</span><span class="si">}</span><span class="s2">팀 · "</span>
-      <span class="sa">f</span><span class="s2">"첫 구간 기준에만 있는 팀 </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">first_risk</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">tagged_risk</span><span class="p">)</span><span class="si">}</span><span class="s2">팀 · "</span>
-      <span class="sa">f</span><span class="s2">"해체 기준에만 있는 팀 </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">tagged_risk</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">first_risk</span><span class="p">)</span><span class="si">}</span><span class="s2">팀"</span><span class="p">)</span>
 <span class="n">contrast_table</span><span class="p">(</span><span class="n">variants</span><span class="p">)</span>
 </pre></div>
 </div>
@@ -3578,7 +3578,6 @@ dialog.zoom.fitted img { width:100%; max-height:inherit; object-fit:contain; }
 사건 수: 첫 구간의 끝 350건 · 마지막 구간의 끝 310건 · 해체 분류 157건
 첫 구간 종료 뒤 해체 분류가 없는 팀 195팀
 해체 기준 7년 분모 298팀 중 첫 구간이 이미 끝난 팀 122팀 (해체 분류 없음 119팀, 해체 연도가 7년 차 이후 3팀)
-두 분모에 모두 속한 팀 176팀 · 첫 구간 기준에만 있는 팀 3팀 · 해체 기준에만 있는 팀 122팀
 </pre>
 </div>
 </div>
@@ -3735,9 +3734,9 @@ dialog.zoom.fitted img { width:100%; max-height:inherit; object-fit:contain; }
 </div>
 <div class="prose"><p>일곱 가지 모두 차이가 양수였지만 네 가지에서는 구간이 0을 포함했습니다.</p>
 <ul>
-<li>시작점을 정보 상자의 활동 시작 연도로 바꾸면 +7.6%p, 유닛·파생 그룹 60팀을 빼거나 보이그룹·걸그룹 518팀만 남기면 각각 +7.4%p입니다.</li>
-<li>관찰을 2025년 말에서 끊으면 +6.2%p(−0.1 ~ +12.7), 이웃을 6·8년 차로 좁히면 +5.5%p(−1.2 ~ +12.3)입니다.</li>
-<li>사건을 마지막 구간의 끝으로 바꾸면 +3.7%p(−0.7 ~ +8.4), 위키백과의 해체 분류로 바꾸면 +2.2%p(−0.5 ~ +5.1)입니다.</li>
+<li>시작점을 정보 상자의 활동 시작 연도로 바꾸면 +7.6%p, 유닛·파생 그룹 60팀을 빼거나 보이그룹·걸그룹 518팀만 남기면 각각 +7.4%p이고, 세 가지 모두 구간이 0을 벗어났습니다.</li>
+<li>관찰을 2025년 말에서 끊으면 +6.2%p, 이웃을 6·8년 차로 좁히면 +5.5%p입니다.</li>
+<li>사건을 마지막 구간의 끝으로 바꾸면 +3.7%p, 위키백과의 해체 분류로 바꾸면 +2.2%p입니다.</li>
 </ul>
 <p>해체 분류를 쓰면 7년 차의 분모가 179팀에서 298팀으로 늘어납니다. 첫 구간이 끝난 350팀 가운데 195팀에 해체 분류가 없어서, 이 팀들이 수집 시점까지 해체하지 않은 것으로 처리되기 때문입니다. 그래서 +2.2%p를 공식 해체 위험의 차이로 보기는 어렵습니다.</p>
 </div>
@@ -4008,10 +4007,6 @@ dialog.zoom.fitted img { width:100%; max-height:inherit; object-fit:contain; }
 <span class="n">trends</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"2차 추세"</span><span class="p">:</span> <span class="s2">"y ~ year + I(year**2) + year7"</span><span class="p">,</span>
           <span class="s2">"3차 추세"</span><span class="p">:</span> <span class="s2">"y ~ year + I(year**2) + I(year**3) + year7"</span><span class="p">}</span>
 <span class="n">fitted</span> <span class="o">=</span> <span class="p">{</span><span class="n">name</span><span class="p">:</span> <span class="n">clustered_logit</span><span class="p">(</span><span class="n">formula</span><span class="p">,</span> <span class="n">pp</span><span class="p">)</span> <span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">formula</span> <span class="ow">in</span> <span class="n">trends</span><span class="o">.</span><span class="n">items</span><span class="p">()}</span>
-<span class="c1"># 같은 모형을 군집 없이 적합해 표준오차가 얼마나 다른지 본다.</span>
-<span class="n">plain</span> <span class="o">=</span> <span class="n">smf</span><span class="o">.</span><span class="n">logit</span><span class="p">(</span><span class="n">trends</span><span class="p">[</span><span class="s2">"2차 추세"</span><span class="p">],</span> <span class="n">data</span><span class="o">=</span><span class="n">pp</span><span class="p">)</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">disp</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"7년 차 계수의 표준오차: 팀 단위 군집 </span><span class="si">{</span><span class="n">fitted</span><span class="p">[</span><span class="s1">'2차 추세'</span><span class="p">]</span><span class="o">.</span><span class="n">bse</span><span class="p">[</span><span class="s1">'year7'</span><span class="p">]</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2"> · "</span>
-      <span class="sa">f</span><span class="s2">"군집 없이 </span><span class="si">{</span><span class="n">plain</span><span class="o">.</span><span class="n">bse</span><span class="p">[</span><span class="s1">'year7'</span><span class="p">]</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 <span class="c1"># AIC는 낮을수록 좋다: 자료에 맞지 않는 정도(−2×로그가능도)에 항 하나당 2를 더한 값</span>
 <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span><span class="n">name</span><span class="p">:</span> <span class="p">{</span><span class="o">**</span><span class="n">odds_ratio</span><span class="p">(</span><span class="n">model</span><span class="p">,</span> <span class="s2">"year7"</span><span class="p">),</span> <span class="s2">"AIC"</span><span class="p">:</span> <span class="n">model</span><span class="o">.</span><span class="n">aic</span><span class="p">}</span>
               <span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">model</span> <span class="ow">in</span> <span class="n">fitted</span><span class="o">.</span><span class="n">items</span><span class="p">()})</span><span class="o">.</span><span class="n">T</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span>
@@ -4029,7 +4024,6 @@ dialog.zoom.fitted img { width:100%; max-height:inherit; object-fit:contain; }
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain">
 <pre>그룹 581개 → 그룹×연차 2,863줄 (1~12년 차), 종료 314건
 위험을 오즈로 바꾼 값: 이웃 연차 0.14 · 7년 0.23 · 두 오즈의 비 1.67
-7년 차 계수의 표준오차: 팀 단위 군집 0.219 · 군집 없이 0.217
 </pre>
 </div>
 </div>
@@ -4085,7 +4079,7 @@ dialog.zoom.fitted img { width:100%; max-height:inherit; object-fit:contain; }
 </div>
 </div>
 </div>
-<div class="prose"><p>추세를 연차의 2차식으로 두면 7년의 종료 오즈가 추세가 예상하는 값의 1.72배(95% 구간 1.12–2.63)였고, 3차식으로 두면 1.57배(0.99–2.50)로 줄어 구간이 1에 걸쳤습니다. 곡선이 유연해질수록 7년 근처의 높은 위험을 추세가 일부 흡수하기 때문입니다. 작을수록 좋은 <a href="https://ko.wikipedia.org/wiki/%EC%95%84%EC%B9%B4%EC%9D%B4%EC%BC%80_%EC%A0%95%EB%B3%B4_%EA%B8%B0%EC%A4%80">AIC</a>는 2차가 1961.7, 3차가 1962.7로 거의 같아서 둘 중 하나를 고를 수 없었습니다.</p>
+<div class="prose"><p>추세를 연차의 2차식으로 두면 7년의 종료 오즈가 추세가 예상하는 값의 1.72배였고, 3차식으로 두면 1.57배로 줄어 95% 구간이 1에 걸쳤습니다. 곡선이 유연해질수록 7년 근처의 높은 위험을 추세가 일부 흡수하기 때문입니다. 작을수록 좋은 <a href="https://ko.wikipedia.org/wiki/%EC%95%84%EC%B9%B4%EC%9D%B4%EC%BC%80_%EC%A0%95%EB%B3%B4_%EA%B8%B0%EC%A4%80">AIC</a>는 두 모형이 거의 같아서 둘 중 하나를 고를 수 없었습니다.</p>
 </div>
 </div></details>
 <div class="prose"><h3>7절 정리</h3>
@@ -4566,7 +4560,7 @@ dialog.zoom.fitted img { width:100%; max-height:inherit; object-fit:contain; }
 </div>
 </div>
 </div>
-<div class="prose"><p>걸그룹은 7년 차에 55팀 중 22팀(40.0%), 보이그룹은 97팀 중 10팀(10.3%)이 멈췄습니다. 각 집단의 이웃 연차와 비교한 차이는 걸그룹 +19.3%p, 보이그룹 +0.7%p입니다. 여덟 집단 중 차이가 가장 큰 것은 2009년부터 데뷔한 걸그룹이었습니다. 7년 차 48.9%(22/45)에서 이웃 연차 19.8%(36/182)를 빼면 +29.1%p입니다. 같은 시기의 보이그룹은 +2.7%p였습니다.</p>
+<div class="prose"><p>걸그룹은 7년 차에 55팀 중 22팀(40.0%), 보이그룹은 97팀 중 10팀(10.3%)이 멈췄습니다. 각 집단의 이웃 연차와 비교한 차이는 걸그룹 +19.3%p, 보이그룹 +0.7%p입니다. 여덟 집단 중 차이가 가장 큰 것은 2009년부터 데뷔한 걸그룹으로 +29.1%p였고, 같은 시기의 보이그룹은 +2.7%p였습니다.</p>
 <p>이 숫자들은 각각 자기 집단 안에서 계산한 값이어서 걸그룹과 보이그룹의 차이를 직접 검정한 것은 아닙니다. 2008년까지 데뷔해 7년 차까지 온 팀은 43팀뿐이고, 집단도 자료를 본 뒤에 나눴습니다. 이 결과만으로 특정 집단에서만 나타나는 현상이라거나 계약이 원인이라고 말하기는 어렵습니다.</p>
 </div>
 <nav aria-label="핵심 읽기 3단계" class="route-step">
@@ -4579,8 +4573,8 @@ dialog.zoom.fitted img { width:100%; max-height:inherit; object-fit:contain; }
 <p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>λ</mi><mo stretchy="false">(</mo><mi>t</mi><mo>∣</mo><mi>x</mi><mo stretchy="false">)</mo><mo>=</mo><msub><mi>λ</mi><mn>0</mn></msub><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mi>exp</mi><mrow><mo fence="true" form="prefix" stretchy="true">(</mo><msub><mi>β</mi><mn>1</mn></msub><msub><mi>x</mi><mrow><mi mathvariant="normal">g</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">l</mi></mrow></msub><mo>+</mo><msub><mi>β</mi><mn>2</mn></msub><msub><mi>x</mi><mrow><mi mathvariant="normal">b</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">g</mi><mn>4</mn></mrow></msub><mo>+</mo><msub><mo>∑</mo><mi>g</mi></msub><msub><mi>β</mi><mi>g</mi></msub><msub><mi>x</mi><mi>g</mi></msub><mo fence="true" form="postfix" stretchy="true">)</mo></mrow></mrow></math></p>
 <p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>λ</mi><mn>0</mn></msub><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo></mrow></math>는 모든 그룹이 공유하는 기저 위험률이고, 7년 지점의 봉우리 같은 시간의 굴곡은 여기에 담깁니다. 계수를 지수화한 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msup><mi>e</mi><mrow><mi>β</mi></mrow></msup></mrow></math>가 <strong>위험비</strong>입니다. 1.5라면 다른 조건이 같을 때 첫 구간이 끝나는 순간 위험률이 기준 집단의 1.5배라는 뜻입니다. <span class="references"><a href="https://lifelines.readthedocs.io/en/latest/Survival%20Regression.html">lifelines의 생존 회귀 안내</a></span></p>
 </div>
-<div class="jp-Cell jp-CodeCell jp-Notebook-cell celltag_fold" id="cell-id=09_cox-113cdc8b">
-<details class="code">
+<div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=09_cox-113cdc8b">
+<details class="code" open="">
 <summary><span class="code-title">Cox 비례위험 모형 적합</span></summary>
 <div class="jp-Cell-inputWrapper">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
@@ -4607,7 +4601,8 @@ dialog.zoom.fitted img { width:100%; max-height:inherit; object-fit:contain; }
 <span class="k">def</span><span class="w"> </span><span class="nf">fit_cox</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">covariates</span><span class="p">,</span> <span class="o">**</span><span class="n">options</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""기간·사건 열과 고른 공변량만 넘겨 Cox 비례위험 모형을 적합한다."""</span>
     <span class="k">return</span> <span class="n">CoxPHFitter</span><span class="p">()</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">data</span><span class="p">[[</span><span class="s2">"duration"</span><span class="p">,</span> <span class="s2">"event"</span><span class="p">,</span> <span class="o">*</span><span class="n">covariates</span><span class="p">]],</span>
-                             <span class="n">duration_col</span><span class="o">=</span><span class="s2">"duration"</span><span class="p">,</span> <span class="n">event_col</span><span class="o">=</span><span class="s2">"event"</span><span class="p">,</span> <span class="o">**</span><span class="n">options</span><span class="p">)</span>
+                             <span class="n">duration_col</span><span class="o">=</span><span class="s2">"duration"</span><span class="p">,</span> <span class="n">event_col</span><span class="o">=</span><span class="s2">"event"</span><span class="p">,</span>
+                             <span class="o">**</span><span class="n">options</span><span class="p">)</span>
 
 <span class="n">cph</span> <span class="o">=</span> <span class="n">fit_cox</span><span class="p">(</span><span class="n">cox_df</span><span class="p">,</span> <span class="n">COVARIATES</span><span class="p">)</span>
 <span class="n">HR_COLUMNS</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"exp(coef)"</span><span class="p">:</span> <span class="s2">"위험비"</span><span class="p">,</span> <span class="s2">"exp(coef) lower 95%"</span><span class="p">:</span> <span class="s2">"95% 하한"</span><span class="p">,</span>
@@ -4794,7 +4789,12 @@ dialog.zoom.fitted img { width:100%; max-height:inherit; object-fit:contain; }
 </div>
 </div>
 </div>
-<div class="prose"><p>걸그룹, 빅4, 3세대에서 위험비가 시간에 따라 달라진다는 신호가 나와서 기간을 나눠 다시 추정했습니다. 걸그룹의 보이그룹 대비 위험비는 1~4년 차 1.07, 5~10년 차 2.63이었습니다. 빅4의 다른 소속사 대비 위험비는 데뷔한 해부터 1년 차까지 2.12, 2~4년 차 0.34, 5~10년 차 0.46으로 방향이 바뀌었습니다. 걸그룹과 보이그룹의 차이는 후반에 생겼고, 빅4의 전 기간 요약값 0.60만 보면 초반에는 방향이 반대라는 것이 보이지 않습니다.</p>
+<div class="prose"><p>걸그룹, 빅4, 3세대에서 위험비가 시간에 따라 달라진다는 신호가 나와서 기간을 나눠 다시 추정했습니다.</p>
+<ul>
+<li>걸그룹의 보이그룹 대비 위험비는 1~4년 차 1.07, 5~10년 차 2.63이었습니다.</li>
+<li>빅4의 다른 소속사 대비 위험비는 데뷔한 해부터 1년 차까지 2.12, 2~4년 차 0.34, 5~10년 차 0.46으로 방향이 바뀌었습니다.</li>
+</ul>
+<p>걸그룹과 보이그룹의 차이는 후반에 생겼고, 빅4의 전 기간 요약값 0.60만 보면 초반에는 방향이 반대라는 것이 보이지 않습니다.</p>
 </div>
 <details class="deep-dive">
 <summary><span>더 보기</span>기간을 나눠 다시 추정한 위험비</summary>
@@ -4949,8 +4949,8 @@ dialog.zoom.fitted img { width:100%; max-height:inherit; object-fit:contain; }
 </div>
 </div>
 </div>
-<div class="prose"><p>걸그룹의 위험비는 1~4년 차 1.07(95% 구간 0.78–1.46), 5~10년 차 2.63(1.83–3.78)입니다. 로지스틱 회귀의 5~10년 차 오즈비 3.03과 값이 다른 것은, 오즈비는 한 해의 종료 확률을 비교하고 위험비는 순간 위험률을 비교하기 때문입니다.</p>
-<p>빅4의 위험비는 데뷔한 해부터 1년 차까지 2.12(1.16–3.89), 2~4년 차 0.34(0.16–0.74), 5~10년 차 0.46(0.26–0.81)입니다. 첫 구간이 1년 차까지 끝난 빅4 14팀 중 9팀에 유닛·파생 그룹 표시가 있어서, 초반의 높은 위험에는 유닛 구성이 섞여 있습니다. 두 비교 모두 곡선을 본 뒤에 구간을 골랐으므로 탐색 결과로만 봤습니다.</p>
+<div class="prose"><p>95% 구간이 1을 포함한 것은 걸그룹의 1~4년 차 위험비뿐입니다. 로지스틱 회귀의 5~10년 차 오즈비 3.03이 같은 기간의 위험비 2.63과 다른 것은, 오즈비는 한 해의 종료 확률을 비교하고 위험비는 순간 위험률을 비교하기 때문입니다.</p>
+<p>첫 구간이 1년 차까지 끝난 빅4 14팀 중 9팀에 유닛·파생 그룹 표시가 있어서, 초반의 높은 위험에는 유닛 구성이 섞여 있습니다. 두 비교 모두 곡선을 본 뒤에 구간을 골랐으므로 탐색 결과로만 봤습니다.</p>
 </div>
 </div></details>
 <div class="prose"><p><a id="s10"></a></p>
@@ -5484,8 +5484,8 @@ dialog.zoom.fitted img { width:100%; max-height:inherit; object-fit:contain; }
 <h3>데뷔 뒤의 정보를 넣었을 때</h3>
 <p>결과가 확정된 팀만 쓴 로지스틱 회귀(AUC 0.598)에 수상 분류와 2026년에 측정한 문서 분량을 입력으로 더해 봤습니다. 학습과 평가 방식은 그대로 뒀습니다.</p>
 </div>
-<div class="jp-Cell jp-CodeCell jp-Notebook-cell celltag_fold" id="cell-id=10_ml-21c201e6">
-<details class="code">
+<div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=10_ml-21c201e6">
+<details class="code" open="">
 <summary><span class="code-title">데뷔 뒤에 쌓이는 정보를 넣은 모형</span></summary>
 <div class="jp-Cell-inputWrapper">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
@@ -5495,15 +5495,18 @@ dialog.zoom.fitted img { width:100%; max-height:inherit; object-fit:contain; }
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="n">from_raw</span> <span class="o">=</span> <span class="n">df</span><span class="o">.</span><span class="n">set_index</span><span class="p">(</span><span class="s2">"title"</span><span class="p">)</span>
 <span class="n">page_categories</span> <span class="o">=</span> <span class="n">ml</span><span class="p">[</span><span class="s2">"title"</span><span class="p">]</span><span class="o">.</span><span class="n">map</span><span class="p">(</span><span class="n">from_raw</span><span class="p">[</span><span class="s2">"categories"</span><span class="p">])</span><span class="o">.</span><span class="n">fillna</span><span class="p">(</span><span class="s2">""</span><span class="p">)</span>
-<span class="n">ml</span><span class="p">[</span><span class="s2">"award"</span><span class="p">]</span> <span class="o">=</span> <span class="n">page_categories</span><span class="o">.</span><span class="n">str</span><span class="o">.</span><span class="n">contains</span><span class="p">(</span><span class="sa">r</span><span class="s2">"Award (?:winners|recipients)"</span><span class="p">)</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">int</span><span class="p">)</span>
+<span class="n">ml</span><span class="p">[</span><span class="s2">"award"</span><span class="p">]</span> <span class="o">=</span> <span class="n">page_categories</span><span class="o">.</span><span class="n">str</span><span class="o">.</span><span class="n">contains</span><span class="p">(</span>
+    <span class="sa">r</span><span class="s2">"Award (?:winners|recipients)"</span><span class="p">)</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">int</span><span class="p">)</span>
 <span class="c1"># 문서의 위키텍스트 글자 수(로그)</span>
 <span class="n">ml</span><span class="p">[</span><span class="s2">"article_length"</span><span class="p">]</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="n">ml</span><span class="p">[</span><span class="s2">"title"</span><span class="p">]</span><span class="o">.</span><span class="n">map</span><span class="p">(</span><span class="n">from_raw</span><span class="p">[</span><span class="s2">"lead_chars"</span><span class="p">]))</span>
 
 <span class="c1"># 전략 2와 같은 분류기에 두 변수만 더한다</span>
 <span class="n">LEAKY</span> <span class="o">=</span> <span class="s2">"누출: 수상 분류와 문서 분량 추가"</span>
 <span class="n">leaky_features</span> <span class="o">=</span> <span class="p">[</span><span class="o">*</span><span class="n">FEATURES</span><span class="p">,</span> <span class="s2">"award"</span><span class="p">,</span> <span class="s2">"article_length"</span><span class="p">]</span>
-<span class="n">results</span><span class="p">[</span><span class="n">LEAKY</span><span class="p">]</span> <span class="o">=</span> <span class="n">walk_forward</span><span class="p">(</span><span class="n">settled_classifier</span><span class="p">(</span><span class="n">scaled_logit</span><span class="p">(),</span> <span class="n">leaky_features</span><span class="p">))</span>
-<span class="n">scores</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span><span class="n">name</span><span class="p">:</span> <span class="n">score</span><span class="p">(</span><span class="n">result</span><span class="p">)</span> <span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">result</span> <span class="ow">in</span> <span class="n">results</span><span class="o">.</span><span class="n">items</span><span class="p">()})</span><span class="o">.</span><span class="n">T</span>
+<span class="n">results</span><span class="p">[</span><span class="n">LEAKY</span><span class="p">]</span> <span class="o">=</span> <span class="n">walk_forward</span><span class="p">(</span>
+    <span class="n">settled_classifier</span><span class="p">(</span><span class="n">scaled_logit</span><span class="p">(),</span> <span class="n">leaky_features</span><span class="p">))</span>
+<span class="n">scores</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span><span class="n">name</span><span class="p">:</span> <span class="n">score</span><span class="p">(</span><span class="n">result</span><span class="p">)</span>
+                       <span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">result</span> <span class="ow">in</span> <span class="n">results</span><span class="o">.</span><span class="n">items</span><span class="p">()})</span><span class="o">.</span><span class="n">T</span>
 
 <span class="n">tested</span> <span class="o">=</span> <span class="n">with_outcome</span><span class="p">(</span><span class="n">ml</span><span class="p">[</span><span class="n">ml</span><span class="p">[</span><span class="s2">"debut_year"</span><span class="p">]</span><span class="o">.</span><span class="n">isin</span><span class="p">(</span><span class="n">TEST_COHORTS</span><span class="p">)])</span>
 <span class="n">by_y</span> <span class="o">=</span> <span class="n">tested</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="s2">"y"</span><span class="p">)</span>
@@ -6076,9 +6079,6 @@ dialog.zoom.fitted img { width:100%; max-height:inherit; object-fit:contain; }
 </table>
 <p>자료는 영어 위키백과에서 가져왔으며 <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.ko">CC BY-SA 4.0</a>에 따라 출처를 밝히고 같은 조건으로 공유합니다.</p>
 </div>
-<details class="deep-dive">
-<summary><span>더 보기</span>분석 기법별 참고 자료와 K-pop 관련 원문</summary>
-<div class="dive-body">
 <div class="prose"><h3>더 읽을거리</h3>
 <p><strong>생존 분석</strong></p>
 <ul>
@@ -6118,7 +6118,6 @@ dialog.zoom.fitted img { width:100%; max-height:inherit; object-fit:contain; }
 <li>Lie, J. (2015). <em>K-Pop: Popular Music, Cultural Amnesia, and Economic Innovation in South Korea</em>. University of California Press.</li>
 </ul>
 </div>
-</div></details>
 <details class="deep-dive">
 <summary><span>더 보기</span>연습 문제 두 개와 실행 방법</summary>
 <div class="dive-body">
@@ -6185,9 +6184,7 @@ python<span class="w"> </span>-m<span class="w"> </span>unittest<span class="w">
         <span class="ow">and</span> <span class="n">near</span><span class="p">(</span><span class="mi">100</span> <span class="o">*</span> <span class="n">kmf</span><span class="o">.</span><span class="n">predict</span><span class="p">(</span><span class="mi">7</span><span class="p">),</span> <span class="mf">37.5</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span>
     <span class="s2">"해체 분류 없는 종료 195팀 · 7년 분모 298팀 중 이미 끝난 122팀의 119팀은 해체 분류 없음"</span><span class="p">:</span>
         <span class="p">(</span><span class="n">missing_tag</span><span class="o">.</span><span class="n">sum</span><span class="p">(),</span> <span class="nb">len</span><span class="p">(</span><span class="n">tag_risk</span><span class="p">),</span> <span class="nb">len</span><span class="p">(</span><span class="n">ended_early</span><span class="p">),</span> <span class="n">no_tag_count</span><span class="p">)</span> <span class="o">==</span> <span class="p">(</span><span class="mi">195</span><span class="p">,</span> <span class="mi">298</span><span class="p">,</span> <span class="mi">122</span><span class="p">,</span> <span class="mi">119</span><span class="p">)</span>
-        <span class="ow">and</span> <span class="nb">len</span><span class="p">(</span><span class="n">tag_risk</span><span class="p">)</span> <span class="o">==</span> <span class="n">variants</span><span class="p">[</span><span class="s2">"사건 = 해체 분류"</span><span class="p">][</span><span class="s2">"at_risk"</span><span class="p">]</span>
-        <span class="ow">and</span> <span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">first_risk</span> <span class="o">&amp;</span> <span class="n">tagged_risk</span><span class="p">),</span> <span class="nb">len</span><span class="p">(</span><span class="n">first_risk</span> <span class="o">-</span> <span class="n">tagged_risk</span><span class="p">),</span>
-             <span class="nb">len</span><span class="p">(</span><span class="n">tagged_risk</span> <span class="o">-</span> <span class="n">first_risk</span><span class="p">))</span> <span class="o">==</span> <span class="p">(</span><span class="mi">176</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">122</span><span class="p">),</span>
+        <span class="ow">and</span> <span class="nb">len</span><span class="p">(</span><span class="n">tag_risk</span><span class="p">)</span> <span class="o">==</span> <span class="n">variants</span><span class="p">[</span><span class="s2">"사건 = 해체 분류"</span><span class="p">][</span><span class="s2">"at_risk"</span><span class="p">],</span>
     <span class="s2">"빅4 위험비 · 2.12, 0.34, 0.46 및 1년 차까지 종료한 14팀 중 유닛·파생 9팀"</span><span class="p">:</span>
         <span class="n">np</span><span class="o">.</span><span class="n">array_equal</span><span class="p">(</span><span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">label_hr</span><span class="p">)</span><span class="o">.</span><span class="n">loc</span><span class="p">[[</span><span class="s2">"위험비"</span><span class="p">,</span> <span class="s2">"95% 하한"</span><span class="p">,</span> <span class="s2">"95% 상한"</span><span class="p">]]</span>
                        <span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">(),</span> <span class="p">[[</span><span class="mf">2.12</span><span class="p">,</span> <span class="mf">0.34</span><span class="p">,</span> <span class="mf">0.46</span><span class="p">],</span> <span class="p">[</span><span class="mf">1.16</span><span class="p">,</span> <span class="mf">0.16</span><span class="p">,</span> <span class="mf">0.26</span><span class="p">],</span> <span class="p">[</span><span class="mf">3.89</span><span class="p">,</span> <span class="mf">0.74</span><span class="p">,</span> <span class="mf">0.81</span><span class="p">]])</span>
@@ -6222,7 +6219,9 @@ python<span class="w"> </span>-m<span class="w"> </span>unittest<span class="w">
         <span class="ow">and</span> <span class="p">(</span><span class="n">main</span><span class="p">[</span><span class="s2">"near_events"</span><span class="p">],</span> <span class="n">main</span><span class="p">[</span><span class="s2">"near_exposure"</span><span class="p">])</span> <span class="o">==</span> <span class="p">(</span><span class="mi">92</span><span class="p">,</span> <span class="mi">747</span><span class="p">),</span>
     <span class="s2">"기본 분석과 조건을 바꾼 일곱 계산: 차이는 모두 양수, 구간이 0을 벗어난 것은 넷"</span><span class="p">:</span>
         <span class="nb">len</span><span class="p">(</span><span class="n">variants</span><span class="p">)</span> <span class="o">==</span> <span class="mi">8</span> <span class="ow">and</span> <span class="nb">all</span><span class="p">(</span><span class="n">r</span><span class="p">[</span><span class="s2">"diff"</span><span class="p">]</span> <span class="o">&gt;</span> <span class="mi">0</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">variants</span><span class="o">.</span><span class="n">values</span><span class="p">())</span>
-        <span class="ow">and</span> <span class="nb">sum</span><span class="p">(</span><span class="n">r</span><span class="p">[</span><span class="s2">"low"</span><span class="p">]</span> <span class="o">&gt;</span> <span class="mi">0</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">variants</span><span class="o">.</span><span class="n">values</span><span class="p">())</span> <span class="o">==</span> <span class="mi">4</span><span class="p">,</span>
+        <span class="ow">and</span> <span class="p">[</span><span class="n">name</span> <span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">variants</span><span class="o">.</span><span class="n">items</span><span class="p">()</span> <span class="k">if</span> <span class="n">r</span><span class="p">[</span><span class="s2">"low"</span><span class="p">]</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">]</span>
+        <span class="o">==</span> <span class="p">[</span><span class="s2">"기본 분석"</span><span class="p">,</span> <span class="s2">"활동 시작 연도 기준"</span><span class="p">,</span> <span class="s2">"유닛·파생 그룹 제외"</span><span class="p">,</span>
+            <span class="s2">"보이그룹·걸그룹으로 분류된 팀만"</span><span class="p">],</span>
     <span class="s2">"이웃보다 뚜렷하게 높은 연차는 7년뿐 · 보정 구간 −1.8 ~ +15.5"</span><span class="p">:</span>
         <span class="p">[</span><span class="n">k</span> <span class="k">for</span> <span class="n">k</span><span class="p">,</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">placebo</span><span class="o">.</span><span class="n">items</span><span class="p">()</span> <span class="k">if</span> <span class="n">r</span><span class="p">[</span><span class="s2">"low"</span><span class="p">]</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">]</span> <span class="o">==</span> <span class="p">[</span><span class="mi">7</span><span class="p">]</span>
         <span class="ow">and</span> <span class="n">near</span><span class="p">(</span><span class="n">wide_low</span><span class="p">,</span> <span class="o">-</span><span class="mf">1.8</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span> <span class="ow">and</span> <span class="n">near</span><span class="p">(</span><span class="n">wide_high</span><span class="p">,</span> <span class="mf">15.5</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span>
@@ -6248,7 +6247,11 @@ python<span class="w"> </span>-m<span class="w"> </span>unittest<span class="w">
     <span class="s2">"걸그룹의 1~4년 차와 5~10년 차 오즈비 1.07 · 3.03, 보정 위험비 1.07 · 2.63"</span><span class="p">:</span>
         <span class="n">near</span><span class="p">(</span><span class="n">early</span><span class="p">,</span> <span class="mf">1.07</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span> <span class="ow">and</span> <span class="n">near</span><span class="p">(</span><span class="n">late</span><span class="p">,</span> <span class="mf">3.03</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span>
         <span class="ow">and</span> <span class="n">near</span><span class="p">(</span><span class="n">period_hr</span><span class="p">[</span><span class="s2">"1~4년 차"</span><span class="p">][</span><span class="s2">"위험비"</span><span class="p">],</span> <span class="mf">1.07</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span>
-        <span class="ow">and</span> <span class="n">near</span><span class="p">(</span><span class="n">period_hr</span><span class="p">[</span><span class="s2">"5~10년 차"</span><span class="p">][</span><span class="s2">"위험비"</span><span class="p">],</span> <span class="mf">2.63</span><span class="p">,</span> <span class="mi">2</span><span class="p">),</span>
+        <span class="ow">and</span> <span class="n">near</span><span class="p">(</span><span class="n">period_hr</span><span class="p">[</span><span class="s2">"5~10년 차"</span><span class="p">][</span><span class="s2">"위험비"</span><span class="p">],</span> <span class="mf">2.63</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span>
+        <span class="c1"># 기간별 위험비 다섯 개 가운데 95% 구간이 1을 포함하는 것은 걸그룹의 1~4년 차뿐이다</span>
+        <span class="ow">and</span> <span class="p">[</span><span class="n">row</span><span class="p">[</span><span class="s2">"95% 하한"</span><span class="p">]</span> <span class="o">&lt;</span> <span class="mi">1</span> <span class="o">&lt;</span> <span class="n">row</span><span class="p">[</span><span class="s2">"95% 상한"</span><span class="p">]</span>
+             <span class="k">for</span> <span class="n">row</span> <span class="ow">in</span> <span class="p">(</span><span class="o">*</span><span class="n">period_hr</span><span class="o">.</span><span class="n">values</span><span class="p">(),</span> <span class="o">*</span><span class="n">label_hr</span><span class="o">.</span><span class="n">values</span><span class="p">())]</span>
+        <span class="o">==</span> <span class="p">[</span><span class="kc">True</span><span class="p">,</span> <span class="kc">False</span><span class="p">,</span> <span class="kc">False</span><span class="p">,</span> <span class="kc">False</span><span class="p">,</span> <span class="kc">False</span><span class="p">],</span>
     <span class="s2">"예측 ROC-AUC 0.598~0.644 · 기준선 0.493"</span><span class="p">:</span>
         <span class="n">near</span><span class="p">(</span><span class="n">honest</span><span class="o">.</span><span class="n">min</span><span class="p">(),</span> <span class="mf">0.598</span><span class="p">,</span> <span class="mi">3</span><span class="p">)</span> <span class="ow">and</span> <span class="n">near</span><span class="p">(</span><span class="n">honest</span><span class="o">.</span><span class="n">max</span><span class="p">(),</span> <span class="mf">0.644</span><span class="p">,</span> <span class="mi">3</span><span class="p">)</span>
         <span class="ow">and</span> <span class="n">near</span><span class="p">(</span><span class="n">scores</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">BASELINE</span><span class="p">,</span> <span class="s2">"ROC-AUC"</span><span class="p">],</span> <span class="mf">0.493</span><span class="p">,</span> <span class="mi">3</span><span class="p">),</span>
@@ -6483,10 +6486,12 @@ python<span class="w"> </span>-m<span class="w"> </span>unittest<span class="w">
     }
   }
 
-  // ── 가로로 넘치는 표: 키보드로도 넘겨 볼 수 있게 초점을 받도록 한다 ──
+  // ── 가로로 넘치는 표와 넓은 그림: 넘겨 볼 수 있다고 알리고, 키보드로도 넘길 수 있게 초점을 받도록 한다 ──
   function markScrollableTables() {
-    for (const box of $$('.jp-RenderedHTML, .prose table, .km-table .table-scroll')) {
+    for (const box of $$('.jp-RenderedHTML, .prose table, .km-table .table-scroll, .chart-scroll')) {
       if (box.closest('details:not([open])')) continue;
+      // 좁은 화면에서는 칸이 여럿인 그림(wide 태그)의 오른쪽이 화면 밖에 놓인다.
+      const chart = box.classList.contains('chart-scroll');
       let note = box.nextElementSibling;
       if (!note?.classList.contains('scroll-note')) note = null;
       if (box.scrollWidth > box.clientWidth + 1) {
@@ -6494,12 +6499,13 @@ python<span class="w"> </span>-m<span class="w"> </span>unittest<span class="w">
           note = document.createElement('span');
           note.className = 'scroll-note';
           note.setAttribute('aria-hidden', 'true');
-          note.textContent = '표를 좌우로 넘기면 나머지 열을 볼 수 있습니다.';
+          note.textContent = chart ? '그림을 좌우로 넘기면 나머지 칸을 볼 수 있습니다.'
+            : '표를 좌우로 넘기면 나머지 열을 볼 수 있습니다.';
           box.after(note);
         }
         box.tabIndex = 0;
         box.setAttribute('role', 'region');
-        box.setAttribute('aria-label', '표 (좌우로 넘겨 볼 수 있습니다)');
+        box.setAttribute('aria-label', (chart ? '그림' : '표') + ' (좌우로 넘겨 볼 수 있습니다)');
       } else {
         note?.remove();
         box.removeAttribute('tabindex');

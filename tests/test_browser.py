@@ -216,6 +216,21 @@ class BrowserTests(unittest.TestCase):
         self.assertTrue(dialog.is_hidden())
         self.assertTrue(opener.evaluate("e => document.activeElement === e"))
 
+    def test_wide_charts_say_they_scroll_only_while_they_do(self):
+        # 칸이 여럿인 그림은 좁은 화면에서 오른쪽 칸이 화면 밖에 놓인다.
+        wide = self.page.locator(".celltag_wide figure.chart:visible .chart-scroll")
+        notes = self.page.locator("figure.chart:visible .scroll-note")
+        self.assertGreater(wide.count(), 0)
+        self.assertEqual(notes.count(), wide.count())
+        for box in wide.all():
+            self.assertTrue(box.evaluate("e => e.scrollWidth > e.clientWidth"))
+            self.assertEqual(box.get_attribute("tabindex"), "0")
+            self.assertIn("그림을 좌우로", box.locator("+ .scroll-note").inner_text())
+        self.page.set_viewport_size({"width": 1280, "height": 840})
+        self.page.wait_for_function("!document.querySelector('figure.chart .scroll-note')")
+        self.assertIsNone(wide.first.get_attribute("tabindex"))
+        self.assertLessEqual(self.page.evaluate("document.documentElement.scrollWidth"), 1280)
+
     def test_metric_changes_the_tallest_bar_and_year_carries_over_between_groups(self):
         overall = self.page.locator("#risk-1")
         second = overall.locator('.year-column:has(input[value="2"]) .bar')

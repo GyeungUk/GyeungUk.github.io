@@ -162,6 +162,7 @@ table { overflow-wrap:normal; }
 /* ── 그림 ── */
 figure.chart { margin-block:1.1rem .4rem; }
 .chart-scroll { overflow-x:auto; }
+figure.chart .scroll-note { margin-top:.4rem; }
 figure.chart img { display:block; width:100%; height:auto; }
 figure.chart figcaption { display:flex; align-items:flex-start; gap:1rem; max-width:var(--text); margin-top:.7rem; padding-top:.6rem; color:var(--muted); font-size:.86rem; line-height:1.65; border-top:1px solid var(--rule); }
 figure.chart figcaption b { margin-right:.3rem; color:var(--ink); }

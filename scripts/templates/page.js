@@ -184,10 +184,12 @@
     }
   }
 
-  // ── 가로로 넘치는 표: 키보드로도 넘겨 볼 수 있게 초점을 받도록 한다 ──
+  // ── 가로로 넘치는 표와 넓은 그림: 넘겨 볼 수 있다고 알리고, 키보드로도 넘길 수 있게 초점을 받도록 한다 ──
   function markScrollableTables() {
-    for (const box of $$('.jp-RenderedHTML, .prose table, .km-table .table-scroll')) {
+    for (const box of $$('.jp-RenderedHTML, .prose table, .km-table .table-scroll, .chart-scroll')) {
       if (box.closest('details:not([open])')) continue;
+      // 좁은 화면에서는 칸이 여럿인 그림(wide 태그)의 오른쪽이 화면 밖에 놓인다.
+      const chart = box.classList.contains('chart-scroll');
       let note = box.nextElementSibling;
       if (!note?.classList.contains('scroll-note')) note = null;
       if (box.scrollWidth > box.clientWidth + 1) {
@@ -195,12 +197,13 @@
           note = document.createElement('span');
           note.className = 'scroll-note';
           note.setAttribute('aria-hidden', 'true');
-          note.textContent = '표를 좌우로 넘기면 나머지 열을 볼 수 있습니다.';
+          note.textContent = chart ? '그림을 좌우로 넘기면 나머지 칸을 볼 수 있습니다.'
+            : '표를 좌우로 넘기면 나머지 열을 볼 수 있습니다.';
           box.after(note);
         }
         box.tabIndex = 0;
         box.setAttribute('role', 'region');
-        box.setAttribute('aria-label', '표 (좌우로 넘겨 볼 수 있습니다)');
+        box.setAttribute('aria-label', (chart ? '그림' : '표') + ' (좌우로 넘겨 볼 수 있습니다)');
       } else {
         note?.remove();
         box.removeAttribute('tabindex');
