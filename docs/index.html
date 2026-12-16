@@ -3352,7 +3352,7 @@ dialog.zoom.fitted img { width:100%; max-height:inherit; object-fit:contain; }
             <span class="s2">"near_events"</span><span class="p">:</span> <span class="n">e_near</span><span class="p">,</span> <span class="s2">"near_exposure"</span><span class="p">:</span> <span class="n">n_near</span><span class="p">,</span>
             <span class="s2">"near_hazard"</span><span class="p">:</span> <span class="n">e_near</span> <span class="o">/</span> <span class="n">n_near</span><span class="p">,</span>
             <span class="s2">"diff"</span><span class="p">:</span> <span class="mi">100</span> <span class="o">*</span> <span class="p">(</span><span class="n">e</span> <span class="o">/</span> <span class="n">n</span> <span class="o">-</span> <span class="n">e_near</span> <span class="o">/</span> <span class="n">n_near</span><span class="p">),</span>
-            <span class="s2">"low"</span><span class="p">:</span> <span class="n">low</span><span class="p">,</span> <span class="s2">"high"</span><span class="p">:</span> <span class="n">high</span><span class="p">,</span> <span class="s2">"boot"</span><span class="p">:</span> <span class="n">boot</span><span class="p">,</span> <span class="s2">"kinds"</span><span class="p">:</span> <span class="nb">len</span><span class="p">(</span><span class="n">kinds</span><span class="p">)}</span>
+            <span class="s2">"low"</span><span class="p">:</span> <span class="n">low</span><span class="p">,</span> <span class="s2">"high"</span><span class="p">:</span> <span class="n">high</span><span class="p">,</span> <span class="s2">"boot"</span><span class="p">:</span> <span class="n">boot</span><span class="p">}</span>
 
 <span class="k">def</span><span class="w"> </span><span class="nf">contrast_table</span><span class="p">(</span><span class="n">results</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""비교 결과를 읽기 쉬운 표로 정리한다. 비율 옆에 실제 사건 수와 분모를 적는다."""</span>
@@ -3361,20 +3361,13 @@ dialog.zoom.fitted img { width:100%; max-height:inherit; object-fit:contain; }
         <span class="s2">"7년 위험 (건/팀)"</span><span class="p">:</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">r</span><span class="p">[</span><span class="s1">'hazard'</span><span class="p">]</span><span class="si">:</span><span class="s2">.1%</span><span class="si">}</span><span class="s2"> (</span><span class="si">{</span><span class="n">r</span><span class="p">[</span><span class="s1">'events'</span><span class="p">]</span><span class="si">}</span><span class="s2">/</span><span class="si">{</span><span class="n">r</span><span class="p">[</span><span class="s1">'at_risk'</span><span class="p">]</span><span class="si">}</span><span class="s2">)"</span><span class="p">,</span>
         <span class="s2">"이웃 위험 (건/팀-연도)"</span><span class="p">:</span>
             <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">r</span><span class="p">[</span><span class="s1">'near_hazard'</span><span class="p">]</span><span class="si">:</span><span class="s2">.1%</span><span class="si">}</span><span class="s2"> (</span><span class="si">{</span><span class="n">r</span><span class="p">[</span><span class="s1">'near_events'</span><span class="p">]</span><span class="si">}</span><span class="s2">/</span><span class="si">{</span><span class="n">r</span><span class="p">[</span><span class="s1">'near_exposure'</span><span class="p">]</span><span class="si">}</span><span class="s2">)"</span><span class="p">,</span>
-        <span class="s2">"비율"</span><span class="p">:</span> <span class="nb">round</span><span class="p">(</span><span class="n">r</span><span class="p">[</span><span class="s2">"hazard"</span><span class="p">]</span> <span class="o">/</span> <span class="n">r</span><span class="p">[</span><span class="s2">"near_hazard"</span><span class="p">],</span> <span class="mi">2</span><span class="p">),</span>
         <span class="s2">"차이 (%p)"</span><span class="p">:</span> <span class="nb">round</span><span class="p">(</span><span class="n">r</span><span class="p">[</span><span class="s2">"diff"</span><span class="p">],</span> <span class="mi">1</span><span class="p">),</span>
         <span class="s2">"95% 구간 (%p)"</span><span class="p">:</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">r</span><span class="p">[</span><span class="s1">'low'</span><span class="p">]</span><span class="si">:</span><span class="s2">.1f</span><span class="si">}</span><span class="s2"> ~ </span><span class="si">{</span><span class="n">r</span><span class="p">[</span><span class="s1">'high'</span><span class="p">]</span><span class="si">:</span><span class="s2">.1f</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span>
     <span class="p">}</span> <span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">results</span><span class="o">.</span><span class="n">items</span><span class="p">()})</span><span class="o">.</span><span class="n">T</span>
 
 <span class="n">main</span> <span class="o">=</span> <span class="n">year_contrast</span><span class="p">(</span><span class="n">surv</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">main</span><span class="p">[</span><span class="s1">'teams'</span><span class="p">]</span><span class="si">}</span><span class="s2">팀이 보태는 네 숫자의 조합은 </span><span class="si">{</span><span class="n">main</span><span class="p">[</span><span class="s1">'kinds'</span><span class="p">]</span><span class="si">}</span><span class="s2">가지뿐이다"</span><span class="p">)</span>
 <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"재표집 </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">main</span><span class="p">[</span><span class="s1">'boot'</span><span class="p">])</span><span class="si">:</span><span class="s2">,</span><span class="si">}</span><span class="s2">번 가운데 차이가 0보다 큰 비율: "</span>
       <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="p">(</span><span class="n">main</span><span class="p">[</span><span class="s1">'boot'</span><span class="p">]</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span><span class="si">:</span><span class="s2">.1%</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
-<span class="c1"># 재표집 횟수가 적으면 구간의 끝이 난수에 따라 흔들린다. 난수 씨앗만 바꿔 확인한다.</span>
-<span class="k">for</span> <span class="n">n_boot</span><span class="p">,</span> <span class="n">seeds</span> <span class="ow">in</span> <span class="p">[(</span><span class="mi">10_000</span><span class="p">,</span> <span class="mi">20</span><span class="p">),</span> <span class="p">(</span><span class="mi">400_000</span><span class="p">,</span> <span class="mi">5</span><span class="p">)]:</span>
-    <span class="n">lows</span> <span class="o">=</span> <span class="p">[</span><span class="n">year_contrast</span><span class="p">(</span><span class="n">surv</span><span class="p">,</span> <span class="n">n_boot</span><span class="o">=</span><span class="n">n_boot</span><span class="p">,</span> <span class="n">seed</span><span class="o">=</span><span class="n">s</span><span class="p">)[</span><span class="s2">"low"</span><span class="p">]</span> <span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">seeds</span><span class="p">)]</span>
-    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">n_boot</span><span class="si">:</span><span class="s2">&gt;7,</span><span class="si">}</span><span class="s2">번씩 뽑아 구한 하한 </span><span class="si">{</span><span class="n">seeds</span><span class="si">}</span><span class="s2">개가 흩어진 폭: "</span>
-          <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="nb">max</span><span class="p">(</span><span class="n">lows</span><span class="p">)</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="nb">min</span><span class="p">(</span><span class="n">lows</span><span class="p">)</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">%p"</span><span class="p">)</span>
 <span class="n">contrast_table</span><span class="p">({</span><span class="s2">"기본 분석"</span><span class="p">:</span> <span class="n">main</span><span class="p">})</span>
 </pre></div>
 </div>
@@ -3388,10 +3381,7 @@ dialog.zoom.fitted img { width:100%; max-height:inherit; object-fit:contain; }
 <div class="jp-OutputArea jp-Cell-outputArea">
 <div class="jp-OutputArea-child">
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain">
-<pre>581팀이 보태는 네 숫자의 조합은 11가지뿐이다
-재표집 400,000번 가운데 차이가 0보다 큰 비율: 98.4%
- 10,000번씩 뽑아 구한 하한 20개가 흩어진 폭: 0.36%p
-400,000번씩 뽑아 구한 하한 5개가 흩어진 폭: 0.02%p
+<pre>재표집 400,000번 가운데 차이가 0보다 큰 비율: 98.4%
 </pre>
 </div>
 </div>
@@ -3418,7 +3408,6 @@ dialog.zoom.fitted img { width:100%; max-height:inherit; object-fit:contain; }
 <th>대상 팀</th>
 <th>7년 위험 (건/팀)</th>
 <th>이웃 위험 (건/팀-연도)</th>
-<th>비율</th>
 <th>차이 (%p)</th>
 <th>95% 구간 (%p)</th>
 </tr>
@@ -3429,7 +3418,6 @@ dialog.zoom.fitted img { width:100%; max-height:inherit; object-fit:contain; }
 <td>581</td>
 <td>19.0% (34/179)</td>
 <td>12.3% (92/747)</td>
-<td>1.54</td>
 <td>6.7</td>
 <td>0.6 ~ 13.0</td>
 </tr>
@@ -3617,7 +3605,6 @@ dialog.zoom.fitted img { width:100%; max-height:inherit; object-fit:contain; }
 <th>대상 팀</th>
 <th>7년 위험 (건/팀)</th>
 <th>이웃 위험 (건/팀-연도)</th>
-<th>비율</th>
 <th>차이 (%p)</th>
 <th>95% 구간 (%p)</th>
 </tr>
@@ -3628,7 +3615,6 @@ dialog.zoom.fitted img { width:100%; max-height:inherit; object-fit:contain; }
 <td>581</td>
 <td>19.0% (34/179)</td>
 <td>12.3% (92/747)</td>
-<td>1.54</td>
 <td>6.7</td>
 <td>0.6 ~ 13.0</td>
 </tr>
@@ -3637,7 +3623,6 @@ dialog.zoom.fitted img { width:100%; max-height:inherit; object-fit:contain; }
 <td>581</td>
 <td>19.8% (36/182)</td>
 <td>12.2% (93/763)</td>
-<td>1.62</td>
 <td>7.6</td>
 <td>1.4 ~ 13.9</td>
 </tr>
@@ -3646,7 +3631,6 @@ dialog.zoom.fitted img { width:100%; max-height:inherit; object-fit:contain; }
 <td>561</td>
 <td>18.9% (32/169)</td>
 <td>12.7% (89/699)</td>
-<td>1.49</td>
 <td>6.2</td>
 <td>-0.1 ~ 12.7</td>
 </tr>
@@ -3655,7 +3639,6 @@ dialog.zoom.fitted img { width:100%; max-height:inherit; object-fit:contain; }
 <td>581</td>
 <td>19.0% (34/179)</td>
 <td>13.5% (49/364)</td>
-<td>1.41</td>
 <td>5.5</td>
 <td>-1.2 ~ 12.3</td>
 </tr>
@@ -3664,7 +3647,6 @@ dialog.zoom.fitted img { width:100%; max-height:inherit; object-fit:contain; }
 <td>521</td>
 <td>19.8% (34/172)</td>
 <td>12.4% (88/712)</td>
-<td>1.6</td>
 <td>7.4</td>
 <td>1.0 ~ 13.9</td>
 </tr>
@@ -3673,7 +3655,6 @@ dialog.zoom.fitted img { width:100%; max-height:inherit; object-fit:contain; }
 <td>518</td>
 <td>21.1% (32/152)</td>
 <td>13.6% (87/639)</td>
-<td>1.55</td>
 <td>7.4</td>
 <td>0.5 ~ 14.5</td>
 </tr>
@@ -3682,7 +3663,6 @@ dialog.zoom.fitted img { width:100%; max-height:inherit; object-fit:contain; }
 <td>581</td>
 <td>11.4% (25/220)</td>
 <td>7.6% (69/903)</td>
-<td>1.49</td>
 <td>3.7</td>
 <td>-0.7 ~ 8.4</td>
 </tr>
@@ -3691,7 +3671,6 @@ dialog.zoom.fitted img { width:100%; max-height:inherit; object-fit:contain; }
 <td>581</td>
 <td>5.7% (17/298)</td>
 <td>3.5% (42/1197)</td>
-<td>1.63</td>
 <td>2.2</td>
 <td>-0.5 ~ 5.1</td>
 </tr>
@@ -4344,6 +4323,13 @@ dialog.zoom.fitted img { width:100%; max-height:inherit; object-fit:contain; }
 </div>
 </div>
 </div>
+<div class="prose"><p>세 비교 모두 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>p</mi></mrow></math>-값이 작았고, 검정을 세 번 한 것을 감안해 기준을 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>0.05</mn><mo>/</mo><mn>3</mn></mrow></math>으로 낮춰도 마찬가지였습니다.</p>
+<ul>
+<li>첫 구간을 이어 갈 확률은 3년 시점에 보이그룹 70%, 걸그룹 66%이고 7년 시점에는 46%와 23%로 벌어집니다.</li>
+<li>빅4는 1년 시점에 81%로 그 외 소속사의 88%보다 낮았고, 7년 시점에는 56%와 34%로 순서가 바뀝니다. 유닛·파생 그룹을 빼면 1년 시점의 값이 89%와 91%로 비슷해집니다.</li>
+<li>세대별로는 2세대가 대체로 오래 이어졌습니다. 5세대는 길어야 3년까지만 관찰했습니다.</li>
+</ul>
+</div>
 <section aria-labelledby="km-title" class="widget" id="km-explorer">
 <h3 id="km-title">생존곡선 탐색기</h3>
 <p class="fallback">이 자리에는 조건을 골라 생존곡선을 다시 그려 보는 탐색기가 있습니다. 자바스크립트가 꺼져 있어 표시하지 못했습니다. 바로 위의 그림이 같은 내용을 담은 정적인 판입니다.</p>
@@ -4401,13 +4387,6 @@ dialog.zoom.fitted img { width:100%; max-height:inherit; object-fit:contain; }
 </div>
 </section>
 <script id="km-data" type="application/json">{"max_year":15,"nearby":[5,6,8,9],"filters":{"gender":{"legend":"그룹 분류","options":{"all":"전체","boy":"보이그룹","girl":"걸그룹"}},"label":{"legend":"데뷔 소속사","options":{"all":"전체","big4":"빅4","other":"그 외 소속사"}},"units":{"legend":"유닛·파생 그룹","options":{"with":"포함","without":"제외"}}},"curves":{"all|all|with":{"teams":581,"events":350,"median":6.0,"last":15.0,"survival":[0.9501,0.8715,0.7778,0.6835,0.6066,0.539,0.463,0.375,0.3285,0.291,0.2716,0.2642,0.2555,0.2503,0.2448,0.2385],"low":[0.929,0.8411,0.7407,0.6422,0.5629,0.494,0.4175,0.33,0.2843,0.2479,0.229,0.2216,0.2128,0.2074,0.2016,0.1949],"high":[0.965,0.8965,0.8103,0.7211,0.6474,0.5817,0.5072,0.42,0.3733,0.3355,0.316,0.3086,0.3002,0.2954,0.2902,0.2846],"at_risk":[581,532,465,396,320,269,227,179,137,114,90,73,61,49,45,39],"ended":[29,44,50,48,36,30,32,34,17,13,6,2,2,1,1,1],"nearby":{"events":92,"at_risk":747}},"all|all|without":{"teams":521,"events":307,"median":6.0,"last":15.0,"survival":[0.9712,0.9096,0.8181,0.7199,0.6417,0.5718,0.4928,0.3954,0.3437,0.3023,0.2807,0.2727,0.2634,0.2578,0.252,0.2453],"low":[0.9527,0.8812,0.7811,0.6773,0.596,0.5243,0.4443,0.3471,0.2963,0.2561,0.235,0.2271,0.2178,0.2121,0.206,0.199],"high":[0.9825,0.9315,0.8494,0.7579,0.6837,0.6164,0.5394,0.4432,0.3915,0.3497,0.3281,0.3201,0.3111,0.3059,0.3004,0.2944],"at_risk":[521,489,437,375,304,257,217,172,130,108,84,70,59,47,44,38],"ended":[15,31,44,45,33,28,30,34,17,13,6,2,2,1,1,1],"nearby":{"events":88,"at_risk":712}},"all|big4|with":{"teams":86,"events":39,"median":10.0,"last":15.0,"survival":[0.8953,0.8107,0.7849,0.745,0.7158,0.6363,0.6363,0.5614,0.5213,0.5005,0.4322,0.4322,0.3929,0.3929,0.3929,0.3929],"low":[0.8085,0.7095,0.6803,0.6356,0.6028,0.5155,0.5155,0.4345,0.3925,0.371,0.3017,0.3017,0.256,0.256,0.256,0.256],"high":[0.9441,0.8795,0.8588,0.826,0.8018,0.7345,0.7345,0.6704,0.6352,0.6168,0.5559,0.5559,0.5271,0.5271,0.5271,0.5271],"at_risk":[86,74,63,59,51,45,39,34,28,25,22,14,11,6,6,5],"ended":[9,7,2,3,2,5,0,4,2,1,3,0,1,0,0,0],"nearby":{"events":8,"at_risk":137}},"all|big4|without":{"teams":62,"events":26,"median":10.0,"last":15.0,"survival":[0.9194,0.8871,0.87,0.8345,0.8151,0.7293,0.7293,0.6287,0.574,0.5467,0.4556,0.4556,0.41,0.41,0.41,0.41],"low":[0.817,0.7777,0.7568,0.7139,0.6903,0.5888,0.5888,0.4754,0.4169,0.3889,0.2977,0.2977,0.2483,0.2483,0.2483,0.2483],"high":[0.9656,0.9445,0.9328,0.9075,0.8934,0.8285,0.8285,0.7486,0.7032,0.6797,0.6004,0.6004,0.5652,0.5652,0.5652,0.5652],"at_risk":[62,57,52,49,43,38,33,29,23,21,18,13,10,5,5,4],"ended":[5,2,1,2,1,4,0,4,2,1,3,0,1,0,0,0],"nearby":{"events":7,"at_risk":115}},"all|other|with":{"teams":482,"events":302,"median":6.0,"last":15.0,"survival":[0.9585,0.8831,0.7747,0.6701,0.5873,0.5194,0.4275,0.3377,0.2885,0.2503,0.2384,0.2339,0.2289,0.2231,0.2169,0.2099],"low":[0.9364,0.8505,0.7335,0.6241,0.5388,0.4698,0.3779,0.2896,0.242,0.2054,0.1939,0.1896,0.1845,0.1787,0.1724,0.1651],"high":[0.973,0.909,0.8104,0.7119,0.6326,0.5666,0.4762,0.3864,0.3366,0.2975,0.2855,0.2811,0.2761,0.2707,0.2649,0.2586],"at_risk":[482,445,391,326,259,216,181,138,103,83,63,54,46,40,36,31],"ended":[20,35,48,44,32,25,32,29,15,11,3,1,1,1,1,1],"nearby":{"events":83,"at_risk":583}},"all|other|without":{"teams":446,"events":272,"median":6.0,"last":15.0,"survival":[0.9776,0.9146,0.8094,0.7015,0.6177,0.5474,0.4546,0.3577,0.3046,0.2632,0.2503,0.2454,0.24,0.2338,0.2273,0.22],"low":[0.9587,0.884,0.7684,0.6543,0.5674,0.4956,0.4024,0.3067,0.2552,0.2156,0.2031,0.1984,0.1929,0.1867,0.18,0.1724],"high":[0.9879,0.9374,0.8439,0.7435,0.6639,0.5961,0.5053,0.4089,0.3552,0.3131,0.3001,0.2953,0.29,0.2842,0.2781,0.2714],"at_risk":[446,419,374,315,251,211,177,136,101,81,61,52,45,39,36,31],"ended":[10,27,43,42,30,24,30,29,15,11,3,1,1,1,1,1],"nearby":{"events":80,"at_risk":570}},"boy|all|with":{"teams":290,"events":157,"median":7.0,"last":15.0,"survival":[0.9655,0.8866,0.7922,0.7029,0.6194,0.5739,0.5117,0.459,0.4023,0.3678,0.3416,0.3416,0.3231,0.3231,0.3231,0.309],"low":[0.9369,0.8434,0.7391,0.6442,0.5566,0.5097,0.4464,0.393,0.3364,0.3026,0.2766,0.2766,0.2573,0.2573,0.2573,0.2412],"high":[0.9813,0.9184,0.8358,0.7539,0.676,0.6328,0.5732,0.5223,0.4672,0.4331,0.4074,0.4074,0.3905,0.3905,0.3905,0.3793],"at_risk":[290,269,235,204,160,136,120,97,81,70,56,43,37,31,28,23],"ended":[10,22,25,23,19,10,13,10,10,6,4,0,2,0,0,1],"nearby":{"events":39,"at_risk":407}},"boy|all|without":{"teams":256,"events":135,"median":7.0,"last":15.0,"survival":[0.9766,0.9241,0.8262,0.7383,0.654,0.6077,0.5426,0.483,0.4186,0.3793,0.349,0.349,0.329,0.329,0.329,0.3141],"low":[0.9486,0.8836,0.7721,0.6771,0.5876,0.5394,0.4725,0.4118,0.3473,0.3088,0.2787,0.2787,0.2581,0.2581,0.2581,0.2412],"high":[0.9894,0.9509,0.8685,0.7897,0.7124,0.669,0.6073,0.5504,0.4881,0.4495,0.42,0.42,0.4015,0.4015,0.4015,0.3894],"at_risk":[256,242,217,188,149,127,112,91,75,64,50,40,35,29,27,22],"ended":[6,13,23,20,17,9,12,10,10,6,4,0,2,0,0,1],"nearby":{"events":37,"at_risk":378}},"boy|big4|with":{"teams":51,"events":21,"median":12.0,"last":15.0,"survival":[0.8824,0.7773,0.7551,0.7322,0.6799,0.6255,0.6255,0.6255,0.5926,0.5597,0.5224,0.5224,0.4643,0.4643,0.4643,0.4643],"low":[0.7567,0.6336,0.6085,0.583,0.5235,0.4644,0.4644,0.4644,0.4275,0.3922,0.3519,0.3519,0.2814,0.2814,0.2814,0.2814],"high":[0.9453,0.8702,0.8531,0.8353,0.7945,0.7505,0.7505,0.7505,0.7246,0.6978,0.6678,0.6678,0.6287,0.6287,0.6287,0.6287],"at_risk":[51,42,35,33,28,25,23,20,19,18,15,10,9,6,6,5],"ended":[6,5,1,1,2,2,0,0,1,1,1,0,1,0,0,0],"nearby":{"events":4,"at_risk":85}},"boy|big4|without":{"teams":32,"events":11,"median":null,"last":15.0,"survival":[0.9063,0.875,0.875,0.875,0.8352,0.7517,0.7517,0.7517,0.7016,0.6515,0.5923,0.5923,0.5182,0.5182,0.5182,0.5182],"low":[0.7369,0.7004,0.7004,0.7004,0.6461,0.5439,0.5439,0.5439,0.4829,0.4273,0.3613,0.3613,0.2794,0.2794,0.2794,0.2794],"high":[0.9688,0.9512,0.9512,0.9512,0.9285,0.8748,0.8748,0.8748,0.8415,0.8058,0.7637,0.7637,0.7126,0.7126,0.7126,0.7126],"at_risk":[32,29,26,25,22,20,18,16,15,14,11,9,8,5,5,4],"ended":[3,1,0,0,1,2,0,0,1,1,1,0,1,0,0,0],"nearby":{"events":4,"at_risk":67}},"boy|other|with":{"teams":233,"events":131,"median":6.0,"last":15.0,"survival":[0.9828,0.9161,0.8039,0.7029,0.6102,0.565,0.4869,0.4211,0.3569,0.3277,0.3025,0.3025,0.2909,0.2909,0.2909,0.2727],"low":[0.9549,0.8716,0.7448,0.6367,0.5394,0.493,0.4138,0.3481,0.285,0.257,0.2325,0.2325,0.2205,0.2205,0.2205,0.1995],"high":[0.9935,0.9457,0.8507,0.7593,0.6735,0.6308,0.556,0.4922,0.4292,0.4001,0.3753,0.3753,0.3647,0.3647,0.3647,0.3508],"at_risk":[233,221,196,167,129,108,94,74,59,49,39,31,26,23,20,16],"ended":[4,15,24,21,17,8,13,10,9,4,3,0,1,0,0,1],"nearby":{"events":34,"at_risk":310}},"boy|other|without":{"teams":218,"events":119,"median":7.0,"last":15.0,"survival":[0.9862,0.9386,0.8232,0.7248,0.6313,0.5888,0.5111,0.4401,0.3706,0.3391,0.3116,0.3116,0.2991,0.2991,0.2991,0.2804],"low":[0.9579,0.8966,0.7633,0.657,0.558,0.514,0.4348,0.3634,0.295,0.2646,0.2379,0.2379,0.225,0.225,0.225,0.2037],"high":[0.9955,0.9639,0.8692,0.7814,0.6957,0.656,0.5823,0.5141,0.4463,0.4149,0.388,0.388,0.3767,0.3767,0.3767,0.3621],"at_risk":[218,207,187,159,124,104,91,72,57,47,37,29,25,22,20,16],"ended":[3,10,23,19,16,7,12,10,9,4,3,0,1,0,0,1],"nearby":{"events":32,"at_risk":299}},"girl|all|with":{"teams":228,"events":159,"median":5.0,"last":15.0,"survival":[0.9474,0.8654,0.7608,0.6638,0.5936,0.4819,0.3769,0.2261,0.1824,0.1326,0.1161,0.1064,0.1064,0.1064,0.0851,0.0851],"low":[0.9092,0.8131,0.6981,0.5952,0.5224,0.4091,0.3061,0.1649,0.126,0.083,0.0695,0.0615,0.0615,0.0615,0.04,0.04],"high":[0.9698,0.9039,0.8122,0.7235,0.6577,0.551,0.4474,0.2935,0.2471,0.194,0.1756,0.1653,0.1653,0.1653,0.1516,0.1516],"at_risk":[228,208,182,149,123,101,78,55,31,22,16,12,8,5,5,4],"ended":[12,18,22,19,13,19,17,22,6,6,2,1,0,0,1,0],"nearby":{"events":48,"at_risk":232}},"girl|all|without":{"teams":206,"events":139,"median":6.0,"last":15.0,"survival":[0.9854,0.9147,0.8195,0.7121,0.6403,0.5227,0.4127,0.2445,0.1956,0.1423,0.1245,0.1141,0.1141,0.1141,0.0913,0.0913],"low":[0.9555,0.8663,0.7577,0.6411,0.5656,0.4447,0.3358,0.1776,0.1341,0.0885,0.0741,0.0655,0.0655,0.0655,0.0427,0.0427],"high":[0.9953,0.9461,0.867,0.7716,0.7056,0.5949,0.4877,0.3174,0.2658,0.2085,0.1887,0.1775,0.1775,0.1775,0.1626,0.1626],"at_risk":[206,195,173,145,119,98,76,54,30,22,16,12,8,5,5,4],"ended":[3,14,18,19,12,18,16,22,6,6,2,1,0,0,1,0],"nearby":{"events":46,"at_risk":226}},"girl|big4|with":{"teams":26,"events":14,"median":7.0,"last":12.0,"survival":[0.9231,0.8846,0.8444,0.764,0.764,0.6112,0.6112,0.4278,0.4278,0.4278,0.2567,0.2567,0.2567,0.2567,0.2567,0.2567],"low":[0.726,0.6836,0.6366,0.548,0.548,0.3798,0.3798,0.2069,0.2069,0.2069,0.0734,0.0734,0.0734,0.0734,0.0734,0.0734],"high":[0.9802,0.9613,0.9386,0.8865,0.8865,0.7785,0.7785,0.6328,0.6328,0.6328,0.4926,0.4926,0.4926,0.4926,0.4926,0.4926],"at_risk":[26,24,22,21,18,15,12,10,6,5,5,2,1,0,0,0],"ended":[2,1,1,2,0,3,0,3,0,0,2,0,0,0,0,0],"nearby":{"events":3,"at_risk":38}},"girl|big4|without":{"teams":22,"events":11,"median":7.0,"last":12.0,"survival":[0.9545,0.9545,0.9068,0.8114,0.8114,0.6865,0.6865,0.4577,0.4577,0.4577,0.2746,0.2746,0.2746,0.2746,0.2746,0.2746],"low":[0.7187,0.7187,0.6758,0.572,0.572,0.4244,0.4244,0.2035,0.2035,0.2035,0.0738,0.0738,0.0738,0.0738,0.0738,0.0738],"high":[0.9935,0.9935,0.9759,0.9247,0.9247,0.8478,0.8478,0.6814,0.6814,0.6814,0.5268,0.5268,0.5268,0.5268,0.5268,0.5268],"at_risk":[22,21,20,19,16,13,11,9,5,5,5,2,1,0,0,0],"ended":[1,0,1,2,0,2,0,3,0,0,2,0,0,0,0,0],"nearby":{"events":2,"at_risk":34}},"girl|other|with":{"teams":202,"events":145,"median":5.0,"last":15.0,"survival":[0.9505,0.8627,0.7495,0.6499,0.5694,0.4635,0.3441,0.1988,0.1511,0.0978,0.0978,0.088,0.088,0.088,0.0704,0.0704],"low":[0.9099,0.8061,0.6815,0.576,0.4929,0.3863,0.2707,0.1378,0.0971,0.0539,0.0539,0.0463,0.0463,0.0463,0.0309,0.0309],"high":[0.9731,0.9037,0.805,0.7142,0.6388,0.537,0.4186,0.2681,0.2162,0.1571,0.1571,0.1461,0.1461,0.1461,0.1321,0.1321],"at_risk":[202,184,160,128,105,86,66,45,25,17,11,10,7,5,5,4],"ended":[10,17,21,17,13,16,17,19,6,6,0,1,0,0,1,0],"nearby":{"events":45,"at_risk":194}},"girl|other|without":{"teams":184,"events":128,"median":6.0,"last":15.0,"survival":[0.9891,0.9095,0.8085,0.6994,0.6179,0.5016,0.3781,0.2185,0.166,0.1074,0.1074,0.0967,0.0967,0.0967,0.0774,0.0774],"low":[0.9572,0.8566,0.7413,0.623,0.5376,0.4192,0.2985,0.1516,0.1068,0.0592,0.0592,0.0509,0.0509,0.0509,0.0338,0.0338],"high":[0.9973,0.9436,0.8599,0.7633,0.6884,0.5784,0.4573,0.2933,0.2366,0.1719,0.1719,0.16,0.16,0.16,0.1445,0.1445],"at_risk":[184,174,153,126,103,85,65,45,25,17,11,10,7,5,5,4],"ended":[2,14,17,17,12,16,16,19,6,6,0,1,0,0,1,0],"nearby":{"events":44,"at_risk":192}}}}</script>
-<div class="prose"><p>세 비교 모두 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>p</mi></mrow></math>-값이 작았고, 검정을 세 번 한 것을 감안해 기준을 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>0.05</mn><mo>/</mo><mn>3</mn></mrow></math>으로 낮춰도 마찬가지였습니다.</p>
-<ul>
-<li>첫 구간을 이어 갈 확률은 3년 시점에 보이그룹 70%, 걸그룹 66%이고 7년 시점에는 46%와 23%로 벌어집니다.</li>
-<li>빅4는 1년 시점에 81%로 그 외 소속사의 88%보다 낮았고, 7년 시점에는 56%와 34%로 순서가 바뀝니다. 유닛·파생 그룹을 빼면 1년 시점의 값이 89%와 91%로 비슷해집니다.</li>
-<li>세대별로는 2세대가 대체로 오래 이어졌습니다. 5세대는 길어야 3년까지만 관찰했습니다.</li>
-</ul>
-</div>
 <div class="prose"><p><a id="groups7"></a></p>
 <h3>집단별 7년 차의 차이</h3>
 <p>집단마다 7년 차의 종료 비율에서 이웃 네 해의 종료 비율을 뺐습니다. 가수 표준전속계약서가 도입된 2009년을 기준으로 데뷔 시기도 나눴고, 표의 마지막 두 행은 성별과 데뷔 시기를 함께 나눈 결과입니다.</p>
@@ -4431,11 +4410,6 @@ dialog.zoom.fitted img { width:100%; max-height:inherit; object-fit:contain; }
     <span class="s2">"2009년부터 데뷔한 보이그룹"</span><span class="p">:</span> <span class="n">boy</span><span class="p">[</span><span class="n">boy</span><span class="p">[</span><span class="s2">"debut_year"</span><span class="p">]</span> <span class="o">&gt;=</span> <span class="mi">2009</span><span class="p">],</span>
 <span class="p">}</span>
 <span class="n">by_group</span> <span class="o">=</span> <span class="p">{</span><span class="n">name</span><span class="p">:</span> <span class="n">year_contrast</span><span class="p">(</span><span class="n">data</span><span class="p">)</span> <span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">data</span> <span class="ow">in</span> <span class="n">subgroups</span><span class="o">.</span><span class="n">items</span><span class="p">()}</span>
-<span class="c1"># 2008년까지 데뷔한 팀은 성별로 나누면 분모가 너무 작아 건수만 적는다.</span>
-<span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">data</span> <span class="ow">in</span> <span class="p">[(</span><span class="s2">"걸그룹"</span><span class="p">,</span> <span class="n">girl</span><span class="p">),</span> <span class="p">(</span><span class="s2">"보이그룹"</span><span class="p">,</span> <span class="n">boy</span><span class="p">)]:</span>
-    <span class="n">before</span> <span class="o">=</span> <span class="n">hazard_table</span><span class="p">(</span><span class="n">data</span><span class="p">[</span><span class="n">data</span><span class="p">[</span><span class="s2">"debut_year"</span><span class="p">]</span> <span class="o">&lt;=</span> <span class="mi">2008</span><span class="p">])</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="mi">7</span><span class="p">]</span>
-    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"2008년까지 데뷔한 </span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2">: 7년 차에 </span><span class="si">{</span><span class="n">before</span><span class="p">[</span><span class="s1">'at_risk'</span><span class="p">]</span><span class="si">:</span><span class="s2">.0f</span><span class="si">}</span><span class="s2">팀 중 "</span>
-          <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">before</span><span class="p">[</span><span class="s1">'events'</span><span class="p">]</span><span class="si">:</span><span class="s2">.0f</span><span class="si">}</span><span class="s2">팀 종료"</span><span class="p">)</span>
 <span class="n">contrast_table</span><span class="p">(</span><span class="n">by_group</span><span class="p">)</span>
 </pre></div>
 </div>
@@ -4447,13 +4421,6 @@ dialog.zoom.fitted img { width:100%; max-height:inherit; object-fit:contain; }
 <div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
 </div>
 <div class="jp-OutputArea jp-Cell-outputArea">
-<div class="jp-OutputArea-child">
-<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain">
-<pre>2008년까지 데뷔한 걸그룹: 7년 차에 10팀 중 0팀 종료
-2008년까지 데뷔한 보이그룹: 7년 차에 21팀 중 1팀 종료
-</pre>
-</div>
-</div>
 <div class="jp-OutputArea-child jp-OutputArea-executeResult">
 <div class="jp-RenderedHTMLCommon jp-RenderedHTML jp-OutputArea-output jp-OutputArea-executeResult" data-mime-type="text/html">
 <div>
@@ -4477,7 +4444,6 @@ dialog.zoom.fitted img { width:100%; max-height:inherit; object-fit:contain; }
 <th>대상 팀</th>
 <th>7년 위험 (건/팀)</th>
 <th>이웃 위험 (건/팀-연도)</th>
-<th>비율</th>
 <th>차이 (%p)</th>
 <th>95% 구간 (%p)</th>
 </tr>
@@ -4488,7 +4454,6 @@ dialog.zoom.fitted img { width:100%; max-height:inherit; object-fit:contain; }
 <td>290</td>
 <td>10.3% (10/97)</td>
 <td>9.6% (39/407)</td>
-<td>1.08</td>
 <td>0.7</td>
 <td>-5.8 ~ 7.7</td>
 </tr>
@@ -4497,7 +4462,6 @@ dialog.zoom.fitted img { width:100%; max-height:inherit; object-fit:contain; }
 <td>228</td>
 <td>40.0% (22/55)</td>
 <td>20.7% (48/232)</td>
-<td>1.93</td>
 <td>19.3</td>
 <td>5.1 ~ 33.3</td>
 </tr>
@@ -4506,7 +4470,6 @@ dialog.zoom.fitted img { width:100%; max-height:inherit; object-fit:contain; }
 <td>86</td>
 <td>11.8% (4/34)</td>
 <td>5.8% (8/137)</td>
-<td>2.01</td>
 <td>5.9</td>
 <td>-4.9 ~ 18.3</td>
 </tr>
@@ -4515,7 +4478,6 @@ dialog.zoom.fitted img { width:100%; max-height:inherit; object-fit:contain; }
 <td>482</td>
 <td>21.0% (29/138)</td>
 <td>14.2% (83/583)</td>
-<td>1.48</td>
 <td>6.8</td>
 <td>-0.5 ~ 14.2</td>
 </tr>
@@ -4524,7 +4486,6 @@ dialog.zoom.fitted img { width:100%; max-height:inherit; object-fit:contain; }
 <td>85</td>
 <td>7.0% (3/43)</td>
 <td>13.4% (25/187)</td>
-<td>0.52</td>
 <td>-6.4</td>
 <td>-15.2 ~ 3.0</td>
 </tr>
@@ -4533,7 +4494,6 @@ dialog.zoom.fitted img { width:100%; max-height:inherit; object-fit:contain; }
 <td>496</td>
 <td>22.8% (31/136)</td>
 <td>12.0% (67/560)</td>
-<td>1.91</td>
 <td>10.8</td>
 <td>3.3 ~ 18.5</td>
 </tr>
@@ -4542,7 +4502,6 @@ dialog.zoom.fitted img { width:100%; max-height:inherit; object-fit:contain; }
 <td>201</td>
 <td>48.9% (22/45)</td>
 <td>19.8% (36/182)</td>
-<td>2.47</td>
 <td>29.1</td>
 <td>12.8 ~ 44.8</td>
 </tr>
@@ -4551,7 +4510,6 @@ dialog.zoom.fitted img { width:100%; max-height:inherit; object-fit:contain; }
 <td>252</td>
 <td>11.8% (9/76)</td>
 <td>9.2% (29/316)</td>
-<td>1.29</td>
 <td>2.7</td>
 <td>-5.0 ~ 10.9</td>
 </tr>
@@ -4637,10 +4595,6 @@ dialog.zoom.fitted img { width:100%; max-height:inherit; object-fit:contain; }
                   <span class="n">big4</span><span class="o">=</span><span class="k">lambda</span> <span class="n">d</span><span class="p">:</span> <span class="n">d</span><span class="p">[</span><span class="s2">"big4"</span><span class="p">]</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">int</span><span class="p">),</span>
                   <span class="n">spinoff</span><span class="o">=</span><span class="k">lambda</span> <span class="n">d</span><span class="p">:</span> <span class="n">d</span><span class="p">[</span><span class="s2">"spinoff"</span><span class="p">]</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">int</span><span class="p">),</span>
                   <span class="n">from_show</span><span class="o">=</span><span class="k">lambda</span> <span class="n">d</span><span class="p">:</span> <span class="n">d</span><span class="p">[</span><span class="s2">"from_show"</span><span class="p">]</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">int</span><span class="p">)))</span>
-<span class="n">included</span> <span class="o">=</span> <span class="n">surv</span><span class="p">[</span><span class="s2">"title"</span><span class="p">]</span><span class="o">.</span><span class="n">isin</span><span class="p">(</span><span class="n">cox_df</span><span class="p">[</span><span class="s2">"title"</span><span class="p">])</span>
-<span class="k">for</span> <span class="n">label</span><span class="p">,</span> <span class="n">subset</span> <span class="ow">in</span> <span class="p">[(</span><span class="s2">"포함"</span><span class="p">,</span> <span class="n">surv</span><span class="p">[</span><span class="n">included</span><span class="p">]),</span> <span class="p">(</span><span class="s2">"제외"</span><span class="p">,</span> <span class="n">surv</span><span class="p">[</span><span class="o">~</span><span class="n">included</span><span class="p">])]:</span>
-    <span class="n">s5</span> <span class="o">=</span> <span class="n">KaplanMeierFitter</span><span class="p">()</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">subset</span><span class="p">[</span><span class="s2">"duration"</span><span class="p">],</span> <span class="n">subset</span><span class="p">[</span><span class="s2">"event"</span><span class="p">])</span><span class="o">.</span><span class="n">predict</span><span class="p">(</span><span class="mi">5</span><span class="p">)</span>
-    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">label</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">subset</span><span class="p">)</span><span class="si">}</span><span class="s2">팀의 5년 지속 확률 </span><span class="si">{</span><span class="n">s5</span><span class="si">:</span><span class="s2">.1%</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 
 <span class="k">for</span> <span class="n">g</span> <span class="ow">in</span> <span class="p">[</span><span class="s2">"1st"</span><span class="p">,</span> <span class="s2">"3rd"</span><span class="p">,</span> <span class="s2">"4th"</span><span class="p">,</span> <span class="s2">"5th"</span><span class="p">]:</span>                       <span class="c1"># 2세대 = 기준 범주</span>
     <span class="n">cox_df</span><span class="p">[</span><span class="sa">f</span><span class="s2">"gen_</span><span class="si">{</span><span class="n">g</span><span class="si">}</span><span class="s2">"</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span><span class="n">cox_df</span><span class="p">[</span><span class="s2">"generation"</span><span class="p">]</span> <span class="o">==</span> <span class="n">g</span><span class="p">)</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">int</span><span class="p">)</span>
@@ -4673,9 +4627,7 @@ dialog.zoom.fitted img { width:100%; max-height:inherit; object-fit:contain; }
 <div class="jp-OutputArea jp-Cell-outputArea">
 <div class="jp-OutputArea-child">
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain">
-<pre>포함 512팀의 5년 지속 확률 53.4%
-제외 69팀의 5년 지속 확률 56.8%
-n = 512, 사건 = 311, 일치 지수(C-index) = 0.595
+<pre>n = 512, 사건 = 311, 일치 지수(C-index) = 0.595
 </pre>
 </div>
 </div>
