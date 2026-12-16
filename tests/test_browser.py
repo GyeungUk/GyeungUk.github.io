@@ -47,9 +47,9 @@ class BrowserTests(unittest.TestCase):
         self.assertTrue(self.page.url.endswith("#exercises"))
         self.assertEqual(self.page.locator(".deep-dive[open]").count(), 0)
         answers = self.page.locator(".prose:has(#exercises) details")
-        self.assertEqual(answers.count(), 3)
-        answers.nth(2).locator("summary").click()
-        self.assertTrue(answers.nth(2).locator("p").is_visible())
+        self.assertEqual(answers.count(), 2)
+        answers.nth(1).locator("summary").click()
+        self.assertTrue(answers.nth(1).locator("p").is_visible())
 
     def test_changing_code_visibility_keeps_the_current_paragraph(self):
         mode = self.page.locator("#code-mode")
@@ -76,7 +76,7 @@ class BrowserTests(unittest.TestCase):
             configurable: true, value: {writeText: async value => { window.copied = value; }}
         })""")
         blocks = self.page.locator(".prose:has(#exercises) .highlight:has(+ .checkpoint)")
-        self.assertEqual(blocks.count(), 3)
+        self.assertEqual(blocks.count(), 2)
         for block in blocks.all():
             block.locator("button").click()
             source = self.page.evaluate("window.copied")

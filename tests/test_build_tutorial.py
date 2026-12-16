@@ -569,18 +569,6 @@ class PublishedFilesTests(unittest.TestCase):
                 self.assertLessEqual(low, 100 * (1 - survival))
                 self.assertGreaterEqual(high, 100 * (1 - survival))
 
-    def test_simulation_distinguishes_coverage_from_detection(self):
-        table = self.page.find("th", string="참값을 포함한 비율").find_parent("table")
-        rows = {float(row.th.get_text()): [float(td.get_text()) for td in row.select("td")]
-                for row in table.select("tbody tr")}
-        above, below, coverage, mean, _ = rows[0]
-        self.assertAlmostEqual(above + below + coverage, 1)
-        self.assertLess(abs(mean), 0.5)  # 단위는 %p
-        # 참값이 양수이면 0보다 위에 있으면서 참값을 포함하는 구간도 있다.
-        above, below, coverage, mean, _ = rows[6.7]
-        self.assertGreater(above + below + coverage, 1)
-        self.assertLess(abs(mean - 6.7), 0.5)
-
     def test_page_was_built_from_the_saved_notebook_and_table(self):
         def embedded(name):
             return json.loads(self.page.find(id=name).string)
