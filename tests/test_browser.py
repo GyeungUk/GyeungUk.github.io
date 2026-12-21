@@ -87,14 +87,19 @@ class BrowserTests(unittest.TestCase):
                 self.assertTrue(54 <= self.page.locator("#s7").bounding_box()["y"] <= 110)
                 self.page.locator(".topbar .brand").click()
 
-    def test_desktop_comparison_uses_the_screen_and_keeps_dot_sizes_equal(self):
+    def test_desktop_comparison_keeps_balanced_margins_and_equal_dot_sizes(self):
         for width, height in ((1280, 800), (1366, 768), (1440, 900), (1536, 864), (1920, 1080), (2560, 1440)):
             with self.subTest(width=width):
                 self.page.set_viewport_size({"width": width, "height": height})
                 self.page.evaluate("window.scrollTo(0, 0)")
                 hero = self.page.locator(".hero").bounding_box()
-                self.assertGreaterEqual(hero["width"], width * .83)
-                self.assertAlmostEqual(self.page.locator(".page").bounding_box()["width"], hero["width"], delta=1)
+                # 큰 모니터에서는 글줄이 지나치게 길어지지 않도록 본문 폭을 제한한다.
+                self.assertTrue(.08 <= hero["x"] / width <= .15)
+                self.assertAlmostEqual(hero["x"], width - hero["x"] - hero["width"], delta=1)
+                for selector in (".topbar nav", ".page", ".site-footer div"):
+                    section = self.page.locator(selector).bounding_box()
+                    self.assertAlmostEqual(section["x"], hero["x"], delta=1)
+                    self.assertAlmostEqual(section["width"], hero["width"], delta=1)
                 dots = self.page.locator(".dot-cover").bounding_box()
                 note = self.page.locator(".takeaway").bounding_box()
                 self.assertLess(dots["x"] + dots["width"], note["x"])

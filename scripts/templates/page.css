@@ -437,7 +437,7 @@ dialog.zoom img { display:block; max-width:none; }
 }
 /* 표지, 본문, 목차와 바닥글의 바깥선을 맞춘다. 긴 문장에만 별도로 길이 제한을 둔다. */
 @media screen and (min-width:1050px) {
-  :root { --canvas:min(90%,102rem); --text:100%; }
+  :root { --canvas:min(83%,86rem); --text:100%; }
   .topbar nav, .site-footer div { width:var(--canvas); }
   .topbar nav { font-size:clamp(.86rem,1vw,.95rem); gap:clamp(1.5rem,2.5vw,3rem); min-height:3.5rem; }
   .hero {
@@ -456,14 +456,14 @@ dialog.zoom img { display:block; max-width:none; }
   .dot-count { font-size:clamp(.96rem,1.25vw,1.18rem); }
   .dot-cover figcaption { font-size:clamp(.86rem,1.1vw,1rem); margin-top:.9rem; }
   .hero .takeaway { grid-column:2; grid-row:2; align-self:center; margin:0; font-size:clamp(1.03rem,1.39vw,1.35rem); color:var(--muted); line-height:1.65; text-wrap:pretty; }
-  .hero .takeaway strong { display:block; font-size:clamp(1.4rem,2.04vw,2.14rem); line-height:1.36; letter-spacing:-.036em; margin-bottom:.88rem; text-wrap:balance; font-weight:650; }
+  .hero .takeaway strong { display:block; font-size:clamp(1.34rem,1.93vw,2rem); line-height:1.36; letter-spacing:-.036em; margin-bottom:.88rem; text-wrap:balance; font-weight:650; }
   .hero .all-years { margin:.24rem 0 1.5rem; }
   .hero .all-years > summary { font-size:clamp(.95rem,1.18vw,1.1rem); }
   .guide-section li a { font-size:clamp(.96rem,1.27vw,1.2rem); }
   .guide-section li a::before { font-size:.83rem; }
   .page {
     border-top:0;
-    display:grid; grid-template-columns:minmax(0, 1fr) clamp(14.4rem,18.8vw,19rem);
+    display:grid; grid-template-columns:minmax(0, 1fr) clamp(13.5rem,17.5vw,18rem);
     column-gap:4.8%; width:var(--canvas);
   }
   .story { grid-row:1; grid-column:1; container:article / inline-size; font-size:clamp(1rem,1.25vw,1.12rem); }
@@ -518,10 +518,10 @@ dialog.zoom img { display:block; max-width:none; }
   figure.chart img { max-width:min(51rem,91vh); }
 }
 @media screen and (min-width:1050px) and (forced-colors:none) {
-  .soundwave { display:block; position:absolute; right:-5%; top:50%; transform:translateY(-50%); width:41%; opacity:.48; pointer-events:none; }
+  .soundwave { display:block; position:absolute; right:-3.5%; top:50%; transform:translateY(-50%); width:38%; opacity:.48; pointer-events:none; }
 }
 /* 코드·결과와 그래프·해설을 한 화면 안에서 대조할 수 있게 한다. */
-@container article (min-width:47rem) {
+@container article (min-width:45.5rem) {
   .story > .jp-CodeCell:not(.celltag_fold):has(> details[open] + .jp-Cell-outputWrapper) {
     display:grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr); gap:3.2%; align-items:center;
   }
@@ -543,7 +543,7 @@ dialog.zoom img { display:block; max-width:none; }
   .prose.metrics li { font-size:.95rem; }
   .prose.metrics li strong.meter { width:min(77%,clamp(7.6rem,15cqi,10rem)); font-size:clamp(1.62rem,3.2cqi,2.13rem); }
 }
-@container article (min-width:54rem) {
+@container article (min-width:51rem) {
   .prose:has(:is(#s1,#s2,#s5)) {
     display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); column-gap:4.5%;
   }
