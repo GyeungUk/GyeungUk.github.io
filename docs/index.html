@@ -96,7 +96,7 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
   color-scheme:light;
 }
 * { box-sizing:border-box; }
-/* 넓은 화면에서는 바탕 글자를 17px로 키운다. */
+/* 데스크톱 레이아웃은 rem을 기준으로 하고 읽기용 글자 크기는 별도로 정한다. */
 html { scroll-padding-top:4.6rem; -webkit-text-size-adjust:100%; }
 @media (min-width:881px) { html { font-size:106.25%; } }
 @media screen and (min-width:1921px) { html { font-size:clamp(106.25%,.88vw,112.5%); } }
@@ -578,6 +578,7 @@ dialog.zoom img { display:block; max-width:none; }
 @media screen and (min-width:881px) {
   :root { --frame:45rem; --text:100%; --body:#37393e; }
   body { -webkit-font-smoothing:antialiased; }
+  .hero, .story { font-size:calc(1rem - 1px); }
   .topbar nav { width:min(100% - 3rem, var(--frame)); gap:.9rem; font-size:.83rem; }
   .topbar .brand { gap:.5rem; font-size:.88rem; font-weight:550; }
   #code-mode button { padding-inline:.64em; }
@@ -585,8 +586,8 @@ dialog.zoom img { display:block; max-width:none; }
   .hero { padding-top:clamp(1.55rem,4.2vh,2.75rem); }
   .lead-copy { --disc-size:clamp(8rem,22vh,10rem); margin:0 0 clamp(1.3rem,3.4vh,2.2rem); }
   .disc { right:calc(14.5% - var(--disc-size)/2); }
-  .lead-copy h1 { font-size:clamp(2.7rem,7vh,3.2rem); font-weight:650; letter-spacing:-.036em; max-width:68%; }
-  .lead-copy .intro { max-width:68%; font-size:1.04rem; font-weight:400; line-height:1.75; letter-spacing:normal; }
+  .lead-copy h1 { font-size:clamp(2.7em,6.6vh,3.2em); font-weight:650; letter-spacing:-.036em; max-width:68%; }
+  .lead-copy .intro { max-width:68%; font-size:1.04em; font-weight:400; line-height:1.75; letter-spacing:normal; }
   .lead-copy .byline { font-size:.94rem; margin-block:.65rem 1rem; }
   .hero .dot-cover { margin:0; }
   .dot-groups { grid-template-columns:1fr; gap:clamp(1.1rem,3vh,2rem); }
@@ -594,29 +595,28 @@ dialog.zoom img { display:block; max-width:none; }
     display:grid; grid-template-columns:10.5rem minmax(0,1fr); grid-template-rows:repeat(3,auto);
     align-items:center;
   }
-  .dot-label { font-size:1rem; color:var(--ink); }
-  .dot-stat { font-size:clamp(2.25rem,5.6vh,2.75rem); line-height:1.08; }
+  .dot-label { font-size:inherit; color:var(--ink); }
+  .dot-stat { font-size:clamp(2.25em,5.3vh,2.75em); line-height:1.08; }
   .dot-count { font-size:.92rem; }
   .dot-matrix {
     grid-column:2; grid-row:1/-1; margin:0; width:calc(100% * var(--wide-cols) / var(--max-cols));
     grid-template-columns:repeat(var(--wide-cols),minmax(0,1fr));
   }
   .dot-cover figcaption { margin-top:.75rem; font-size:.88rem; }
-  .hero .takeaway { margin-top:1.3rem; max-width:100%; color:var(--muted); font-size:1rem; }
-  .hero .takeaway strong { display:block; margin-bottom:.25rem; font-size:1.1rem; font-weight:600; line-height:1.4; letter-spacing:-.015em; }
+  .hero .takeaway { margin-top:1.3rem; max-width:100%; color:var(--muted); font-size:inherit; }
+  .hero .takeaway strong { display:block; margin-bottom:.25rem; font-size:1.1em; font-weight:600; line-height:1.4; letter-spacing:-.015em; }
   .hero .all-years { margin:.24rem 0 1.5rem; }
   .guide-section li a { font-size:.94rem; }
   .guide-section li a::before { font-size:.83rem; }
 
-  /* 본문 크기와 한 줄 길이를 함께 유지하고, 문단 사이는 한 줄 안의 행간보다 넓힌다. */
-  .story { letter-spacing:normal; line-height:1.8; }
-  .prose h2 { margin-bottom:1rem; font-size:1.76rem; font-weight:620; line-height:1.33; letter-spacing:-.03em; }
-  .prose h3 { margin:2rem 0 .75rem; font-size:1.23rem; font-weight:600; letter-spacing:-.02em; }
+  .story { letter-spacing:normal; line-height:1.85; }
+  .prose h2 { margin-bottom:1rem; font-size:1.75em; font-weight:620; line-height:1.33; letter-spacing:-.03em; }
+  .prose h3 { margin:2rem 0 .75rem; font-size:1.25em; font-weight:600; letter-spacing:-.02em; }
   .prose strong { font-weight:580; }
   .prose p a[href] { color:#245d97; text-decoration-line:underline; text-decoration-color:#245d9755; }
   .prose p a[href]:hover { color:var(--accent); text-decoration-color:currentColor; }
-  .prose blockquote { font-size:1rem; line-height:1.75; }
-  .prose:has(#s11) > h2 + p { font-size:1.08rem; line-height:1.7; letter-spacing:normal; }
+  .prose blockquote { font-size:inherit; line-height:1.75; }
+  .prose:has(#s11) > h2 + p { font-size:1.08em; line-height:1.7; letter-spacing:normal; }
   details.code > summary { color:#60656d; font-weight:450; }
   details.code > summary svg { color:inherit; }
 }

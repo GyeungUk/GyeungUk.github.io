@@ -149,15 +149,19 @@ class BrowserTests(unittest.TestCase):
                 self.assertNotEqual(*fills)
 
     def test_desktop_narrative_follows_one_centered_column(self):
-        for width in (881, 1050, 1280, 1512, 1920, 2560):
+        for width in (881, 1050, 1280, 1512, 1920, 2000, 2560):
             with self.subTest(width=width):
                 self.page.set_viewport_size({"width": width, "height": 900})
                 story = self.page.locator(".story")
-                font = story.evaluate("e => parseFloat(getComputedStyle(e).fontSize)")
+                rem = self.page.evaluate("parseFloat(getComputedStyle(document.documentElement).fontSize)")
+                font = story.locator(".prose h2 + p").first.evaluate(
+                    "e => parseFloat(getComputedStyle(e).fontSize)")
                 heading = story.locator("h2").first.bounding_box()
+                # 글자 크기를 줄여도 본문과 그래프의 공통 폭은 유지한다.
                 if width <= 1920:
-                    self.assertEqual(font, 17)
-                self.assertAlmostEqual(heading["width"], 45 * font, delta=1)
+                    self.assertEqual(font, 16)
+                self.assertAlmostEqual(font, rem - 1, delta=.01)
+                self.assertAlmostEqual(heading["width"], 45 * rem, delta=1)
                 self.assertAlmostEqual(heading["x"] * 2 + heading["width"], width, delta=1)
                 # 절 제목, 본문, 코드 제목과 표는 내용이 바뀌어도 같은 위치에서 시작한다.
                 offsets = story.evaluate("""e => [...e.querySelectorAll(
