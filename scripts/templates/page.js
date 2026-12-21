@@ -68,6 +68,215 @@
     reveal();
   }
 
+  // ── 튜토리얼 검색 ──
+  // 닫힌 절도 색인하되, 탐색기의 원자료와 조작 버튼은 검색 대상에서 뺀다.
+  function articleIndex() {
+    const entries = [];
+    let chapter = '들어가며';
+    const blocks = $$('.lead-copy h1, .lead-copy p, .dot-label, .dot-count, .dot-stat, .dot-cover figcaption, .takeaway, ' +
+      '.story :is(h2, h3, .prose p, .prose li, .prose tr, .dataframe tr, .highlight pre, .jp-RenderedText pre, ' +
+      '.code-title, .deep-dive > summary, .checkpoint > summary, .chart figcaption > span, .gap-equation > div, .widget-note)');
+    for (const node of blocks) {
+      const text = node.textContent;
+      if (!text.trim() || node.matches('li p')) continue;
+      const heading = node.matches('h1,h2,h3,summary');
+      const code = node.matches('.highlight pre,.code-title');
+      if (node.matches('h2')) chapter = text.trim().replace(/^(\d+)\.\s*/, '$1절 · ');
+      let caption = chapter;
+      if (node.matches('h2')) caption = '절 제목';
+      else if (code) {
+        const title = node.closest('details.code')?.querySelector('.code-title');
+        caption = (title && node !== title ? chapter.split(' · ')[0] + ' · ' + title.textContent : chapter) + ' · 코드';
+      } else if (node.matches('tr')) caption += ' · 표';
+      else if (node.closest('figure')) caption += ' · 그림';
+      // 공백 없이 입력해도 원래 문장과 코드의 글자 위치를 찾을 수 있게 한다.
+      const positions = Array.from(text.matchAll(/\S/g), match => match.index);
+      entries.push({node, text, caption, heading, code, positions, key:text.replace(/\s/g, '').toLowerCase()});
+    }
+    return entries;
+  }
+
+  // 구문 강조용 span에 나뉜 검색어도 원문을 수정하지 않고 강조한다.
+  function matchRange(node, start, end) {
+    const range = document.createRange();
+    const walker = document.createTreeWalker(node, NodeFilter.SHOW_TEXT);
+    let offset = 0;
+    while (walker.nextNode()) {
+      const part = walker.currentNode;
+      const next = offset + part.length;
+      if (offset <= start && start < next) range.setStart(part, start - offset);
+      if (end <= next) {
+        range.setEnd(part, end - offset);
+        return range;
+      }
+      offset = next;
+    }
+  }
+
+  function articleSearch(finder) {
+    const panel = $('#article-search');
+    const trigger = $('.search-trigger');
+    if (!panel?.showModal || !trigger) return;
+    const input = $('#article-query');
+    const results = $('#article-results');
+    const examples = $('.search-examples', panel);
+    const status = $('#search-status');
+    const shortcut = /Mac|iPhone|iPad/.test(navigator.platform) ? '⌘ K' : 'Ctrl K';
+    let entries;
+    let matches = [];
+    let active = -1;
+    let timer;
+
+    function search(query) {
+      const key = query.normalize('NFC').toLowerCase().replace(/\s/g, '');
+      if (!key) return [];
+      const hits = [];
+      for (const entry of entries) {
+        const at = entry.key.indexOf(key);
+        if (at === -1) continue;
+        const start = entry.positions[at];
+        const end = entry.positions[at + key.length - 1] + 1;
+        const score = entry.heading ? 0 : entry.key === key ? 1 : entry.code ? 3 : 2;
+        hits.push({...entry, start, end, score});
+      }
+      // 기존 그룹 검색기의 한글·초성·영문 매칭과 동명이인 구분을 그대로 쓴다.
+      if (finder) {
+        for (const group of finder.search(query)) {
+          const exact = [group.ko, group.en].some(name => name.toLowerCase().replace(/\s/g, '') === key);
+          if (!exact && (key.length < 2 || (hits.length && !/[가-힣ㄱ-ㅎ]/.test(key)))) continue;
+          const text = group.ko === group.en ? group.ko : group.ko + ' · ' + group.en;
+          hits.push({group, text, caption:'그룹 검색기 · ' + group.debut + '년 데뷔', score:exact ? 0 : 4});
+        }
+      }
+      return hits.sort((a,b) => a.score - b.score);
+    }
+
+    function option(hit, index) {
+      const line = el('span', {class:'snippet'});
+      if (hit.group) line.textContent = hit.text;
+      else {
+        const {text, start, end} = hit;
+        let before = text.slice(0, start);
+        let after = text.slice(end);
+        if (hit.node.matches('tr')) {
+          before = before.trimStart().replace(/\n+/g, ' · ');
+          after = after.trimEnd().replace(/\n+/g, ' · ');
+        } else if (hit.node.matches('pre')) {
+          if (hit.code) line.classList.add('source-line');
+          before = before.split('\n').pop().trimStart();
+          after = after.split('\n')[0];
+        }
+        line.append(before.length > 17 ? '…' + before.slice(-17).replace(/^\S{1,6}\s/, '') : before,
+          el('mark', {text:text.slice(start, end)}), after.slice(0, 80));
+      }
+      return el('li', {role:'option', id:'article-hit-' + index, 'aria-selected':'false'},
+        el('small', {text:hit.caption}), line);
+    }
+
+    function select(index) {
+      results.children[active]?.setAttribute('aria-selected', 'false');
+      active = index;
+      const item = results.children[active];
+      if (!item) {
+        input.removeAttribute('aria-activedescendant');
+        return;
+      }
+      item.setAttribute('aria-selected', 'true');
+      input.setAttribute('aria-activedescendant', item.id);
+      item.scrollIntoView({block:'nearest'});
+    }
+
+    function update() {
+      const query = input.value.trim();
+      matches = search(query);
+      results.replaceChildren(...matches.map(option));
+      results.hidden = !matches.length;
+      examples.hidden = !!query;
+      status.textContent = !query ? shortcut : matches.length ? '검색 결과 ' + matches.length + '개' : '검색 결과가 없습니다.';
+      input.setAttribute('aria-expanded', String(!!matches.length));
+      results.scrollTop = 0;
+      select(matches.length ? 0 : -1);
+    }
+
+    function visit(hit) {
+      if (!hit) return;
+      panel.close();
+      clearTimeout(timer);
+      CSS.highlights?.delete('found');
+      if (hit.group) {
+        finder.choose(hit.group);
+        $('#finder-input').focus({preventScroll:true});
+        $('#group-finder').scrollIntoView();
+        return;
+      }
+      let {node, start, end} = hit;
+      for (let parent = node.closest('details'); parent; parent = parent.parentElement.closest('details')) {
+        parent.open = true;
+      }
+      // 짧은 계산은 데스크톱에서 같은 제목을 출력 옆에 따로 표시한다.
+      if (node.matches('.code-title')) {
+        const label = $('.result-label', node.closest('.jp-CodeCell'));
+        if (label?.offsetWidth) node = label;
+      }
+      const range = matchRange(node, start, end);
+      const target = node.closest('summary') || node;
+      if (!target.hasAttribute('tabindex') && !target.matches('summary')) {
+        target.tabIndex = -1;
+        target.addEventListener('blur', () => {
+          if (target.tabIndex === -1) target.removeAttribute('tabindex');
+        }, {once:true});
+      }
+      target.focus({preventScroll:true});
+      const spot = range.startContainer.parentElement;
+      spot.scrollIntoView({block:hit.heading ? 'start' : 'center', inline:'nearest'});
+      if (CSS.highlights) {
+        CSS.highlights.set('found', new Highlight(range));
+        timer = setTimeout(() => CSS.highlights.delete('found'), 4500);
+      }
+    }
+
+    function open() {
+      entries ??= articleIndex();
+      panel.showModal();
+      input.select();
+      update();
+    }
+    trigger.hidden = false;
+    trigger.title = '튜토리얼 검색 (' + shortcut + ')';
+    trigger.addEventListener('click', open);
+    $('.search-close', panel).addEventListener('click', () => panel.close());
+    panel.addEventListener('click', event => {
+      if (event.target === panel) panel.close();
+    });
+    examples.addEventListener('click', event => {
+      if (!event.target.matches('button')) return;
+      input.value = event.target.textContent;
+      input.focus();
+      update();
+    });
+    input.addEventListener('input', update);
+    input.addEventListener('keydown', event => {
+      if (event.isComposing || !matches.length) return;
+      if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
+        event.preventDefault();
+        select((active + (event.key === 'ArrowDown' ? 1 : -1) + matches.length) % matches.length);
+      } else if (event.key === 'Enter') {
+        event.preventDefault();
+        visit(matches[active]);
+      }
+    });
+    results.addEventListener('click', event => {
+      const item = event.target.closest('li');
+      if (item) visit(matches[[...results.children].indexOf(item)]);
+    });
+    document.addEventListener('keydown', event => {
+      if (event.isComposing || !(event.metaKey || event.ctrlKey) || event.altKey || event.shiftKey ||
+          event.code !== 'KeyK' || $('dialog[open]')) return;
+      event.preventDefault();
+      open();
+    });
+  }
+
   // 출력과 버튼 문구를 제외한 해당 셀의 소스만 복사한다.
   function codeCopy() {
     const exercises = $('#exercises')?.closest('.prose');
@@ -731,9 +940,10 @@
     }
     $('#finder-random', root).addEventListener('click', () => choose(data.groups[Math.floor(Math.random() * data.groups.length)]));
     show(data.groups.find(group => group.ko === root.dataset.initial) || data.groups[0]);
+    return {search, choose};
   }
 
-  for (const start of [contents, revealTarget, codeCopy, reading, alignTableCells, shortCells, scrollableOutputs, zoom, kmExplorer, groupFinder]) {
+  for (const start of [contents, revealTarget, codeCopy, reading, alignTableCells, shortCells, scrollableOutputs, zoom, kmExplorer, () => articleSearch(groupFinder())]) {
     try {
       start();
     } catch (error) {

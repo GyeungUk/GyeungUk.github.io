@@ -18,6 +18,8 @@
 
 상단의 ‘목차’에서 12개 절을 골라 읽을 수 있습니다. [핵심 읽기](https://gyeunguk.github.io/#guide)는 각 단계의 ‘다음’을 눌러 일곱 단계로 따라가세요.
 
+상단의 ‘검색’(Mac은 ⌘ K, Windows는 Ctrl K)에서 본문, 표, 그림 설명, 접힌 코드와 부록까지 찾을 수 있습니다. 검색 결과를 누르거나 방향키로 골라 Enter를 누르면 해당 위치로 이동합니다. 그룹 이름이나 초성으로 검색해 팀을 고르면 4절의 그룹 검색기에 활동 기록이 표시됩니다.
+
 [2절 자료 수집](https://gyeunguk.github.io/#s2) → [5절 관찰 기간](https://gyeunguk.github.io/#s5) → [7절 연차 비교](https://gyeunguk.github.io/#s7) → [8절 가설검정](https://gyeunguk.github.io/#s8) → [9절 예측](https://gyeunguk.github.io/#s9) → [10절 데이터 누출](https://gyeunguk.github.io/#s10) → [11절 결론](https://gyeunguk.github.io/#s11)
 
 | 단계 | 따라 해 볼 일 | 절 |

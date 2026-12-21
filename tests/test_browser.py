@@ -123,6 +123,76 @@ class BrowserTests(unittest.TestCase):
         self.assertTrue(self.page.url.endswith("#s5"))
         self.assertTrue(54 <= self.page.locator("#s5").bounding_box()["y"] <= 110)
 
+    def test_article_search_dismissal_preserves_position_and_query(self):
+        self.page.set_viewport_size({"width": 1440, "height": 900})
+        self.page.locator("#s7").evaluate("e => e.scrollIntoView()")
+        before = self.page.evaluate("scrollY")
+        trigger = self.page.locator(".topbar .search-trigger")
+        dialog = self.page.locator("dialog#article-search")
+        query = dialog.get_by_role("combobox")
+        rect = trigger.bounding_box()
+        self.page.mouse.click(rect["x"] + rect["width"] / 2, rect["y"] + rect["height"] / 2)
+        self.assertTrue(query.evaluate("e => document.activeElement === e"))
+        query.fill("없는검색어[987654]")
+        self.assertEqual(dialog.get_by_role("option").count(), 0)
+        self.assertIn("없", dialog.locator("#search-status").inner_text())
+        query.press("Escape")
+        self.assertTrue(dialog.is_hidden())
+        self.assertTrue(trigger.evaluate("e => document.activeElement === e"))
+        self.page.keyboard.press("Control+k")
+        self.assertTrue(query.evaluate("e => e.value && e.selectionStart === 0 && e.selectionEnd === e.value.length"))
+        self.page.mouse.click(5, 5)
+        self.assertTrue(dialog.is_hidden())
+        self.assertEqual(self.page.evaluate("scrollY"), before)
+
+    def test_article_search_prioritizes_headings_and_respects_korean_composition(self):
+        self.page.keyboard.press("Meta+k")
+        query = self.page.locator("#article-query")
+        options = self.page.locator("#article-results li[role=option]")
+        query.fill("데이터누출")
+        self.assertEqual(options.first.get_attribute("aria-selected"), "true")
+        for key in ("ArrowDown", "Enter"):
+            query.dispatch_event("keydown", {"key": key, "isComposing": True})
+        self.assertTrue(query.is_visible())
+        self.assertEqual(options.first.get_attribute("aria-selected"), "true")
+        query.press("ArrowDown")
+        self.assertEqual(options.nth(1).get_attribute("aria-selected"), "true")
+        self.assertEqual(query.get_attribute("aria-activedescendant"), options.nth(1).get_attribute("id"))
+        query.press("ArrowUp")
+        query.press("Enter")
+        self.assertTrue(query.is_hidden())
+        self.page.wait_for_function("""() => {
+            const heading = document.querySelector('.prose:has(#s10) h2');
+            const rect = heading.getBoundingClientRect(), top = document.querySelector('.topbar').getBoundingClientRect().bottom;
+            return heading === document.activeElement && rect.top >= top && rect.bottom <= innerHeight;
+        }""")
+
+    def test_article_search_shows_the_matching_line_inside_folded_appendix_code(self):
+        self.page.set_viewport_size({"width": 1512, "height": 710})
+        self.page.locator(".search-trigger").click()
+        self.page.locator("#article-query").fill("CONCORDANCE_INDEX_")
+        self.page.locator("#article-results [role=option]").first.click()
+        # 이 식별자는 긴 코드의 마지막 줄에 있어 본문과 코드 안쪽을 모두 스크롤해야 한다.
+        self.page.wait_for_function("""() => {
+            const pre = document.querySelector('.deep-dive[open] details.code[open] pre');
+            const range = [...(CSS.highlights.get('found') || [])].find(r => pre?.contains(r.startContainer));
+            if (!range || !range.toString().includes('concordance_index_')) return false;
+            const line = range.getBoundingClientRect(), box = pre.getBoundingClientRect();
+            const top = document.querySelector('.topbar').getBoundingClientRect().bottom;
+            return line.top >= Math.max(top, box.top) && line.bottom <= Math.min(innerHeight, box.bottom);
+        }""")
+        self.assertEqual(self.page.locator("details.deep-dive[open]").count(), 1)
+        self.assertEqual(self.page.locator("details.code[open]").count(), 1)
+
+    def test_article_search_opens_the_matching_group_in_the_finder(self):
+        self.page.locator(".search-trigger").click()
+        query = self.page.locator("#article-query")
+        query.fill("ㅂㅌㅅㄴㄷ")
+        query.press("Enter")
+        self.assertTrue(query.is_hidden())
+        self.assertEqual(self.search.input_value(), "방탄소년단")
+        self.assertIn("BTS", self.page.locator(".finder-card h4").inner_text())
+
     def test_desktop_comparison_stacks_both_rates_and_keeps_equal_dot_sizes(self):
         for width, height in ((1280, 800), (1366, 768), (1440, 900), (1512, 710), (1536, 864), (1920, 1080), (2560, 1440)):
             with self.subTest(width=width):
@@ -598,6 +668,7 @@ class BrowserTests(unittest.TestCase):
         page.set_default_timeout(5000)
         page.goto(self.page.url, timeout=30_000)
         self.assertTrue(page.locator(".story h2").first.is_visible())
+        self.assertTrue(page.locator(".search-trigger").is_hidden())
         code = page.locator("details.code").first
         self.assertTrue(code.locator("pre").is_hidden())
         code.locator("summary").click()

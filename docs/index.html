@@ -133,6 +133,52 @@ body:has(.toc-inline:popover-open) .toc-link::after { transform:rotate(225deg); 
 .topbar a:hover { color:var(--accent); }
 .progress { height:2px; margin-bottom:-1px; background:linear-gradient(90deg,#eb3159,#ff8c5b); transform:scaleX(0); transform-origin:0 50%; }
 
+/* ── 튜토리얼 검색 ── */
+.search-trigger {
+  display:inline-flex; flex:none; align-items:center; gap:.3rem; padding:.55rem 0;
+  background:none; border:0; color:var(--body); font-weight:500; cursor:pointer;
+}
+.search-trigger:hover { color:var(--accent); }
+body:has(#article-search[open]) { overflow:hidden; }
+#article-search {
+  position:fixed; inset:clamp(1rem,13dvh,8rem) 0 auto; margin:0 auto; padding:0;
+  width:min(35rem,100% - 1.5rem); max-height:80dvh;
+  border:1px solid #0001; border-radius:1.05rem; box-shadow:0 12px 54px #171c3824,0 2px 8px #171c380d;
+  background:var(--paper); color:var(--ink); font-size:.88rem; line-height:1.5;
+}
+#article-search::backdrop { background:rgb(26 27 35 / 18%); backdrop-filter:blur(3px); }
+#article-search button { cursor:pointer; background:none; border:0; padding:0; color:var(--accent); }
+.search-field, .search-examples, .search-footer { display:flex; align-items:center; color:var(--muted); }
+.search-field { padding:.7rem 1rem; gap:.65rem; border-bottom:1px solid var(--rule); }
+.search-field svg { flex:none; }
+#article-query {
+  min-width:0; flex:1; padding:.3rem 0; background:none; border:none; color:var(--ink);
+  font:inherit; font-size:1rem; outline:none; caret-color:var(--accent);
+}
+#article-query::placeholder { color:var(--muted); }
+#article-search .search-close { display:grid; place-items:center; flex:none; color:var(--muted); background:var(--wash); width:1.7rem; height:1.7rem; border-radius:50%; }
+#article-search .search-close:hover { color:var(--ink); background:var(--rule); }
+.search-examples { flex-wrap:wrap; gap:.5rem 1rem; padding:1rem 1.1rem; font-size:.83rem; }
+.search-examples button:hover { text-decoration:underline; }
+#article-results { list-style:none; margin:0; padding:.4rem; max-height:min(56dvh,23rem); overflow:auto; overscroll-behavior:contain; }
+#article-results li { padding:.55rem .7rem; border-radius:.65rem; cursor:pointer; }
+#article-results li:hover { background:var(--wash); }
+#article-results [aria-selected="true"] { background:var(--tint); }
+#article-results small { margin-bottom:.13rem; color:var(--muted); font-size:.76rem; }
+#article-results small, #article-results .snippet { display:block; white-space:nowrap; text-overflow:ellipsis; overflow:hidden; }
+#article-results .source-line { font-family:var(--mono); font-size:.81rem; line-height:1.32rem; }
+#article-results mark { background:none; color:var(--accent); font-weight:650; }
+.search-footer { justify-content:space-between; gap:1rem; padding:.55rem 1.1rem; background:var(--soft); font-size:.78rem; }
+::highlight(found) { background-color:#ffe599; color:#222; }
+@supports selector(::highlight(found)) {
+  main [tabindex="-1"]:focus-visible { outline:none; }
+}
+@media (max-width:600px) {
+  #article-search { top:1rem; max-height:calc(100dvh - 2rem); }
+  .search-examples span { flex-basis:100%; }
+  #search-help { display:none; }
+}
+
 /* ── 첫 화면 ── */
 .hero, .page, .site-footer div { width:min(100% - 3rem, var(--frame)); margin:auto; }
 .hero { padding-top:clamp(2rem,5vw,4.3rem); }
@@ -388,11 +434,11 @@ figure.chart .scroll-note { margin-top:.4rem; }
 figure.chart img { display:block; width:100%; max-width:35rem; margin:auto; height:auto; }
 figure.chart figcaption { display:flex; align-items:flex-start; gap:1rem; max-width:var(--text); margin-top:1rem; padding-top:.75rem; color:var(--muted); font-size:.85rem; line-height:1.62; border-top:1px solid var(--rule); text-wrap:pretty; }
 figure.chart figcaption b { margin-right:.42rem; color:var(--accent); font-weight:650; white-space:nowrap; }
-.chart button, dialog button, .widget button { min-height:2.4rem; padding:.3rem .8rem; color:var(--accent); font-size:.84rem; background:var(--paper); border:1px solid var(--rule); border-radius:6px; cursor:pointer; }
+.chart button, dialog.zoom button, .widget button { min-height:2.4rem; padding:.3rem .8rem; color:var(--accent); font-size:.84rem; background:var(--paper); border:1px solid var(--rule); border-radius:6px; cursor:pointer; }
 .chart button { padding:0 .85rem; border:0; flex:none; margin-left:auto; white-space:nowrap; border-radius:2rem; font-weight:550; background:var(--wash); }
 .chart button svg { margin-right:.32rem; vertical-align:-.14em; }
 .chart button:hover { color:white; background:var(--accent); }
-dialog button:hover, .widget button:hover { background:var(--wash); }
+dialog.zoom button:hover, .widget button:hover { background:var(--wash); }
 dialog.zoom { max-width:96vw; max-height:94vh; padding:.75rem; border:0; border-radius:1.3rem; }
 dialog.zoom::backdrop { background:rgb(20 20 24 / 47%); backdrop-filter:blur(9px); }
 dialog.zoom button { border-radius:2rem; padding-inline:1rem; }
@@ -1097,6 +1143,8 @@ dialog.zoom.fitted img { width:100%; max-height:inherit; object-fit:contain; }
 <a href="#s7">7년 비교</a>
 <a class="optional" href="#s9">예측</a>
 <a href="#s11">결론</a>
+<button aria-controls="article-search" aria-haspopup="dialog" aria-keyshortcuts="Meta+k Control+k" class="search-trigger" hidden="" type="button">
+<svg aria-hidden="true" fill="none" height="17" stroke="currentColor" stroke-linecap="round" stroke-width="2" viewbox="0 0 24 24" width="17"><circle cx="10" cy="10" r="7"></circle><path d="m15 15 6 6"></path></svg>검색</button>
 </nav>
 <div aria-hidden="true" class="progress"></div>
 </header>
@@ -5498,6 +5546,22 @@ python<span class="w"> </span>-m<span class="w"> </span>unittest<span class="w">
 <p>숭실대학교 21501755 AI and Data Analysis Practice 기말 튜토리얼로 작성한 글입니다.</p>
 <p>자료는 <a href="https://en.wikipedia.org/wiki/List_of_South_Korean_idol_groups">영어 위키백과</a>에서 가져왔고 <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.ko">CC BY-SA 4.0</a>에 따라 출처를 밝히고 같은 조건으로 공유합니다. 노트북과 코드, 정제한 데이터는 <a href="https://github.com/GyeungUk/GyeungUk.github.io">GitHub 저장소</a>에 있습니다.</p>
 </div></footer>
+<dialog aria-label="튜토리얼 검색" id="article-search">
+<div class="search-field">
+<svg aria-hidden="true" fill="none" height="21" stroke="currentColor" stroke-linecap="round" stroke-width="2" viewbox="0 0 24 24" width="21"><circle cx="10" cy="10" r="7"></circle><path d="m15 15 6 6"></path></svg>
+<input aria-autocomplete="list" aria-controls="article-results" aria-describedby="search-help" aria-expanded="false" aria-label="본문, 코드, 그룹 이름 검색" autocapitalize="off" autocomplete="off" autofocus="" enterkeyhint="search" id="article-query" placeholder="본문, 코드, 그룹 이름 검색" role="combobox" spellcheck="false" type="text"/>
+<button aria-label="검색 닫기" class="search-close" type="button"><svg aria-hidden="true" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-width="1.7" viewbox="0 0 20 20" width="18"><path d="m5 5 10 10M15 5 5 15"></path></svg></button>
+</div>
+<div class="search-examples">
+<span>추천 검색어</span>
+<button type="button">중도절단</button><button type="button">가설검정</button><button type="button">groupby</button><button type="button">방탄소년단</button>
+</div>
+<ul aria-label="튜토리얼 검색 결과" hidden="" id="article-results" role="listbox"></ul>
+<div class="search-footer">
+<span id="search-status" role="status"></span>
+<span id="search-help">↑ ↓ 선택　Enter 이동　Esc 닫기</span>
+</div>
+</dialog>
 <dialog aria-label="그래프 크게 보기" class="zoom"><form method="dialog"><button autofocus="">닫기</button></form><div aria-label="확대한 그래프" class="full-chart" role="region" tabindex="0"></div></dialog>
 <script>
 /* K-pop 생존 분석 튜토리얼 페이지의 동작. build_tutorial.py가 <script>에 그대로 넣는다.
@@ -5568,6 +5632,215 @@ python<span class="w"> </span>-m<span class="w"> </span>unittest<span class="w">
     };
     addEventListener('hashchange', reveal);
     reveal();
+  }
+
+  // ── 튜토리얼 검색 ──
+  // 닫힌 절도 색인하되, 탐색기의 원자료와 조작 버튼은 검색 대상에서 뺀다.
+  function articleIndex() {
+    const entries = [];
+    let chapter = '들어가며';
+    const blocks = $$('.lead-copy h1, .lead-copy p, .dot-label, .dot-count, .dot-stat, .dot-cover figcaption, .takeaway, ' +
+      '.story :is(h2, h3, .prose p, .prose li, .prose tr, .dataframe tr, .highlight pre, .jp-RenderedText pre, ' +
+      '.code-title, .deep-dive > summary, .checkpoint > summary, .chart figcaption > span, .gap-equation > div, .widget-note)');
+    for (const node of blocks) {
+      const text = node.textContent;
+      if (!text.trim() || node.matches('li p')) continue;
+      const heading = node.matches('h1,h2,h3,summary');
+      const code = node.matches('.highlight pre,.code-title');
+      if (node.matches('h2')) chapter = text.trim().replace(/^(\d+)\.\s*/, '$1절 · ');
+      let caption = chapter;
+      if (node.matches('h2')) caption = '절 제목';
+      else if (code) {
+        const title = node.closest('details.code')?.querySelector('.code-title');
+        caption = (title && node !== title ? chapter.split(' · ')[0] + ' · ' + title.textContent : chapter) + ' · 코드';
+      } else if (node.matches('tr')) caption += ' · 표';
+      else if (node.closest('figure')) caption += ' · 그림';
+      // 공백 없이 입력해도 원래 문장과 코드의 글자 위치를 찾을 수 있게 한다.
+      const positions = Array.from(text.matchAll(/\S/g), match => match.index);
+      entries.push({node, text, caption, heading, code, positions, key:text.replace(/\s/g, '').toLowerCase()});
+    }
+    return entries;
+  }
+
+  // 구문 강조용 span에 나뉜 검색어도 원문을 수정하지 않고 강조한다.
+  function matchRange(node, start, end) {
+    const range = document.createRange();
+    const walker = document.createTreeWalker(node, NodeFilter.SHOW_TEXT);
+    let offset = 0;
+    while (walker.nextNode()) {
+      const part = walker.currentNode;
+      const next = offset + part.length;
+      if (offset <= start && start < next) range.setStart(part, start - offset);
+      if (end <= next) {
+        range.setEnd(part, end - offset);
+        return range;
+      }
+      offset = next;
+    }
+  }
+
+  function articleSearch(finder) {
+    const panel = $('#article-search');
+    const trigger = $('.search-trigger');
+    if (!panel?.showModal || !trigger) return;
+    const input = $('#article-query');
+    const results = $('#article-results');
+    const examples = $('.search-examples', panel);
+    const status = $('#search-status');
+    const shortcut = /Mac|iPhone|iPad/.test(navigator.platform) ? '⌘ K' : 'Ctrl K';
+    let entries;
+    let matches = [];
+    let active = -1;
+    let timer;
+
+    function search(query) {
+      const key = query.normalize('NFC').toLowerCase().replace(/\s/g, '');
+      if (!key) return [];
+      const hits = [];
+      for (const entry of entries) {
+        const at = entry.key.indexOf(key);
+        if (at === -1) continue;
+        const start = entry.positions[at];
+        const end = entry.positions[at + key.length - 1] + 1;
+        const score = entry.heading ? 0 : entry.key === key ? 1 : entry.code ? 3 : 2;
+        hits.push({...entry, start, end, score});
+      }
+      // 기존 그룹 검색기의 한글·초성·영문 매칭과 동명이인 구분을 그대로 쓴다.
+      if (finder) {
+        for (const group of finder.search(query)) {
+          const exact = [group.ko, group.en].some(name => name.toLowerCase().replace(/\s/g, '') === key);
+          if (!exact && (key.length < 2 || (hits.length && !/[가-힣ㄱ-ㅎ]/.test(key)))) continue;
+          const text = group.ko === group.en ? group.ko : group.ko + ' · ' + group.en;
+          hits.push({group, text, caption:'그룹 검색기 · ' + group.debut + '년 데뷔', score:exact ? 0 : 4});
+        }
+      }
+      return hits.sort((a,b) => a.score - b.score);
+    }
+
+    function option(hit, index) {
+      const line = el('span', {class:'snippet'});
+      if (hit.group) line.textContent = hit.text;
+      else {
+        const {text, start, end} = hit;
+        let before = text.slice(0, start);
+        let after = text.slice(end);
+        if (hit.node.matches('tr')) {
+          before = before.trimStart().replace(/\n+/g, ' · ');
+          after = after.trimEnd().replace(/\n+/g, ' · ');
+        } else if (hit.node.matches('pre')) {
+          if (hit.code) line.classList.add('source-line');
+          before = before.split('\n').pop().trimStart();
+          after = after.split('\n')[0];
+        }
+        line.append(before.length > 17 ? '…' + before.slice(-17).replace(/^\S{1,6}\s/, '') : before,
+          el('mark', {text:text.slice(start, end)}), after.slice(0, 80));
+      }
+      return el('li', {role:'option', id:'article-hit-' + index, 'aria-selected':'false'},
+        el('small', {text:hit.caption}), line);
+    }
+
+    function select(index) {
+      results.children[active]?.setAttribute('aria-selected', 'false');
+      active = index;
+      const item = results.children[active];
+      if (!item) {
+        input.removeAttribute('aria-activedescendant');
+        return;
+      }
+      item.setAttribute('aria-selected', 'true');
+      input.setAttribute('aria-activedescendant', item.id);
+      item.scrollIntoView({block:'nearest'});
+    }
+
+    function update() {
+      const query = input.value.trim();
+      matches = search(query);
+      results.replaceChildren(...matches.map(option));
+      results.hidden = !matches.length;
+      examples.hidden = !!query;
+      status.textContent = !query ? shortcut : matches.length ? '검색 결과 ' + matches.length + '개' : '검색 결과가 없습니다.';
+      input.setAttribute('aria-expanded', String(!!matches.length));
+      results.scrollTop = 0;
+      select(matches.length ? 0 : -1);
+    }
+
+    function visit(hit) {
+      if (!hit) return;
+      panel.close();
+      clearTimeout(timer);
+      CSS.highlights?.delete('found');
+      if (hit.group) {
+        finder.choose(hit.group);
+        $('#finder-input').focus({preventScroll:true});
+        $('#group-finder').scrollIntoView();
+        return;
+      }
+      let {node, start, end} = hit;
+      for (let parent = node.closest('details'); parent; parent = parent.parentElement.closest('details')) {
+        parent.open = true;
+      }
+      // 짧은 계산은 데스크톱에서 같은 제목을 출력 옆에 따로 표시한다.
+      if (node.matches('.code-title')) {
+        const label = $('.result-label', node.closest('.jp-CodeCell'));
+        if (label?.offsetWidth) node = label;
+      }
+      const range = matchRange(node, start, end);
+      const target = node.closest('summary') || node;
+      if (!target.hasAttribute('tabindex') && !target.matches('summary')) {
+        target.tabIndex = -1;
+        target.addEventListener('blur', () => {
+          if (target.tabIndex === -1) target.removeAttribute('tabindex');
+        }, {once:true});
+      }
+      target.focus({preventScroll:true});
+      const spot = range.startContainer.parentElement;
+      spot.scrollIntoView({block:hit.heading ? 'start' : 'center', inline:'nearest'});
+      if (CSS.highlights) {
+        CSS.highlights.set('found', new Highlight(range));
+        timer = setTimeout(() => CSS.highlights.delete('found'), 4500);
+      }
+    }
+
+    function open() {
+      entries ??= articleIndex();
+      panel.showModal();
+      input.select();
+      update();
+    }
+    trigger.hidden = false;
+    trigger.title = '튜토리얼 검색 (' + shortcut + ')';
+    trigger.addEventListener('click', open);
+    $('.search-close', panel).addEventListener('click', () => panel.close());
+    panel.addEventListener('click', event => {
+      if (event.target === panel) panel.close();
+    });
+    examples.addEventListener('click', event => {
+      if (!event.target.matches('button')) return;
+      input.value = event.target.textContent;
+      input.focus();
+      update();
+    });
+    input.addEventListener('input', update);
+    input.addEventListener('keydown', event => {
+      if (event.isComposing || !matches.length) return;
+      if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
+        event.preventDefault();
+        select((active + (event.key === 'ArrowDown' ? 1 : -1) + matches.length) % matches.length);
+      } else if (event.key === 'Enter') {
+        event.preventDefault();
+        visit(matches[active]);
+      }
+    });
+    results.addEventListener('click', event => {
+      const item = event.target.closest('li');
+      if (item) visit(matches[[...results.children].indexOf(item)]);
+    });
+    document.addEventListener('keydown', event => {
+      if (event.isComposing || !(event.metaKey || event.ctrlKey) || event.altKey || event.shiftKey ||
+          event.code !== 'KeyK' || $('dialog[open]')) return;
+      event.preventDefault();
+      open();
+    });
   }
 
   // 출력과 버튼 문구를 제외한 해당 셀의 소스만 복사한다.
@@ -6233,9 +6506,10 @@ python<span class="w"> </span>-m<span class="w"> </span>unittest<span class="w">
     }
     $('#finder-random', root).addEventListener('click', () => choose(data.groups[Math.floor(Math.random() * data.groups.length)]));
     show(data.groups.find(group => group.ko === root.dataset.initial) || data.groups[0]);
+    return {search, choose};
   }
 
-  for (const start of [contents, revealTarget, codeCopy, reading, alignTableCells, shortCells, scrollableOutputs, zoom, kmExplorer, groupFinder]) {
+  for (const start of [contents, revealTarget, codeCopy, reading, alignTableCells, shortCells, scrollableOutputs, zoom, kmExplorer, () => articleSearch(groupFinder())]) {
     try {
       start();
     } catch (error) {

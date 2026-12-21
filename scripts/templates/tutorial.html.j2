@@ -46,6 +46,8 @@
 <a href="#s7">7년 비교</a>
 <a class="optional" href="#s9">예측</a>
 <a href="#s11">결론</a>
+<button type="button" class="search-trigger" hidden aria-haspopup="dialog" aria-controls="article-search" aria-keyshortcuts="Meta+k Control+k">
+<svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>검색</button>
 </nav>
 <div class="progress" aria-hidden="true"></div>
 </header>
@@ -196,6 +198,22 @@
 <p>숭실대학교 21501755 AI and Data Analysis Practice 기말 튜토리얼로 작성한 글입니다.</p>
 <p>자료는 <a href="https://en.wikipedia.org/wiki/List_of_South_Korean_idol_groups">영어 위키백과</a>에서 가져왔고 <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.ko">CC BY-SA 4.0</a>에 따라 출처를 밝히고 같은 조건으로 공유합니다. 노트북과 코드, 정제한 데이터는 <a href="{{ resources.repository_url }}">GitHub 저장소</a>에 있습니다.</p>
 </div></footer>
+<dialog id="article-search" aria-label="튜토리얼 검색">
+<div class="search-field">
+<svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+<input id="article-query" autofocus type="text" role="combobox" aria-label="본문, 코드, 그룹 이름 검색" placeholder="본문, 코드, 그룹 이름 검색" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" aria-autocomplete="list" aria-controls="article-results" aria-expanded="false" aria-describedby="search-help">
+<button type="button" class="search-close" aria-label="검색 닫기"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="m5 5 10 10M15 5 5 15"/></svg></button>
+</div>
+<div class="search-examples">
+<span>추천 검색어</span>
+{% for term in ['중도절단', '가설검정', 'groupby', '방탄소년단'] %}<button type="button">{{ term }}</button>{% endfor %}
+</div>
+<ul id="article-results" role="listbox" aria-label="튜토리얼 검색 결과" hidden></ul>
+<div class="search-footer">
+<span id="search-status" role="status"></span>
+<span id="search-help">↑ ↓ 선택　Enter 이동　Esc 닫기</span>
+</div>
+</dialog>
 <dialog class="zoom" aria-label="그래프 크게 보기"><form method="dialog"><button autofocus>닫기</button></form><div class="full-chart" tabindex="0" role="region" aria-label="확대한 그래프"></div></dialog>
 <script>
 {{ resources.page_js }}
