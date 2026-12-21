@@ -587,16 +587,17 @@ dialog.zoom img { display:block; max-width:none; }
   }
   .celltag_confusion tr:first-child td:nth-child(2) { background:#f0ebfa; color:var(--plum); }
   .celltag_confusion tr:last-child td:last-child { background:#ddf6ef; color:var(--teal); }
-  .prose.metrics ul { gap:.8rem; }
+  .prose.metrics ul { gap:.8rem; margin:1.15rem 0; }
   .prose.metrics ul li { padding:0; border:0; text-align:center; text-wrap:balance; }
   .prose.metrics li strong:first-child { color:var(--ink); font-size:1.06em; font-weight:620; }
   .prose.metrics li strong.meter {
-    position:relative; display:grid; place-items:center; width:min(91%,7.6rem); aspect-ratio:1;
-    margin:.48rem auto .6rem; color:var(--ink); font-size:clamp(1.03rem,4.85vw,1.62rem);
+    position:relative; display:grid; place-items:center; width:min(96%,6.05rem); aspect-ratio:1;
+    margin:.4rem auto .45rem; color:var(--ink); font-size:clamp(1.03rem,4.85vw,1.33rem);
   }
   .meter svg { display:block; position:absolute; inset:0; width:100%; height:100%; transform:rotate(-90deg); }
-  .meter circle { fill:none; stroke:#e8ecf3; stroke-width:7; }
+  .meter circle { fill:none; stroke:#e8ecf3; stroke-width:6; }
   .meter circle + circle { stroke:#096bd8; stroke-linecap:round; }
+  /* 혼동행렬에서 맞힌 두 칸의 색과 종료·지속 재현율의 색을 맞춘다. */
   .metrics li:nth-child(2) .meter circle + circle { stroke:var(--plum); }
   .metrics li:nth-child(3) .meter circle + circle { stroke:var(--teal); }
 }
@@ -750,12 +751,14 @@ dialog.zoom img { display:block; max-width:none; }
   .dot-matrix i::before { print-color-adjust:exact; }
   .page { width:100%; border:0; }
   .all-years:not([open]), .guide-section, .route-step, .deep-dive:not([open]) { display:none; }
-  .prose:has(> h2) { margin-top:2.2rem; }
+  .prose:has(> h2) { margin-top:1.9rem; }
   .prose h2 { font-size:1.8rem; }
-  .prose h3 { margin-top:1.5rem; font-size:1.23rem; }
-  .prose p { margin-bottom:.85em; }
-  .jp-CodeCell { margin-block:.75rem 1rem; }
-  figure.chart img { max-height:115mm; object-fit:contain; }
+  .prose h3 { margin-top:1.3rem; font-size:1.23rem; }
+  .prose p { margin-bottom:.78em; line-height:1.66; break-inside:avoid; }
+  .prose:has(#s12) { break-inside:avoid; }
+  .jp-CodeCell { margin-block:.65rem .9rem; }
+  .jp-CodeCell.jp-mod-noOutputs:has(> details.code:not([open])) { display:none; }
+  figure.chart img { max-height:100mm; object-fit:contain; }
   .dataframe { font-size:.79rem; }
   td, th, .dataframe td, .dataframe th { padding:.4rem .48rem; }
   .dataframe td, .risk-chart, .metrics, .prose strong { print-color-adjust:exact; }
@@ -1683,7 +1686,7 @@ dialog.zoom.fitted img { width:100%; max-height:inherit; object-fit:contain; }
 <h3>무엇을 세면 될까?</h3>
 <p>위키백과에 활동 기간이 <code>2014–2021, 2024–2025</code>로 적힌 팀을 생각해 보세요. 첫 활동이 2021년에 끝났으니 <strong>데뷔 7년 뒤에 한 번 멈춘 팀</strong>으로 셉니다. 나중에 활동을 재개한 팀도 포함합니다. 연도 차이만 쓰기 때문에 만 7년을 채웠는지는 알 수 없습니다.</p>
 <p>먼저 <a href="#s7">연차별 종료 비율</a>을 구하고, 7년 뒤에 <a href="#s8">보이그룹과 걸그룹의 차이</a>가 있는지 검정합니다. 마지막으로 데뷔 당시의 정보로 <a href="#s9">5년 뒤 활동 여부</a>를 예측해 봅니다.</p>
-<p>직접 따라 하려면 <a href="#exercises">실행 준비</a>에서 <strong>저장소 전체</strong>를 받으세요. <a href="https://github.com/GyeungUk/GyeungUk.github.io/blob/main/notebooks/kpop_survival.ipynb">노트북</a>은 <code>data</code>의 원자료와 <code>scripts</code>의 수집 코드를 함께 씁니다. ‘코드 보기’를 누르면 해당 부분을 펼쳐 복사할 수 있습니다.</p>
+<p>실습하려면 <a href="#exercises">저장소 전체를 받은 뒤</a> <a href="https://github.com/GyeungUk/GyeungUk.github.io/blob/main/notebooks/kpop_survival.ipynb">노트북</a>의 셀을 위에서부터 순서대로 실행하세요. 원자료는 <code>data</code>에, 수집 코드는 <code>scripts</code>에 있습니다. 웹에서는 ‘코드 보기’로 필요한 부분만 펼쳐 복사할 수 있습니다.</p>
 </div>
 <div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs celltag_fold" id="cell-id=01_intro-a4a2d603">
 <details class="code">
@@ -2445,76 +2448,14 @@ dialog.zoom.fitted img { width:100%; max-height:inherit; object-fit:contain; }
 </pre></div>
 </details>
 </div>
-<details class="deep-dive">
-<summary>소속사, 세대, 유닛과 방송 출신을 구분한 규칙</summary>
-<div class="dive-body">
-<div class="prose"><h3>그룹 분류</h3>
-<p>첫 문장에 나오는 표현으로 빈칸을 채울 수 있을까요? 분류가 없는 48팀 중 첫 문장에 그룹 유형이 나오는 문서는 8개뿐입니다. 그중 3개는 ‘걸그룹 마마무의 첫 유닛’처럼 모그룹을 설명하는 문장이어서 이 방법은 쓰지 않았습니다.</p>
+<div class="prose"><p><a id="prepare-columns"></a></p>
+<h3>분석에 쓸 열 만들기</h3>
+<p><strong>실습 필수</strong> · CSV를 저장하기 전에 이 단계의 코드 세 개를 차례로 실행하세요. 소속사와 세대를 정리하고, 9절에서 예측에 쓸 유닛 여부(<code>spinoff</code>)도 여기서 만듭니다.</p>
 </div>
-<div class="jp-Cell jp-CodeCell jp-Notebook-cell celltag_fold" id="cell-id=04_clean-c4b9257b">
-<div class="jp-Cell-outputWrapper">
-<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
-</div>
-<div class="jp-OutputArea jp-Cell-outputArea">
-<div class="jp-OutputArea-child">
-<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain">
-<pre>분류에 성별이 없는 문서 48개 · 그 가운데 genre 항목에 성별이 적힌 문서 0개 · 첫 문장에 적힌 문서 8개 (모그룹을 소개한 유닛 문서 3개 포함)
-</pre>
-</div>
-</div>
-</div>
-</div>
+<div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs celltag_fold" id="cell-id=04_clean-f7ffb516">
 <details class="code">
 <summary>
-<span class="code-title">소개 첫 문장으로 그룹 분류를 채워도 될까?</span>
-<span class="code-action">
-<svg aria-hidden="true" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewbox="0 0 20 20" width="16"><path d="m5 6-4 4 4 4M15 6l4 4-4 4M12 3 8 17"></path></svg>
-<span class="open-code">코드 보기</span><span class="close-code">코드 접기</span>
-</span>
-</summary>
-<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># 다른 항목으로 빈칸을 채울 수 있는지 확인한다: 정보 상자의 genre 항목과 소개 첫 문장.</span>
-<span class="n">no_category</span> <span class="o">=</span> <span class="n">df</span><span class="p">[</span><span class="s2">"cat_gender"</span><span class="p">]</span><span class="o">.</span><span class="n">isna</span><span class="p">()</span>
-<span class="n">says_gender</span> <span class="o">=</span> <span class="s2">"girl group|boy ?band|boy group"</span>
-<span class="n">in_genre</span> <span class="o">=</span> <span class="n">no_category</span> <span class="o">&amp;</span> <span class="n">df</span><span class="p">[</span><span class="s2">"genre"</span><span class="p">]</span><span class="o">.</span><span class="n">str</span><span class="o">.</span><span class="n">contains</span><span class="p">(</span><span class="n">says_gender</span><span class="p">,</span> <span class="n">case</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">na</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
-<span class="n">in_lead</span> <span class="o">=</span> <span class="n">no_category</span> <span class="o">&amp;</span> <span class="n">df</span><span class="p">[</span><span class="s2">"lead_sentence"</span><span class="p">]</span><span class="o">.</span><span class="n">str</span><span class="o">.</span><span class="n">contains</span><span class="p">(</span><span class="n">says_gender</span><span class="p">,</span> <span class="n">case</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
-                                                         <span class="n">na</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
-<span class="c1"># 유닛 문서의 첫 문장에 적힌 것은 모그룹의 성별이다 ("sub-unit of the girl group …")</span>
-<span class="n">of_parent</span> <span class="o">=</span> <span class="n">in_lead</span> <span class="o">&amp;</span> <span class="n">df</span><span class="p">[</span><span class="s2">"lead_sentence"</span><span class="p">]</span><span class="o">.</span><span class="n">str</span><span class="o">.</span><span class="n">contains</span><span class="p">(</span><span class="s2">"sub-unit"</span><span class="p">,</span> <span class="n">case</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">na</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"분류에 성별이 없는 문서 </span><span class="si">{</span><span class="n">no_category</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span><span class="si">}</span><span class="s2">개 · "</span>
-      <span class="sa">f</span><span class="s2">"그 가운데 genre 항목에 성별이 적힌 문서 </span><span class="si">{</span><span class="n">in_genre</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span><span class="si">}</span><span class="s2">개 · "</span>
-      <span class="sa">f</span><span class="s2">"첫 문장에 적힌 문서 </span><span class="si">{</span><span class="n">in_lead</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span><span class="si">}</span><span class="s2">개 "</span>
-      <span class="sa">f</span><span class="s2">"(모그룹을 소개한 유닛 문서 </span><span class="si">{</span><span class="n">of_parent</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span><span class="si">}</span><span class="s2">개 포함)"</span><span class="p">)</span>
-</pre></div>
-</details>
-</div>
-<div class="prose"><h3>소속사와 빅4</h3>
-<p><code>label</code> 항목의 첫 번째 이름을 데뷔 소속사로 봤습니다. <code>SM Entertainment</code>와 <code>SM</code>이 하나로 합쳐지도록 회사 접미사를 떼고 <code>&lt;small&gt;(2012–2015)&lt;/small&gt;</code> 같은 기간 표기도 걸렀습니다.</p>
-<ul>
-<li>빅4의 사내 레이블과 자회사 가운데 코드의 <code>BIG4_SINCE</code>에 적은 아홉 곳에서 데뷔한 팀은 빅4로 셌습니다(예: ADOR의 뉴진스).</li>
-<li>나중에 인수된 회사는 인수 뒤에 데뷔한 팀만 셌습니다. HYBE가 2019년에 쏘스뮤직을, 2020년에 플레디스를 인수했으므로(<a href="https://en.wikipedia.org/wiki/Hybe_Corporation">영어 위키백과 <em>Hybe Corporation</em></a>) 르세라핌(2022)은 빅4이고 여자친구(2015)와 세븐틴(2015)은 아닙니다.</li>
-<li>빅히트도 산하 레이블을 두기 시작한 2019년의 데뷔 팀부터 빅4로 셌습니다.</li>
-</ul>
-</div>
-<div class="jp-Cell jp-CodeCell jp-Notebook-cell celltag_fold" id="cell-id=04_clean-f7ffb516">
-<div class="jp-Cell-outputWrapper">
-<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
-</div>
-<div class="jp-OutputArea jp-Cell-outputArea">
-<div class="jp-OutputArea-child">
-<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain">
-<pre>데뷔 소속사 308곳, 빅4 그룹 86개 (소속사 확인 가능 그룹의 15.1%)
-모회사별: {'SM': 41, 'JYP': 19, 'YG': 14, 'HYBE': 12}
-산하 레이블을 통해 빅4로 분류된 14개 그룹: Miss A (AQ, 2010), Day6 (Studio J, 2015), Enhypen (Belift, 2020), Day6 (Even of Day) (Studio J, 2020), Xdinary Heroes (Studio J, 2021), &amp;Team (YX, 2022), Le Sserafim (Source, 2022), NewJeans (ADOR, 2022), BoyNextDoor (KOZ, 2023), Illit (Belift, 2024), TWS (group) (Pledis, 2024), S.Coups X Mingyu (Pledis, 2025), DK X Seungkwan (Pledis, 2026), V8_(duo) (Pledis, 2026)
-편입 전에 데뷔해 빅4로 세지 않은 12개 그룹: 2AM (band) (HYBE, 2008), After School (group) (Pledis, 2009), Homme (duo) (HYBE, 2010), Orange Caramel (Pledis, 2010), Glam (group) (Source, 2012), NU'EST (Pledis, 2012), BTS (HYBE, 2013), GFriend (Source, 2015), Seventeen (South Korean band) (Pledis, 2015), NU'EST W (Pledis, 2017), Pristin (Pledis, 2017), Pristin V (Pledis, 2018)
-첫 문장은 빅4의 자회사라고 소개하지만 표에 없어 빅4로 세지 않은 5개 그룹: Milk (South Korean group) (BM, 2001), VAV (band) (A Team, 2015), BugAboo (A Team, 2021), Dodree (Innit, 2026), Ourbirthday (Innit, 2026)
-</pre>
-</div>
-</div>
-</div>
-</div>
-<details class="code">
-<summary>
-<span class="code-title">데뷔 소속사 정리와 빅4 표시</span>
+<span class="code-title">1. 데뷔 소속사 정리와 빅4 표시</span>
 <span class="code-action">
 <svg aria-hidden="true" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewbox="0 0 20 20" width="16"><path d="m5 6-4 4 4 4M15 6l4 4-4 4M12 3 8 17"></path></svg>
 <span class="open-code">코드 보기</span><span class="close-code">코드 접기</span>
@@ -2577,8 +2518,188 @@ dialog.zoom.fitted img { width:100%; max-height:inherit; object-fit:contain; }
 <span class="c1"># 소속사를 알 수 없는 팀은 False가 아니라 결측으로 둔다</span>
 <span class="n">has_label</span> <span class="o">=</span> <span class="n">df</span><span class="p">[</span><span class="s2">"debut_label"</span><span class="p">]</span><span class="o">.</span><span class="n">notna</span><span class="p">()</span>
 <span class="n">df</span><span class="p">[</span><span class="s2">"big4"</span><span class="p">]</span> <span class="o">=</span> <span class="n">df</span><span class="p">[</span><span class="s2">"big4_parent"</span><span class="p">]</span><span class="o">.</span><span class="n">notna</span><span class="p">()</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="s2">"boolean"</span><span class="p">)</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">has_label</span><span class="p">)</span>
+</pre></div>
+</details>
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs celltag_fold" id="cell-id=04_clean-1e12dbd2">
+<details class="code">
+<summary>
+<span class="code-title">2. 멤버 수 계산과 데뷔 세대 구분</span>
+<span class="code-action">
+<svg aria-hidden="true" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewbox="0 0 20 20" width="16"><path d="m5 6-4 4 4 4M15 6l4 4-4 4M12 3 8 17"></path></svg>
+<span class="open-code">코드 보기</span><span class="close-code">코드 접기</span>
+</span>
+</summary>
+<div class="highlight hl-ipython3"><pre><span></span><span class="n">df</span><span class="p">[</span><span class="s2">"n_members"</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span><span class="n">df</span><span class="p">[</span><span class="s2">"n_current_members"</span><span class="p">]</span><span class="o">.</span><span class="n">fillna</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span> <span class="o">+</span> <span class="n">df</span><span class="p">[</span><span class="s2">"n_past_members"</span><span class="p">]</span><span class="o">.</span><span class="n">fillna</span><span class="p">(</span><span class="mi">0</span><span class="p">))</span>
+<span class="n">df</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">df</span><span class="p">[</span><span class="s2">"n_current_members"</span><span class="p">]</span><span class="o">.</span><span class="n">isna</span><span class="p">()</span> <span class="o">&amp;</span> <span class="n">df</span><span class="p">[</span><span class="s2">"n_past_members"</span><span class="p">]</span><span class="o">.</span><span class="n">isna</span><span class="p">(),</span>
+       <span class="s2">"n_members"</span><span class="p">]</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">nan</span>
+<span class="n">unreadable</span> <span class="o">=</span> <span class="p">((</span><span class="n">df</span><span class="p">[</span><span class="s2">"raw_current_members"</span><span class="p">]</span><span class="o">.</span><span class="n">notna</span><span class="p">()</span> <span class="o">&amp;</span> <span class="n">df</span><span class="p">[</span><span class="s2">"n_current_members"</span><span class="p">]</span><span class="o">.</span><span class="n">isna</span><span class="p">())</span> <span class="o">|</span>
+              <span class="p">(</span><span class="n">df</span><span class="p">[</span><span class="s2">"raw_past_members"</span><span class="p">]</span><span class="o">.</span><span class="n">notna</span><span class="p">()</span> <span class="o">&amp;</span> <span class="n">df</span><span class="p">[</span><span class="s2">"n_past_members"</span><span class="p">]</span><span class="o">.</span><span class="n">isna</span><span class="p">()))</span>
+<span class="c1"># 멤버 목록이 비어 있는 정보 상자</span>
+<span class="n">df</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">unreadable</span> <span class="o">|</span> <span class="n">df</span><span class="p">[</span><span class="s2">"n_members"</span><span class="p">]</span><span class="o">.</span><span class="n">eq</span><span class="p">(</span><span class="mi">0</span><span class="p">),</span> <span class="s2">"n_members"</span><span class="p">]</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">nan</span>
+<span class="c1"># 20명을 넘는 목록은 순환 멤버와 해석 오류를 구별하기 어려워 규모 요약에서 뺀다.</span>
+<span class="n">too_many</span> <span class="o">=</span> <span class="n">df</span><span class="p">[</span><span class="s2">"n_members"</span><span class="p">]</span> <span class="o">&gt;</span> <span class="mi">20</span>
+<span class="n">df</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">too_many</span><span class="p">,</span> <span class="s2">"n_members"</span><span class="p">]</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">nan</span>
 
-<span class="n">via_sub</span> <span class="o">=</span> <span class="n">df</span><span class="p">[</span><span class="n">df</span><span class="p">[</span><span class="s2">"big4"</span><span class="p">]</span> <span class="o">&amp;</span> <span class="o">~</span><span class="n">df</span><span class="p">[</span><span class="s2">"debut_label"</span><span class="p">]</span><span class="o">.</span><span class="n">isin</span><span class="p">(</span><span class="n">BIG4</span><span class="p">)]</span>
+<span class="c1"># 데뷔 연도로 세대를 나눈다. 오른쪽 끝을 포함하므로 2003~2011년은 2세대다.</span>
+<span class="n">GENERATION_ENDS</span> <span class="o">=</span> <span class="p">[</span><span class="o">-</span><span class="n">np</span><span class="o">.</span><span class="n">inf</span><span class="p">,</span> <span class="mi">2002</span><span class="p">,</span> <span class="mi">2011</span><span class="p">,</span> <span class="mi">2017</span><span class="p">,</span> <span class="mi">2022</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">inf</span><span class="p">]</span>
+<span class="n">df</span><span class="p">[</span><span class="s2">"generation"</span><span class="p">]</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">cut</span><span class="p">(</span><span class="n">df</span><span class="p">[</span><span class="s2">"debut_year"</span><span class="p">],</span> <span class="n">GENERATION_ENDS</span><span class="p">,</span>
+                          <span class="n">labels</span><span class="o">=</span><span class="p">[</span><span class="s2">"1st"</span><span class="p">,</span> <span class="s2">"2nd"</span><span class="p">,</span> <span class="s2">"3rd"</span><span class="p">,</span> <span class="s2">"4th"</span><span class="p">,</span> <span class="s2">"5th"</span><span class="p">])</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">str</span><span class="p">)</span>
+</pre></div>
+</details>
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs celltag_fold" id="cell-id=04_clean-12642bcc">
+<details class="code">
+<summary>
+<span class="code-title">3. 유닛·방송 출신 표시와 한글 이름 정리</span>
+<span class="code-action">
+<svg aria-hidden="true" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewbox="0 0 20 20" width="16"><path d="m5 6-4 4 4 4M15 6l4 4-4 4M12 3 8 17"></path></svg>
+<span class="open-code">코드 보기</span><span class="close-code">코드 접기</span>
+</span>
+</summary>
+<div class="highlight hl-ipython3"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">title_key</span><span class="p">(</span><span class="n">name</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""'Exo (group)' → 'exo'. 괄호 설명과 기호를 지워 문서 제목끼리 비교한다."""</span>
+    <span class="k">return</span> <span class="n">re</span><span class="o">.</span><span class="n">sub</span><span class="p">(</span><span class="sa">r</span><span class="s2">"[^a-z0-9가-힣]"</span><span class="p">,</span> <span class="s2">""</span><span class="p">,</span> <span class="n">re</span><span class="o">.</span><span class="n">sub</span><span class="p">(</span><span class="sa">r</span><span class="s2">"\(.*?\)"</span><span class="p">,</span> <span class="s2">""</span><span class="p">,</span> <span class="nb">str</span><span class="p">(</span><span class="n">name</span><span class="p">))</span><span class="o">.</span><span class="n">lower</span><span class="p">())</span>
+
+<span class="c1"># 목록에 실린 모든 제목(넘겨주기 전과 후)을 모그룹 후보로 쓴다.</span>
+<span class="n">listed</span> <span class="o">=</span> <span class="p">{</span><span class="n">title_key</span><span class="p">(</span><span class="n">t</span><span class="p">)</span>
+          <span class="k">for</span> <span class="n">t</span> <span class="ow">in</span> <span class="n">pd</span><span class="o">.</span><span class="n">concat</span><span class="p">([</span><span class="n">raw</span><span class="p">[</span><span class="s2">"title"</span><span class="p">],</span> <span class="n">raw</span><span class="p">[</span><span class="s2">"resolved_title"</span><span class="p">]</span><span class="o">.</span><span class="n">dropna</span><span class="p">()])}</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">parent_in_list</span><span class="p">(</span><span class="n">spinoff_of</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""정보 상자의 spinoff_of가 가리키는 문서 가운데 이 목록에 있는 첫 번째 그룹."""</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">spinoff_of</span><span class="p">,</span> <span class="nb">str</span><span class="p">):</span>
+        <span class="k">return</span> <span class="kc">None</span>
+    <span class="k">return</span> <span class="nb">next</span><span class="p">((</span><span class="n">name</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span>
+                 <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">spinoff_of</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">"|"</span><span class="p">)</span> <span class="k">if</span> <span class="n">title_key</span><span class="p">(</span><span class="n">name</span><span class="p">)</span> <span class="ow">in</span> <span class="n">listed</span><span class="p">),</span> <span class="kc">None</span><span class="p">)</span>
+
+<span class="n">UNIT_WORDS</span> <span class="o">=</span> <span class="sa">r</span><span class="s2">"sub-?unit|sub-?group|\bunit of\b|unit group"</span>
+<span class="n">SHOW_WORDS</span> <span class="o">=</span> <span class="p">(</span><span class="sa">r</span><span class="s2">"\b(?:reality|survival|audition|variety show"</span>
+              <span class="sa">r</span><span class="s2">"|competition (?:show|program|series))\b"</span>
+              <span class="sa">r</span><span class="s2">"|\bProduce (?:101|48|X 101)\b"</span><span class="p">)</span>
+
+<span class="n">first_sentence</span> <span class="o">=</span> <span class="n">df</span><span class="p">[</span><span class="s2">"lead_sentence"</span><span class="p">]</span><span class="o">.</span><span class="n">fillna</span><span class="p">(</span><span class="s2">""</span><span class="p">)</span>
+<span class="n">df</span><span class="p">[</span><span class="s2">"parent_group"</span><span class="p">]</span> <span class="o">=</span> <span class="n">df</span><span class="p">[</span><span class="s2">"spinoff_of"</span><span class="p">]</span><span class="o">.</span><span class="n">map</span><span class="p">(</span><span class="n">parent_in_list</span><span class="p">)</span>
+<span class="n">df</span><span class="p">[</span><span class="s2">"spinoff"</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span><span class="n">df</span><span class="p">[</span><span class="s2">"parent_group"</span><span class="p">]</span><span class="o">.</span><span class="n">notna</span><span class="p">()</span>
+                 <span class="o">|</span> <span class="n">first_sentence</span><span class="o">.</span><span class="n">str</span><span class="o">.</span><span class="n">contains</span><span class="p">(</span><span class="n">UNIT_WORDS</span><span class="p">,</span> <span class="n">case</span><span class="o">=</span><span class="kc">False</span><span class="p">))</span>
+<span class="n">df</span><span class="p">[</span><span class="s2">"from_show"</span><span class="p">]</span> <span class="o">=</span> <span class="n">first_sentence</span><span class="o">.</span><span class="n">str</span><span class="o">.</span><span class="n">contains</span><span class="p">(</span><span class="n">SHOW_WORDS</span><span class="p">,</span> <span class="n">case</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+<span class="c1"># 한글 이름이 없는 문서는 영어 제목을 쓴다 (SS501, JYJ처럼 로마자로 쓰는 팀이 많다).</span>
+<span class="c1"># 제목 끝의 "(band)", "(South Korean group)" 같은 구분 표시와</span>
+<span class="c1"># 한글 이름 뒤의 "or …" 병기는 뗀다.</span>
+<span class="n">plain_title</span> <span class="o">=</span> <span class="n">df</span><span class="p">[</span><span class="s2">"title"</span><span class="p">]</span><span class="o">.</span><span class="n">str</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="sa">r</span><span class="s2">"\s*\((?:[^()]*\s)?(?:band|group|duo|trio)\)$"</span><span class="p">,</span>
+                                      <span class="s2">""</span><span class="p">,</span> <span class="n">regex</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="n">df</span><span class="p">[</span><span class="s2">"name_ko"</span><span class="p">]</span> <span class="o">=</span> <span class="n">df</span><span class="p">[</span><span class="s2">"hangul_name"</span><span class="p">]</span><span class="o">.</span><span class="n">str</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="sa">r</span><span class="s2">",?\s+or\s+.*$"</span><span class="p">,</span> <span class="s2">""</span><span class="p">,</span>
+                                              <span class="n">regex</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span><span class="o">.</span><span class="n">fillna</span><span class="p">(</span><span class="n">plain_title</span><span class="p">)</span>
+</pre></div>
+</details>
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs celltag_fold" id="cell-id=04_clean-8c9f16d7">
+<details class="code">
+<summary>
+<span class="code-title">한 팀당 한 행인지 확인하고 CSV로 저장</span>
+<span class="code-action">
+<svg aria-hidden="true" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewbox="0 0 20 20" width="16"><path d="m5 6-4 4 4 4M15 6l4 4-4 4M12 3 8 17"></path></svg>
+<span class="open-code">코드 보기</span><span class="close-code">코드 접기</span>
+</span>
+</summary>
+<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># 활동이 이어지는 팀은 마지막 종료 연도를 비워 둔다.</span>
+<span class="n">df</span><span class="p">[</span><span class="s2">"last_end_year"</span><span class="p">]</span> <span class="o">=</span> <span class="n">df</span><span class="p">[</span><span class="s2">"last_year"</span><span class="p">]</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">df</span><span class="p">[</span><span class="s2">"is_active"</span><span class="p">]</span><span class="o">.</span><span class="n">eq</span><span class="p">(</span><span class="kc">False</span><span class="p">))</span>
+<span class="n">df</span><span class="p">[</span><span class="s2">"disband_year"</span><span class="p">]</span> <span class="o">=</span> <span class="n">df</span><span class="p">[</span><span class="s2">"cat_disestablished"</span><span class="p">]</span><span class="o">.</span><span class="n">where</span><span class="p">(</span>
+    <span class="c1"># 데뷔 이전·관찰 이후 연도는 쓰지 않는다</span>
+    <span class="n">df</span><span class="p">[</span><span class="s2">"cat_disestablished"</span><span class="p">]</span><span class="o">.</span><span class="n">between</span><span class="p">(</span><span class="n">df</span><span class="p">[</span><span class="s2">"debut_year"</span><span class="p">],</span> <span class="n">TODAY_YEAR</span><span class="p">))</span>
+
+<span class="n">COLUMNS</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"title"</span><span class="p">,</span> <span class="s2">"name_ko"</span><span class="p">,</span> <span class="s2">"debut_year"</span><span class="p">,</span> <span class="s2">"generation"</span><span class="p">,</span> <span class="s2">"gender"</span><span class="p">,</span> <span class="s2">"debut_label"</span><span class="p">,</span>
+           <span class="s2">"big4"</span><span class="p">,</span> <span class="s2">"n_members"</span><span class="p">,</span> <span class="s2">"duration"</span><span class="p">,</span> <span class="s2">"event"</span><span class="p">,</span> <span class="s2">"reunited"</span><span class="p">,</span> <span class="s2">"first_end_year"</span><span class="p">,</span>
+           <span class="s2">"last_end_year"</span><span class="p">,</span> <span class="s2">"disband_year"</span><span class="p">,</span> <span class="s2">"spinoff"</span><span class="p">,</span> <span class="s2">"parent_group"</span><span class="p">,</span> <span class="s2">"from_show"</span><span class="p">,</span>
+           <span class="s2">"pageid"</span><span class="p">,</span> <span class="s2">"resolved_title"</span><span class="p">]</span>
+<span class="n">surv</span> <span class="o">=</span> <span class="n">df</span><span class="p">[</span><span class="n">COLUMNS</span><span class="p">]</span><span class="o">.</span><span class="n">reset_index</span><span class="p">(</span><span class="n">drop</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+
+<span class="c1"># 저장하기 전에 표가 지켜야 할 조건을 확인한다.</span>
+<span class="k">assert</span> <span class="n">surv</span><span class="p">[</span><span class="s2">"title"</span><span class="p">]</span><span class="o">.</span><span class="n">is_unique</span> <span class="ow">and</span> <span class="n">surv</span><span class="p">[</span><span class="s2">"pageid"</span><span class="p">]</span><span class="o">.</span><span class="n">is_unique</span>
+<span class="k">assert</span> <span class="n">surv</span><span class="p">[</span><span class="s2">"duration"</span><span class="p">]</span><span class="o">.</span><span class="n">gt</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span><span class="o">.</span><span class="n">all</span><span class="p">()</span>
+<span class="k">assert</span> <span class="n">surv</span><span class="p">[</span><span class="s2">"event"</span><span class="p">]</span><span class="o">.</span><span class="n">eq</span><span class="p">(</span><span class="n">surv</span><span class="p">[</span><span class="s2">"first_end_year"</span><span class="p">]</span><span class="o">.</span><span class="n">notna</span><span class="p">())</span><span class="o">.</span><span class="n">all</span><span class="p">()</span>
+<span class="k">assert</span> <span class="n">surv</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">surv</span><span class="p">[</span><span class="s2">"event"</span><span class="p">]</span><span class="o">.</span><span class="n">eq</span><span class="p">(</span><span class="mi">1</span><span class="p">),</span> <span class="s2">"first_end_year"</span><span class="p">]</span><span class="o">.</span><span class="n">le</span><span class="p">(</span><span class="n">TODAY_YEAR</span><span class="p">)</span><span class="o">.</span><span class="n">all</span><span class="p">()</span>
+
+<span class="n">PROCESSED_DIR</span><span class="o">.</span><span class="n">mkdir</span><span class="p">(</span><span class="n">parents</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">exist_ok</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="n">surv</span><span class="p">[</span><span class="s2">"pageid"</span><span class="p">]</span> <span class="o">=</span> <span class="n">surv</span><span class="p">[</span><span class="s2">"pageid"</span><span class="p">]</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="s2">"Int64"</span><span class="p">)</span>
+<span class="n">surv</span><span class="o">.</span><span class="n">to_csv</span><span class="p">(</span><span class="n">PROCESSED_DIR</span> <span class="o">/</span> <span class="s2">"survival_table.csv"</span><span class="p">,</span> <span class="n">index</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+</pre></div>
+</details>
+</div>
+<div class="prose"><p><a href="https://github.com/GyeungUk/GyeungUk.github.io/blob/main/data/processed/survival_table.csv">정제한 표</a> <code>surv</code>에는 한 팀당 한 행이 있습니다. 첫 활동을 마친 팀은 350팀, 수집일까지 이어진 팀은 231팀입니다.</p>
+</div>
+<details class="deep-dive">
+<summary>그룹 분류와 소속사·세대·유닛을 정한 기준</summary>
+<div class="dive-body">
+<div class="prose"><h3>그룹 분류</h3>
+<p>첫 문장에 나오는 표현으로 빈칸을 채울 수 있을까요? 분류가 없는 48팀 중 첫 문장에 그룹 유형이 나오는 문서는 8개뿐입니다. 그중 3개는 ‘걸그룹 마마무의 첫 유닛’처럼 모그룹을 설명하는 문장이어서 이 방법은 쓰지 않았습니다.</p>
+</div>
+<div class="jp-Cell jp-CodeCell jp-Notebook-cell celltag_fold" id="cell-id=04_clean-c4b9257b">
+<div class="jp-Cell-outputWrapper">
+<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
+</div>
+<div class="jp-OutputArea jp-Cell-outputArea">
+<div class="jp-OutputArea-child">
+<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain">
+<pre>분류에 성별이 없는 문서 48개 · 그 가운데 genre 항목에 성별이 적힌 문서 0개 · 첫 문장에 적힌 문서 8개 (모그룹을 소개한 유닛 문서 3개 포함)
+</pre>
+</div>
+</div>
+</div>
+</div>
+<details class="code">
+<summary>
+<span class="code-title">소개 첫 문장으로 그룹 분류를 채워도 될까?</span>
+<span class="code-action">
+<svg aria-hidden="true" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewbox="0 0 20 20" width="16"><path d="m5 6-4 4 4 4M15 6l4 4-4 4M12 3 8 17"></path></svg>
+<span class="open-code">코드 보기</span><span class="close-code">코드 접기</span>
+</span>
+</summary>
+<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># 다른 항목으로 빈칸을 채울 수 있는지 확인한다: 정보 상자의 genre 항목과 소개 첫 문장.</span>
+<span class="n">no_category</span> <span class="o">=</span> <span class="n">df</span><span class="p">[</span><span class="s2">"cat_gender"</span><span class="p">]</span><span class="o">.</span><span class="n">isna</span><span class="p">()</span>
+<span class="n">says_gender</span> <span class="o">=</span> <span class="s2">"girl group|boy ?band|boy group"</span>
+<span class="n">in_genre</span> <span class="o">=</span> <span class="n">no_category</span> <span class="o">&amp;</span> <span class="n">df</span><span class="p">[</span><span class="s2">"genre"</span><span class="p">]</span><span class="o">.</span><span class="n">str</span><span class="o">.</span><span class="n">contains</span><span class="p">(</span><span class="n">says_gender</span><span class="p">,</span> <span class="n">case</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">na</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+<span class="n">in_lead</span> <span class="o">=</span> <span class="n">no_category</span> <span class="o">&amp;</span> <span class="n">df</span><span class="p">[</span><span class="s2">"lead_sentence"</span><span class="p">]</span><span class="o">.</span><span class="n">str</span><span class="o">.</span><span class="n">contains</span><span class="p">(</span><span class="n">says_gender</span><span class="p">,</span> <span class="n">case</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
+                                                         <span class="n">na</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+<span class="c1"># 유닛 문서의 첫 문장에 적힌 것은 모그룹의 성별이다 ("sub-unit of the girl group …")</span>
+<span class="n">of_parent</span> <span class="o">=</span> <span class="n">in_lead</span> <span class="o">&amp;</span> <span class="n">df</span><span class="p">[</span><span class="s2">"lead_sentence"</span><span class="p">]</span><span class="o">.</span><span class="n">str</span><span class="o">.</span><span class="n">contains</span><span class="p">(</span><span class="s2">"sub-unit"</span><span class="p">,</span> <span class="n">case</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">na</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"분류에 성별이 없는 문서 </span><span class="si">{</span><span class="n">no_category</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span><span class="si">}</span><span class="s2">개 · "</span>
+      <span class="sa">f</span><span class="s2">"그 가운데 genre 항목에 성별이 적힌 문서 </span><span class="si">{</span><span class="n">in_genre</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span><span class="si">}</span><span class="s2">개 · "</span>
+      <span class="sa">f</span><span class="s2">"첫 문장에 적힌 문서 </span><span class="si">{</span><span class="n">in_lead</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span><span class="si">}</span><span class="s2">개 "</span>
+      <span class="sa">f</span><span class="s2">"(모그룹을 소개한 유닛 문서 </span><span class="si">{</span><span class="n">of_parent</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span><span class="si">}</span><span class="s2">개 포함)"</span><span class="p">)</span>
+</pre></div>
+</details>
+</div>
+<div class="prose"><h3>소속사와 빅4</h3>
+<p><code>label</code> 항목의 첫 번째 이름을 데뷔 소속사로 봤습니다. <code>SM Entertainment</code>와 <code>SM</code>이 하나로 합쳐지도록 회사 접미사를 떼고 <code>&lt;small&gt;(2012–2015)&lt;/small&gt;</code> 같은 기간 표기도 걸렀습니다.</p>
+<ul>
+<li>빅4의 사내 레이블과 자회사 가운데 코드의 <code>BIG4_SINCE</code>에 적은 아홉 곳에서 데뷔한 팀은 빅4로 셌습니다(예: ADOR의 뉴진스).</li>
+<li>나중에 인수된 회사는 인수 뒤에 데뷔한 팀만 셌습니다. HYBE가 2019년에 쏘스뮤직을, 2020년에 플레디스를 인수했으므로(<a href="https://en.wikipedia.org/wiki/Hybe_Corporation">영어 위키백과 <em>Hybe Corporation</em></a>) 르세라핌(2022)은 빅4이고 여자친구(2015)와 세븐틴(2015)은 아닙니다.</li>
+<li>빅히트도 산하 레이블을 두기 시작한 2019년의 데뷔 팀부터 빅4로 셌습니다.</li>
+</ul>
+</div>
+<div class="jp-Cell jp-CodeCell jp-Notebook-cell celltag_fold" id="cell-id=audit-labels">
+<div class="jp-Cell-outputWrapper">
+<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
+</div>
+<div class="jp-OutputArea jp-Cell-outputArea">
+<div class="jp-OutputArea-child">
+<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain">
+<pre>데뷔 소속사 308곳, 빅4 그룹 86개 (소속사 확인 가능 그룹의 15.1%)
+모회사별: {'SM': 41, 'JYP': 19, 'YG': 14, 'HYBE': 12}
+산하 레이블을 통해 빅4로 분류된 14개 그룹: Miss A (AQ, 2010), Day6 (Studio J, 2015), Enhypen (Belift, 2020), Day6 (Even of Day) (Studio J, 2020), Xdinary Heroes (Studio J, 2021), &amp;Team (YX, 2022), Le Sserafim (Source, 2022), NewJeans (ADOR, 2022), BoyNextDoor (KOZ, 2023), Illit (Belift, 2024), TWS (group) (Pledis, 2024), S.Coups X Mingyu (Pledis, 2025), DK X Seungkwan (Pledis, 2026), V8_(duo) (Pledis, 2026)
+편입 전에 데뷔해 빅4로 세지 않은 12개 그룹: 2AM (band) (HYBE, 2008), After School (group) (Pledis, 2009), Homme (duo) (HYBE, 2010), Orange Caramel (Pledis, 2010), Glam (group) (Source, 2012), NU'EST (Pledis, 2012), BTS (HYBE, 2013), GFriend (Source, 2015), Seventeen (South Korean band) (Pledis, 2015), NU'EST W (Pledis, 2017), Pristin (Pledis, 2017), Pristin V (Pledis, 2018)
+첫 문장은 빅4의 자회사라고 소개하지만 표에 없어 빅4로 세지 않은 5개 그룹: Milk (South Korean group) (BM, 2001), VAV (band) (A Team, 2015), BugAboo (A Team, 2021), Dodree (Innit, 2026), Ourbirthday (Innit, 2026)
+</pre>
+</div>
+</div>
+</div>
+</div>
+<details class="code">
+<summary>
+<span class="code-title">빅4 소속으로 집계한 팀과 인수 시점 확인하기</span>
+<span class="code-action">
+<svg aria-hidden="true" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewbox="0 0 20 20" width="16"><path d="m5 6-4 4 4 4M15 6l4 4-4 4M12 3 8 17"></path></svg>
+<span class="open-code">코드 보기</span><span class="close-code">코드 접기</span>
+</span>
+</summary>
+<div class="highlight hl-ipython3"><pre><span></span><span class="n">via_sub</span> <span class="o">=</span> <span class="n">df</span><span class="p">[</span><span class="n">df</span><span class="p">[</span><span class="s2">"big4"</span><span class="p">]</span> <span class="o">&amp;</span> <span class="o">~</span><span class="n">df</span><span class="p">[</span><span class="s2">"debut_label"</span><span class="p">]</span><span class="o">.</span><span class="n">isin</span><span class="p">(</span><span class="n">BIG4</span><span class="p">)]</span>
 <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"데뷔 소속사 </span><span class="si">{</span><span class="n">df</span><span class="p">[</span><span class="s1">'debut_label'</span><span class="p">]</span><span class="o">.</span><span class="n">nunique</span><span class="p">()</span><span class="si">}</span><span class="s2">곳, 빅4 그룹 </span><span class="si">{</span><span class="n">df</span><span class="p">[</span><span class="s1">'big4'</span><span class="p">]</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span><span class="si">}</span><span class="s2">개 "</span>
       <span class="sa">f</span><span class="s2">"(소속사 확인 가능 그룹의 </span><span class="si">{</span><span class="n">df</span><span class="p">[</span><span class="s1">'big4'</span><span class="p">]</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span><span class="si">:</span><span class="s2">.1%</span><span class="si">}</span><span class="s2">)"</span><span class="p">)</span>
 <span class="nb">print</span><span class="p">(</span><span class="s2">"모회사별:"</span><span class="p">,</span> <span class="n">df</span><span class="p">[</span><span class="s2">"big4_parent"</span><span class="p">]</span><span class="o">.</span><span class="n">value_counts</span><span class="p">()</span><span class="o">.</span><span class="n">to_dict</span><span class="p">())</span>
@@ -2605,7 +2726,7 @@ dialog.zoom.fitted img { width:100%; max-height:inherit; object-fit:contain; }
 <p>세대는 공식 경계가 없어서 데뷔 연도로 나눴습니다. 1세대는 2002년까지(H.O.T.), 2세대는 2003~2011년(소녀시대), 3세대는 2012~2017년(방탄소년단), 4세대는 2018~2022년(아이브), 5세대는 2023년부터(라이즈)입니다.</p>
 <p>유닛·파생 그룹(<code>spinoff</code>)은 정보 상자의 <code>spinoff_of</code>가 이 목록의 다른 그룹을 가리키거나 소개 첫 문장이 스스로를 <em>sub-unit</em>으로 소개하는 경우입니다. 방송 프로그램 출신(<code>from_show</code>)은 첫 문장에 <em>reality</em>, <em>survival</em>, <em>audition</em>, <em>Produce 101</em> 같은 표현이 있는 경우입니다. 씨스타19 같은 유닛은 모그룹이 활동하는 사이에 잠깐 음반을 내고 아이오아이 같은 프로젝트 그룹은 활동 기간이 처음부터 정해져 있어서, 이런 팀의 종료는 7년 계약을 채운 그룹의 종료와 의미가 다릅니다.</p>
 </div>
-<div class="jp-Cell jp-CodeCell jp-Notebook-cell celltag_fold" id="cell-id=04_clean-1e12dbd2">
+<div class="jp-Cell jp-CodeCell jp-Notebook-cell celltag_fold" id="cell-id=audit-classifiers">
 <div class="jp-Cell-outputWrapper">
 <div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
 </div>
@@ -2613,6 +2734,9 @@ dialog.zoom.fitted img { width:100%; max-height:inherit; object-fit:contain; }
 <div class="jp-OutputArea-child">
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain">
 <pre>멤버 수가 20명을 넘어 결측 처리한 그룹: ['Boys24']
+spinoff      60
+from_show    43
+dtype: int64
 </pre>
 </div>
 </div>
@@ -2661,131 +2785,21 @@ dialog.zoom.fitted img { width:100%; max-height:inherit; object-fit:contain; }
 </div>
 <details class="code">
 <summary>
-<span class="code-title">멤버 수와 세대</span>
+<span class="code-title">멤버 수 예외와 세대별·유형별 팀 수 확인하기</span>
 <span class="code-action">
 <svg aria-hidden="true" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewbox="0 0 20 20" width="16"><path d="m5 6-4 4 4 4M15 6l4 4-4 4M12 3 8 17"></path></svg>
 <span class="open-code">코드 보기</span><span class="close-code">코드 접기</span>
 </span>
 </summary>
-<div class="highlight hl-ipython3"><pre><span></span><span class="n">df</span><span class="p">[</span><span class="s2">"n_members"</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span><span class="n">df</span><span class="p">[</span><span class="s2">"n_current_members"</span><span class="p">]</span><span class="o">.</span><span class="n">fillna</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span> <span class="o">+</span> <span class="n">df</span><span class="p">[</span><span class="s2">"n_past_members"</span><span class="p">]</span><span class="o">.</span><span class="n">fillna</span><span class="p">(</span><span class="mi">0</span><span class="p">))</span>
-<span class="n">df</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">df</span><span class="p">[</span><span class="s2">"n_current_members"</span><span class="p">]</span><span class="o">.</span><span class="n">isna</span><span class="p">()</span> <span class="o">&amp;</span> <span class="n">df</span><span class="p">[</span><span class="s2">"n_past_members"</span><span class="p">]</span><span class="o">.</span><span class="n">isna</span><span class="p">(),</span>
-       <span class="s2">"n_members"</span><span class="p">]</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">nan</span>
-<span class="n">unreadable</span> <span class="o">=</span> <span class="p">((</span><span class="n">df</span><span class="p">[</span><span class="s2">"raw_current_members"</span><span class="p">]</span><span class="o">.</span><span class="n">notna</span><span class="p">()</span> <span class="o">&amp;</span> <span class="n">df</span><span class="p">[</span><span class="s2">"n_current_members"</span><span class="p">]</span><span class="o">.</span><span class="n">isna</span><span class="p">())</span> <span class="o">|</span>
-              <span class="p">(</span><span class="n">df</span><span class="p">[</span><span class="s2">"raw_past_members"</span><span class="p">]</span><span class="o">.</span><span class="n">notna</span><span class="p">()</span> <span class="o">&amp;</span> <span class="n">df</span><span class="p">[</span><span class="s2">"n_past_members"</span><span class="p">]</span><span class="o">.</span><span class="n">isna</span><span class="p">()))</span>
-<span class="c1"># 멤버 목록이 비어 있는 정보 상자</span>
-<span class="n">df</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">unreadable</span> <span class="o">|</span> <span class="n">df</span><span class="p">[</span><span class="s2">"n_members"</span><span class="p">]</span><span class="o">.</span><span class="n">eq</span><span class="p">(</span><span class="mi">0</span><span class="p">),</span> <span class="s2">"n_members"</span><span class="p">]</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">nan</span>
-<span class="c1"># 20명을 넘는 목록은 순환 멤버와 해석 오류를 구별하기 어려워 규모 요약에서 뺀다.</span>
-<span class="n">too_many</span> <span class="o">=</span> <span class="n">df</span><span class="p">[</span><span class="s2">"n_members"</span><span class="p">]</span> <span class="o">&gt;</span> <span class="mi">20</span>
-<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"멤버 수가 20명을 넘어 결측 처리한 그룹: </span><span class="si">{</span><span class="n">df</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">too_many</span><span class="p">,</span><span class="w"> </span><span class="s1">'title'</span><span class="p">]</span><span class="o">.</span><span class="n">tolist</span><span class="p">()</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
-<span class="n">df</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">too_many</span><span class="p">,</span> <span class="s2">"n_members"</span><span class="p">]</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">nan</span>
-
-<span class="c1"># 위 표의 경계를 그대로 옮긴다. 구간은 오른쪽 끝을 포함한다: (2002, 2011]이 2세대.</span>
-<span class="n">GENERATION_ENDS</span> <span class="o">=</span> <span class="p">[</span><span class="o">-</span><span class="n">np</span><span class="o">.</span><span class="n">inf</span><span class="p">,</span> <span class="mi">2002</span><span class="p">,</span> <span class="mi">2011</span><span class="p">,</span> <span class="mi">2017</span><span class="p">,</span> <span class="mi">2022</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">inf</span><span class="p">]</span>
-<span class="n">df</span><span class="p">[</span><span class="s2">"generation"</span><span class="p">]</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">cut</span><span class="p">(</span><span class="n">df</span><span class="p">[</span><span class="s2">"debut_year"</span><span class="p">],</span> <span class="n">GENERATION_ENDS</span><span class="p">,</span>
-                          <span class="n">labels</span><span class="o">=</span><span class="p">[</span><span class="s2">"1st"</span><span class="p">,</span> <span class="s2">"2nd"</span><span class="p">,</span> <span class="s2">"3rd"</span><span class="p">,</span> <span class="s2">"4th"</span><span class="p">,</span> <span class="s2">"5th"</span><span class="p">])</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">str</span><span class="p">)</span>
-<span class="n">df</span><span class="p">[</span><span class="s2">"generation"</span><span class="p">]</span><span class="o">.</span><span class="n">value_counts</span><span class="p">()</span><span class="o">.</span><span class="n">sort_index</span><span class="p">()</span><span class="o">.</span><span class="n">rename</span><span class="p">(</span><span class="n">index</span><span class="o">=</span><span class="n">GEN_KO</span><span class="p">)</span><span class="o">.</span><span class="n">to_frame</span><span class="p">(</span><span class="s2">"그룹 수"</span><span class="p">)</span><span class="o">.</span><span class="n">T</span>
-</pre></div>
-</details>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell celltag_fold" id="cell-id=04_clean-12642bcc">
-<div class="inline-result">
-<span aria-hidden="true" class="result-label">유닛·파생 그룹과 방송 프로그램 출신 표시</span>
-<div class="jp-Cell-outputWrapper">
-<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
-</div>
-<div class="jp-OutputArea jp-Cell-outputArea">
-<div class="jp-OutputArea-child">
-<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain">
-<pre>spinoff      60
-from_show    43
-dtype: int64
-</pre>
-</div>
-</div>
-</div>
-</div>
-</div>
-<details class="code">
-<summary>
-<span class="code-title">유닛·파생 그룹과 방송 프로그램 출신 표시</span>
-<span class="code-action">
-<svg aria-hidden="true" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewbox="0 0 20 20" width="16"><path d="m5 6-4 4 4 4M15 6l4 4-4 4M12 3 8 17"></path></svg>
-<span class="open-code">코드 보기</span><span class="close-code">코드 접기</span>
-</span>
-</summary>
-<div class="highlight hl-ipython3"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">title_key</span><span class="p">(</span><span class="n">name</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">"""'Exo (group)' → 'exo'. 괄호 설명과 기호를 지워 문서 제목끼리 비교한다."""</span>
-    <span class="k">return</span> <span class="n">re</span><span class="o">.</span><span class="n">sub</span><span class="p">(</span><span class="sa">r</span><span class="s2">"[^a-z0-9가-힣]"</span><span class="p">,</span> <span class="s2">""</span><span class="p">,</span> <span class="n">re</span><span class="o">.</span><span class="n">sub</span><span class="p">(</span><span class="sa">r</span><span class="s2">"\(.*?\)"</span><span class="p">,</span> <span class="s2">""</span><span class="p">,</span> <span class="nb">str</span><span class="p">(</span><span class="n">name</span><span class="p">))</span><span class="o">.</span><span class="n">lower</span><span class="p">())</span>
-
-<span class="c1"># 목록에 실린 모든 제목(넘겨주기 전과 후)을 모그룹 후보로 쓴다.</span>
-<span class="n">listed</span> <span class="o">=</span> <span class="p">{</span><span class="n">title_key</span><span class="p">(</span><span class="n">t</span><span class="p">)</span>
-          <span class="k">for</span> <span class="n">t</span> <span class="ow">in</span> <span class="n">pd</span><span class="o">.</span><span class="n">concat</span><span class="p">([</span><span class="n">raw</span><span class="p">[</span><span class="s2">"title"</span><span class="p">],</span> <span class="n">raw</span><span class="p">[</span><span class="s2">"resolved_title"</span><span class="p">]</span><span class="o">.</span><span class="n">dropna</span><span class="p">()])}</span>
-
-<span class="k">def</span><span class="w"> </span><span class="nf">parent_in_list</span><span class="p">(</span><span class="n">spinoff_of</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">"""정보 상자의 spinoff_of가 가리키는 문서 가운데 이 목록에 있는 첫 번째 그룹."""</span>
-    <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">spinoff_of</span><span class="p">,</span> <span class="nb">str</span><span class="p">):</span>
-        <span class="k">return</span> <span class="kc">None</span>
-    <span class="k">return</span> <span class="nb">next</span><span class="p">((</span><span class="n">name</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span>
-                 <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">spinoff_of</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">"|"</span><span class="p">)</span> <span class="k">if</span> <span class="n">title_key</span><span class="p">(</span><span class="n">name</span><span class="p">)</span> <span class="ow">in</span> <span class="n">listed</span><span class="p">),</span> <span class="kc">None</span><span class="p">)</span>
-
-<span class="n">UNIT_WORDS</span> <span class="o">=</span> <span class="sa">r</span><span class="s2">"sub-?unit|sub-?group|\bunit of\b|unit group"</span>
-<span class="n">SHOW_WORDS</span> <span class="o">=</span> <span class="p">(</span><span class="sa">r</span><span class="s2">"\b(?:reality|survival|audition|variety show"</span>
-              <span class="sa">r</span><span class="s2">"|competition (?:show|program|series))\b"</span>
-              <span class="sa">r</span><span class="s2">"|\bProduce (?:101|48|X 101)\b"</span><span class="p">)</span>
-
-<span class="n">first_sentence</span> <span class="o">=</span> <span class="n">df</span><span class="p">[</span><span class="s2">"lead_sentence"</span><span class="p">]</span><span class="o">.</span><span class="n">fillna</span><span class="p">(</span><span class="s2">""</span><span class="p">)</span>
-<span class="n">df</span><span class="p">[</span><span class="s2">"parent_group"</span><span class="p">]</span> <span class="o">=</span> <span class="n">df</span><span class="p">[</span><span class="s2">"spinoff_of"</span><span class="p">]</span><span class="o">.</span><span class="n">map</span><span class="p">(</span><span class="n">parent_in_list</span><span class="p">)</span>
-<span class="n">df</span><span class="p">[</span><span class="s2">"spinoff"</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span><span class="n">df</span><span class="p">[</span><span class="s2">"parent_group"</span><span class="p">]</span><span class="o">.</span><span class="n">notna</span><span class="p">()</span>
-                 <span class="o">|</span> <span class="n">first_sentence</span><span class="o">.</span><span class="n">str</span><span class="o">.</span><span class="n">contains</span><span class="p">(</span><span class="n">UNIT_WORDS</span><span class="p">,</span> <span class="n">case</span><span class="o">=</span><span class="kc">False</span><span class="p">))</span>
-<span class="n">df</span><span class="p">[</span><span class="s2">"from_show"</span><span class="p">]</span> <span class="o">=</span> <span class="n">first_sentence</span><span class="o">.</span><span class="n">str</span><span class="o">.</span><span class="n">contains</span><span class="p">(</span><span class="n">SHOW_WORDS</span><span class="p">,</span> <span class="n">case</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
-<span class="c1"># 한글 이름이 없는 문서는 영어 제목을 쓴다 (SS501, JYJ처럼 로마자로 쓰는 팀이 많다).</span>
-<span class="c1"># 제목 끝의 "(band)", "(South Korean group)" 같은 구분 표시와</span>
-<span class="c1"># 한글 이름 뒤의 "or …" 병기는 뗀다.</span>
-<span class="n">plain_title</span> <span class="o">=</span> <span class="n">df</span><span class="p">[</span><span class="s2">"title"</span><span class="p">]</span><span class="o">.</span><span class="n">str</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="sa">r</span><span class="s2">"\s*\((?:[^()]*\s)?(?:band|group|duo|trio)\)$"</span><span class="p">,</span>
-                                      <span class="s2">""</span><span class="p">,</span> <span class="n">regex</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
-<span class="n">df</span><span class="p">[</span><span class="s2">"name_ko"</span><span class="p">]</span> <span class="o">=</span> <span class="n">df</span><span class="p">[</span><span class="s2">"hangul_name"</span><span class="p">]</span><span class="o">.</span><span class="n">str</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="sa">r</span><span class="s2">",?\s+or\s+.*$"</span><span class="p">,</span> <span class="s2">""</span><span class="p">,</span>
-                                              <span class="n">regex</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span><span class="o">.</span><span class="n">fillna</span><span class="p">(</span><span class="n">plain_title</span><span class="p">)</span>
+<div class="highlight hl-ipython3"><pre><span></span><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"멤버 수가 20명을 넘어 결측 처리한 그룹: </span><span class="si">{</span><span class="n">df</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">too_many</span><span class="p">,</span><span class="w"> </span><span class="s1">'title'</span><span class="p">]</span><span class="o">.</span><span class="n">tolist</span><span class="p">()</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">df</span><span class="p">[[</span><span class="s2">"spinoff"</span><span class="p">,</span> <span class="s2">"from_show"</span><span class="p">]]</span><span class="o">.</span><span class="n">sum</span><span class="p">())</span>
+<span class="n">df</span><span class="p">[</span><span class="s2">"generation"</span><span class="p">]</span><span class="o">.</span><span class="n">value_counts</span><span class="p">()</span><span class="o">.</span><span class="n">sort_index</span><span class="p">()</span><span class="o">.</span><span class="n">rename</span><span class="p">(</span><span class="n">index</span><span class="o">=</span><span class="n">GEN_KO</span><span class="p">)</span><span class="o">.</span><span class="n">to_frame</span><span class="p">(</span><span class="s2">"그룹 수"</span><span class="p">)</span><span class="o">.</span><span class="n">T</span>
 </pre></div>
 </details>
 </div>
 <div class="prose"><p>이 기준으로 유닛·파생 그룹 60팀, 방송 프로그램 출신 43팀을 찾았습니다. 소개 문장에 관련 표현이 없으면 놓칠 수 있으므로, 이 표시는 위키백과에서 확인한 단서로만 해석합니다.</p>
 </div>
 </div></details>
-<div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs celltag_fold" id="cell-id=04_clean-8c9f16d7">
-<details class="code">
-<summary>
-<span class="code-title">한 팀당 한 행인지 확인하고 CSV로 저장</span>
-<span class="code-action">
-<svg aria-hidden="true" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewbox="0 0 20 20" width="16"><path d="m5 6-4 4 4 4M15 6l4 4-4 4M12 3 8 17"></path></svg>
-<span class="open-code">코드 보기</span><span class="close-code">코드 접기</span>
-</span>
-</summary>
-<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># 진행 중인 구간이 하나라도 있으면 비운다</span>
-<span class="n">df</span><span class="p">[</span><span class="s2">"last_end_year"</span><span class="p">]</span> <span class="o">=</span> <span class="n">df</span><span class="p">[</span><span class="s2">"last_year"</span><span class="p">]</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">df</span><span class="p">[</span><span class="s2">"is_active"</span><span class="p">]</span><span class="o">.</span><span class="n">eq</span><span class="p">(</span><span class="kc">False</span><span class="p">))</span>
-<span class="n">df</span><span class="p">[</span><span class="s2">"disband_year"</span><span class="p">]</span> <span class="o">=</span> <span class="n">df</span><span class="p">[</span><span class="s2">"cat_disestablished"</span><span class="p">]</span><span class="o">.</span><span class="n">where</span><span class="p">(</span>
-    <span class="c1"># 데뷔 이전·관찰 이후 연도는 쓰지 않는다</span>
-    <span class="n">df</span><span class="p">[</span><span class="s2">"cat_disestablished"</span><span class="p">]</span><span class="o">.</span><span class="n">between</span><span class="p">(</span><span class="n">df</span><span class="p">[</span><span class="s2">"debut_year"</span><span class="p">],</span> <span class="n">TODAY_YEAR</span><span class="p">))</span>
-
-<span class="n">COLUMNS</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"title"</span><span class="p">,</span> <span class="s2">"name_ko"</span><span class="p">,</span> <span class="s2">"debut_year"</span><span class="p">,</span> <span class="s2">"generation"</span><span class="p">,</span> <span class="s2">"gender"</span><span class="p">,</span> <span class="s2">"debut_label"</span><span class="p">,</span>
-           <span class="s2">"big4"</span><span class="p">,</span> <span class="s2">"n_members"</span><span class="p">,</span> <span class="s2">"duration"</span><span class="p">,</span> <span class="s2">"event"</span><span class="p">,</span> <span class="s2">"reunited"</span><span class="p">,</span> <span class="s2">"first_end_year"</span><span class="p">,</span>
-           <span class="s2">"last_end_year"</span><span class="p">,</span> <span class="s2">"disband_year"</span><span class="p">,</span> <span class="s2">"spinoff"</span><span class="p">,</span> <span class="s2">"parent_group"</span><span class="p">,</span> <span class="s2">"from_show"</span><span class="p">,</span>
-           <span class="s2">"pageid"</span><span class="p">,</span> <span class="s2">"resolved_title"</span><span class="p">]</span>
-<span class="n">surv</span> <span class="o">=</span> <span class="n">df</span><span class="p">[</span><span class="n">COLUMNS</span><span class="p">]</span><span class="o">.</span><span class="n">reset_index</span><span class="p">(</span><span class="n">drop</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
-
-<span class="c1"># 저장하기 전에 표가 지켜야 할 조건을 확인한다.</span>
-<span class="k">assert</span> <span class="n">surv</span><span class="p">[</span><span class="s2">"title"</span><span class="p">]</span><span class="o">.</span><span class="n">is_unique</span> <span class="ow">and</span> <span class="n">surv</span><span class="p">[</span><span class="s2">"pageid"</span><span class="p">]</span><span class="o">.</span><span class="n">is_unique</span>
-<span class="k">assert</span> <span class="n">surv</span><span class="p">[</span><span class="s2">"duration"</span><span class="p">]</span><span class="o">.</span><span class="n">gt</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span><span class="o">.</span><span class="n">all</span><span class="p">()</span>
-<span class="k">assert</span> <span class="n">surv</span><span class="p">[</span><span class="s2">"event"</span><span class="p">]</span><span class="o">.</span><span class="n">eq</span><span class="p">(</span><span class="n">surv</span><span class="p">[</span><span class="s2">"first_end_year"</span><span class="p">]</span><span class="o">.</span><span class="n">notna</span><span class="p">())</span><span class="o">.</span><span class="n">all</span><span class="p">()</span>
-<span class="k">assert</span> <span class="n">surv</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">surv</span><span class="p">[</span><span class="s2">"event"</span><span class="p">]</span><span class="o">.</span><span class="n">eq</span><span class="p">(</span><span class="mi">1</span><span class="p">),</span> <span class="s2">"first_end_year"</span><span class="p">]</span><span class="o">.</span><span class="n">le</span><span class="p">(</span><span class="n">TODAY_YEAR</span><span class="p">)</span><span class="o">.</span><span class="n">all</span><span class="p">()</span>
-
-<span class="n">PROCESSED_DIR</span><span class="o">.</span><span class="n">mkdir</span><span class="p">(</span><span class="n">parents</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">exist_ok</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
-<span class="n">surv</span><span class="p">[</span><span class="s2">"pageid"</span><span class="p">]</span> <span class="o">=</span> <span class="n">surv</span><span class="p">[</span><span class="s2">"pageid"</span><span class="p">]</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="s2">"Int64"</span><span class="p">)</span>
-<span class="n">surv</span><span class="o">.</span><span class="n">to_csv</span><span class="p">(</span><span class="n">PROCESSED_DIR</span> <span class="o">/</span> <span class="s2">"survival_table.csv"</span><span class="p">,</span> <span class="n">index</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
-</pre></div>
-</details>
-</div>
-<div class="prose"><p><a href="https://github.com/GyeungUk/GyeungUk.github.io/blob/main/data/processed/survival_table.csv">정제한 표</a> <code>surv</code>에 한 팀씩 담았습니다. 첫 활동이 끝난 팀은 350팀, 수집일까지 이어진 팀은 231팀입니다.</p>
-</div>
 <div class="prose"><p><a id="s4"></a></p>
 <h2><span class="chapter-number">4.</span> 어떤 팀들이 들어 있을까?</h2>
 <p>한 행이 한 팀이므로 같은 연대에 데뷔한 행을 세면 팀 수가 나옵니다. 예를 들어 1994를 10으로 나눈 몫에 다시 10을 곱하면 1990입니다. <code>groupby</code>로 같은 연대를 묶고 <code>size</code>로 행을 셉니다.</p>
@@ -3434,15 +3448,20 @@ dtype: int64
 <span class="open-code">코드 보기</span><span class="close-code">코드 접기</span>
 </span>
 </summary>
-<div class="highlight hl-ipython3"><pre><span></span><span class="n">rows</span> <span class="o">=</span> <span class="p">[]</span>
-<span class="k">for</span> <span class="n">year</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">11</span><span class="p">):</span>
-    <span class="n">active</span> <span class="o">=</span> <span class="n">surv</span><span class="p">[</span><span class="n">surv</span><span class="p">[</span><span class="s2">"duration"</span><span class="p">]</span> <span class="o">&gt;=</span> <span class="n">year</span><span class="p">]</span>
-    <span class="n">stopped</span> <span class="o">=</span> <span class="n">active</span><span class="p">[(</span><span class="n">active</span><span class="p">[</span><span class="s2">"duration"</span><span class="p">]</span> <span class="o">==</span> <span class="n">year</span><span class="p">)</span> <span class="o">&amp;</span> <span class="p">(</span><span class="n">active</span><span class="p">[</span><span class="s2">"event"</span><span class="p">]</span> <span class="o">==</span> <span class="mi">1</span><span class="p">)]</span>
-    <span class="n">rows</span><span class="o">.</span><span class="n">append</span><span class="p">([</span><span class="n">year</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">active</span><span class="p">),</span> <span class="nb">len</span><span class="p">(</span><span class="n">stopped</span><span class="p">)])</span>
+<div class="highlight hl-ipython3"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">annual_rates</span><span class="p">(</span><span class="n">data</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""데뷔 1~10년 뒤까지 각 연차의 분모, 종료 건수와 비율을 구한다."""</span>
+    <span class="n">rows</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="k">for</span> <span class="n">year</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">11</span><span class="p">):</span>
+        <span class="n">active</span> <span class="o">=</span> <span class="n">data</span><span class="p">[</span><span class="n">data</span><span class="p">[</span><span class="s2">"duration"</span><span class="p">]</span> <span class="o">&gt;=</span> <span class="n">year</span><span class="p">]</span>
+        <span class="n">stopped</span> <span class="o">=</span> <span class="n">active</span><span class="p">[(</span><span class="n">active</span><span class="p">[</span><span class="s2">"duration"</span><span class="p">]</span> <span class="o">==</span> <span class="n">year</span><span class="p">)</span> <span class="o">&amp;</span> <span class="p">(</span><span class="n">active</span><span class="p">[</span><span class="s2">"event"</span><span class="p">]</span> <span class="o">==</span> <span class="mi">1</span><span class="p">)]</span>
+        <span class="n">rows</span><span class="o">.</span><span class="n">append</span><span class="p">([</span><span class="n">year</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">active</span><span class="p">),</span> <span class="nb">len</span><span class="p">(</span><span class="n">stopped</span><span class="p">)])</span>
 
-<span class="n">annual</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">rows</span><span class="p">,</span> <span class="n">columns</span><span class="o">=</span><span class="p">[</span><span class="s2">"데뷔 후"</span><span class="p">,</span> <span class="s2">"그해까지 온 팀"</span><span class="p">,</span> <span class="s2">"종료 팀"</span><span class="p">])</span>
-<span class="n">annual</span> <span class="o">=</span> <span class="n">annual</span><span class="o">.</span><span class="n">set_index</span><span class="p">(</span><span class="s2">"데뷔 후"</span><span class="p">)</span>
-<span class="n">annual</span><span class="p">[</span><span class="s2">"종료 비율(%)"</span><span class="p">]</span> <span class="o">=</span> <span class="mi">100</span> <span class="o">*</span> <span class="n">annual</span><span class="p">[</span><span class="s2">"종료 팀"</span><span class="p">]</span> <span class="o">/</span> <span class="n">annual</span><span class="p">[</span><span class="s2">"그해까지 온 팀"</span><span class="p">]</span>
+    <span class="n">annual</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">rows</span><span class="p">,</span> <span class="n">columns</span><span class="o">=</span><span class="p">[</span><span class="s2">"데뷔 후"</span><span class="p">,</span> <span class="s2">"그해까지 온 팀"</span><span class="p">,</span> <span class="s2">"종료 팀"</span><span class="p">])</span>
+    <span class="n">annual</span> <span class="o">=</span> <span class="n">annual</span><span class="o">.</span><span class="n">set_index</span><span class="p">(</span><span class="s2">"데뷔 후"</span><span class="p">)</span>
+    <span class="n">annual</span><span class="p">[</span><span class="s2">"종료 비율(%)"</span><span class="p">]</span> <span class="o">=</span> <span class="mi">100</span> <span class="o">*</span> <span class="n">annual</span><span class="p">[</span><span class="s2">"종료 팀"</span><span class="p">]</span> <span class="o">/</span> <span class="n">annual</span><span class="p">[</span><span class="s2">"그해까지 온 팀"</span><span class="p">]</span>
+    <span class="k">return</span> <span class="n">annual</span>
+
+<span class="n">annual</span> <span class="o">=</span> <span class="n">annual_rates</span><span class="p">(</span><span class="n">surv</span><span class="p">)</span>
 <span class="n">annual</span><span class="o">.</span><span class="n">loc</span><span class="p">[[</span><span class="mi">2</span><span class="p">,</span> <span class="mi">7</span><span class="p">]]</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
 </pre></div>
 </details>
@@ -3492,7 +3511,7 @@ dtype: int64
 </div>
 <div class="prose"><p><a id="compare7"></a></p>
 <h3>앞뒤 연차와 비교하면?</h3>
-<p>2년보다 높다는 사실만으로는 7년이 유독 높은지 알기 어렵습니다. 그래서 앞뒤 두 해씩인 5·6·8·9년을 골랐습니다. 해마다 분모가 다르므로 종료 건수를 더한 뒤 분모의 합으로 나눕니다.</p>
+<p>7년 뒤가 유독 높은지 보려고 앞뒤 두 해씩인 5·6·8·9년과 비교합니다. 해마다 분모가 다르므로 네 해의 종료 건수를 더한 뒤 분모의 합으로 나눕니다.</p>
 </div>
 <div class="jp-Cell jp-CodeCell jp-Notebook-cell celltag_fold celltag_gap" id="cell-id=pooled-years">
 <div class="jp-Cell-outputWrapper">
@@ -3528,7 +3547,7 @@ dtype: int64
 </details>
 </div>
 <div class="prose"><p>7년 뒤에 멈춘 씨스타도 5년과 6년의 분모에 한 번씩 들어갑니다. 한 팀의 한 해를 한 번으로 세면 이웃 네 해를 합쳐 747팀-연도가 됩니다.</p>
-<p><strong>7년 뒤 종료 비율은 이웃 네 해보다 6.7%포인트 높았습니다.</strong> 팀 단위로 다시 뽑아 계산한 차이의 95% 구간은 +0.6~+13.0%포인트였습니다. 조건을 바꾼 일곱 가지 계산 중 네 가지는 구간에 0이 포함돼 차이가 뚜렷하지 않았습니다. <a href="#uncertainty">부록에서 계산 보기</a></p>
+<p><strong>7년 뒤의 종료 비율은 이웃 네 해보다 6.7%포인트 높았습니다.</strong> 팀 단위로 다시 뽑아 계산한 차이의 95% 구간은 +0.6~+13.0%포인트입니다. 조건을 바꾼 일곱 가지 계산 중 네 가지에서는 구간에 0이 포함됐습니다. <a href="#uncertainty">부록에서 계산 보기</a></p>
 </div>
 <nav aria-label="핵심 읽기 3단계" class="route-step" style="--read:42.857142857142854%">
 <a href="#guide">핵심 읽기 3 / 7</a>
@@ -3758,9 +3777,9 @@ dtype: int64
 </pre></div>
 </details>
 </div>
-<div class="prose"><p>각 행의 합으로 나누면 <strong>걸그룹은 41.5%</strong>(22/53), <strong>보이그룹은 9.0%</strong>(8/89)가 멈췄습니다.</p>
-<p>그룹 분류와 종료 여부는 모두 범주형 변수라 <strong>카이제곱 독립성 검정</strong>을 씁니다. 귀무가설은 두 비율이 같다는 것, 대립가설은 다르다는 것입니다. 유의수준은 0.05입니다.</p>
-<p>142팀 중 30팀이 멈췄습니다. 두 비율이 같다면 걸그룹 53팀 중 53 × 30/142 ≈ <strong>11.2팀</strong>이 멈출 것으로 기대합니다. 실제로는 22팀이 멈췄습니다. 검정은 네 칸의 기대도수와 관찰값을 비교합니다.</p>
+<div class="prose"><p>각 행을 따로 보면 <strong>걸그룹은 41.5%</strong>(22/53), <strong>보이그룹은 9.0%</strong>(8/89)가 멈췄습니다.</p>
+<p>두 비율이 같다는 귀무가설과 서로 다르다는 대립가설을 세웠습니다. 그룹 분류와 종료 여부가 모두 범주형이라 <strong>카이제곱 독립성 검정</strong>을 쓰고, 유의수준은 0.05로 정했습니다.</p>
+<p>두 비율이 같다면 걸그룹 53팀 중 몇 팀이 멈출까요? 전체 142팀 중 30팀이 멈췄으니 53 × 30/142 ≈ <strong>11.2팀</strong>을 기대합니다. 실제로는 22팀이 멈췄습니다. 검정은 이런 차이를 네 칸에서 모두 계산합니다.</p>
 </div>
 <div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=group-chi">
 <div class="inline-result">
@@ -3795,7 +3814,7 @@ dtype: int64
 </pre></div>
 </details>
 </div>
-<div class="prose"><p>두 비율이 같다면 이만큼 크거나 더 큰 차이를 보기 어렵습니다. p값이 약 0.0000044로 0.05보다 작아 귀무가설을 기각합니다.</p>
+<div class="prose"><p>두 비율이 같다고 가정하면 이만큼 크거나 더 큰 차이가 나타날 확률은 약 0.0000044입니다. 이 p값이 0.05보다 작아 귀무가설을 기각합니다.</p>
 <blockquote>
 <p><strong>7년 뒤의 두 집단을 비교한 결과입니다.</strong> 다른 연차보다 7년이 특별한지, 재계약이 원인인지는 알 수 없습니다.</p>
 </blockquote>
@@ -3948,7 +3967,7 @@ dtype: int64
 </pre></div>
 </details>
 </div>
-<div class="prose"><p>입력이 두 가지라 지속 확률도 유닛 47.8%, 그 외 67.7% 두 가지입니다. 블랙핑크와 아이오아이는 모두 유닛 표시가 없어 ‘지속’으로 예측했습니다. 블랙핑크는 맞혔지만 아이오아이는 2017년에 멈췄습니다.</p>
+<div class="prose"><p>모형이 추정한 지속 확률은 유닛 47.8%, 그 외 67.7%입니다. 블랙핑크와 아이오아이는 유닛 표시가 없어 둘 다 ‘지속’으로 예측했지만, 아이오아이는 2017년에 멈췄습니다.</p>
 <h3>몇 팀을 맞혔을까?</h3>
 <p>학습 자료에서 119팀 중 79팀이 지속해, 모두 ‘지속’으로 답하는 경우를 기준으로 삼았습니다. <strong>혼동행렬</strong>의 행은 실제 결과, 열은 예측입니다. 대각선 두 칸을 더하면 맞힌 팀 수입니다.</p>
 </div>
@@ -4008,7 +4027,7 @@ dtype: int64
 </div>
 <details class="code">
 <summary>
-<span class="code-title">기준선과 모형의 정답 수, 혼동행렬</span>
+<span class="code-title">정답 수, 혼동행렬과 집단별 재현율 구하기</span>
 <span class="code-action">
 <svg aria-hidden="true" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewbox="0 0 20 20" width="16"><path d="m5 6-4 4 4 4M15 6l4 4-4 4M12 3 8 17"></path></svg>
 <span class="open-code">코드 보기</span><span class="close-code">코드 접기</span>
@@ -4023,17 +4042,23 @@ dtype: int64
 <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"로지스틱 회귀: </span><span class="si">{</span><span class="n">model_correct</span><span class="si">}</span><span class="s2">팀 정답 (</span><span class="si">{</span><span class="n">model_correct</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="nb">len</span><span class="p">(</span><span class="n">y_test</span><span class="p">)</span><span class="si">:</span><span class="s2">.1%</span><span class="si">}</span><span class="s2">)"</span><span class="p">)</span>
 
 <span class="n">ml_cm</span> <span class="o">=</span> <span class="n">confusion_matrix</span><span class="p">(</span><span class="n">y_test</span><span class="p">,</span> <span class="n">pred</span><span class="p">,</span> <span class="n">labels</span><span class="o">=</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">])</span>
+<span class="c1"># 재현율은 실제 결과가 같은 팀끼리, 정밀도는 예측이 같은 팀끼리 나눈다.</span>
+<span class="n">end_recall</span> <span class="o">=</span> <span class="n">ml_cm</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">]</span> <span class="o">/</span> <span class="n">ml_cm</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="p">:]</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span>
+<span class="n">stay_recall</span> <span class="o">=</span> <span class="n">ml_cm</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">]</span> <span class="o">/</span> <span class="n">ml_cm</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="p">:]</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span>
+<span class="n">stay_precision</span> <span class="o">=</span> <span class="n">ml_cm</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">]</span> <span class="o">/</span> <span class="n">ml_cm</span><span class="p">[:,</span> <span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span>
 <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">ml_cm</span><span class="p">,</span> <span class="n">index</span><span class="o">=</span><span class="p">[</span><span class="s2">"실제 종료"</span><span class="p">,</span> <span class="s2">"실제 지속"</span><span class="p">],</span> <span class="n">columns</span><span class="o">=</span><span class="p">[</span><span class="s2">"예측 종료"</span><span class="p">,</span> <span class="s2">"예측 지속"</span><span class="p">])</span>
 </pre></div>
 </details>
 </div>
 <div class="prose metrics"><ul>
-<li><strong>정확도</strong> <strong class="meter">52.8%<svg aria-hidden="true" viewbox="0 0 100 100"><circle cx="50" cy="50" r="45"></circle><circle cx="50" cy="50" pathlength="100" r="45" stroke-dasharray="52.8 100"></circle></svg></strong> 전체 161팀 중 85팀을 맞혔습니다.</li>
-<li><strong>정밀도</strong> <strong class="meter">48.6%<svg aria-hidden="true" viewbox="0 0 100 100"><circle cx="50" cy="50" r="45"></circle><circle cx="50" cy="50" pathlength="100" r="45" stroke-dasharray="48.6 100"></circle></svg></strong> 지속으로 예측한 138팀 중 67팀이 지속했습니다.</li>
-<li><strong>재현율</strong> <strong class="meter">93.1%<svg aria-hidden="true" viewbox="0 0 100 100"><circle cx="50" cy="50" r="45"></circle><circle cx="50" cy="50" pathlength="100" r="45" stroke-dasharray="93.1 100"></circle></svg></strong> 실제로 지속한 72팀 중 67팀을 찾았습니다.</li>
+<li><strong>전체 정확도</strong> <strong class="meter">52.8%<svg aria-hidden="true" viewbox="0 0 100 100"><circle cx="50" cy="50" r="45"></circle><circle cx="50" cy="50" pathlength="100" r="45" stroke-dasharray="52.8 100"></circle></svg></strong> 전체 161팀 중 85팀</li>
+<li><strong>종료 재현율</strong> <strong class="meter">20.2%<svg aria-hidden="true" viewbox="0 0 100 100"><circle cx="50" cy="50" r="45"></circle><circle cx="50" cy="50" pathlength="100" r="45" stroke-dasharray="20.2 100"></circle></svg></strong> 종료한 89팀 중 18팀</li>
+<li><strong>지속 재현율</strong> <strong class="meter">93.1%<svg aria-hidden="true" viewbox="0 0 100 100"><circle cx="50" cy="50" r="45"></circle><circle cx="50" cy="50" pathlength="100" r="45" stroke-dasharray="93.1 100"></circle></svg></strong> 지속한 72팀 중 67팀</li>
 </ul>
+<p><strong>모형은 멈춘 팀을 잘 구별하지 못했습니다.</strong> 실제로 종료한 89팀 중 18팀만 맞히고 나머지 71팀은 ‘지속’으로 잘못 예측했습니다.</p>
+<p>이번에는 ‘예측 지속’ 열을 세로로 읽어 보세요. 138팀 중 67팀이 실제로 지속했으니 <strong>정밀도는 48.6%입니다.</strong></p>
 <h3>학습에서 네 팀을 빼면?</h3>
-<p>기준보다 13팀을 더 맞혔지만, 학습에 쓴 유닛 8팀 중 4팀은 슈퍼주니어에서 나왔습니다. 이 네 팀을 빼고 다시 학습해 같은 161팀을 평가했습니다.</p>
+<p>학습에 쓴 유닛 8팀 중 4팀은 슈퍼주니어에서 나왔습니다. 이 네 팀을 빼고 다시 학습해 같은 161팀을 평가했습니다.</p>
 </div>
 <div class="jp-Cell jp-CodeCell jp-Notebook-cell celltag_fold" id="cell-id=sensitivity-fit">
 <div class="inline-result">
@@ -4078,7 +4103,7 @@ dtype: int64
 </pre></div>
 </details>
 </div>
-<div class="prose"><p>유닛의 지속 확률이 50%를 넘으면서 모형은 모든 팀이 지속한다고 예측했습니다. <strong>정답 수는 85팀에서 기준과 같은 72팀으로 줄었습니다.</strong> 유닛 표시가 다른 시기에도 예측에 도움을 줄지는 확신하기 어렵습니다.</p>
+<div class="prose"><p>유닛의 지속 확률도 50%를 넘자 모형은 모든 팀을 ‘지속’으로 분류했습니다. <strong>정답 수는 85팀에서 기준과 같은 72팀으로 줄었습니다.</strong> 네 팀을 빼자 결과가 달라져 다른 시기에도 유닛 여부가 유용할지는 확신하기 어렵습니다.</p>
 </div>
 <nav aria-label="핵심 읽기 5단계" class="route-step" style="--read:71.42857142857143%">
 <a href="#guide">핵심 읽기 5 / 7</a>
@@ -4087,7 +4112,7 @@ dtype: int64
 <div class="prose"><p><a id="s10"></a></p>
 <h2><span class="chapter-number">10.</span> 데이터 누출 실험</h2>
 <p><a id="leak"></a>
-<a href="#s9">9절의 로지스틱 회귀</a>는 유닛 여부로 5년 뒤 활동을 예측해 161팀 중 85팀을 맞혔습니다. 학습과 평가에 쓴 팀을 그대로 두고, 2026년의 위키백과 문서 분량과 수상 기록까지 알려 주면 어떻게 될까요?</p>
+<a href="#s9">9절의 모형</a>에 데뷔 당시 알 수 없었던 2026년의 위키백과 문서 분량과 수상 기록을 넣으면 어떻게 될까요? 학습과 평가에 쓰는 팀은 그대로 둡니다.</p>
 </div>
 <div class="jp-Cell jp-CodeCell jp-Notebook-cell celltag_fold" id="cell-id=leak-chart">
 <div class="jp-Cell-outputWrapper">
@@ -4142,7 +4167,7 @@ dtype: int64
 </details>
 </div>
 <div class="prose"><p>정확도는 <strong>52.8%에서 67.7%로</strong> 올랐습니다. 하지만 블랙핑크가 데뷔하던 2016년에 10년 뒤 위키백과 문서가 약 28만 자로 늘어날 것을 알 수 있었을까요?</p>
-<p>예측 시점에 알 수 없던 정보가 모형에 들어가는 현상을 <strong>데이터 누출</strong>이라고 합니다. 데뷔 연도로 행을 잘 나눠도 열에 미래 정보가 담기면 점수가 부풀 수 있습니다. <span class="references"><a href="https://scikit-learn.org/stable/common_pitfalls.html#data-leakage">scikit-learn의 데이터 누출 예제</a></span></p>
+<p>이렇게 미래 정보가 예측에 쓰이는 현상을 <strong>데이터 누출</strong>이라고 합니다. 데뷔 연도로 행을 나눴어도 각 열을 언제 알 수 있었는지 확인해야 합니다. <span class="references"><a href="https://scikit-learn.org/stable/common_pitfalls.html#data-leakage">scikit-learn의 데이터 누출 예제</a></span></p>
 </div>
 <nav aria-label="핵심 읽기 6단계" class="route-step" style="--read:85.71428571428571%">
 <a href="#guide">핵심 읽기 6 / 7</a>
@@ -4150,7 +4175,9 @@ dtype: int64
 </nav>
 <div class="prose"><p><a id="s11"></a></p>
 <h2><span class="chapter-number">11.</span> 결론과 한계</h2>
-<p>데뷔 1년 뒤부터 10년 뒤까지 비교하니 <strong>멈춘 팀 수는 2년 뒤, 멈춘 비율은 7년 뒤</strong>에 가장 높았습니다.</p>
+<p><strong>종료 건수는 데뷔 2년 뒤, 종료 비율은 7년 뒤</strong>에 가장 높았습니다.</p>
+<p>2026년 10월까지의 기록에서 데뷔 후 1년부터 10년까지 비교한 결과입니다. 2년 뒤에 50팀, 3년 뒤에 48팀이 멈췄습니다.</p>
+<p>같은 자료에서 <a href="#cutoff-2025">2025년 말까지만 관찰하면</a> 3년 뒤(47팀)가 2년 뒤(46팀)를 한 팀 앞섭니다. 종료 비율은 이때도 <strong>7년 뒤가 18.9%(32/169)로 가장 높았습니다.</strong></p>
 <table>
 <thead>
 <tr>
@@ -4172,12 +4199,12 @@ dtype: int64
 </tr>
 <tr>
 <td>두 집단의 비율은 달랐나?</td>
-<td>7년 뒤 연말까지 확인한 걸그룹 53팀 중 22팀, 보이그룹 89팀 중 8팀이 멈췄습니다.</td>
+<td>7년 뒤 연말까지 확인한 걸그룹의 41.5%, 보이그룹의 9.0%가 멈췄습니다.</td>
 <td><a href="#s8">8절</a></td>
 </tr>
 <tr>
 <td>5년 뒤를 예측할 수 있나?</td>
-<td>유닛 표시로 161팀 중 85팀을 맞혔지만, 학습에서 유닛 4팀을 빼면 72팀으로 줄었습니다. 미래 정보를 넣은 109팀은 실제 예측 성적으로 쓸 수 없습니다.</td>
+<td>유닛 여부로 예측했을 때 실제로 멈춘 89팀 중 18팀만 맞혔습니다. 미래 정보를 넣어 얻은 67.7%는 실제 예측 성적으로 쓸 수 없습니다.</td>
 <td><a href="#s9">9절</a> · <a href="#s10">10절</a></td>
 </tr>
 </tbody>
@@ -4253,7 +4280,7 @@ dtype: int64
 </tr>
 </tbody>
 </table>
-<p>두 문제 모두 <a href="https://github.com/GyeungUk/GyeungUk.github.io/blob/main/notebooks/kpop_survival.ipynb">노트북</a>의 본문을 10절까지 실행하면 풀 수 있습니다. 아래 심화 분석은 관심 있는 주제부터 펼쳐 읽어 보세요.</p>
+<p>두 문제 모두 <a href="https://github.com/GyeungUk/GyeungUk.github.io/blob/main/notebooks/kpop_survival.ipynb">노트북</a>의 본문을 10절까지 실행하면 풀 수 있습니다. 심화 분석은 관심 있는 주제부터 읽어도 됩니다. 코드를 실습할 때는 앞에서 만든 변수를 다시 쓰므로 노트북 순서대로 실행하세요.</p>
 </div>
 <details class="deep-dive">
 <summary>연습 문제 두 개와 실행 방법</summary>
@@ -4454,6 +4481,138 @@ python<span class="w"> </span>-m<span class="w"> </span>unittest<span class="w">
 </details>
 </div>
 <div class="prose"><p>가운데 95%는 +0.6~+13.0%p입니다. 하한이 0에 가깝고 구간이 넓습니다. 이 계산만으로 표본에 들어오지 않은 팀의 영향이나 활동 기간 기록의 오류까지 반영할 수는 없습니다.</p>
+<p><a id="cutoff-2025"></a></p>
+<h3>2025년 말까지만 관찰하면?</h3>
+<p>같은 수집본에서 2026년에 데뷔한 팀을 제외합니다. 2026년에 멈춘 팀은 2025년 말까지 활동한 것으로 기록합니다. <a href="#s7">7절의 함수</a>로 연차마다 분모와 건수를 다시 계산합니다.</p>
+</div>
+<div class="jp-Cell jp-CodeCell jp-Notebook-cell celltag_fold" id="cell-id=cutoff-comparison">
+<div class="jp-Cell-outputWrapper">
+<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
+</div>
+<div class="jp-OutputArea jp-Cell-outputArea">
+<div class="jp-OutputArea-child jp-OutputArea-executeResult">
+<div class="jp-RenderedHTMLCommon jp-RenderedHTML jp-OutputArea-output jp-OutputArea-executeResult" data-mime-type="text/html">
+<div>
+<style scoped="">
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+<thead>
+<tr style="text-align: right;">
+<th scope="col">데뷔 후</th>
+<th scope="col">그해까지 온 팀</th>
+<th scope="col">종료 팀</th>
+<th scope="col">종료 비율(%)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row">1</th>
+<td>508</td>
+<td>43</td>
+<td>8.5</td>
+</tr>
+<tr>
+<th scope="row">2</th>
+<td>442</td>
+<td>46</td>
+<td>10.4</td>
+</tr>
+<tr>
+<th scope="row">3</th>
+<td>367</td>
+<td>47</td>
+<td>12.8</td>
+</tr>
+<tr>
+<th scope="row">4</th>
+<td>303</td>
+<td>34</td>
+<td>11.2</td>
+</tr>
+<tr>
+<th scope="row">5</th>
+<td>257</td>
+<td>30</td>
+<td>11.7</td>
+</tr>
+<tr>
+<th scope="row">6</th>
+<td>209</td>
+<td>30</td>
+<td>14.4</td>
+</tr>
+<tr>
+<th scope="row">7</th>
+<td>169</td>
+<td>32</td>
+<td>18.9</td>
+</tr>
+<tr>
+<th scope="row">8</th>
+<td>131</td>
+<td>17</td>
+<td>13.0</td>
+</tr>
+<tr>
+<th scope="row">9</th>
+<td>102</td>
+<td>12</td>
+<td>11.8</td>
+</tr>
+<tr>
+<th scope="row">10</th>
+<td>79</td>
+<td>6</td>
+<td>7.6</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</div>
+</div>
+<details class="code">
+<summary>
+<span class="code-title">2025년 말 기준으로 1년부터 10년까지 다시 집계하기</span>
+<span class="code-action">
+<svg aria-hidden="true" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewbox="0 0 20 20" width="16"><path d="m5 6-4 4 4 4M15 6l4 4-4 4M12 3 8 17"></path></svg>
+<span class="open-code">코드 보기</span><span class="close-code">코드 접기</span>
+</span>
+</summary>
+<div class="highlight hl-ipython3"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">through_year_end</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">year</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""그해 연말에 관찰을 끝낸 것처럼 표를 되돌린다.</span>
+
+<span class="sd">    이후에 데뷔한 그룹은 빼고, 이후의 종료는 지운다.</span>
+<span class="sd">    """</span>
+    <span class="n">subset</span> <span class="o">=</span> <span class="n">data</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">data</span><span class="p">[</span><span class="s2">"debut_year"</span><span class="p">]</span><span class="o">.</span><span class="n">le</span><span class="p">(</span><span class="n">year</span><span class="p">)]</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
+    <span class="n">end_observed</span> <span class="o">=</span> <span class="n">subset</span><span class="p">[</span><span class="s2">"first_end_year"</span><span class="p">]</span><span class="o">.</span><span class="n">le</span><span class="p">(</span><span class="n">year</span><span class="p">)</span>
+    <span class="n">duration</span> <span class="o">=</span> <span class="n">subset</span><span class="p">[</span><span class="s2">"first_end_year"</span><span class="p">]</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">end_observed</span><span class="p">,</span> <span class="n">year</span><span class="p">)</span> <span class="o">-</span> <span class="n">subset</span><span class="p">[</span><span class="s2">"debut_year"</span><span class="p">]</span>
+    <span class="n">subset</span><span class="p">[</span><span class="s2">"first_end_year"</span><span class="p">]</span> <span class="o">=</span> <span class="n">subset</span><span class="p">[</span><span class="s2">"first_end_year"</span><span class="p">]</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">end_observed</span><span class="p">)</span>
+    <span class="n">subset</span><span class="p">[</span><span class="s2">"duration"</span><span class="p">]</span> <span class="o">=</span> <span class="n">duration</span><span class="o">.</span><span class="n">mask</span><span class="p">(</span><span class="n">duration</span><span class="o">.</span><span class="n">eq</span><span class="p">(</span><span class="mi">0</span><span class="p">),</span> <span class="mf">0.5</span><span class="p">)</span>
+    <span class="n">subset</span><span class="p">[</span><span class="s2">"event"</span><span class="p">]</span> <span class="o">=</span> <span class="n">end_observed</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">int</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">subset</span>
+
+<span class="n">complete</span> <span class="o">=</span> <span class="n">through_year_end</span><span class="p">(</span><span class="n">surv</span><span class="p">,</span> <span class="n">TODAY_YEAR</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span>
+<span class="k">assert</span> <span class="n">complete</span><span class="p">[</span><span class="s2">"event"</span><span class="p">]</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span> <span class="o">==</span> <span class="n">surv</span><span class="p">[</span><span class="s2">"first_end_year"</span><span class="p">]</span><span class="o">.</span><span class="n">le</span><span class="p">(</span><span class="n">TODAY_YEAR</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span>
+
+<span class="n">annual_2025</span> <span class="o">=</span> <span class="n">annual_rates</span><span class="p">(</span><span class="n">complete</span><span class="p">)</span>
+<span class="n">annual_2025</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
+</pre></div>
+</details>
+</div>
+<div class="prose"><p>2026년에는 데뷔 2년 뒤에 멈춘 팀이 4팀, 3년 뒤에 멈춘 팀이 1팀 더해지면서 두 순위가 바뀌었습니다. <a href="#s11">결론으로 돌아가기</a></p>
 <h3>정의를 하나씩 바꾸면?</h3>
 <p>시작 연도, 마지막 관찰일, 비교할 연차, 포함할 팀, 활동의 끝을 정하는 기준을 한 번에 하나씩 바꿨습니다. 첫 줄이 기본 분석입니다.</p>
 </div>
@@ -4578,20 +4737,7 @@ python<span class="w"> </span>-m<span class="w"> </span>unittest<span class="w">
 <span class="open-code">코드 보기</span><span class="close-code">코드 접기</span>
 </span>
 </summary>
-<div class="highlight hl-ipython3"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">through_year_end</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">year</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">"""그해 연말에 관찰을 끝낸 것처럼 표를 되돌린다.</span>
-
-<span class="sd">    이후에 데뷔한 그룹은 빼고, 이후의 종료는 지운다.</span>
-<span class="sd">    """</span>
-    <span class="n">subset</span> <span class="o">=</span> <span class="n">data</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">data</span><span class="p">[</span><span class="s2">"debut_year"</span><span class="p">]</span><span class="o">.</span><span class="n">le</span><span class="p">(</span><span class="n">year</span><span class="p">)]</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
-    <span class="n">end_observed</span> <span class="o">=</span> <span class="n">subset</span><span class="p">[</span><span class="s2">"first_end_year"</span><span class="p">]</span><span class="o">.</span><span class="n">le</span><span class="p">(</span><span class="n">year</span><span class="p">)</span>
-    <span class="n">duration</span> <span class="o">=</span> <span class="n">subset</span><span class="p">[</span><span class="s2">"first_end_year"</span><span class="p">]</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">end_observed</span><span class="p">,</span> <span class="n">year</span><span class="p">)</span> <span class="o">-</span> <span class="n">subset</span><span class="p">[</span><span class="s2">"debut_year"</span><span class="p">]</span>
-    <span class="n">subset</span><span class="p">[</span><span class="s2">"first_end_year"</span><span class="p">]</span> <span class="o">=</span> <span class="n">subset</span><span class="p">[</span><span class="s2">"first_end_year"</span><span class="p">]</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">end_observed</span><span class="p">)</span>
-    <span class="n">subset</span><span class="p">[</span><span class="s2">"duration"</span><span class="p">]</span> <span class="o">=</span> <span class="n">duration</span><span class="o">.</span><span class="n">mask</span><span class="p">(</span><span class="n">duration</span><span class="o">.</span><span class="n">eq</span><span class="p">(</span><span class="mi">0</span><span class="p">),</span> <span class="mf">0.5</span><span class="p">)</span>
-    <span class="n">subset</span><span class="p">[</span><span class="s2">"event"</span><span class="p">]</span> <span class="o">=</span> <span class="n">end_observed</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">int</span><span class="p">)</span>
-    <span class="k">return</span> <span class="n">subset</span>
-
-<span class="k">def</span><span class="w"> </span><span class="nf">with_end</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">end_year</span><span class="p">):</span>
+<div class="highlight hl-ipython3"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">with_end</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">end_year</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""끝의 정의만 바꾼 표. end_year가 비어 있으면 2026년까지 진행 중인 것으로 본다."""</span>
     <span class="n">out</span> <span class="o">=</span> <span class="n">data</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
     <span class="n">duration</span> <span class="o">=</span> <span class="n">end_year</span><span class="o">.</span><span class="n">fillna</span><span class="p">(</span><span class="n">TODAY_YEAR</span><span class="p">)</span> <span class="o">-</span> <span class="n">out</span><span class="p">[</span><span class="s2">"debut_year"</span><span class="p">]</span>
@@ -4606,9 +4752,6 @@ python<span class="w"> </span>-m<span class="w"> </span>unittest<span class="w">
 <span class="n">duration</span> <span class="o">=</span> <span class="n">by_start</span><span class="p">[</span><span class="s2">"first_end_year"</span><span class="p">]</span><span class="o">.</span><span class="n">fillna</span><span class="p">(</span><span class="n">TODAY_YEAR</span><span class="p">)</span> <span class="o">-</span> <span class="n">first_start</span>
 <span class="k">assert</span> <span class="n">first_start</span><span class="o">.</span><span class="n">notna</span><span class="p">()</span><span class="o">.</span><span class="n">all</span><span class="p">()</span> <span class="ow">and</span> <span class="n">duration</span><span class="o">.</span><span class="n">ge</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span><span class="o">.</span><span class="n">all</span><span class="p">()</span>
 <span class="n">by_start</span><span class="p">[</span><span class="s2">"duration"</span><span class="p">]</span> <span class="o">=</span> <span class="n">duration</span><span class="o">.</span><span class="n">mask</span><span class="p">(</span><span class="n">duration</span><span class="o">.</span><span class="n">eq</span><span class="p">(</span><span class="mi">0</span><span class="p">),</span> <span class="mf">0.5</span><span class="p">)</span>
-
-<span class="n">complete</span> <span class="o">=</span> <span class="n">through_year_end</span><span class="p">(</span><span class="n">surv</span><span class="p">,</span> <span class="n">TODAY_YEAR</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span>
-<span class="k">assert</span> <span class="n">complete</span><span class="p">[</span><span class="s2">"event"</span><span class="p">]</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span> <span class="o">==</span> <span class="n">surv</span><span class="p">[</span><span class="s2">"first_end_year"</span><span class="p">]</span><span class="o">.</span><span class="n">le</span><span class="p">(</span><span class="n">TODAY_YEAR</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span>
 
 <span class="n">by_disband</span> <span class="o">=</span> <span class="n">with_end</span><span class="p">(</span><span class="n">surv</span><span class="p">,</span> <span class="n">surv</span><span class="p">[</span><span class="s2">"disband_year"</span><span class="p">])</span>
 <span class="n">variants</span> <span class="o">=</span> <span class="p">{</span>
@@ -5441,6 +5584,11 @@ python<span class="w"> </span>-m<span class="w"> </span>unittest<span class="w">
 <p>자료는 영어 위키백과에서 가져왔으며 <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.ko">CC BY-SA 4.0</a>에 따라 출처를 밝히고 같은 조건으로 공유합니다.</p>
 </div>
 </div></details>
+<details class="deep-dive">
+<summary>전체 노트북 실행 후 검산</summary>
+<div class="dive-body">
+<div class="prose"><p>심화 분석에서 만든 변수도 확인합니다. 노트북의 앞선 셀을 모두 실행한 뒤 마지막 셀을 실행하세요.</p>
+</div>
 <div class="jp-Cell jp-CodeCell jp-Notebook-cell celltag_fold" id="cell-id=check-numbers">
 <div class="inline-result">
 <span aria-hidden="true" class="result-label">검산 · 본문과 연습 문제의 숫자 확인하기</span>
@@ -5494,7 +5642,10 @@ python<span class="w"> </span>-m<span class="w"> </span>unittest<span class="w">
         <span class="ow">and</span> <span class="nb">len</span><span class="p">(</span><span class="n">surv</span><span class="o">.</span><span class="n">query</span><span class="p">(</span><span class="s2">"from_show and event == 1 and duration &lt;= 2"</span><span class="p">))</span> <span class="o">==</span> <span class="mi">19</span><span class="p">,</span>
     <span class="s2">"연차별 건수와 비율"</span><span class="p">:</span> <span class="n">annual</span><span class="p">[</span><span class="s2">"종료 팀"</span><span class="p">]</span><span class="o">.</span><span class="n">idxmax</span><span class="p">()</span> <span class="o">==</span> <span class="mi">2</span>
         <span class="ow">and</span> <span class="n">annual</span><span class="p">[</span><span class="s2">"종료 비율(%)"</span><span class="p">]</span><span class="o">.</span><span class="n">idxmax</span><span class="p">()</span> <span class="o">==</span> <span class="mi">7</span>
-        <span class="ow">and</span> <span class="n">annual</span><span class="o">.</span><span class="n">loc</span><span class="p">[[</span><span class="mi">2</span><span class="p">,</span> <span class="mi">6</span><span class="p">,</span> <span class="mi">7</span><span class="p">]]</span><span class="o">.</span><span class="n">iloc</span><span class="p">[:,</span> <span class="p">:</span><span class="mi">2</span><span class="p">]</span><span class="o">.</span><span class="n">values</span><span class="o">.</span><span class="n">tolist</span><span class="p">()</span> <span class="o">==</span> <span class="p">[[</span><span class="mi">465</span><span class="p">,</span> <span class="mi">50</span><span class="p">],</span> <span class="p">[</span><span class="mi">227</span><span class="p">,</span> <span class="mi">32</span><span class="p">],</span> <span class="p">[</span><span class="mi">179</span><span class="p">,</span> <span class="mi">34</span><span class="p">]],</span>
+        <span class="ow">and</span> <span class="n">annual</span><span class="o">.</span><span class="n">loc</span><span class="p">[[</span><span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">6</span><span class="p">,</span> <span class="mi">7</span><span class="p">]]</span><span class="o">.</span><span class="n">iloc</span><span class="p">[:,</span> <span class="p">:</span><span class="mi">2</span><span class="p">]</span><span class="o">.</span><span class="n">values</span><span class="o">.</span><span class="n">tolist</span><span class="p">()</span> <span class="o">==</span> <span class="p">[[</span><span class="mi">465</span><span class="p">,</span> <span class="mi">50</span><span class="p">],</span> <span class="p">[</span><span class="mi">396</span><span class="p">,</span> <span class="mi">48</span><span class="p">],</span> <span class="p">[</span><span class="mi">227</span><span class="p">,</span> <span class="mi">32</span><span class="p">],</span> <span class="p">[</span><span class="mi">179</span><span class="p">,</span> <span class="mi">34</span><span class="p">]]</span>
+        <span class="ow">and</span> <span class="n">annual_2025</span><span class="p">[</span><span class="s2">"종료 팀"</span><span class="p">]</span><span class="o">.</span><span class="n">idxmax</span><span class="p">()</span> <span class="o">==</span> <span class="mi">3</span> <span class="ow">and</span> <span class="n">annual_2025</span><span class="p">[</span><span class="s2">"종료 비율(%)"</span><span class="p">]</span><span class="o">.</span><span class="n">idxmax</span><span class="p">()</span> <span class="o">==</span> <span class="mi">7</span>
+        <span class="ow">and</span> <span class="n">annual_2025</span><span class="o">.</span><span class="n">loc</span><span class="p">[[</span><span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">7</span><span class="p">]]</span><span class="o">.</span><span class="n">iloc</span><span class="p">[:,</span> <span class="p">:</span><span class="mi">2</span><span class="p">]</span><span class="o">.</span><span class="n">values</span><span class="o">.</span><span class="n">tolist</span><span class="p">()</span> <span class="o">==</span> <span class="p">[[</span><span class="mi">442</span><span class="p">,</span> <span class="mi">46</span><span class="p">],</span> <span class="p">[</span><span class="mi">367</span><span class="p">,</span> <span class="mi">47</span><span class="p">],</span> <span class="p">[</span><span class="mi">169</span><span class="p">,</span> <span class="mi">32</span><span class="p">]]</span>
+        <span class="ow">and</span> <span class="nb">round</span><span class="p">(</span><span class="n">annual_2025</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="mi">7</span><span class="p">,</span> <span class="s2">"종료 비율(%)"</span><span class="p">],</span> <span class="mi">1</span><span class="p">)</span> <span class="o">==</span> <span class="mf">18.9</span><span class="p">,</span>
     <span class="s2">"이웃 연차"</span><span class="p">:</span> <span class="p">(</span><span class="n">near_count</span><span class="p">,</span> <span class="n">near_total</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">gap</span><span class="p">,</span> <span class="mi">1</span><span class="p">))</span> <span class="o">==</span> <span class="p">(</span><span class="mi">92</span><span class="p">,</span> <span class="mi">747</span><span class="p">,</span> <span class="mf">6.7</span><span class="p">)</span>
         <span class="ow">and</span> <span class="n">np</span><span class="o">.</span><span class="n">isclose</span><span class="p">(</span><span class="n">gap</span><span class="p">,</span> <span class="n">main</span><span class="p">[</span><span class="s2">"diff"</span><span class="p">]),</span>
     <span class="s2">"7년 뒤의 34팀"</span><span class="p">:</span> <span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">seven</span><span class="p">),</span> <span class="n">seven</span><span class="p">[</span><span class="s2">"reunited"</span><span class="p">]</span><span class="o">.</span><span class="n">sum</span><span class="p">())</span> <span class="o">==</span> <span class="p">(</span><span class="mi">34</span><span class="p">,</span> <span class="mi">10</span><span class="p">)</span>
@@ -5515,6 +5666,7 @@ python<span class="w"> </span>-m<span class="w"> </span>unittest<span class="w">
         <span class="ow">and</span> <span class="n">features</span> <span class="o">==</span> <span class="p">[</span><span class="s2">"spinoff"</span><span class="p">]</span> <span class="ow">and</span> <span class="n">np</span><span class="o">.</span><span class="n">allclose</span><span class="p">(</span><span class="nb">sorted</span><span class="p">(</span><span class="nb">set</span><span class="p">(</span><span class="n">prob</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">3</span><span class="p">))),</span> <span class="p">[</span><span class="mf">0.478</span><span class="p">,</span> <span class="mf">0.677</span><span class="p">]),</span>
     <span class="s2">"기준선과 예측, 누출"</span><span class="p">:</span> <span class="p">(</span><span class="n">base_correct</span><span class="p">,</span> <span class="n">model_correct</span><span class="p">,</span> <span class="n">leaked_correct</span><span class="p">)</span> <span class="o">==</span> <span class="p">(</span><span class="mi">72</span><span class="p">,</span> <span class="mi">85</span><span class="p">,</span> <span class="mi">109</span><span class="p">)</span>
         <span class="ow">and</span> <span class="n">ml_cm</span><span class="o">.</span><span class="n">tolist</span><span class="p">()</span> <span class="o">==</span> <span class="p">[[</span><span class="mi">18</span><span class="p">,</span> <span class="mi">71</span><span class="p">],</span> <span class="p">[</span><span class="mi">5</span><span class="p">,</span> <span class="mi">67</span><span class="p">]]</span>
+        <span class="ow">and</span> <span class="p">[</span><span class="nb">round</span><span class="p">(</span><span class="mi">100</span> <span class="o">*</span> <span class="n">x</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="p">(</span><span class="n">end_recall</span><span class="p">,</span> <span class="n">stay_recall</span><span class="p">,</span> <span class="n">stay_precision</span><span class="p">)]</span> <span class="o">==</span> <span class="p">[</span><span class="mf">20.2</span><span class="p">,</span> <span class="mf">93.1</span><span class="p">,</span> <span class="mf">48.6</span><span class="p">]</span>
         <span class="ow">and</span> <span class="n">np</span><span class="o">.</span><span class="n">array_equal</span><span class="p">(</span><span class="n">pred</span><span class="p">,</span> <span class="p">(</span><span class="o">~</span><span class="n">ml_test</span><span class="p">[</span><span class="s2">"spinoff"</span><span class="p">])</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">int</span><span class="p">)),</span>
     <span class="s2">"연습 문제"</span><span class="p">:</span> <span class="nb">round</span><span class="p">(</span><span class="n">annual</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="mi">7</span><span class="p">,</span> <span class="s2">"종료 비율(%)"</span><span class="p">]</span> <span class="o">-</span> <span class="n">annual</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="mi">6</span><span class="p">,</span> <span class="s2">"종료 비율(%)"</span><span class="p">],</span> <span class="mi">1</span><span class="p">)</span> <span class="o">==</span> <span class="mf">4.9</span>
         <span class="ow">and</span> <span class="p">((</span><span class="n">pred</span> <span class="o">==</span> <span class="mi">1</span><span class="p">)</span> <span class="o">&amp;</span> <span class="p">(</span><span class="n">y_test</span> <span class="o">==</span> <span class="mi">0</span><span class="p">))</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span> <span class="o">==</span> <span class="mi">71</span><span class="p">,</span>
@@ -5539,6 +5691,9 @@ python<span class="w"> </span>-m<span class="w"> </span>unittest<span class="w">
 </pre></div>
 </details>
 </div>
+<div class="prose"><p>검산에 실패하면 오류 메시지에 표시된 항목부터 확인하세요.</p>
+</div>
+</div></details>
 </article>
 </div>
 </main>

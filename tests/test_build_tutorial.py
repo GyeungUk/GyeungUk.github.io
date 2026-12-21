@@ -663,6 +663,43 @@ class PublishedFilesTests(unittest.TestCase):
         self.assertNotIn("CoxPHFitter", main)
         self.assertIn("CoxPHFitter", extra)
 
+    def test_web_practice_includes_the_columns_needed_before_saving(self):
+        # '코드 보기'만 순서대로 펼쳐도 열 생성이 저장보다 먼저 나와야 한다.
+        main = [cell["id"] for cell in self.page.select(".story > .jp-CodeCell")]
+        order = ["04_clean-f7ffb516", "04_clean-1e12dbd2", "04_clean-12642bcc", "04_clean-8c9f16d7"]
+        start = main.index("cell-id=" + order[0])
+        self.assertEqual(main[start:start + 4], ["cell-id=" + step for step in order])
+        check = self.page.find(id="cell-id=check-numbers").find_parent(class_="deep-dive")
+        self.assertIn("전체 노트북", check.summary.get_text())
+
+    def test_recall_labels_and_precision_match_the_confusion_matrix(self):
+        rows = self.page.select(".celltag_confusion tbody tr")
+        (ended, missed), (false_end, stayed) = [
+            [int(td.get_text()) for td in row.select("td")] for row in rows
+        ]
+        expected = {
+            "전체 정확도": (ended + stayed) / (ended + missed + false_end + stayed),
+            "종료 재현율": ended / (ended + missed),
+            "지속 재현율": stayed / (false_end + stayed),
+        }
+        results = self.page.select_one(".prose.metrics")
+        actual = {li.strong.get_text(): li.select_one(".meter").get_text() for li in results.select("li")}
+        self.assertEqual(actual, {label: f"{rate:.1%}" for label, rate in expected.items()})
+        self.assertIn(f"정밀도는 {stayed / (missed + stayed):.1%}", results.get_text())
+
+    def test_year_end_comparison_matches_the_available_cohorts(self):
+        # 각 연차가 2025년 안에 오는 팀만 분모에 포함한다.
+        data = build.read_table(self.table)
+        display = self.page.find(id="cell-id=cutoff-comparison")
+        rows = display.select("tbody tr")
+        self.assertEqual(len(rows), 10)
+        for year, row in enumerate(rows, 1):
+            active = data[(data.debut_year + year <= 2025) & (data.duration >= year)]
+            ended = active.first_end_year.eq(active.debut_year + year).sum()
+            self.assertEqual([float(c.get_text()) for c in row.select("th,td")],
+                             [year, len(active), ended, round(100 * ended / len(active), 1)])
+        self.assertIn("18.9%", self.page.select_one(".prose:has(#s11)").get_text())
+
     def test_page_was_built_from_the_saved_notebook_and_table(self):
         def embedded(name):
             return json.loads(self.page.find(id=name).string)

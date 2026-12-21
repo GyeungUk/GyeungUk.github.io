@@ -501,16 +501,17 @@ dialog.zoom img { display:block; max-width:none; }
   }
   .celltag_confusion tr:first-child td:nth-child(2) { background:#f0ebfa; color:var(--plum); }
   .celltag_confusion tr:last-child td:last-child { background:#ddf6ef; color:var(--teal); }
-  .prose.metrics ul { gap:.8rem; }
+  .prose.metrics ul { gap:.8rem; margin:1.15rem 0; }
   .prose.metrics ul li { padding:0; border:0; text-align:center; text-wrap:balance; }
   .prose.metrics li strong:first-child { color:var(--ink); font-size:1.06em; font-weight:620; }
   .prose.metrics li strong.meter {
-    position:relative; display:grid; place-items:center; width:min(91%,7.6rem); aspect-ratio:1;
-    margin:.48rem auto .6rem; color:var(--ink); font-size:clamp(1.03rem,4.85vw,1.62rem);
+    position:relative; display:grid; place-items:center; width:min(96%,6.05rem); aspect-ratio:1;
+    margin:.4rem auto .45rem; color:var(--ink); font-size:clamp(1.03rem,4.85vw,1.33rem);
   }
   .meter svg { display:block; position:absolute; inset:0; width:100%; height:100%; transform:rotate(-90deg); }
-  .meter circle { fill:none; stroke:#e8ecf3; stroke-width:7; }
+  .meter circle { fill:none; stroke:#e8ecf3; stroke-width:6; }
   .meter circle + circle { stroke:#096bd8; stroke-linecap:round; }
+  /* 혼동행렬에서 맞힌 두 칸의 색과 종료·지속 재현율의 색을 맞춘다. */
   .metrics li:nth-child(2) .meter circle + circle { stroke:var(--plum); }
   .metrics li:nth-child(3) .meter circle + circle { stroke:var(--teal); }
 }
@@ -664,12 +665,14 @@ dialog.zoom img { display:block; max-width:none; }
   .dot-matrix i::before { print-color-adjust:exact; }
   .page { width:100%; border:0; }
   .all-years:not([open]), .guide-section, .route-step, .deep-dive:not([open]) { display:none; }
-  .prose:has(> h2) { margin-top:2.2rem; }
+  .prose:has(> h2) { margin-top:1.9rem; }
   .prose h2 { font-size:1.8rem; }
-  .prose h3 { margin-top:1.5rem; font-size:1.23rem; }
-  .prose p { margin-bottom:.85em; }
-  .jp-CodeCell { margin-block:.75rem 1rem; }
-  figure.chart img { max-height:115mm; object-fit:contain; }
+  .prose h3 { margin-top:1.3rem; font-size:1.23rem; }
+  .prose p { margin-bottom:.78em; line-height:1.66; break-inside:avoid; }
+  .prose:has(#s12) { break-inside:avoid; }
+  .jp-CodeCell { margin-block:.65rem .9rem; }
+  .jp-CodeCell.jp-mod-noOutputs:has(> details.code:not([open])) { display:none; }
+  figure.chart img { max-height:100mm; object-fit:contain; }
   .dataframe { font-size:.79rem; }
   td, th, .dataframe td, .dataframe th { padding:.4rem .48rem; }
   .dataframe td, .risk-chart, .metrics, .prose strong { print-color-adjust:exact; }
