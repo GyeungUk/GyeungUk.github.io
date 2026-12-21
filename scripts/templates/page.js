@@ -68,69 +68,20 @@
     reveal();
   }
 
-  function codeToggle() {
-    const cells = $$('details.code');
-    const mode = $('#code-mode');
-    if (!mode || !cells.length) return;
-    const buttons = $$('button', mode);
-    const keyCells = new Set(cells.filter(cell => cell.open));
-    const autoOpened = new Set();
-    const reflect = () => {
-      let current;
-      if (cells.every(cell => !cell.open)) current = 'none';
-      else if (cells.every(cell => cell.open === keyCells.has(cell))) current = 'key';
-      else if (cells.every(cell => cell.open)) current = 'all';
-      // 개별 코드를 펼친 경우에는 일치하는 표시 방식만 강조한다.
-      for (const button of buttons) button.setAttribute('aria-pressed', button.value === current);
-    };
-    for (const cell of keyCells) cell.open = false;
-    mode.hidden = false;
-    reflect();
-    mode.addEventListener('click', event => {
-      const button = event.target.closest('button');
-      if (!button) return;
-      // 코드 높이가 달라져도 읽던 본문의 첫 줄을 같은 화면 위치에 둔다.
-      const top = $('.topbar').getBoundingClientRect().bottom;
-      const anchor = scrollY > 0 && $$('.story :is(h2,h3,p,summary,figure,table,.route-step,.widget,.jp-RenderedText)')
-        .find(node => {
-          // 일부 브라우저는 닫힌 details 안에서도 가상 레이아웃의 좌표를 반환한다.
-          if (node.closest('details:not([open]) > :not(summary)')) return false;
-          const rect = node.getBoundingClientRect();
-          return rect.height > 0 && rect.bottom > top && rect.top < innerHeight;
-        });
-      const before = anchor && anchor.getBoundingClientRect().top;
-      const all = button.value === 'all';
-      if (!all) {
-        for (const section of autoOpened) {
-          if (!anchor || !section.contains(anchor)) section.open = false;
-        }
-        autoOpened.clear();
-      }
-      for (const cell of cells) {
-        if (all) {
-          const section = cell.closest('details.deep-dive:not([open])');
-          if (section) {
-            autoOpened.add(section);
-            section.open = true;
-          }
-        }
-        cell.open = all || (button.value === 'key' && keyCells.has(cell));
-      }
-      reflect();
-      markScrollableOutputs();
-      if (anchor) scrollBy(0, anchor.getBoundingClientRect().top - before);
-    });
-    for (const cell of cells) cell.addEventListener('toggle', reflect);
-  }
-
-  // 실습 코드만 복사한다. 클립보드를 쓸 수 없는 환경에서는 코드만 선택한다.
-  function practice() {
-    const lesson = $('#exercises')?.closest('.prose');
-    if (!lesson) return;
-    for (const [index, block] of $$('.highlight:has(+ .checkpoint) pre', lesson).entries()) {
-      const copy = el('button', {type:'button', text:'코드 복사', 'aria-label':(index + 1) + '번 실습 코드 복사'});
+  // 출력과 버튼 문구를 제외한 해당 셀의 소스만 복사한다.
+  function codeCopy() {
+    const exercises = $('#exercises')?.closest('.prose');
+    const examples = exercises ? $$('.highlight:has(+ .checkpoint) pre', exercises) : [];
+    for (const block of [...$$('details.code pre'), ...examples]) {
+      const cell = block.closest('details.code');
+      const title = cell ? $('.code-title', cell).textContent : (examples.indexOf(block) + 1) + '번 실습';
+      const copy = el('button', {type:'button', text:'코드 복사', 'aria-label':title + ' 코드 복사'});
       const message = el('span', {role:'status'});
       const heading = el('div', {class:'practice-tools'}, message, copy);
+      if (cell) {
+        const count = block.textContent.trimEnd().split('\n').length;
+        heading.prepend(el('span', {class:'code-info', text:'Python · ' + count + '줄'}));
+      }
       block.before(heading);
       let timer;
       copy.addEventListener('click', async () => {
@@ -782,7 +733,7 @@
     show(data.groups.find(group => group.ko === root.dataset.initial) || data.groups[0]);
   }
 
-  for (const start of [contents, revealTarget, codeToggle, practice, reading, alignTableCells, shortCells, scrollableOutputs, zoom, kmExplorer, groupFinder]) {
+  for (const start of [contents, revealTarget, codeCopy, reading, alignTableCells, shortCells, scrollableOutputs, zoom, kmExplorer, groupFinder]) {
     try {
       start();
     } catch (error) {

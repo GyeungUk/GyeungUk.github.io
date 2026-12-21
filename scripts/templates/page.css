@@ -44,16 +44,6 @@ button { font:inherit; }
 body:has(.toc-inline:popover-open) .toc-link::after { transform:rotate(225deg); vertical-align:0; }
 .toc-link .place { display:none; }
 .topbar a[aria-current] { color:var(--accent); font-weight:650; }
-#code-mode { display:flex; flex:none; gap:2px; padding:3px; border-radius:.68rem; background:#eff0f3; }
-#code-mode button {
-  padding:.36em .8em; border:0; border-radius:.52rem; background:transparent; color:#51525b;
-  font-size:.94em; font-weight:550; line-height:1.4; letter-spacing:-.02em; white-space:nowrap; cursor:pointer;
-}
-#code-mode button:hover { color:var(--ink); background:#ffffff80; }
-#code-mode [aria-pressed=true] {
-  color:var(--ink); background:var(--paper); box-shadow:0 1px 4px #1618241f, 0 0 0 1px #17192308;
-}
-#code-mode button:focus-visible { outline-offset:0; }
 .topbar a:hover { color:var(--accent); }
 .progress { height:2px; margin-bottom:-1px; background:linear-gradient(90deg,#eb3159,#ff8c5b); transform:scaleX(0); transform-origin:0 50%; }
 
@@ -222,7 +212,7 @@ pre { margin:0; padding:.9rem 1rem; overflow-x:auto; font-size:.8rem; line-heigh
 pre code { padding:0; font-size:inherit; background:none; }
 .prose .highlight { margin:1.2rem 0 1.5rem; background:var(--soft); border:1px solid var(--rule); border-radius:6px; }
 .practice-tools { display:flex; align-items:center; justify-content:flex-end; gap:.6rem; font-size:.82rem; padding:0 .9rem; color:var(--muted); border-bottom:1px solid var(--rule); }
-.practice-tools button { padding:.5rem 0; border:0; background:none; font-weight:700; color:var(--accent); cursor:pointer; }
+.practice-tools button { flex:none; padding:.5rem 0; border:0; background:none; color:var(--accent); font-weight:550; white-space:nowrap; cursor:pointer; }
 .practice-tools button:hover { text-decoration:underline; }
 math[display="block"] { display:block math; margin:1.1rem auto; overflow-x:auto; }
 .anchor-link { display:none; }
@@ -230,28 +220,34 @@ math[display="block"] { display:block math; margin:1.1rem auto; overflow-x:auto;
 /* ── 코드와 출력 ── */
 .jp-CodeCell { margin-block:.75rem 1rem; }
 details.code > summary {
-  display:flex; align-items:center; gap:.45rem; width:fit-content; max-width:100%; min-height:1.85rem;
-  padding:.2rem .15rem .2rem 0; color:#515661; font-size:.86rem; font-weight:520; line-height:1.45;
+  display:flex; align-items:center; justify-content:space-between; gap:.85rem;
+  min-height:2rem; padding:.2rem 0; color:var(--muted); font-size:.86rem; line-height:1.45;
   list-style:none; cursor:pointer; user-select:none;
 }
 details.code > summary::-webkit-details-marker { display:none; }
-details.code > summary svg { flex:none; color:var(--accent); }
-details.code > summary::after {
-  content:""; flex:none; width:.4em; height:.4em; margin-left:.1em; border:solid currentColor;
+.code-action {
+  flex:none; display:inline-flex; align-items:center; gap:.32rem; color:var(--accent);
+  font-size:.83rem; font-weight:550; white-space:nowrap;
+}
+.code-action::after {
+  content:""; width:.4em; height:.4em; margin-inline:.1em .15em; border:solid currentColor;
   border-width:0 1.5px 1.5px 0; transform:translateY(-.12em) rotate(45deg);
 }
-details.code[open] > summary::after { transform:translateY(.1em) rotate(225deg); }
-details.code[open] > summary, details.code > summary:hover { color:var(--accent); }
-details.code > summary:hover .code-title { text-decoration:underline; text-underline-offset:.2em; }
-details.code .highlight { background:var(--soft); border-radius:.7rem; margin-top:.22rem; }
-details.code pre { padding:.62rem .9rem; line-height:1.5; }
+details.code[open] .code-action::after { transform:translateY(.1em) rotate(225deg); }
+details.code:not([open]) .close-code, details.code[open] .open-code { display:none; }
+details.code > summary:hover .code-action { color:var(--ink); }
+details.code .highlight { background:var(--soft); border-radius:.7rem; margin-top:.3rem; }
+details.code pre { padding:.72rem .9rem; line-height:1.5; }
+.code-info { margin-right:auto; white-space:nowrap; font-variant-numeric:tabular-nums; }
+.inline-result .result-label { display:none; }
+.jp-Cell-outputWrapper + details.code { margin-top:.3rem; }
 .highlight :is(.n,.p) { color:#212530; }
 .highlight :is(.o,.c,.c1,.cm) { color:#555b6a; }
 .highlight :is(.k,.kn,.kc,.nb,.ow) { color:#75378f; }
 .highlight :is(.m,.mi,.mf) { color:#1653aa; }
 .highlight :is(.s,.s1,.s2,.si,.sa) { color:#00695f; }
 .jp-OutputArea-child { margin-top:.72rem; }
-:where(details.code:not([open]) + .jp-Cell-outputWrapper) .jp-OutputArea-child:first-child { margin-top:.4rem; }
+.jp-OutputArea-child:first-child { margin-top:0; }
 /* 출력한 글은 긴 줄을 접어 보여 준다. 표는 낱말 중간에서 끊지 않고, 넘치면 가로로 넘겨 본다. */
 .jp-RenderedText pre { padding:.28rem .95rem; color:var(--ink); font-size:.83rem; line-height:1.74; white-space:pre-wrap; overflow-wrap:anywhere; border-left:2px solid #81bbff; }
 .jp-RenderedHTML { overflow-x:auto; background:linear-gradient(to right, var(--paper) 40%, transparent) left / 2.2rem 100% no-repeat local, linear-gradient(to left, var(--paper) 40%, transparent) right / 2.2rem 100% no-repeat local, linear-gradient(to right, rgb(32 38 38 / 14%), transparent) left / .7rem 100% no-repeat scroll, linear-gradient(to left, rgb(32 38 38 / 14%), transparent) right / .7rem 100% no-repeat scroll; }
@@ -330,7 +326,7 @@ dialog.zoom img { display:block; max-width:none; }
   .topbar nav { justify-content:space-between; gap:.8rem; }
 }
 @media (max-width:640px) {
-  /* 핵심 코드는 좁은 화면에서도 한 줄의 끝을 바로 읽을 수 있게 한다. */
+  /* 짧은 예제는 좁은 화면에서도 한 줄의 끝을 바로 읽을 수 있게 한다. */
   .jp-CodeCell:not(.celltag_fold) .highlight pre {
     white-space:pre-wrap;
     word-break:normal;
@@ -338,9 +334,9 @@ dialog.zoom img { display:block; max-width:none; }
     padding:.8rem; font-size:.79rem;
   }
   .prose ul, .prose ol { margin-bottom:1.15em; }
+  .practice-tools { flex-wrap:wrap; gap:.1rem .55rem; padding-inline:.65rem; }
+  .practice-tools [role=status]:not(:empty) { order:1; width:100%; padding-bottom:.4rem; }
   .topbar nav { gap:.4rem; font-size:clamp(.78rem,3.5vw,.88rem); }
-  #code-mode button { padding:.45em .56em; }
-  #code-mode button span { position:absolute; clip-path:inset(50%); width:1px; overflow:hidden; }
   .topbar a, .toc-link { line-height:3rem; }
   .topbar nav, .page, .hero, .site-footer div { width:calc(100% - 2.5rem); }
   .lead-copy h1 { font-size:clamp(1.91rem,9.2vw,3rem); letter-spacing:-.05em; }
@@ -493,9 +489,8 @@ dialog.zoom img { display:block; max-width:none; }
   :root { --frame:45rem; --text:100%; --body:#37393e; }
   body { -webkit-font-smoothing:antialiased; }
   .hero, .story { font-size:calc(1rem - 1px); }
-  .topbar nav { width:min(100% - 3rem, var(--frame)); gap:.9rem; font-size:.83rem; }
+  .topbar nav { width:min(100% - 3rem, var(--frame)); gap:1.55rem; font-size:.83rem; }
   .topbar .brand { gap:.5rem; font-size:.88rem; font-weight:550; }
-  #code-mode button { padding-inline:.64em; }
   .toc-inline a { gap:.45rem; font-size:.87rem; }
   .hero { padding-top:clamp(1.55rem,4.2vh,2.75rem); }
   .lead-copy { --disc-size:clamp(8rem,22vh,10rem); margin:0 0 clamp(1.3rem,3.4vh,2.2rem); }
@@ -531,8 +526,6 @@ dialog.zoom img { display:block; max-width:none; }
   .prose p a[href]:hover { color:var(--accent); text-decoration-color:currentColor; }
   .prose blockquote { font-size:inherit; line-height:1.75; }
   .prose:has(#s11) > h2 + p { font-size:1.08em; line-height:1.7; letter-spacing:normal; }
-  details.code > summary { color:#60656d; font-weight:450; }
-  details.code > summary svg { color:inherit; }
 }
 @media screen and (min-width:881px) and (forced-colors:none) {
   main {
@@ -568,17 +561,19 @@ dialog.zoom img { display:block; max-width:none; }
   }
 
   .guide-section { border-bottom:1px solid var(--rule); }
-  figure.chart { margin-block:1rem 1.4rem; }
+  figure.chart { margin-block:1rem .25rem; }
   figure.chart img { max-width:100%; }
   figure.chart figcaption { margin-top:.65rem; font-size:.9rem; }
   figure.chart figcaption b { color:var(--ink); }
   .prose.metrics li { font-size:.95rem; }
-  /* 출력이 짧은 텍스트 하나뿐이면 코드 제목 옆에 둔다. */
-  .story > .jp-CodeCell:has(> details:not([open])):has(.jp-OutputArea-child:only-child > .jp-RenderedText) {
-    display:flex; gap:1.25rem; align-items:center;
+  /* 짧은 계산은 값 옆에 여닫기 버튼을 두고 코드는 그 아래에서만 펼친다. */
+  .jp-CodeCell:has(> .inline-result) { position:relative; }
+  .inline-result { display:flex; align-items:center; gap:1rem; padding-right:7rem; min-height:2rem; }
+  .inline-result .result-label { display:block; color:var(--muted); font-size:.88rem; }
+  .inline-result + details.code > summary { position:absolute; top:0; right:0; }
+  .inline-result + details.code .code-title {
+    position:absolute; width:1px; height:1px; clip-path:inset(50%); overflow:hidden; white-space:nowrap;
   }
-  .story > .jp-CodeCell:has(.jp-RenderedText) > details.code:not([open]) { margin-inline:0; }
-  .story > .jp-CodeCell:has(> details:not([open])) .jp-OutputArea-child:only-child:has(> .jp-RenderedText) { margin:0; }
   .story > .jp-CodeCell .jp-RenderedText pre {
     color:var(--ink); font:550 .98em/1.5 var(--sans); font-variant-numeric:tabular-nums;
     letter-spacing:-.012em; padding-block:0; border-color:var(--rule);
@@ -589,19 +584,19 @@ dialog.zoom img { display:block; max-width:none; }
   .story > .celltag_yearsummary table { table-layout:fixed; }
   .story > .celltag_yearsummary th:first-child { width:12%; }
 
-  /* 4절의 코드가 닫혀 있으면 네 연대를 한 줄에서 비교한다. */
-  .celltag_decades:has(details:not([open])) table { display:block; }
-  .celltag_decades:has(details:not([open])) thead { position:absolute; clip-path:inset(50%); }
-  .celltag_decades:has(details:not([open])) tbody { display:grid; grid-template-columns:repeat(4,1fr); gap:3%; }
-  .celltag_decades:has(details:not([open])) tr {
+  /* 4절의 네 연대를 한 줄에서 비교한다. */
+  .celltag_decades table { display:block; }
+  .celltag_decades thead { position:absolute; clip-path:inset(50%); }
+  .celltag_decades tbody { display:grid; grid-template-columns:repeat(4,1fr); gap:3%; }
+  .celltag_decades tr {
     display:flex; align-items:baseline; justify-content:space-between; position:relative; padding-block:.4rem 1.1rem;
   }
-  .celltag_decades:has(details:not([open])) tr :is(th,td) { position:static; border:0; padding:0; width:auto; }
-  .celltag_decades:has(details:not([open])) th { font-weight:500; color:var(--muted); }
-  .celltag_decades:has(details:not([open])) tbody th::after { content:"년대"; }
-  .celltag_decades:has(details:not([open])) td { font-size:1.4rem; font-weight:600; line-height:1.3; }
-  .celltag_decades:has(details:not([open])) td::after { content:"팀"; font-size:.72em; }
-  .celltag_decades:has(details:not([open])) td::before { inset:auto 0 0; height:.4rem; }
+  .celltag_decades tr :is(th,td) { position:static; border:0; padding:0; width:auto; }
+  .celltag_decades th { font-weight:500; color:var(--muted); }
+  .celltag_decades tbody th::after { content:"년대"; }
+  .celltag_decades td { font-size:1.4rem; font-weight:600; line-height:1.3; }
+  .celltag_decades td::after { content:"팀"; font-size:.72em; }
+  .celltag_decades td[data-bar]::before { inset:auto 0 0; height:.4rem; }
 
   /* 설명, 분모 비교표, 해석을 본문 순서 그대로 놓는다. */
   [id="cell-id=seven-by-hand"] + .prose td:last-child { font-weight:650; }
@@ -614,7 +609,6 @@ dialog.zoom img { display:block; max-width:none; }
   .story > .celltag_confusion .jp-RenderedText pre { line-height:1.9; border-color:var(--plum); }
 }
 @media (forced-colors:active) {
-  #code-mode [aria-pressed=true] { outline:2px solid Highlight; }
   .dot-matrix i::before { background:Canvas; border:1px solid CanvasText; }
   .dot-matrix .on::before { background:Highlight; forced-color-adjust:none; }
 }
@@ -634,7 +628,7 @@ dialog.zoom img { display:block; max-width:none; }
   td, th, .dataframe td, .dataframe th { padding:.4rem .48rem; }
   .dataframe td, .risk-chart, .metrics, .prose strong { print-color-adjust:exact; }
   .jp-RenderedHTML { overflow:visible; }
-  .jp-CodeCell details.code:not([open]) { display:none; }
+  .jp-CodeCell details.code:not([open]), .code-action { display:none; }
   h2, h3 { break-after:avoid; }
   figure, tr, details.code, .gap-equation, .metrics ul, .jp-RenderedHTML table, .jp-RenderedText { break-inside:avoid; }
   pre { white-space:pre-wrap; }

@@ -163,9 +163,9 @@ class BrowserTests(unittest.TestCase):
                 self.assertAlmostEqual(font, rem - 1, delta=.01)
                 self.assertAlmostEqual(heading["width"], 45 * rem, delta=1)
                 self.assertAlmostEqual(heading["x"] * 2 + heading["width"], width, delta=1)
-                # 절 제목, 본문, 코드 제목과 표는 내용이 바뀌어도 같은 위치에서 시작한다.
+                # 절 제목, 본문, 코드 영역과 표는 내용이 바뀌어도 같은 위치에서 시작한다.
                 offsets = story.evaluate("""e => [...e.querySelectorAll(
-                    ':scope > .prose > :is(h2,p,table), :scope > .jp-CodeCell > details > summary'
+                    ':scope > .prose > :is(h2,p,table), :scope > .jp-CodeCell > details'
                 )].filter(el => el.offsetHeight > 0).map(el => el.getBoundingClientRect().left)""")
                 self.assertGreater(len(offsets), 50)
                 self.assertLess(max(offsets) - min(offsets), 1)
@@ -173,9 +173,10 @@ class BrowserTests(unittest.TestCase):
     def test_desktop_margins_hold_with_code_and_appendices_open(self):
         self.page.set_viewport_size({"width": 1512, "height": 710})
         self.page.locator(".deep-dive").evaluate_all("items => items.forEach(e => e.open = true)")
-        for mode in ("none", "key", "all"):
-            self.choose_code_mode(mode)
-            with self.subTest(mode=mode):
+        for opened in (False, True):
+            self.page.locator("details.code").evaluate_all(
+                "(items, opened) => items.forEach(e => e.open = opened)", opened)
+            with self.subTest(opened=opened):
                 # 그림과 위젯, 펼친 코드가 본문 양쪽으로 튀어나오지 않아야 한다.
                 outside = self.page.locator(".story").evaluate("""story => {
                     const column = story.querySelector('.prose h2').getBoundingClientRect();
@@ -194,11 +195,12 @@ class BrowserTests(unittest.TestCase):
                 self.assertTrue(self.page.locator(".jp-RenderedHTML").evaluate_all(
                     "tables => tables.every(t => t.scrollWidth <= t.clientWidth + 1)"))
 
-    def test_desktop_results_and_captions_follow_their_controls(self):
+    def test_desktop_code_follows_results_and_captions_follow_charts(self):
         self.page.set_viewport_size({"width": 1280, "height": 900})
-        self.choose_code_mode("key")
+        self.page.locator(".celltag_decades summary").click()
+        self.page.locator('[id="cell-id=predict-fit"] summary').click()
         pairs = [
-            (".celltag_decades details", ".celltag_decades .jp-Cell-outputWrapper"),
+            (".celltag_decades .jp-Cell-outputWrapper", ".celltag_decades details"),
             ('[id="cell-id=predict-fit"] details', '[id="cell-id=predict-fit"] + .prose'),
             (".finder-search", ".finder-card"),
             (".km-controls", ".km-visual"),
@@ -284,18 +286,10 @@ class BrowserTests(unittest.TestCase):
         answers.nth(1).locator("summary").click()
         self.assertTrue(answers.nth(1).locator("p").is_visible())
 
-    def choose_code_mode(self, value):
-        button = self.page.locator(f'#code-mode button[value="{value}"]')
-        # 고정된 상단 버튼으로 스크롤하지 않고 현재 화면에서 누른다.
-        rect = button.bounding_box()
-        self.page.mouse.click(rect["x"] + rect["width"] / 2, rect["y"] + rect["height"] / 2)
-        self.page.evaluate("() => new Promise(done => requestAnimationFrame(() => requestAnimationFrame(done)))")
-        self.assertEqual(button.get_attribute("aria-pressed"), "true")
-
     def test_reading_view_shows_results_and_allows_opening_individual_calculations(self):
         self.page.set_viewport_size({"width": 1512, "height": 710})
         self.page.goto(self.url + "#s7")
-        self.assertEqual(self.page.locator('#code-mode [aria-pressed=true]').inner_text(), "본문")
+        self.assertEqual(self.page.locator("#code-mode").count(), 0)
         self.assertEqual(self.page.locator("details.code[open]").count(), 0)
         decades = self.page.locator(".celltag_decades tbody tr")
         self.assertEqual(decades.count(), 4)
@@ -316,28 +310,32 @@ class BrowserTests(unittest.TestCase):
         summary = example.locator("summary")
         summary.focus()
         self.page.keyboard.press("Enter")
-        self.page.wait_for_selector('#code-mode [aria-pressed=true]', state="detached")
+        self.assertTrue(summary.locator(".close-code").is_visible())
         self.assertEqual(self.page.locator("details.code[open]").count(), 1)
         self.assertTrue(example.locator("details pre").is_visible())
         self.assertTrue(result.is_visible())
-        self.choose_code_mode("none")
+        self.page.keyboard.press("Space")
+        self.assertTrue(summary.locator(".open-code").is_visible())
         self.assertTrue(example.locator("details pre").is_hidden())
         self.assertTrue(result.is_visible())
 
     def test_long_code_can_scroll_by_keyboard_without_hiding_the_article(self):
         self.page.set_viewport_size({"width": 1512, "height": 710})
-        self.choose_code_mode("all")
-        code = self.page.locator(".story > .celltag_fold details pre").first
+        details = self.page.locator(".story > .celltag_fold details.code").first
+        details.locator("summary").click()
+        code = details.locator("pre")
+        self.page.wait_for_function("document.querySelector('details.code[open] pre').tabIndex === 0")
         self.assertLessEqual(code.bounding_box()["height"], 355)
         self.assertTrue(code.evaluate("e => e.scrollHeight > e.clientHeight && e.tabIndex === 0"))
         code.focus()
         self.page.keyboard.press("End")
         self.page.wait_for_function("document.activeElement.scrollTop > 0")
-        self.choose_code_mode("none")
+        details.locator("summary").click()
         self.assertTrue(code.is_hidden())
 
-    def test_key_code_fits_mobile_screens(self):
-        self.choose_code_mode("key")
+    def test_short_examples_fit_mobile_screens(self):
+        self.page.locator(".story > .jp-CodeCell:not(.celltag_fold) details.code").evaluate_all(
+            "items => items.forEach(e => e.open = true)")
         blocks = self.page.locator(".story > .jp-CodeCell details.code[open] pre")
         self.assertGreater(blocks.count(), 0)
         for width in (320, 390):
@@ -348,22 +346,48 @@ class BrowserTests(unittest.TestCase):
                     .map(el => el.closest('details').querySelector('summary').innerText)""")
                 self.assertEqual(overflow, [])
 
-    def test_changing_code_visibility_keeps_the_current_paragraph(self):
-        key_count = self.page.locator(".jp-CodeCell:not(.celltag_fold) > details.code").count()
-        total = self.page.locator("details.code").count()
-        self.assertTrue(0 < key_count < total)
+    def test_opening_code_keeps_its_result_in_place(self):
         for width in (320, 390, 1280, 1512):
             self.page.set_viewport_size({"width": width, "height": 840})
-            self.page.locator("#s10").evaluate("el => el.scrollIntoView()")
-            heading = self.page.locator(".prose:has(#s10) h2")
-            original_y = heading.bounding_box()["y"]
-            for value, count in [("all", total), ("none", 0), ("key", key_count)]:
-                with self.subTest(width=width, value=value):
-                    self.choose_code_mode(value)
-                    self.assertEqual(self.page.locator("details.code[open]").count(), count)
-                    self.assertAlmostEqual(heading.bounding_box()["y"], original_y, delta=3)
+            for cell_id, selector in [("seven-by-hand", ".jp-RenderedText"),
+                                      ("decade-count", "table"), ("leak-chart", "figure")]:
+                with self.subTest(width=width, cell=cell_id):
+                    cell = self.page.locator(f'[id="cell-id={cell_id}"]')
+                    cell.evaluate("e => e.scrollIntoView()")
+                    result = cell.locator(selector)
+                    before = result.bounding_box()
+                    toggle = cell.locator("summary")
+                    toggle.locator(".code-action").click()
+                    self.assertTrue(cell.locator("details pre").is_visible())
+                    self.assertEqual(self.page.locator("details.code[open]").count(), 1)
+                    self.assertEqual(result.bounding_box(), before)
                     self.assertLessEqual(self.page.evaluate("document.documentElement.scrollWidth"), width)
+                    toggle.click()
             self.assertEqual(self.page.locator(".deep-dive[open]").count(), 0)
+
+    def test_code_copy_only_uses_the_open_cell_and_preserves_other_cells(self):
+        # 클립보드를 덮어쓰지 않고 두 코드의 복사 결과를 따로 검사한다.
+        self.page.set_viewport_size({"width": 1512, "height": 710})
+        self.page.evaluate("""() => Object.defineProperty(navigator, 'clipboard', {
+            configurable: true, value: {writeText: async value => { window.copied = value; }}
+        })""")
+        blocks = self.page.locator("details.code")
+        self.assertEqual(blocks.count(), blocks.locator("button").count())
+        for cell_id in ("seven-by-hand", "annual-loop"):
+            block = self.page.locator(f'[id="cell-id={cell_id}"] details.code')
+            self.assertTrue(block.locator("button").is_hidden())
+            block.locator("summary").click()
+            block.get_by_role("button", name="코드 복사").click()
+            self.assertEqual(block.locator("[role=status]").inner_text(), "복사했습니다.")
+            self.assertEqual(self.page.evaluate("window.copied"), block.locator("pre").text_content())
+        self.assertEqual(self.page.locator("details.code[open]").count(), 2)
+        self.page.evaluate("() => { navigator.clipboard.writeText = async () => { throw new Error('denied'); }; }")
+        block.locator("button").click()
+        self.assertIn("선택된 코드", block.locator("[role=status]").inner_text())
+        self.assertEqual(self.page.evaluate("getSelection().toString().trimEnd()"),
+                         block.locator("pre").text_content().rstrip())
+        block.locator("summary").click()
+        self.assertTrue(self.page.locator('[id="cell-id=seven-by-hand"] details pre').is_visible())
 
     def test_exercise_copy_includes_only_the_runnable_python(self):
         # 실제 클립보드는 건드리지 않고 허용·거부 동작을 각각 확인한다.
@@ -574,6 +598,11 @@ class BrowserTests(unittest.TestCase):
         page.set_default_timeout(5000)
         page.goto(self.page.url, timeout=30_000)
         self.assertTrue(page.locator(".story h2").first.is_visible())
+        code = page.locator("details.code").first
+        self.assertTrue(code.locator("pre").is_hidden())
+        code.locator("summary").click()
+        self.assertTrue(code.locator("pre").is_visible())
+        self.assertEqual(code.locator("button").count(), 0)
         self.assertTrue(page.locator("figure.chart img").first.is_visible())
         self.assertTrue(page.locator("figure.chart button").first.is_hidden())
         for widget in ("#group-finder", "#km-explorer"):

@@ -374,9 +374,9 @@ class RenderTests(FixtureCase):
         self.assertEqual(page.select_one('.topbar a[href="#s9"]').get_text(), "예측")
         self.assertEqual(links[1].get_text(), "위험")
         self.assertEqual(page.select_one(".prose:has(#s7) h2").get_text(), "7. 위험")
-        # 설명하는 코드는 펼쳐 두고, fold 태그가 붙은 그래프 코드는 접어 둔다.
+        # 모든 셀은 결과부터 보여 주고 코드는 개별적으로 열 수 있다.
         blocks = page.select("details.code")
-        self.assertEqual([block.has_attr("open") for block in blocks], [True, False])
+        self.assertEqual([block.has_attr("open") for block in blocks], [False, False])
         self.assertEqual(blocks[1].select_one(".code-title").get_text(), "그래프: 연차별 위험")
         # 수식은 빌드할 때 MathML로 바꾼다.
         self.assertTrue(page.select(".prose math"))
@@ -640,6 +640,19 @@ class PublishedFilesTests(unittest.TestCase):
                 self.assertEqual(int(counts[name]["7년 뒤 종료"]), ended)
                 self.assertEqual(int(counts[name]["7년을 넘김"]), len(group) - ended)
                 self.assertEqual(counts[name]["종료 비율"], f"{ended / len(group):.1%}")
+
+    def test_each_result_has_its_own_notebook_source(self):
+        self.assertIsNone(self.page.select_one("#code-mode"))
+        self.assertEqual(len(self.code), len(self.page.select("details.code")))
+        for cell in self.code:
+            with self.subTest(cell=cell.id):
+                wrapper = self.page.find(id="cell-id=" + cell.id)
+                block = wrapper.select_one("details.code")
+                self.assertFalse(block.has_attr("open"))
+                self.assertEqual(block.select_one("pre").get_text().rstrip(), cell.source.rstrip())
+                if cell.outputs:
+                    self.assertIsNotNone(wrapper.select_one(".jp-Cell-outputWrapper"))
+                    self.assertEqual(wrapper.find_all(recursive=False)[-1], block)
 
     def test_main_analysis_and_supplementary_model_are_separate(self):
         main = "\n".join(block.get_text() for block in self.page.select("details.code")

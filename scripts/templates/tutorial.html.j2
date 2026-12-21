@@ -46,11 +46,6 @@
 <a href="#s7">7년 비교</a>
 <a class="optional" href="#s9">예측</a>
 <a href="#s11">결론</a>
-<div id="code-mode" hidden role="group" aria-label="코드 표시 방식">
-<button type="button" value="none" title="코드를 접고 본문과 결과만 보기">본문</button>
-<button type="button" value="key" title="핵심 계산 코드만 펼치기">핵심<span> 코드</span></button>
-<button type="button" value="all" title="추가 분석까지 모든 코드 펼치기">전체<span> 코드</span></button>
-</div>
 </nav>
 <div class="progress" aria-hidden="true"></div>
 </header>
@@ -134,16 +129,37 @@
 {% endif %}
 {% endblock markdowncell %}
 
-{# 자바스크립트 없이도 핵심 코드를 읽을 수 있다. 표시 방식 전환은 page.js에서 처리한다. #}
-{% block input_group %}
-<details class="code"{% if 'fold' not in cell.metadata.get('tags', []) %} open{% endif %}>
+{# 결과는 자리에 두고 해당 셀의 파이썬 코드만 그 아래에서 펼친다. #}
+{% macro local_code(cell) -%}
+<details class="code">
 <summary>
-<svg aria-hidden="true" width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 6-4 4 4 4M15 6l4 4-4 4M12 3 8 17"/></svg>
-<span class="sr-only">코드</span><span class="code-title">{{ cell.metadata.get('code_title', '코드') | e }}</span>
+<span class="code-title">{{ cell.metadata.get('code_title', '파이썬') | e }}</span>
+<span class="code-action">
+<svg aria-hidden="true" width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 6-4 4 4 4M15 6l4 4-4 4M12 3 8 17"/></svg>
+<span class="open-code">코드 보기</span><span class="close-code">코드 접기</span>
+</span>
 </summary>
-{{ super() }}
+{{ cell.source | highlight_code(metadata=cell.metadata) | clean_html }}
 </details>
+{%- endmacro %}
+
+{% block input_group %}
+{% if not cell.outputs %}{{ local_code(cell) }}{% endif %}
 {% endblock input_group %}
+
+{% block output_group %}
+{% set compact = cell.outputs | length == 1 and cell.outputs[0].output_type == 'stream'
+    and cell.outputs[0].text | trim | length <= 55 and 'gap' not in cell.metadata.get('tags', []) %}
+{% if compact %}
+<div class="inline-result">
+<span class="result-label" aria-hidden="true">{{ cell.metadata.get('code_title', '') | e }}</span>
+{{ super() }}
+</div>
+{% else %}
+{{ super() }}
+{% endif %}
+{{ local_code(cell) }}
+{% endblock output_group %}
 
 {% block data_html scoped %}
 {{ super() | format_tables(cell.metadata.get('tags', [])) }}
