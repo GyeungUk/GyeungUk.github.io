@@ -130,8 +130,16 @@ button { font:inherit; }
 body:has(.toc-inline:popover-open) .toc-link::after { transform:rotate(225deg); vertical-align:0; }
 .toc-link .place { display:none; }
 .topbar a[aria-current] { color:var(--accent); font-weight:650; }
-#code-mode { flex:none; width:auto; max-width:9rem; color:var(--accent); background:transparent; font:inherit; font-weight:500; border:0; padding:.4rem .05rem; cursor:pointer; }
-#code-mode:is(:has([value=key]:checked),:has([value=custom]:checked)) { width:5.5rem; }
+#code-mode { display:flex; flex:none; gap:2px; padding:3px; border-radius:.68rem; background:#eff0f3; }
+#code-mode button {
+  padding:.36em .8em; border:0; border-radius:.52rem; background:transparent; color:#51525b;
+  font-size:.94em; font-weight:550; line-height:1.4; letter-spacing:-.02em; white-space:nowrap; cursor:pointer;
+}
+#code-mode button:hover { color:var(--ink); background:#ffffff80; }
+#code-mode [aria-pressed=true] {
+  color:var(--ink); background:var(--paper); box-shadow:0 1px 4px #1618241f, 0 0 0 1px #17192308;
+}
+#code-mode button:focus-visible { outline-offset:0; }
 .topbar a:hover { color:var(--accent); }
 .progress { height:2px; margin-bottom:-1px; background:linear-gradient(90deg,#eb3159,#ff8c5b); transform:scaleX(0); transform-origin:0 50%; }
 
@@ -306,24 +314,30 @@ math[display="block"] { display:block math; margin:1.1rem auto; overflow-x:auto;
 .anchor-link { display:none; }
 
 /* ── 코드와 출력 ── */
-.jp-CodeCell { margin-block:1rem 1.4rem; }
-details.code { overflow:hidden; }
-details.code:not([open]) { border-bottom:1px solid var(--rule); }
-details.code[open] { border-radius:1rem; background:#f5f5f7; }
-details.code > summary { display:flex; align-items:center; gap:.65rem; min-height:2.65rem; padding:.4rem 0; font-size:.85rem; line-height:1.4; list-style:none; cursor:pointer; user-select:none; }
+.jp-CodeCell { margin-block:.75rem 1rem; }
+details.code > summary {
+  display:flex; align-items:center; gap:.45rem; width:fit-content; max-width:100%; min-height:1.85rem;
+  padding:.2rem .15rem .2rem 0; color:#515661; font-size:.86rem; font-weight:520; line-height:1.45;
+  list-style:none; cursor:pointer; user-select:none;
+}
 details.code > summary::-webkit-details-marker { display:none; }
-details.code > summary:hover { background:var(--soft); }
-details.code > summary::after { flex:none; margin-left:auto; color:var(--accent); font-weight:500; content:"코드 보기"; }
-details.code[open] > summary { padding:.62rem 1rem; border-bottom:1px solid #e2e2e7; }
-details.code[open] > summary::before { content:"</>"; color:var(--accent); font:600 .9rem/1 var(--mono); letter-spacing:-.11em; }
-details.code[open] > summary::after { content:"접기"; }
-.code-title { color:var(--ink); font-weight:500; }
-details.code:not([open]) .code-title { color:var(--muted); }
-.highlight { background:#f5f5f7; }
-.highlight :is(.c,.c1,.cm) { color:#606269; }
-.highlight :is(.k,.kn,.kc) { color:#9c2876; }
-.highlight :is(.m,.mi,.mf) { color:#164eaf; }
-.jp-OutputArea-child { margin-top:.8rem; }
+details.code > summary svg { flex:none; color:var(--accent); }
+details.code > summary::after {
+  content:""; flex:none; width:.4em; height:.4em; margin-left:.1em; border:solid currentColor;
+  border-width:0 1.5px 1.5px 0; transform:translateY(-.12em) rotate(45deg);
+}
+details.code[open] > summary::after { transform:translateY(.1em) rotate(225deg); }
+details.code[open] > summary, details.code > summary:hover { color:var(--accent); }
+details.code > summary:hover .code-title { text-decoration:underline; text-underline-offset:.2em; }
+details.code .highlight { background:var(--soft); border-radius:.7rem; margin-top:.22rem; }
+details.code pre { padding:.62rem .9rem; line-height:1.5; }
+.highlight :is(.n,.p) { color:#212530; }
+.highlight :is(.o,.c,.c1,.cm) { color:#555b6a; }
+.highlight :is(.k,.kn,.kc,.nb,.ow) { color:#75378f; }
+.highlight :is(.m,.mi,.mf) { color:#1653aa; }
+.highlight :is(.s,.s1,.s2,.si,.sa) { color:#00695f; }
+.jp-OutputArea-child { margin-top:.72rem; }
+:where(details.code:not([open]) + .jp-Cell-outputWrapper) .jp-OutputArea-child:first-child { margin-top:.4rem; }
 /* 출력한 글은 긴 줄을 접어 보여 준다. 표는 낱말 중간에서 끊지 않고, 넘치면 가로로 넘겨 본다. */
 .jp-RenderedText pre { padding:.28rem .95rem; color:var(--ink); font-size:.83rem; line-height:1.74; white-space:pre-wrap; overflow-wrap:anywhere; border-left:2px solid #81bbff; }
 .jp-RenderedHTML { overflow-x:auto; background:linear-gradient(to right, var(--paper) 40%, transparent) left / 2.2rem 100% no-repeat local, linear-gradient(to left, var(--paper) 40%, transparent) right / 2.2rem 100% no-repeat local, linear-gradient(to right, rgb(32 38 38 / 14%), transparent) left / .7rem 100% no-repeat scroll, linear-gradient(to left, rgb(32 38 38 / 14%), transparent) right / .7rem 100% no-repeat scroll; }
@@ -411,6 +425,8 @@ dialog.zoom img { display:block; max-width:none; }
   }
   .prose ul, .prose ol { margin-bottom:1.15em; }
   .topbar nav { gap:.4rem; font-size:clamp(.78rem,3.5vw,.88rem); }
+  #code-mode button { padding:.45em .56em; }
+  #code-mode button span { position:absolute; clip-path:inset(50%); width:1px; overflow:hidden; }
   .topbar a, .toc-link { line-height:3rem; }
   .topbar nav, .page, .hero, .site-footer div { width:calc(100% - 2.5rem); }
   .lead-copy h1 { font-size:clamp(1.91rem,9.2vw,3rem); letter-spacing:-.05em; }
@@ -467,7 +483,6 @@ dialog.zoom img { display:block; max-width:none; }
   .chart button:hover { color:var(--accent); background:none; text-decoration:underline; }
 }
 @media (max-width:360px) {
-  .topbar:has(#code-mode option:checked:is([value=all],[value=none])) .place:not(:empty) { display:none; }
   .topbar nav, .page, .hero, .site-footer div { width:calc(100% - 2rem); }
   .dot-count { font-size:.77rem; }
   .lead-copy .byline { font-size:.755rem; }
@@ -590,15 +605,25 @@ dialog.zoom img { display:block; max-width:none; }
   .guide-section li a { font-size:clamp(.96rem,1.27vw,1.2rem); }
   .guide-section li a::before { font-size:.83rem; }
   .page { border-top:0; width:var(--canvas); }
-  .story { container:article / inline-size; font-size:clamp(1rem,1.25vw,1.12rem); }
-  .prose > :is(p,ul,ol,blockquote) { max-width:54em; }
+  .story { container:article / inline-size; font-size:clamp(1rem,1.25vw,1.12rem); line-height:1.7; }
+  .prose > :is(p,ul,ol,blockquote) { max-width:52em; }
+  .prose p { margin-bottom:.85em; }
+  .prose:has(+ .jp-CodeCell) > p:last-child { margin-bottom:.5em; }
+  .prose > table { margin-block:.9rem 1.2rem; }
   .prose.metrics > ul { max-width:none; }
   .prose h2 { font-size:clamp(2.2rem,3vw,2.95rem); }
-  .story .jp-CodeCell { min-width:0; }
+  .story .jp-CodeCell { min-width:0; margin-block:.45rem 1rem; }
+  .story .jp-mod-noOutputs:has(> details:not([open])) { margin-bottom:.55rem; }
   .story .jp-RenderedHTML { width:100%; }
-  .story :is(pre,details.code > summary) { font-size:clamp(.85rem,1.02vw,.98rem); }
+  .story :is(pre,details.code > summary) { font-size:clamp(.9rem,1.02vw,.98rem); }
   .story table.dataframe { font-size:clamp(.9rem,1.13vw,1.03rem); }
   .story > .jp-CodeCell:not(.celltag_fold) pre { white-space:pre-wrap; overflow-wrap:anywhere; }
+  /* 긴 준비·작도 코드는 안에서 넘겨 읽는다. 인쇄할 때는 전체 높이를 쓴다. */
+  .celltag_fold details.code pre {
+    max-height:clamp(17rem,50vh,31rem); overflow:auto; border-radius:inherit;
+    background:linear-gradient(transparent, var(--soft) 70%) bottom / 100% 2rem no-repeat local,
+      linear-gradient(transparent, #252b431a) bottom / 100% .85rem no-repeat scroll;
+  }
 
   .guide-section { border-bottom:1px solid var(--rule); }
   figure.chart img { max-width:min(51rem,91vh); }
@@ -611,15 +636,27 @@ dialog.zoom img { display:block; max-width:none; }
   .story > .jp-CodeCell:not(.celltag_fold):has(> details[open] + .jp-Cell-outputWrapper) {
     display:grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr); gap:3.2%; align-items:center;
   }
-  .story > .jp-CodeCell:not(.celltag_fold) > :is(details,.jp-Cell-outputWrapper) { width:100%; min-width:0; }
+  .story > .jp-CodeCell:not(.celltag_fold) > :is(details,.jp-Cell-outputWrapper) { min-width:0; margin-inline:0; }
+  .story > .jp-CodeCell:not(.celltag_fold) > details:only-child { max-width:36rem; }
   .story > .jp-CodeCell:not(.celltag_fold):has(> details[open]) .jp-OutputArea-child { margin:0; }
-  .story > :where(.jp-CodeCell:not(.celltag_fold)) .jp-RenderedText pre { font-size:1em; font-weight:550; }
-  .story > [id="cell-id=seven-by-hand"] .jp-RenderedText pre {
-    border-color:var(--seven); color:var(--seven); font:640 2.1rem/1.3 var(--sans); letter-spacing:-.04em;
+  /* 출력이 짧은 텍스트 하나뿐이면 코드 제목 옆에 둔다. */
+  .story > .jp-CodeCell:has(> details:not([open])):has(.jp-OutputArea-child:only-child > .jp-RenderedText) {
+    display:flex; gap:1.25rem; align-items:center;
   }
+  .story > .jp-CodeCell > details.code:not([open]) { margin-inline:0; }
+  .story > .jp-CodeCell:has(> details:not([open])) .jp-OutputArea-child:only-child:has(> .jp-RenderedText) { margin:0; }
+  .story > .jp-CodeCell .jp-RenderedText pre {
+    color:var(--ink); font:550 .98em/1.5 var(--sans); font-variant-numeric:tabular-nums;
+    letter-spacing:-.012em; padding-block:0; border-color:var(--rule);
+  }
+  .story > [id="cell-id=seven-by-hand"] .jp-RenderedText pre {
+    color:var(--seven); font:650 1.55rem/1.3 var(--sans); letter-spacing:-.03em;
+  }
+  .story > .celltag_yearsummary table { table-layout:fixed; }
+  .story > .celltag_yearsummary th:first-child { width:12%; }
   .jp-CodeCell figure.chart {
     display:grid; grid-template-columns:minmax(0,2.25fr) minmax(0,1fr); gap:4%; align-items:center;
-    margin-block:2rem;
+    margin-block:.85rem 1.4rem;
   }
   figure.chart figcaption {
     display:block; font-size:clamp(.98rem,1.47cqi,1.15rem); border:0; padding:0; margin:0; line-height:1.72;
@@ -628,6 +665,41 @@ dialog.zoom img { display:block; max-width:none; }
   .chart button { display:block; margin:1rem 0 0; font-size:.91rem; }
   .prose.metrics li { font-size:.95rem; }
   .prose.metrics li strong.meter { width:min(77%,clamp(7.6rem,15cqi,10rem)); font-size:clamp(1.62rem,3.2cqi,2.13rem); }
+}
+@container article (min-width:56rem) {
+  /* 4절의 코드가 닫혀 있으면 네 연대를 한 줄에서 비교한다. */
+  .celltag_decades:has(details:not([open])) table { display:block; }
+  .celltag_decades:has(details:not([open])) thead { position:absolute; clip-path:inset(50%); }
+  .celltag_decades:has(details:not([open])) tbody { display:grid; grid-template-columns:repeat(4,1fr); gap:3%; }
+  .celltag_decades:has(details:not([open])) tr {
+    display:flex; align-items:baseline; justify-content:space-between; position:relative; padding-block:.4rem 1.1rem;
+  }
+  .celltag_decades:has(details:not([open])) tr :is(th,td) { position:static; border:0; padding:0; width:auto; }
+  .celltag_decades:has(details:not([open])) th { font-weight:500; color:var(--muted); }
+  .celltag_decades:has(details:not([open])) tbody th::after { content:"년대"; }
+  .celltag_decades:has(details:not([open])) td { font-size:1.4rem; font-weight:600; line-height:1.3; }
+  .celltag_decades:has(details:not([open])) td::after { content:"팀"; font-size:.72em; }
+  .celltag_decades:has(details:not([open])) td::before { inset:auto 0 0; height:.4rem; }
+
+  /* 7절의 분모가 다른 두 비율을 해설과 나란히 읽는다. */
+  [id="cell-id=seven-by-hand"] + .prose {
+    display:grid; grid-template-columns:1fr 1.2fr; column-gap:4%; align-items:center; margin-top:1.3rem;
+  }
+  [id="cell-id=seven-by-hand"] + .prose > table { grid-column:2; grid-row:1/3; margin:0; }
+  [id="cell-id=seven-by-hand"] + .prose td:last-child { font-weight:650; }
+  [id="cell-id=seven-by-hand"] + .prose tr:last-child td:last-child { color:var(--seven); }
+  [id="cell-id=seven-by-hand"] + .prose > table + p { margin:0; }
+  [id="cell-id=seven-by-hand"] + .prose > p:last-child { grid-column:1/-1; margin-top:1.3rem; }
+
+  /* 9절의 예측 코드는 출력이 따로 없어 그 다음 해설을 옆에 둔다. */
+  .story > [id="cell-id=predict-fit"]:has(details[open]) { float:left; width:47%; margin:0 4% 1rem 0; }
+  [id="cell-id=predict-fit"]:has(details[open]) + .prose { display:flow-root; }
+  [id="cell-id=predict-fit"]:has(details[open]) + .prose h3 { margin-top:1.25rem; }
+  .celltag_confusion { clear:both; }
+  .celltag_confusion .jp-OutputArea { display:grid; grid-template-columns:47% 49%; column-gap:4%; align-items:center; }
+  .celltag_confusion .jp-OutputArea .jp-OutputArea-child { min-width:0; margin-top:.1rem; }
+  .celltag_confusion .dataframe :is(td,th) { padding-block:.4rem; }
+  .story > .celltag_confusion .jp-RenderedText pre { line-height:1.9; border-color:var(--plum); }
 }
 @container article (min-width:51rem) {
   .prose:has(:is(#s1,#s2,#s5)) {
@@ -657,6 +729,7 @@ dialog.zoom img { display:block; max-width:none; }
   .dot-cover figcaption { margin-top:.5rem; }
 }
 @media (forced-colors:active) {
+  #code-mode [aria-pressed=true] { outline:2px solid Highlight; }
   .dot-matrix i::before { background:Canvas; border:1px solid CanvasText; }
   .dot-matrix .on::before { background:Highlight; forced-color-adjust:none; }
 }
@@ -1081,12 +1154,11 @@ dialog.zoom.fitted img { width:100%; max-height:inherit; object-fit:contain; }
 <a href="#s7">7년 비교</a>
 <a class="optional" href="#s9">예측</a>
 <a href="#s11">결론</a>
-<select aria-label="코드 표시 방식" hidden="" id="code-mode">
-<option value="key">핵심 코드</option>
-<option value="none">코드 모두 접기</option>
-<option value="all">코드 모두 펼치기</option>
-<option disabled="" hidden="" value="custom">직접 선택</option>
-</select>
+<div aria-label="코드 표시 방식" hidden="" id="code-mode" role="group">
+<button title="코드를 접고 본문과 결과만 보기" type="button" value="none">본문</button>
+<button title="핵심 계산 코드만 펼치기" type="button" value="key">핵심<span> 코드</span></button>
+<button title="추가 분석까지 모든 코드 펼치기" type="button" value="all">전체<span> 코드</span></button>
+</div>
 </nav>
 <div aria-hidden="true" class="progress"></div>
 </header>
@@ -1629,7 +1701,10 @@ dialog.zoom.fitted img { width:100%; max-height:inherit; object-fit:contain; }
 </div>
 <div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs celltag_fold" id="cell-id=01_intro-a4a2d603">
 <details class="code">
-<summary><span class="code-title">준비: 라이브러리, 경로, 그래프 스타일</span></summary>
+<summary>
+<svg aria-hidden="true" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewbox="0 0 20 20" width="18"><path d="m5 6-4 4 4 4M15 6l4 4-4 4M12 3 8 17"></path></svg>
+<span class="sr-only">코드</span><span class="code-title">준비: 라이브러리, 경로, 그래프 스타일</span>
+</summary>
 <div class="jp-Cell-inputWrapper">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -1730,7 +1805,10 @@ dialog.zoom.fitted img { width:100%; max-height:inherit; object-fit:contain; }
 </div>
 <div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs celltag_fold" id="cell-id=api-request">
 <details class="code">
-<summary><span class="code-title">requests로 API 요청 주소 만들기</span></summary>
+<summary>
+<svg aria-hidden="true" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewbox="0 0 20 20" width="18"><path d="m5 6-4 4 4 4M15 6l4 4-4 4M12 3 8 17"></path></svg>
+<span class="sr-only">코드</span><span class="code-title">requests로 API 요청 주소 만들기</span>
+</summary>
 <div class="jp-Cell-inputWrapper">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -1763,7 +1841,10 @@ dialog.zoom.fitted img { width:100%; max-height:inherit; object-fit:contain; }
 </div>
 <div class="jp-Cell jp-CodeCell jp-Notebook-cell celltag_fold" id="cell-id=api-sample">
 <details class="code">
-<summary><span class="code-title">세 팀의 활동 기간 읽기</span></summary>
+<summary>
+<svg aria-hidden="true" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewbox="0 0 20 20" width="18"><path d="m5 6-4 4 4 4M15 6l4 4-4 4M12 3 8 17"></path></svg>
+<span class="sr-only">코드</span><span class="code-title">세 팀의 활동 기간 읽기</span>
+</summary>
 <div class="jp-Cell-inputWrapper">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -1853,7 +1934,10 @@ dialog.zoom.fitted img { width:100%; max-height:inherit; object-fit:contain; }
 </div>
 <div class="jp-Cell jp-CodeCell jp-Notebook-cell celltag_fold" id="cell-id=03_collect-272e09f4">
 <details class="code">
-<summary><span class="code-title">러블리즈 문서의 정보 상자를 해석하기</span></summary>
+<summary>
+<svg aria-hidden="true" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewbox="0 0 20 20" width="18"><path d="m5 6-4 4 4 4M15 6l4 4-4 4M12 3 8 17"></path></svg>
+<span class="sr-only">코드</span><span class="code-title">러블리즈 문서의 정보 상자를 해석하기</span>
+</summary>
 <div class="jp-Cell-inputWrapper">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -1967,7 +2051,10 @@ dialog.zoom.fitted img { width:100%; max-height:inherit; object-fit:contain; }
 </div>
 </div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=03_collect-93a15a93">
 <details class="code" open="">
-<summary><span class="code-title">활동 기간 표기의 변형</span></summary>
+<summary>
+<svg aria-hidden="true" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewbox="0 0 20 20" width="18"><path d="m5 6-4 4 4 4M15 6l4 4-4 4M12 3 8 17"></path></svg>
+<span class="sr-only">코드</span><span class="code-title">활동 기간 표기의 변형</span>
+</summary>
 <div class="jp-Cell-inputWrapper">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -2065,7 +2152,10 @@ dialog.zoom.fitted img { width:100%; max-height:inherit; object-fit:contain; }
 </div>
 </div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=03_collect-f4ff620b">
 <details class="code" open="">
-<summary><span class="code-title">항목별로 값이 확인된 비율</span></summary>
+<summary>
+<svg aria-hidden="true" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewbox="0 0 20 20" width="18"><path d="m5 6-4 4 4 4M15 6l4 4-4 4M12 3 8 17"></path></svg>
+<span class="sr-only">코드</span><span class="code-title">항목별로 값이 확인된 비율</span>
+</summary>
 <div class="jp-Cell-inputWrapper">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -2166,7 +2256,10 @@ dialog.zoom.fitted img { width:100%; max-height:inherit; object-fit:contain; }
 </div>
 <div class="jp-Cell jp-CodeCell jp-Notebook-cell celltag_fold" id="cell-id=tidy-duplicates">
 <details class="code">
-<summary><span class="code-title">중복 확인하기 · NCT와 NCT U</span></summary>
+<summary>
+<svg aria-hidden="true" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewbox="0 0 20 20" width="18"><path d="m5 6-4 4 4 4M15 6l4 4-4 4M12 3 8 17"></path></svg>
+<span class="sr-only">코드</span><span class="code-title">중복 확인하기 · NCT와 NCT U</span>
+</summary>
 <div class="jp-Cell-inputWrapper">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -2235,7 +2328,10 @@ dialog.zoom.fitted img { width:100%; max-height:inherit; object-fit:contain; }
 </div>
 <div class="jp-Cell jp-CodeCell jp-Notebook-cell celltag_fold" id="cell-id=tidy-select">
 <details class="code">
-<summary><span class="code-title">기간을 확인하고 문서마다 한 행만 남기기</span></summary>
+<summary>
+<svg aria-hidden="true" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewbox="0 0 20 20" width="18"><path d="m5 6-4 4 4 4M15 6l4 4-4 4M12 3 8 17"></path></svg>
+<span class="sr-only">코드</span><span class="code-title">기간을 확인하고 문서마다 한 행만 남기기</span>
+</summary>
 <div class="jp-Cell-inputWrapper">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -2333,7 +2429,10 @@ dialog.zoom.fitted img { width:100%; max-height:inherit; object-fit:contain; }
 </div>
 <div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=tidy-fields">
 <details class="code" open="">
-<summary><span class="code-title">종료 여부와 관찰 기간 만들기</span></summary>
+<summary>
+<svg aria-hidden="true" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewbox="0 0 20 20" width="18"><path d="m5 6-4 4 4 4M15 6l4 4-4 4M12 3 8 17"></path></svg>
+<span class="sr-only">코드</span><span class="code-title">종료 여부와 관찰 기간 만들기</span>
+</summary>
 <div class="jp-Cell-inputWrapper">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -2412,7 +2511,10 @@ dialog.zoom.fitted img { width:100%; max-height:inherit; object-fit:contain; }
 </div>
 <div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs celltag_fold" id="cell-id=tidy-gender">
 <details class="code">
-<summary><span class="code-title">분류가 없는 팀 표시하기</span></summary>
+<summary>
+<svg aria-hidden="true" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewbox="0 0 20 20" width="18"><path d="m5 6-4 4 4 4M15 6l4 4-4 4M12 3 8 17"></path></svg>
+<span class="sr-only">코드</span><span class="code-title">분류가 없는 팀 표시하기</span>
+</summary>
 <div class="jp-Cell-inputWrapper">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -2435,7 +2537,10 @@ dialog.zoom.fitted img { width:100%; max-height:inherit; object-fit:contain; }
 </div>
 <div class="jp-Cell jp-CodeCell jp-Notebook-cell celltag_fold" id="cell-id=04_clean-c4b9257b">
 <details class="code">
-<summary><span class="code-title">소개 첫 문장으로 그룹 분류를 채워도 될까?</span></summary>
+<summary>
+<svg aria-hidden="true" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewbox="0 0 20 20" width="18"><path d="m5 6-4 4 4 4M15 6l4 4-4 4M12 3 8 17"></path></svg>
+<span class="sr-only">코드</span><span class="code-title">소개 첫 문장으로 그룹 분류를 채워도 될까?</span>
+</summary>
 <div class="jp-Cell-inputWrapper">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -2483,7 +2588,10 @@ dialog.zoom.fitted img { width:100%; max-height:inherit; object-fit:contain; }
 </div>
 <div class="jp-Cell jp-CodeCell jp-Notebook-cell celltag_fold" id="cell-id=04_clean-f7ffb516">
 <details class="code">
-<summary><span class="code-title">데뷔 소속사 정리와 빅4 표시</span></summary>
+<summary>
+<svg aria-hidden="true" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewbox="0 0 20 20" width="18"><path d="m5 6-4 4 4 4M15 6l4 4-4 4M12 3 8 17"></path></svg>
+<span class="sr-only">코드</span><span class="code-title">데뷔 소속사 정리와 빅4 표시</span>
+</summary>
 <div class="jp-Cell-inputWrapper">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -2597,7 +2705,10 @@ dialog.zoom.fitted img { width:100%; max-height:inherit; object-fit:contain; }
 </div>
 <div class="jp-Cell jp-CodeCell jp-Notebook-cell celltag_fold" id="cell-id=04_clean-1e12dbd2">
 <details class="code">
-<summary><span class="code-title">멤버 수와 세대</span></summary>
+<summary>
+<svg aria-hidden="true" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewbox="0 0 20 20" width="18"><path d="m5 6-4 4 4 4M15 6l4 4-4 4M12 3 8 17"></path></svg>
+<span class="sr-only">코드</span><span class="code-title">멤버 수와 세대</span>
+</summary>
 <div class="jp-Cell-inputWrapper">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -2682,7 +2793,10 @@ dialog.zoom.fitted img { width:100%; max-height:inherit; object-fit:contain; }
 </div>
 </div><div class="jp-Cell jp-CodeCell jp-Notebook-cell celltag_fold" id="cell-id=04_clean-12642bcc">
 <details class="code">
-<summary><span class="code-title">유닛·파생 그룹과 방송 프로그램 출신 표시</span></summary>
+<summary>
+<svg aria-hidden="true" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewbox="0 0 20 20" width="18"><path d="m5 6-4 4 4 4M15 6l4 4-4 4M12 3 8 17"></path></svg>
+<span class="sr-only">코드</span><span class="code-title">유닛·파생 그룹과 방송 프로그램 출신 표시</span>
+</summary>
 <div class="jp-Cell-inputWrapper">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -2748,7 +2862,10 @@ dtype: int64
 </div></details>
 <div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs celltag_fold" id="cell-id=04_clean-8c9f16d7">
 <details class="code">
-<summary><span class="code-title">한 팀당 한 행인지 확인하고 CSV로 저장</span></summary>
+<summary>
+<svg aria-hidden="true" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewbox="0 0 20 20" width="18"><path d="m5 6-4 4 4 4M15 6l4 4-4 4M12 3 8 17"></path></svg>
+<span class="sr-only">코드</span><span class="code-title">한 팀당 한 행인지 확인하고 CSV로 저장</span>
+</summary>
 <div class="jp-Cell-inputWrapper">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -2791,7 +2908,10 @@ dtype: int64
 </div>
 <div class="jp-Cell jp-CodeCell jp-Notebook-cell celltag_decades" id="cell-id=decade-count">
 <details class="code" open="">
-<summary><span class="code-title">데뷔 연대별 팀 수 세기</span></summary>
+<summary>
+<svg aria-hidden="true" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewbox="0 0 20 20" width="18"><path d="m5 6-4 4 4 4M15 6l4 4-4 4M12 3 8 17"></path></svg>
+<span class="sr-only">코드</span><span class="code-title">데뷔 연대별 팀 수 세기</span>
+</summary>
 <div class="jp-Cell-inputWrapper">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -2865,7 +2985,10 @@ dtype: int64
 </div>
 <div class="jp-Cell jp-CodeCell jp-Notebook-cell celltag_fold" id="cell-id=05_eda-aeee0d2a">
 <details class="code">
-<summary><span class="code-title">연도별 데뷔 팀 수 그리기</span></summary>
+<summary>
+<svg aria-hidden="true" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewbox="0 0 20 20" width="18"><path d="m5 6-4 4 4 4M15 6l4 4-4 4M12 3 8 17"></path></svg>
+<span class="sr-only">코드</span><span class="code-title">연도별 데뷔 팀 수 그리기</span>
+</summary>
 <div class="jp-Cell-inputWrapper">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -2947,7 +3070,10 @@ dtype: int64
 </div>
 <div class="jp-Cell jp-CodeCell jp-Notebook-cell celltag_fold" id="cell-id=05_eda-1d9e7199">
 <details class="code">
-<summary><span class="code-title">581팀의 첫 활동 구간 그리기</span></summary>
+<summary>
+<svg aria-hidden="true" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewbox="0 0 20 20" width="18"><path d="m5 6-4 4 4 4M15 6l4 4-4 4M12 3 8 17"></path></svg>
+<span class="sr-only">코드</span><span class="code-title">581팀의 첫 활동 구간 그리기</span>
+</summary>
 <div class="jp-Cell-inputWrapper">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -3015,7 +3141,10 @@ dtype: int64
 </div>
 <div class="jp-Cell jp-CodeCell jp-Notebook-cell celltag_fold" id="cell-id=02_primer-d1ee5878">
 <details class="code">
-<summary><span class="code-title">열 팀의 관찰 기간 그리기</span></summary>
+<summary>
+<svg aria-hidden="true" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewbox="0 0 20 20" width="18"><path d="m5 6-4 4 4 4M15 6l4 4-4 4M12 3 8 17"></path></svg>
+<span class="sr-only">코드</span><span class="code-title">열 팀의 관찰 기간 그리기</span>
+</summary>
 <div class="jp-Cell-inputWrapper">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -3080,7 +3209,10 @@ dtype: int64
 </div>
 <div class="jp-Cell jp-CodeCell jp-Notebook-cell celltag_fold" id="cell-id=ended-median">
 <details class="code">
-<summary><span class="code-title">종료 기록이 있는 팀의 중앙값</span></summary>
+<summary>
+<svg aria-hidden="true" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewbox="0 0 20 20" width="18"><path d="m5 6-4 4 4 4M15 6l4 4-4 4M12 3 8 17"></path></svg>
+<span class="sr-only">코드</span><span class="code-title">종료 기록이 있는 팀의 중앙값</span>
+</summary>
 <div class="jp-Cell-inputWrapper">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -3114,7 +3246,10 @@ dtype: int64
 </div>
 <div class="jp-Cell jp-CodeCell jp-Notebook-cell celltag_fold" id="cell-id=full-km">
 <details class="code">
-<summary><span class="code-title">활동 중인 팀도 반영한 중앙값</span></summary>
+<summary>
+<svg aria-hidden="true" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewbox="0 0 20 20" width="18"><path d="m5 6-4 4 4 4M15 6l4 4-4 4M12 3 8 17"></path></svg>
+<span class="sr-only">코드</span><span class="code-title">활동 중인 팀도 반영한 중앙값</span>
+</summary>
 <div class="jp-Cell-inputWrapper">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -3147,7 +3282,10 @@ dtype: int64
 </div>
 </div><div class="jp-Cell jp-CodeCell jp-Notebook-cell celltag_fold" id="cell-id=06_km-8601df25">
 <details class="code">
-<summary><span class="code-title">세 가지 방법으로 생존곡선 그리기</span></summary>
+<summary>
+<svg aria-hidden="true" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewbox="0 0 20 20" width="18"><path d="m5 6-4 4 4 4M15 6l4 4-4 4M12 3 8 17"></path></svg>
+<span class="sr-only">코드</span><span class="code-title">세 가지 방법으로 생존곡선 그리기</span>
+</summary>
 <div class="jp-Cell-inputWrapper">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -3233,7 +3371,10 @@ dtype: int64
 </div>
 <div class="jp-Cell jp-CodeCell jp-Notebook-cell celltag_fold" id="cell-id=early-summary">
 <details class="code">
-<summary><span class="code-title">집단별 2년 이내 종료 확률 계산하기</span></summary>
+<summary>
+<svg aria-hidden="true" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewbox="0 0 20 20" width="18"><path d="m5 6-4 4 4 4M15 6l4 4-4 4M12 3 8 17"></path></svg>
+<span class="sr-only">코드</span><span class="code-title">집단별 2년 이내 종료 확률 계산하기</span>
+</summary>
 <div class="jp-Cell-inputWrapper">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -3346,7 +3487,10 @@ dtype: int64
 </div>
 <div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=seven-by-hand">
 <details class="code" open="">
-<summary><span class="code-title">7년 뒤에 멈춘 팀 세기</span></summary>
+<summary>
+<svg aria-hidden="true" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewbox="0 0 20 20" width="18"><path d="m5 6-4 4 4 4M15 6l4 4-4 4M12 3 8 17"></path></svg>
+<span class="sr-only">코드</span><span class="code-title">7년 뒤에 멈춘 팀 세기</span>
+</summary>
 <div class="jp-Cell-inputWrapper">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -3404,7 +3548,10 @@ dtype: int64
 </div>
 <div class="jp-Cell jp-CodeCell jp-Notebook-cell celltag_fold celltag_yearsummary" id="cell-id=annual-loop">
 <details class="code">
-<summary><span class="code-title">연차마다 분모를 바꿔 가며 종료 비율 계산하기</span></summary>
+<summary>
+<svg aria-hidden="true" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewbox="0 0 20 20" width="18"><path d="m5 6-4 4 4 4M15 6l4 4-4 4M12 3 8 17"></path></svg>
+<span class="sr-only">코드</span><span class="code-title">연차마다 분모를 바꿔 가며 종료 비율 계산하기</span>
+</summary>
 <div class="jp-Cell-inputWrapper">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -3478,7 +3625,10 @@ dtype: int64
 </div>
 </div><div class="jp-Cell jp-CodeCell jp-Notebook-cell celltag_fold" id="cell-id=two-plots">
 <details class="code">
-<summary><span class="code-title">연차별 종료 팀 수와 비율 그리기</span></summary>
+<summary>
+<svg aria-hidden="true" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewbox="0 0 20 20" width="18"><path d="m5 6-4 4 4 4M15 6l4 4-4 4M12 3 8 17"></path></svg>
+<span class="sr-only">코드</span><span class="code-title">연차별 종료 팀 수와 비율 그리기</span>
+</summary>
 <div class="jp-Cell-inputWrapper">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -3530,7 +3680,10 @@ dtype: int64
 </div>
 <div class="jp-Cell jp-CodeCell jp-Notebook-cell celltag_fold celltag_gap" id="cell-id=pooled-years">
 <details class="code">
-<summary><span class="code-title">이웃 연차의 종료 비율과 7년 뒤의 차이</span></summary>
+<summary>
+<svg aria-hidden="true" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewbox="0 0 20 20" width="18"><path d="m5 6-4 4 4 4M15 6l4 4-4 4M12 3 8 17"></path></svg>
+<span class="sr-only">코드</span><span class="code-title">이웃 연차의 종료 비율과 7년 뒤의 차이</span>
+</summary>
 <div class="jp-Cell-inputWrapper">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -3580,7 +3733,10 @@ dtype: int64
 </div>
 <div class="jp-Cell jp-CodeCell jp-Notebook-cell celltag_fold" id="cell-id=07_hazard-99d67e55">
 <details class="code">
-<summary><span class="code-title">7년 지점에서 첫 구간이 끝난 팀</span></summary>
+<summary>
+<svg aria-hidden="true" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewbox="0 0 20 20" width="18"><path d="m5 6-4 4 4 4M15 6l4 4-4 4M12 3 8 17"></path></svg>
+<span class="sr-only">코드</span><span class="code-title">7년 지점에서 첫 구간이 끝난 팀</span>
+</summary>
 <div class="jp-Cell-inputWrapper">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -3728,7 +3884,10 @@ dtype: int64
 </div>
 <div class="jp-Cell jp-CodeCell jp-Notebook-cell celltag_fold celltag_groups" id="cell-id=group-crosstab">
 <details class="code">
-<summary><span class="code-title">두 가지 기준으로 142팀을 네 칸에 나누기</span></summary>
+<summary>
+<svg aria-hidden="true" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewbox="0 0 20 20" width="18"><path d="m5 6-4 4 4 4M15 6l4 4-4 4M12 3 8 17"></path></svg>
+<span class="sr-only">코드</span><span class="code-title">두 가지 기준으로 142팀을 네 칸에 나누기</span>
+</summary>
 <div class="jp-Cell-inputWrapper">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -3810,7 +3969,10 @@ dtype: int64
 </div>
 <div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=group-chi">
 <details class="code" open="">
-<summary><span class="code-title">교차표로 카이제곱 검정하기</span></summary>
+<summary>
+<svg aria-hidden="true" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewbox="0 0 20 20" width="18"><path d="m5 6-4 4 4 4M15 6l4 4-4 4M12 3 8 17"></path></svg>
+<span class="sr-only">코드</span><span class="code-title">교차표로 카이제곱 검정하기</span>
+</summary>
 <div class="jp-Cell-inputWrapper">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -3954,7 +4116,10 @@ dtype: int64
 </div>
 <div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs celltag_fold" id="cell-id=predict-split">
 <details class="code">
-<summary><span class="code-title">데뷔 연도로 학습과 평가 자료 나누기</span></summary>
+<summary>
+<svg aria-hidden="true" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewbox="0 0 20 20" width="18"><path d="m5 6-4 4 4 4M15 6l4 4-4 4M12 3 8 17"></path></svg>
+<span class="sr-only">코드</span><span class="code-title">데뷔 연도로 학습과 평가 자료 나누기</span>
+</summary>
 <div class="jp-Cell-inputWrapper">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -3980,7 +4145,10 @@ dtype: int64
 </div>
 <div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=predict-fit">
 <details class="code" open="">
-<summary><span class="code-title">지속 확률을 구하고 0과 1로 나누기</span></summary>
+<summary>
+<svg aria-hidden="true" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewbox="0 0 20 20" width="18"><path d="m5 6-4 4 4 4M15 6l4 4-4 4M12 3 8 17"></path></svg>
+<span class="sr-only">코드</span><span class="code-title">지속 확률을 구하고 0과 1로 나누기</span>
+</summary>
 <div class="jp-Cell-inputWrapper">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -4009,7 +4177,10 @@ dtype: int64
 </div>
 <div class="jp-Cell jp-CodeCell jp-Notebook-cell celltag_fold celltag_confusion" id="cell-id=predict-eval">
 <details class="code">
-<summary><span class="code-title">기준선과 모형의 정답 수, 혼동행렬</span></summary>
+<summary>
+<svg aria-hidden="true" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewbox="0 0 20 20" width="18"><path d="m5 6-4 4 4 4M15 6l4 4-4 4M12 3 8 17"></path></svg>
+<span class="sr-only">코드</span><span class="code-title">기준선과 모형의 정답 수, 혼동행렬</span>
+</summary>
 <div class="jp-Cell-inputWrapper">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -4096,7 +4267,10 @@ dtype: int64
 </div>
 <div class="jp-Cell jp-CodeCell jp-Notebook-cell celltag_fold" id="cell-id=sensitivity-fit">
 <details class="code">
-<summary><span class="code-title">슈퍼주니어 유닛 4팀을 빼고 다시 학습하기</span></summary>
+<summary>
+<svg aria-hidden="true" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewbox="0 0 20 20" width="18"><path d="m5 6-4 4 4 4M15 6l4 4-4 4M12 3 8 17"></path></svg>
+<span class="sr-only">코드</span><span class="code-title">슈퍼주니어 유닛 4팀을 빼고 다시 학습하기</span>
+</summary>
 <div class="jp-Cell-inputWrapper">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -4151,7 +4325,10 @@ dtype: int64
 </div>
 <div class="jp-Cell jp-CodeCell jp-Notebook-cell celltag_fold" id="cell-id=leak-chart">
 <details class="code">
-<summary><span class="code-title">미래 정보를 넣고 세 가지 예측의 정확도 비교하기</span></summary>
+<summary>
+<svg aria-hidden="true" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewbox="0 0 20 20" width="18"><path d="m5 6-4 4 4 4M15 6l4 4-4 4M12 3 8 17"></path></svg>
+<span class="sr-only">코드</span><span class="code-title">미래 정보를 넣고 세 가지 예측의 정확도 비교하기</span>
+</summary>
 <div class="jp-Cell-inputWrapper">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -4361,7 +4538,10 @@ python<span class="w"> </span>-m<span class="w"> </span>unittest<span class="w">
 </div>
 <div class="jp-Cell jp-CodeCell jp-Notebook-cell celltag_fold" id="cell-id=07_hazard-557ffd07">
 <details class="code">
-<summary><span class="code-title">7년 위험 − 이웃 위험, 그룹 단위 부트스트랩</span></summary>
+<summary>
+<svg aria-hidden="true" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewbox="0 0 20 20" width="18"><path d="m5 6-4 4 4 4M15 6l4 4-4 4M12 3 8 17"></path></svg>
+<span class="sr-only">코드</span><span class="code-title">7년 위험 − 이웃 위험, 그룹 단위 부트스트랩</span>
+</summary>
 <div class="jp-Cell-inputWrapper">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -4478,7 +4658,10 @@ python<span class="w"> </span>-m<span class="w"> </span>unittest<span class="w">
 </div>
 </div><div class="jp-Cell jp-CodeCell jp-Notebook-cell celltag_fold" id="cell-id=07_hazard-04696a29">
 <details class="code">
-<summary><span class="code-title">재표집한 표본별 종료 비율 차이</span></summary>
+<summary>
+<svg aria-hidden="true" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewbox="0 0 20 20" width="18"><path d="m5 6-4 4 4 4M15 6l4 4-4 4M12 3 8 17"></path></svg>
+<span class="sr-only">코드</span><span class="code-title">재표집한 표본별 종료 비율 차이</span>
+</summary>
 <div class="jp-Cell-inputWrapper">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -4530,7 +4713,10 @@ python<span class="w"> </span>-m<span class="w"> </span>unittest<span class="w">
 </div>
 <div class="jp-Cell jp-CodeCell jp-Notebook-cell celltag_fold" id="cell-id=07_hazard-c59c22e0">
 <details class="code">
-<summary><span class="code-title">조건을 하나씩 바꾼 비교</span></summary>
+<summary>
+<svg aria-hidden="true" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewbox="0 0 20 20" width="18"><path d="m5 6-4 4 4 4M15 6l4 4-4 4M12 3 8 17"></path></svg>
+<span class="sr-only">코드</span><span class="code-title">조건을 하나씩 바꾼 비교</span>
+</summary>
 <div class="jp-Cell-inputWrapper">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -4717,7 +4903,10 @@ python<span class="w"> </span>-m<span class="w"> </span>unittest<span class="w">
 </div>
 </div><div class="jp-Cell jp-CodeCell jp-Notebook-cell celltag_fold" id="cell-id=07_hazard-24e6fadb">
 <details class="code">
-<summary><span class="code-title">분석 조건에 따른 차이와 95% 구간</span></summary>
+<summary>
+<svg aria-hidden="true" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewbox="0 0 20 20" width="18"><path d="m5 6-4 4 4 4M15 6l4 4-4 4M12 3 8 17"></path></svg>
+<span class="sr-only">코드</span><span class="code-title">분석 조건에 따른 차이와 95% 구간</span>
+</summary>
 <div class="jp-Cell-inputWrapper">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -4786,7 +4975,10 @@ python<span class="w"> </span>-m<span class="w"> </span>unittest<span class="w">
 </div>
 <div class="jp-Cell jp-CodeCell jp-Notebook-cell celltag_fold" id="cell-id=07_hazard-670eee9b">
 <details class="code">
-<summary><span class="code-title">그룹×연차 표와 이산시간 위험 모형</span></summary>
+<summary>
+<svg aria-hidden="true" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewbox="0 0 20 20" width="18"><path d="m5 6-4 4 4 4M15 6l4 4-4 4M12 3 8 17"></path></svg>
+<span class="sr-only">코드</span><span class="code-title">그룹×연차 표와 이산시간 위험 모형</span>
+</summary>
 <div class="jp-Cell-inputWrapper">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -4926,7 +5118,10 @@ python<span class="w"> </span>-m<span class="w"> </span>unittest<span class="w">
 </div>
 <div class="jp-Cell jp-CodeCell jp-Notebook-cell celltag_fold" id="cell-id=08_groups-5c3562b5">
 <details class="code">
-<summary><span class="code-title">집단 나누기와 로그순위 검정</span></summary>
+<summary>
+<svg aria-hidden="true" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewbox="0 0 20 20" width="18"><path d="m5 6-4 4 4 4M15 6l4 4-4 4M12 3 8 17"></path></svg>
+<span class="sr-only">코드</span><span class="code-title">집단 나누기와 로그순위 검정</span>
+</summary>
 <div class="jp-Cell-inputWrapper">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -5099,7 +5294,10 @@ python<span class="w"> </span>-m<span class="w"> </span>unittest<span class="w">
 </div>
 </div><div class="jp-Cell jp-CodeCell jp-Notebook-cell celltag_fold" id="cell-id=08_groups-a6509fd2">
 <details class="code">
-<summary><span class="code-title">그룹 분류·소속사·세대별 생존곡선</span></summary>
+<summary>
+<svg aria-hidden="true" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewbox="0 0 20 20" width="18"><path d="m5 6-4 4 4 4M15 6l4 4-4 4M12 3 8 17"></path></svg>
+<span class="sr-only">코드</span><span class="code-title">그룹 분류·소속사·세대별 생존곡선</span>
+</summary>
 <div class="jp-Cell-inputWrapper">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -5178,7 +5376,10 @@ python<span class="w"> </span>-m<span class="w"> </span>unittest<span class="w">
 </div>
 <div class="jp-Cell jp-CodeCell jp-Notebook-cell celltag_fold" id="cell-id=09_cox-113cdc8b">
 <details class="code">
-<summary><span class="code-title">Cox 비례위험 모형 적합</span></summary>
+<summary>
+<svg aria-hidden="true" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewbox="0 0 20 20" width="18"><path d="m5 6-4 4 4 4M15 6l4 4-4 4M12 3 8 17"></path></svg>
+<span class="sr-only">코드</span><span class="code-title">Cox 비례위험 모형 적합</span>
+</summary>
 <div class="jp-Cell-inputWrapper">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -5233,7 +5434,10 @@ python<span class="w"> </span>-m<span class="w"> </span>unittest<span class="w">
 </div>
 </div><div class="jp-Cell jp-CodeCell jp-Notebook-cell celltag_fold" id="cell-id=09_cox-15c60c5c">
 <details class="code">
-<summary><span class="code-title">Cox 모형의 위험비와 95% 신뢰구간</span></summary>
+<summary>
+<svg aria-hidden="true" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewbox="0 0 20 20" width="18"><path d="m5 6-4 4 4 4M15 6l4 4-4 4M12 3 8 17"></path></svg>
+<span class="sr-only">코드</span><span class="code-title">Cox 모형의 위험비와 95% 신뢰구간</span>
+</summary>
 <div class="jp-Cell-inputWrapper">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -5293,7 +5497,10 @@ python<span class="w"> </span>-m<span class="w"> </span>unittest<span class="w">
 </div>
 <div class="jp-Cell jp-CodeCell jp-Notebook-cell celltag_fold" id="cell-id=09_cox-269fb28c">
 <details class="code">
-<summary><span class="code-title">비례위험 가정 검정</span></summary>
+<summary>
+<svg aria-hidden="true" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewbox="0 0 20 20" width="18"><path d="m5 6-4 4 4 4M15 6l4 4-4 4M12 3 8 17"></path></svg>
+<span class="sr-only">코드</span><span class="code-title">비례위험 가정 검정</span>
+</summary>
 <div class="jp-Cell-inputWrapper">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -5393,7 +5600,10 @@ python<span class="w"> </span>-m<span class="w"> </span>unittest<span class="w">
 </div>
 <div class="jp-Cell jp-CodeCell jp-Notebook-cell celltag_fold" id="cell-id=09_cox-4574d406">
 <details class="code">
-<summary><span class="code-title">기간에 따라 달라지는 그룹 분류와 소속사의 위험비</span></summary>
+<summary>
+<svg aria-hidden="true" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewbox="0 0 20 20" width="18"><path d="m5 6-4 4 4 4M15 6l4 4-4 4M12 3 8 17"></path></svg>
+<span class="sr-only">코드</span><span class="code-title">기간에 따라 달라지는 그룹 분류와 소속사의 위험비</span>
+</summary>
 <div class="jp-Cell-inputWrapper">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -5547,7 +5757,10 @@ python<span class="w"> </span>-m<span class="w"> </span>unittest<span class="w">
 </div></details>
 <div class="jp-Cell jp-CodeCell jp-Notebook-cell celltag_fold" id="cell-id=check-numbers">
 <details class="code">
-<summary><span class="code-title">검산 · 본문과 연습 문제의 숫자 확인하기</span></summary>
+<summary>
+<svg aria-hidden="true" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewbox="0 0 20 20" width="18"><path d="m5 6-4 4 4 4M15 6l4 4-4 4M12 3 8 17"></path></svg>
+<span class="sr-only">코드</span><span class="code-title">검산 · 본문과 연습 문제의 숫자 확인하기</span>
+</summary>
 <div class="jp-Cell-inputWrapper">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -5727,17 +5940,23 @@ python<span class="w"> </span>-m<span class="w"> </span>unittest<span class="w">
     const cells = $$('details.code');
     const mode = $('#code-mode');
     if (!mode || !cells.length) return;
-    const defaults = new Set(cells.filter(cell => cell.open));
+    const buttons = $$('button', mode);
+    const keyCells = new Set(cells.filter(cell => cell.open));
     const autoOpened = new Set();
     const reflect = () => {
-      if (cells.every(cell => cell.open === defaults.has(cell))) mode.value = 'key';
-      else if (cells.every(cell => cell.open)) mode.value = 'all';
-      else if (cells.every(cell => !cell.open)) mode.value = 'none';
-      else mode.value = 'custom';
+      let current;
+      if (cells.every(cell => !cell.open)) current = 'none';
+      else if (cells.every(cell => cell.open === keyCells.has(cell))) current = 'key';
+      else if (cells.every(cell => cell.open)) current = 'all';
+      // 개별 코드를 펼친 경우에는 일치하는 표시 방식만 강조한다.
+      for (const button of buttons) button.setAttribute('aria-pressed', button.value === current);
     };
+    for (const cell of keyCells) cell.open = false;
     mode.hidden = false;
     reflect();
-    mode.addEventListener('change', () => {
+    mode.addEventListener('click', event => {
+      const button = event.target.closest('button');
+      if (!button) return;
       // 코드 높이가 달라져도 읽던 본문의 첫 줄을 같은 화면 위치에 둔다.
       const top = $('.topbar').getBoundingClientRect().bottom;
       const anchor = scrollY > 0 && $$('.story :is(h2,h3,p,summary,figure,table,.route-step,.widget,.jp-RenderedText)')
@@ -5748,7 +5967,7 @@ python<span class="w"> </span>-m<span class="w"> </span>unittest<span class="w">
           return rect.height > 0 && rect.bottom > top && rect.top < innerHeight;
         });
       const before = anchor && anchor.getBoundingClientRect().top;
-      const all = mode.value === 'all';
+      const all = button.value === 'all';
       if (!all) {
         for (const section of autoOpened) {
           if (!anchor || !section.contains(anchor)) section.open = false;
@@ -5763,9 +5982,10 @@ python<span class="w"> </span>-m<span class="w"> </span>unittest<span class="w">
             section.open = true;
           }
         }
-        cell.open = all || (mode.value === 'key' && defaults.has(cell));
+        cell.open = all || (button.value === 'key' && keyCells.has(cell));
       }
-      markScrollableTables();
+      reflect();
+      markScrollableOutputs();
       if (anchor) scrollBy(0, anchor.getBoundingClientRect().top - before);
     });
     for (const cell of cells) cell.addEventListener('toggle', reflect);
@@ -5868,8 +6088,19 @@ python<span class="w"> </span>-m<span class="w"> </span>unittest<span class="w">
     }
   }
 
-  // ── 가로로 넘치는 표와 넓은 그림: 넘겨 볼 수 있다고 알리고, 키보드로도 넘길 수 있게 초점을 받도록 한다 ──
-  function markScrollableTables() {
+  // 넘치는 코드, 표, 그림은 키보드로도 스크롤할 수 있게 한다.
+  function markScrollableOutputs() {
+    for (const pre of $$('details.code[open] pre')) {
+      if (pre.scrollHeight > pre.clientHeight + 1 || pre.scrollWidth > pre.clientWidth + 1) {
+        pre.tabIndex = 0;
+        pre.setAttribute('role', 'region');
+        pre.setAttribute('aria-label', $('.code-title', pre.closest('details')).textContent + ' 코드 (스크롤 가능)');
+      } else {
+        pre.removeAttribute('tabindex');
+        pre.removeAttribute('role');
+        pre.removeAttribute('aria-label');
+      }
+    }
     for (const box of $$('.jp-RenderedHTML, .prose table, .km-table .table-scroll, .chart-scroll')) {
       if (box.closest('details:not([open])')) continue;
       const chart = box.classList.contains('chart-scroll');
@@ -5896,13 +6127,13 @@ python<span class="w"> </span>-m<span class="w"> </span>unittest<span class="w">
     }
   }
 
-  function scrollableTables() {
-    markScrollableTables();
+  function scrollableOutputs() {
+    markScrollableOutputs();
     let queued = false;
     const refresh = () => {
       if (queued) return;
       queued = true;
-      requestAnimationFrame(() => { queued = false; markScrollableTables(); });
+      requestAnimationFrame(() => { queued = false; markScrollableOutputs(); });
     };
     addEventListener('resize', refresh, { passive: true });
     document.addEventListener('toggle', refresh, true);
@@ -6419,7 +6650,7 @@ python<span class="w"> </span>-m<span class="w"> </span>unittest<span class="w">
     show(data.groups.find(group => group.ko === root.dataset.initial) || data.groups[0]);
   }
 
-  for (const start of [contents, revealTarget, codeToggle, practice, reading, alignTableCells, shortCells, scrollableTables, zoom, kmExplorer, groupFinder]) {
+  for (const start of [contents, revealTarget, codeToggle, practice, reading, alignTableCells, shortCells, scrollableOutputs, zoom, kmExplorer, groupFinder]) {
     try {
       start();
     } catch (error) {

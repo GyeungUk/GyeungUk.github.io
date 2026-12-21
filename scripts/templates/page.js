@@ -72,17 +72,23 @@
     const cells = $$('details.code');
     const mode = $('#code-mode');
     if (!mode || !cells.length) return;
-    const defaults = new Set(cells.filter(cell => cell.open));
+    const buttons = $$('button', mode);
+    const keyCells = new Set(cells.filter(cell => cell.open));
     const autoOpened = new Set();
     const reflect = () => {
-      if (cells.every(cell => cell.open === defaults.has(cell))) mode.value = 'key';
-      else if (cells.every(cell => cell.open)) mode.value = 'all';
-      else if (cells.every(cell => !cell.open)) mode.value = 'none';
-      else mode.value = 'custom';
+      let current;
+      if (cells.every(cell => !cell.open)) current = 'none';
+      else if (cells.every(cell => cell.open === keyCells.has(cell))) current = 'key';
+      else if (cells.every(cell => cell.open)) current = 'all';
+      // 개별 코드를 펼친 경우에는 일치하는 표시 방식만 강조한다.
+      for (const button of buttons) button.setAttribute('aria-pressed', button.value === current);
     };
+    for (const cell of keyCells) cell.open = false;
     mode.hidden = false;
     reflect();
-    mode.addEventListener('change', () => {
+    mode.addEventListener('click', event => {
+      const button = event.target.closest('button');
+      if (!button) return;
       // 코드 높이가 달라져도 읽던 본문의 첫 줄을 같은 화면 위치에 둔다.
       const top = $('.topbar').getBoundingClientRect().bottom;
       const anchor = scrollY > 0 && $$('.story :is(h2,h3,p,summary,figure,table,.route-step,.widget,.jp-RenderedText)')
@@ -93,7 +99,7 @@
           return rect.height > 0 && rect.bottom > top && rect.top < innerHeight;
         });
       const before = anchor && anchor.getBoundingClientRect().top;
-      const all = mode.value === 'all';
+      const all = button.value === 'all';
       if (!all) {
         for (const section of autoOpened) {
           if (!anchor || !section.contains(anchor)) section.open = false;
@@ -108,9 +114,10 @@
             section.open = true;
           }
         }
-        cell.open = all || (mode.value === 'key' && defaults.has(cell));
+        cell.open = all || (button.value === 'key' && keyCells.has(cell));
       }
-      markScrollableTables();
+      reflect();
+      markScrollableOutputs();
       if (anchor) scrollBy(0, anchor.getBoundingClientRect().top - before);
     });
     for (const cell of cells) cell.addEventListener('toggle', reflect);
@@ -213,8 +220,19 @@
     }
   }
 
-  // ── 가로로 넘치는 표와 넓은 그림: 넘겨 볼 수 있다고 알리고, 키보드로도 넘길 수 있게 초점을 받도록 한다 ──
-  function markScrollableTables() {
+  // 넘치는 코드, 표, 그림은 키보드로도 스크롤할 수 있게 한다.
+  function markScrollableOutputs() {
+    for (const pre of $$('details.code[open] pre')) {
+      if (pre.scrollHeight > pre.clientHeight + 1 || pre.scrollWidth > pre.clientWidth + 1) {
+        pre.tabIndex = 0;
+        pre.setAttribute('role', 'region');
+        pre.setAttribute('aria-label', $('.code-title', pre.closest('details')).textContent + ' 코드 (스크롤 가능)');
+      } else {
+        pre.removeAttribute('tabindex');
+        pre.removeAttribute('role');
+        pre.removeAttribute('aria-label');
+      }
+    }
     for (const box of $$('.jp-RenderedHTML, .prose table, .km-table .table-scroll, .chart-scroll')) {
       if (box.closest('details:not([open])')) continue;
       const chart = box.classList.contains('chart-scroll');
@@ -241,13 +259,13 @@
     }
   }
 
-  function scrollableTables() {
-    markScrollableTables();
+  function scrollableOutputs() {
+    markScrollableOutputs();
     let queued = false;
     const refresh = () => {
       if (queued) return;
       queued = true;
-      requestAnimationFrame(() => { queued = false; markScrollableTables(); });
+      requestAnimationFrame(() => { queued = false; markScrollableOutputs(); });
     };
     addEventListener('resize', refresh, { passive: true });
     document.addEventListener('toggle', refresh, true);
@@ -764,7 +782,7 @@
     show(data.groups.find(group => group.ko === root.dataset.initial) || data.groups[0]);
   }
 
-  for (const start of [contents, revealTarget, codeToggle, practice, reading, alignTableCells, shortCells, scrollableTables, zoom, kmExplorer, groupFinder]) {
+  for (const start of [contents, revealTarget, codeToggle, practice, reading, alignTableCells, shortCells, scrollableOutputs, zoom, kmExplorer, groupFinder]) {
     try {
       start();
     } catch (error) {
