@@ -280,6 +280,13 @@ dialog.zoom img { display:block; max-width:none; }
 }
 @media (max-width:640px) {
   body { line-height:1.75; }
+  /* 핵심 코드는 좁은 화면에서도 한 줄의 끝을 바로 읽을 수 있게 한다. */
+  .jp-CodeCell:not(.celltag_fold) .highlight pre {
+    white-space:pre-wrap;
+    word-break:normal;
+    overflow-wrap:anywhere;
+    padding:.8rem;
+  }
   .prose p, .prose ul, .prose ol { margin-bottom:1.15em; }
   .prose:has(> h2) { margin-top:4.6rem; }
   .prose h3 { margin-top:2.6rem; }

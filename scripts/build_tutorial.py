@@ -84,7 +84,7 @@ def risk_counts(events, at_risk):
 
 
 def year_counts(data, year):
-    """노트북의 hazard_table과 같은 정의로 한 연차의 종료 수와 위험집합을 센다.
+    """노트북 7절의 연차별 집계와 같은 정의로 한 연차의 종료 수와 위험집합을 센다.
 
     데뷔한 해에 첫 구간이 끝난 그룹의 기간은 0.5로 기록되어 있다.
     """
@@ -314,8 +314,8 @@ def render_html(notebook, processed_csv=ROOT / "data/processed/survival_table.cs
     explorer = km_explorer(processed_csv)
     finder = finder_data(processed_csv)
     description = (
-        f"데뷔 7년 무렵 아이돌 그룹이 흩어진다는 ‘마의 7년’ 속설을 한국 아이돌 그룹 {finder['teams']}팀의 기록으로 확인합니다. "
-        "위키백과 API 수집부터 카플란–마이어 추정, 가설 검정, 예측 모형까지 따라가는 생존 분석 튜토리얼입니다."
+        f"아이돌 {finder['teams']}팀의 기록에서 첫 활동을 마친 팀 수는 데뷔 2년 뒤, 비율은 7년 뒤에 가장 높았습니다. "
+        "위키백과 API 수집부터 판다스 정제, 카이제곱 검정, 로지스틱 회귀까지 파이썬으로 따라가 봅니다."
     )
     resources = {
         "description": description,

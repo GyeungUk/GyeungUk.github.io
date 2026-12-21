@@ -428,7 +428,7 @@
          reached ? '절반이 첫 구간을 마친 시점' : '곡선이 50% 아래로 내려가지 않음'],
         ['5년 뒤에도 이어질 확률', curve.last >= 5 ? percent(curve.survival[5]) : '–',
          curve.last >= 5 ? `95% 구간 ${percent(curve.low[5])}–${percent(curve.high[5])}` : '5년까지 관찰된 팀 없음'],
-        ['7년 차의 종료 위험', seven.teams ? percent(seven.ended / seven.teams, 1) : '–',
+        ['7년 뒤 종료 비율', seven.teams ? percent(seven.ended / seven.teams, 1) : '–',
          seven.teams ? `${seven.teams}팀 중 ${seven.ended}팀` : '7년까지 관찰된 팀 없음'],
       ];
       for (const [term, value, note] of tiles) {
@@ -494,7 +494,7 @@
       }
       if (observed && curve.at_risk[year]) {
         tip.append(el('span', {class: 'detail', text:
-          `남아 있던 ${curve.at_risk[year]}팀 중 ${curve.ended[year]}팀 종료 · 위험 ${percent(curve.ended[year] / curve.at_risk[year], 1)}`}));
+          `남아 있던 ${curve.at_risk[year]}팀 중 ${curve.ended[year]}팀 종료 · 비율 ${percent(curve.ended[year] / curve.at_risk[year], 1)}`}));
       }
       tip.hidden = false;
       // 양쪽 모두 좁으면 말풍선을 그래프 안쪽으로 당기고 선택한 점을 가리지 않는 쪽에 둔다.

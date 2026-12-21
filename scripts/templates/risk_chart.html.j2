@@ -25,7 +25,7 @@
     <fieldset class="metric-select">
       <legend class="sr-only">막대의 높이로 비교할 값</legend>
       <input class="sr-only" type="radio" name="metric" id="metric-risk" checked>
-      <label for="metric-risk">종료 위험</label>
+      <label for="metric-risk">종료 비율</label>
       <input class="sr-only" type="radio" name="metric" id="metric-count">
       <label for="metric-count">종료 건수</label>
     </fieldset>
@@ -57,7 +57,7 @@
       <div class="year-bars" role="radiogroup" aria-label="{{ group.name }}의 데뷔 후 경과 연수" aria-describedby="risk-guide">
         {% for row in group.annual %}
         <label class="year-column{{ ' peak' if row.year == 7 else '' }}" style="--risk-height:{{ (row.pct or 0) * 100 / risk_top }}%;--count-height:{{ row.events * 100 / count_top }}%">
-          <input type="radio" name="risk-year-{{ index }}" value="{{ row.year }}" aria-label="데뷔 {{ row.year }}년 후, {{ row.at_risk }}팀 중 {{ row.events }}팀 종료, 위험 {{ percent(row.pct) }}" {% if row.year == 7 %}checked{% endif %}>
+          <input type="radio" name="risk-year-{{ index }}" value="{{ row.year }}" aria-label="데뷔 {{ row.year }}년 후, {{ row.at_risk }}팀 중 {{ row.events }}팀 종료, 비율 {{ percent(row.pct) }}" {% if row.year == 7 %}checked{% endif %}>
           <span class="bar" aria-hidden="true">
             <span class="bar-number as-risk">{{ '%.1f' | format(row.pct) if row.pct is not none else '–' }}</span>
             <span class="bar-number as-count">{{ row.events }}</span>
@@ -72,12 +72,12 @@
     </div>
     <dl class="risk-comparison">
       <div class="seven">
-        <dt>7년 후 종료 위험</dt>
+        <dt>7년 후 종료 비율</dt>
         <dd>{{ percent(seven.pct) }}</dd>
         <dd class="counts">{{ seven.at_risk }}팀 중 {{ seven.events }}팀</dd>
       </div>
       <div>
-        <dt>이웃 연차의 종료 위험</dt>
+        <dt>이웃 연차의 종료 비율</dt>
         <dd>{{ percent(group.neighbors.pct) }}</dd>
         <dd class="counts">{{ group.neighbors.at_risk }}팀-연도 중 {{ group.neighbors.events }}건</dd>
       </div>

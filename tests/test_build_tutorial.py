@@ -350,7 +350,8 @@ class RenderTests(FixtureCase):
             figure_cell(tags=["fold"], code_title="그래프: 연차별 위험",
                         figure_alt="막대 그래프 설명", figure_caption="연차별 위험"),
             new_markdown_cell("", metadata={"tags": ["widget-km"]}),
-            new_markdown_cell('<a id="s10"></a>\n## 10. 예측\n\n<a id="s11"></a>\n## 11. 결론'),
+            new_markdown_cell('<a id="s9"></a>\n## 9. 예측\n\n<a id="s10"></a>\n## 10. 데이터 누출'),
+            new_markdown_cell('<a id="s11"></a>\n## 11. 결론'),
         ])
         return BeautifulSoup(build.render_html(notebook, self.csv), "html.parser")
 
@@ -362,7 +363,8 @@ class RenderTests(FixtureCase):
         self.assertIn("8팀", page.find("meta", attrs={"name": "description"})["content"])
         # 왼쪽 목차는 절 제목에서 만든다.
         links = page.select(".toc-side a")
-        self.assertEqual([link["href"] for link in links], ["#s1", "#s7", "#s10", "#s11"])
+        self.assertEqual([link["href"] for link in links], ["#s1", "#s7", "#s9", "#s10", "#s11"])
+        self.assertEqual(page.select_one('.topbar a[href="#s9"]').get_text(), "예측")
         self.assertEqual(links[1].get_text(), "7위험")
         # 설명하는 코드는 펼쳐 두고, fold 태그가 붙은 그래프 코드는 접어 둔다.
         blocks = page.select("details.code")
@@ -519,6 +521,11 @@ class PublishedFilesTests(unittest.TestCase):
         self.assertTrue(any(line.startswith("**작성자**") for line in opening[1:6]))
         self.assertIn("작성자", self.page.select_one(".lead-copy").get_text())
 
+    def test_bold_numbers_render_without_markdown_delimiters(self):
+        # 괄호나 %로 끝나는 강조 뒤에 조사가 붙으면 ** 표시가 그대로 보일 수 있다.
+        for block in self.page.select(".lead-copy p, .prose p, .prose li, .prose td"):
+            self.assertNotIn("**", block.get_text())
+
     def test_range_tildes_cannot_turn_into_strikethrough(self):
         # GitHub와 JupyterLab은 한 문단에 붙여 쓴 ~가 둘 있으면 그 사이의 글을 취소선으로 그린다.
         # 그래서 노트북의 글과 저장소의 마크다운 문서에서는 범위를 나타내는 물결표를 \~로 적는다.
@@ -569,6 +576,38 @@ class PublishedFilesTests(unittest.TestCase):
                 self.assertLessEqual(low, 100 * (1 - survival))
                 self.assertGreaterEqual(high, 100 * (1 - survival))
 
+    def test_seventh_year_test_uses_only_fully_observed_cohorts(self):
+        # 2019년 데뷔 팀은 2026년 10월까지만 관찰했다. 그해에 이미 끝난 팀도 함께 제외한다.
+        data = build.read_table(self.table)
+        eligible = data[(data.debut_year <= 2018) & (data.duration >= 7)]
+        header, = self.page.find_all("th", string="7년 뒤 종료")
+        table = header.find_parent("table")
+        self.assertIsNone(table.find_parent("details"))
+        columns = [th.get_text(strip=True) for th in header.parent.select("th")]
+        rows = table.select("tbody tr")
+        self.assertEqual(len(rows), 2)
+        counts = {}
+        for row in rows:
+            values = [cell.get_text(strip=True) for cell in row.select("th,td")]
+            counts[values[0]] = dict(zip(columns, values, strict=True))
+
+        self.assertEqual(set(counts), {"보이그룹", "걸그룹"})
+        for name, gender in (("보이그룹", "boy"), ("걸그룹", "girl")):
+            group = eligible[eligible.gender == gender]
+            ended = group.first_end_year.eq(group.debut_year + 7).sum()
+            with self.subTest(group=name):
+                self.assertEqual(int(counts[name]["7년 뒤 종료"]), ended)
+                self.assertEqual(int(counts[name]["7년을 넘김"]), len(group) - ended)
+
+    def test_main_analysis_and_supplementary_model_are_separate(self):
+        main = "\n".join(block.get_text() for block in self.page.select("details.code")
+                         if not block.find_parent(class_="deep-dive"))
+        extra = "\n".join(block.get_text() for block in self.page.select(".deep-dive details.code"))
+        self.assertIn("chi2_contingency", main)
+        self.assertIn("LogisticRegression", main)
+        self.assertNotIn("CoxPHFitter", main)
+        self.assertIn("CoxPHFitter", extra)
+
     def test_page_was_built_from_the_saved_notebook_and_table(self):
         def embedded(name):
             return json.loads(self.page.find(id=name).string)
@@ -589,7 +628,7 @@ class PublishedFilesTests(unittest.TestCase):
         ids = [element["id"] for element in self.page.select("[id]")]
         self.assertEqual(len(ids), len(set(ids)))
         targets = [a["href"] for a in self.page.select("#guide ol a")]
-        self.assertEqual(targets, ["#s2", "#compare7", "#groups7", "#leak", "#s11"])
+        self.assertEqual(targets, ["#s2", "#s5", "#s7", "#s10", "#s11"])
         links = self.page.select(".route-step a:last-child")
         self.assertEqual([link["href"] for link in links], targets[1:] + ["#exercises"])
         for target in targets:

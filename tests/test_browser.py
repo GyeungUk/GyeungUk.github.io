@@ -37,7 +37,7 @@ class BrowserTests(unittest.TestCase):
         steps = self.page.locator(".route-step")
         links = self.page.locator("#guide ol a")
         links.first.click()
-        for index, target in enumerate(("s2", "compare7", "groups7", "leak", "s11")):
+        for index, target in enumerate(("s2", "s5", "s7", "s10", "s11")):
             with self.subTest(target=target):
                 self.assertEqual(links.nth(index).get_attribute("href"), "#" + target)
                 self.assertTrue(self.page.url.endswith("#" + target))
@@ -52,6 +52,17 @@ class BrowserTests(unittest.TestCase):
         self.assertEqual(answers.count(), 2)
         answers.nth(1).locator("summary").click()
         self.assertTrue(answers.nth(1).locator("p").is_visible())
+
+    def test_key_code_fits_mobile_screens(self):
+        blocks = self.page.locator(".story > .jp-CodeCell details.code[open] pre")
+        self.assertGreater(blocks.count(), 0)
+        for width in (320, 390):
+            with self.subTest(width=width):
+                self.page.set_viewport_size({"width": width, "height": 844})
+                overflow = blocks.evaluate_all("""blocks => blocks
+                    .filter(el => el.scrollWidth > el.clientWidth + 1)
+                    .map(el => el.closest('details').querySelector('summary').innerText)""")
+                self.assertEqual(overflow, [])
 
     def test_changing_code_visibility_keeps_the_current_paragraph(self):
         mode = self.page.locator("#code-mode")
@@ -98,7 +109,7 @@ class BrowserTests(unittest.TestCase):
         section = self.page.locator("details.deep-dive:has(#units)")
         self.assertTrue(section.locator("h3").first.is_visible())
         self.assertEqual(self.page.locator(".deep-dive[open]").count(), 1)
-        self.assertIn("다섯 변수를 모두 쓴 ROC-AUC 0.629", section.inner_text())
+        self.assertTrue(section.get_by_role("columnheader", name="2년 이내 종료 확률").is_visible())
         self.assertTrue(54 <= self.page.locator("#units").bounding_box()["y"] <= 110)
 
     def test_exact_name_before_punctuation_free_match(self):
