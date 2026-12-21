@@ -21,8 +21,8 @@ dialog.zoom.fitted img { width:100%; max-height:inherit; object-fit:contain; }
 
 /* 탐색기 공통 */
 .widget {
-  --cobalt:#214ed9; --cyan:#0082a8;
-  --ink-track:linear-gradient(90deg,var(--cobalt),var(--blue),var(--cyan));
+  --track-start:#008a98; --track-end:#008557;
+  --ink-track:linear-gradient(90deg,var(--track-start),var(--teal),var(--track-end));
   margin:2.3rem auto; padding:1.7rem 0 1.35rem; border-block:1px solid var(--rule); container-type:inline-size;
 }
 .widget h3 { margin:0; font-size:clamp(1.42rem,4cqi,1.66rem); font-weight:650; line-height:1.3; letter-spacing:-.04em; }
@@ -36,7 +36,7 @@ dialog.zoom.fitted img { width:100%; max-height:inherit; object-fit:contain; }
 .widget .finder-examples button[aria-current="true"] { color:var(--ink); font-weight:650; text-decoration:none; }
 .finder-examples button[aria-current="true"]::after {
   content:""; position:absolute; bottom:.24rem; left:calc(50% - .6rem); width:1.2rem; height:3px;
-  border-radius:2px; background:var(--ink-track);
+  border-radius:2px; background:var(--blue);
 }
 
 /* 그룹 검색기 */
@@ -52,7 +52,7 @@ dialog.zoom.fitted img { width:100%; max-height:inherit; object-fit:contain; }
 .finder-examples { display:flex; flex-wrap:wrap; align-items:center; gap:.45rem; margin:.25rem 0 .35rem; color:var(--muted); font-size:.84rem; }
 .finder-card {
   padding:clamp(1rem,4cqi,1.55rem); border-radius:1.3rem; margin:0; font-variant-numeric:tabular-nums;
-  background:radial-gradient(ellipse at 100% 0%,#dbf4fc,transparent 56%),linear-gradient(165deg,#eef3ff,#f5f6fa 82%);
+  background:radial-gradient(ellipse at 100% 0%,#d8f5ee,transparent 64%),#f4f7f7;
 }
 .finder-card h4 { margin:0; font-size:1.62rem; font-weight:680; line-height:1.3; letter-spacing:-.04em; display:flex; align-items:baseline; gap:.1rem .54rem; flex-wrap:wrap; }
 .finder-card h4 span { color:var(--muted); font-size:1.04rem; font-weight:500; letter-spacing:-.02em; margin:0; }
@@ -69,23 +69,24 @@ dialog.zoom.fitted img { width:100%; max-height:inherit; object-fit:contain; }
 /* 활동 기간 */
 .timeline { position:relative; height:4.35rem; margin:1.15rem .2rem 1rem; }
 .timeline .track, .timeline .span { position:absolute; top:2rem; left:0; height:.38rem; border-radius:1rem; }
-.timeline .track { right:0; background:#cfd9e8; }
+.timeline .track { right:0; background:#d3dedf; }
 .timeline .span { width:var(--end); background:var(--ink-track); }
 /* 한 칸은 1년이다. 길이가 짧아도 종료 지점과 7년 기준선은 눈금 위에 남긴다. */
 .timeline .track::after {
   content:""; position:absolute; inset:0; z-index:1; border-radius:inherit;
   background:repeating-linear-gradient(90deg,transparent 0 calc(var(--year) - 1px),#ffffff9c calc(var(--year) - 1px) var(--year));
 }
-.timeline .mark { position:absolute; top:1.54rem; left:var(--seven); height:1.3rem; border-left:1.5px dashed var(--accent); }
+.timeline .mark { position:absolute; top:1.54rem; left:var(--seven-pos); height:1.3rem; border-left:1.5px dashed var(--seven); }
 .timeline .label { position:absolute; color:var(--muted); font-size:.8rem; line-height:1.3; white-space:nowrap; font-weight:500; }
 .timeline .start { top:3.1rem; left:0; }
-.timeline .at-seven { top:3.1rem; left:max(8.3rem,var(--seven)); color:var(--accent); font-weight:620; transform:translateX(-50%); padding:0; }
+.timeline .at-seven { top:3.1rem; left:max(8.3rem,var(--seven-pos)); color:var(--seven); font-weight:620; transform:translateX(-50%); padding:0; }
 .timeline .end { color:var(--ink); font-weight:620; top:.24rem; left:clamp(4.25rem,var(--end),100% - 4.25rem); transform:translateX(-50%); }
 .timeline .span::after {
   content:""; position:absolute; top:50%; right:0; transform:translate(50%,-50%); z-index:1;
-  width:.53rem; height:.53rem; border:.18rem solid var(--blue); border-radius:50%; background:var(--blue);
-  box-shadow:0 0 0 2px #fff, 0 0 0 6px rgb(9 107 216 / 12%);
+  width:.53rem; height:.53rem; border:.18rem solid currentColor; border-radius:50%; color:var(--teal); background:currentColor;
+  box-shadow:0 0 0 2px #fff, 0 0 0 6px color-mix(in srgb,currentColor 12%,transparent);
 }
+.timeline.seven .span::after { color:var(--seven); }
 .timeline.ongoing .span::after { background:white; }
 
 /* 생존곡선과 조건 선택 */
@@ -97,7 +98,7 @@ dialog.zoom.fitted img { width:100%; max-height:inherit; object-fit:contain; }
 .segmented, .risk-controls .metric-select { background:#e9e9ed; padding:3px; border-radius:.6rem; gap:.1rem; }
 .segmented label, .metric-select label { border-radius:.45rem; }
 .segmented input:checked + label, .metric-select input:checked + label { color:var(--ink); font-weight:650; background:var(--paper); box-shadow:0 1px 3px #0002; }
-.segmented input:checked + label { color:var(--cobalt); box-shadow:0 1px 4px #17294226,0 0 0 1px #17294209; }
+.segmented input:checked + label { color:var(--accent); box-shadow:0 1px 4px #17294226,0 0 0 1px #17294209; }
 .segmented input:focus-visible + label { outline:3px solid var(--ink); outline-offset:-3px; }
 .km-stats { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:0; margin:1.65rem 0; text-align:center; }
 .km-stats dt { color:var(--muted); font-size:clamp(.78rem,2.25cqi,.9rem); line-height:1.45; font-weight:500; letter-spacing:-.025em; }
@@ -113,8 +114,8 @@ dialog.zoom.fitted img { width:100%; max-height:inherit; object-fit:contain; }
 .km-plot .grid { stroke:#e5e5ea; }
 .km-plot .axis { stroke:var(--neutral); }
 .km-plot .half { stroke:#bfc0c7; stroke-dasharray:3 4; }
-.km-plot .seven { stroke:var(--blue); stroke-dasharray:4 4; stroke-width:1.4; stroke-opacity:.58; }
-.km-plot text.seven-label { fill:var(--accent); font-weight:700; }
+.km-plot .seven { stroke:var(--seven); stroke-dasharray:4 4; stroke-width:1.4; stroke-opacity:.62; }
+.km-plot text.seven-label { fill:var(--seven); font-weight:700; }
 .km-plot .crosshair { stroke:var(--ink); stroke-opacity:.45; }
 .km-tip { position:absolute; top:.3rem; z-index:2; width:max-content; max-width:min(15.5rem,100%); padding:.5rem .7rem; font-size:.8rem; line-height:1.55; background:#fffffff7; border:1px solid #dfdfe6; border-radius:.85rem; box-shadow:0 5px 20px #16162314; pointer-events:none; }
 .km-tip.below { top:auto; bottom:0; }
@@ -129,10 +130,42 @@ dialog.zoom.fitted img { width:100%; max-height:inherit; object-fit:contain; }
 .km-table table { margin:.2rem 0 0; font-size:.84rem; font-variant-numeric:tabular-nums; }
 .km-table th, .km-table td { padding:.35rem .6rem; text-align:right; white-space:nowrap; }
 .km-table th:first-child, .km-table td:first-child { text-align:left; }
-.km-table tr.seven td { color:var(--accent); font-weight:700; background:#eaf3ff; }
+.km-table tr.seven td { color:var(--seven); font-weight:700; background:#fff3f2; }
 .km-stats div + div { border-left:1px solid var(--rule); }
-.km-stats div:last-child dd { color:var(--accent); }
+.km-stats div:nth-child(2) dd { color:var(--teal); }
+.km-stats div:last-child dd { color:var(--seven); }
 .km-legend .comparison i { height:0; border-top:2px dashed; }
+
+/* 넓은 본문에서는 왼쪽의 조건을 바꿔도 오른쪽 결과가 한눈에 보이게 한다. */
+@container (min-width:49rem) {
+  .js .widget .live { display:grid; column-gap:4cqi; align-items:start; }
+  #group-finder .live {
+    grid-template-columns:minmax(0,38fr) minmax(0,62fr);
+    grid-template-areas:"hint result" "query result" "examples result" "source result";
+    grid-template-rows:auto auto auto 1fr;
+  }
+  #group-finder .widget-note { grid-area:hint; text-wrap:balance; }
+  .finder-search { grid-area:query; gap:.5rem; }
+  .finder-search button { padding-inline:.9rem; }
+  .finder-examples { grid-area:examples; display:grid; grid-template-columns:repeat(3,1fr); gap:0; margin-block:.5rem 0; }
+  #finder-source { grid-area:source; margin-top:1rem; }
+  .finder-card, .finder-empty { grid-area:result; }
+  .finder-empty { align-self:stretch; align-content:center; margin:0; padding:1.55rem; background:var(--soft); border-radius:1.3rem; }
+
+  #km-explorer .live {
+    grid-template-columns:clamp(14rem,26cqi,18rem) minmax(0,1fr);
+    grid-template-areas:"hint hint" "filters chart" "stats chart" "table table";
+    grid-template-rows:auto auto 1fr auto;
+  }
+  #km-explorer .widget-note { grid-area:hint; }
+  .km-controls { grid-area:filters; grid-template-columns:1fr; }
+  .km-stats { grid-area:stats; grid-template-columns:1fr; margin:1.3rem 0 0; text-align:left; }
+  .km-stats div { display:flex; align-items:baseline; justify-content:space-between; border-top:1px solid var(--rule); padding-block:.36rem; }
+  .km-stats div + div { border-left:0; }
+  .km-stats dd { margin:0; font-size:1.42rem; }
+  .km-visual { grid-area:chart; }
+  .km-table { grid-area:table; }
+}
 
 @media (hover:hover) {
   .segmented input:not(:checked) + label:hover { color:var(--accent); background:#ffffff69; }

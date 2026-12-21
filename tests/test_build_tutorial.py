@@ -304,6 +304,12 @@ class HtmlPieceTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "#s7, #s9"):
             build.check_links(page + '<a href="#s9">9절</a><a href="#s7">7절</a>')
 
+    def test_style_selectors_are_neither_links_nor_targets(self):
+        styles = '<style>a[href="#s4"], [id="s7"] { color: teal; }</style>'
+        build.check_links(styles)
+        with self.assertRaisesRegex(ValueError, "#s7"):
+            build.check_links(styles + "<a href='#s7'>7절</a>")
+
     def test_polish_marks_up_the_text_without_changing_a_letter(self):
         heading = '<h2>7. 7년 무렵</h2>\n'
         page = (heading + '<p>불렀습니다. <a href="https://a.example/1">당시 보도</a> · '

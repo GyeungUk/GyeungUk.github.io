@@ -1,15 +1,14 @@
-{# 양쪽 모두 점을 15줄로 배치한다. 열 수에 맞춰 폭을 나누면 한 팀의 크기가 같다. #}
+{# 두 그림을 같은 줄 수로 배치한다. 가로로 긴 화면은 13줄로 줄이되 점의 크기는 좌우가 같다. #}
 {% set annual = resources.risk_series[0].annual %}
 {% set second, seventh = annual[1], annual[6] %}
-{% set left = [1, (second.at_risk + 14) // 15] | max %}
-{% set right = [1, (seventh.at_risk + 14) // 15] | max %}
+{% macro columns(row, lines) -%}{{ [1, (row.at_risk + lines - 1) // lines] | max }}{%- endmacro %}
 <figure class="dot-cover" aria-label="데뷔 2년 뒤와 7년 뒤 첫 활동 종료 비율">
-  <div class="dot-groups" style="--left:{{ left }}fr; --right:{{ right }}fr">
-    {% for row, columns in [(second, left), (seventh, right)] %}
+  <div class="dot-groups" style="--left:{{ columns(second, 15) }}fr; --right:{{ columns(seventh, 15) }}fr; --wide-left:{{ columns(second, 13) }}fr; --wide-right:{{ columns(seventh, 13) }}fr">
+    {% for row in [second, seventh] %}
     <div class="sample">
       <div class="dot-label">데뷔 {{ row.year }}년 뒤</div>
       <div class="dot-stat">{% if row.pct is not none %}{{ '%.1f' | format(row.pct) }}<span>%</span>{% else %}–{% endif %}</div>
-      <div class="dot-matrix" aria-hidden="true" style="--cols:{{ columns }}">
+      <div class="dot-matrix" aria-hidden="true" style="--cols:{{ columns(row, 15) }}; --wide-cols:{{ columns(row, 13) }}">
         {%- for i in range(row.at_risk) -%}
         <i{% if i < row.events %} class="on"{% endif %}></i>
         {%- endfor -%}
@@ -18,6 +17,6 @@
     </div>
     {% endfor %}
   </div>
-  <figcaption>점 하나가 한 팀입니다. <span class="legend">파란 점</span>은 그해에 첫 활동을 마친 팀입니다.</figcaption>
+  <figcaption>점 하나가 한 팀입니다. <span class="legend">파란 점</span>은 2년 뒤, <span class="legend">코랄색 점</span>은 7년 뒤에 첫 활동을 마친 팀입니다.</figcaption>
 </figure>
-<p class="takeaway"><strong>두 해를 비교할 때는 그해까지 활동한 팀 수로 나눠 봅니다.</strong>{% if second.events > seventh.events and seventh.at_risk and second.pct < seventh.pct %} 분모가 {{ second.at_risk }}팀에서 {{ seventh.at_risk }}팀으로 줄어드니, 7년 뒤에 멈춘 팀 수가 더 적어도 비율은 더 높습니다.{% endif %}</p>
+<p class="takeaway"><strong>두 해를 비교할 때는 그해까지 활동한 팀 수로 나눠 봅니다.</strong>{% if second.events > seventh.events and seventh.at_risk and second.pct < seventh.pct %} 분모가 <b>{{ second.at_risk }}팀</b>에서 <b>{{ seventh.at_risk }}팀</b>으로 줄어드니, 7년 뒤에 멈춘 팀 수가 더 적어도 비율은 더 높습니다.{% endif %}</p>

@@ -93,7 +93,8 @@
 }
 .year-column .year { top:calc(100% + .4rem); bottom:auto; }
 .year-column:has(:checked) .bar { background:var(--ink); color:var(--ink); }
-.year-column.peak .bar { background:linear-gradient(#159fea,#1469e5 60%,#2055d1); color:var(--accent); }
+.year-column:has(input[value="2"]) .bar { background:linear-gradient(#159fea,#1469e5 60%,#2055d1); color:var(--accent); }
+.year-column.peak .bar { background:linear-gradient(#ff8062,#f45063 60%,#d92c53); color:var(--seven); }
 .year-column.peak .bar-number, .year-column.peak .year { font-weight:800; }
 .year-column:has(:checked) .year { text-decoration:underline 2px; text-underline-offset:.18rem; font-weight:800; }
 .year-detail {
@@ -109,7 +110,7 @@
   cursor:default;
 }
 .year-detail b { margin-right:.45rem; color:var(--accent); }
-.peak .year-detail b { color:var(--peak); }
+.peak .year-detail b { color:var(--seven); }
 .year-column input:checked ~ .year-detail { display:block; }
 @media (hover:hover) {
   .year-column:hover .bar { box-shadow:inset 0 0 0 2px rgb(0 0 0 / .2); }
@@ -122,9 +123,26 @@
 .risk-comparison dt { font-weight:650; }
 .risk-comparison dd { margin:0; }
 .risk-comparison dd:not(.counts) { margin:.12rem 0; font:600 1.95rem/1.1 var(--sans); letter-spacing:-.03em; }
-.risk-comparison .seven dt, .risk-comparison .seven dd:not(.counts) { color:var(--peak); }
+.risk-comparison .seven dt, .risk-comparison .seven dd:not(.counts) { color:var(--seven); }
 .risk-chart .plot-note { margin:.65rem 0 0; line-height:1.55; }
 .risk-chart .plot-note a { white-space:nowrap; }
+@container (min-width:55rem) {
+  .risk-panel {
+    grid-template-columns:minmax(0, 2fr) minmax(0, 1fr);
+    column-gap:5%; align-items:center;
+  }
+  .risk-chart:has(#cohort-1:checked) #risk-1,
+  .risk-chart:has(#cohort-2:checked) #risk-2,
+  .risk-chart:has(#cohort-3:checked) #risk-3 { display:grid; }
+  .risk-summary { grid-column:1/-1; }
+  .risk-chart .plot-grid { height:clamp(10rem,17cqi,15rem); margin-block:2rem 4.5rem; }
+  .year-column .bar { width:min(60%,3rem); }
+  .year-column, .risk-chart .scale { font-size:.88rem; }
+  .risk-comparison { grid-template-columns:1fr; text-align:left; gap:1rem; padding-left:12%; border-left:1px solid var(--rule); }
+  .risk-comparison > div + div { border-left:0; }
+  .risk-comparison dd:not(.counts) { font-size:2.3rem; }
+  .risk-comparison dt, .risk-comparison .counts { font-size:.95rem; }
+}
 @container (max-width:26rem) {
   .risk-chart figcaption { font-size:1.26rem; }
   .risk-controls label { padding:0 .42rem; font-size:.82rem; }

@@ -87,6 +87,42 @@ class BrowserTests(unittest.TestCase):
                 self.assertTrue(54 <= self.page.locator("#s7").bounding_box()["y"] <= 110)
                 self.page.locator(".topbar .brand").click()
 
+    def test_desktop_comparison_uses_the_screen_and_keeps_dot_sizes_equal(self):
+        for width, height in ((1280, 800), (1366, 768), (1440, 900), (1536, 864), (1920, 1080), (2560, 1440)):
+            with self.subTest(width=width):
+                self.page.set_viewport_size({"width": width, "height": height})
+                self.page.evaluate("window.scrollTo(0, 0)")
+                hero = self.page.locator(".hero").bounding_box()
+                self.assertGreaterEqual(hero["width"], width * .83)
+                self.assertAlmostEqual(self.page.locator(".page").bounding_box()["width"], hero["width"], delta=1)
+                dots = self.page.locator(".dot-cover").bounding_box()
+                note = self.page.locator(".takeaway").bounding_box()
+                self.assertLess(dots["x"] + dots["width"], note["x"])
+                self.assertLessEqual(dots["y"] + dots["height"], height)
+                self.assertLessEqual(note["y"] + note["height"], height)
+                samples = self.page.locator(".dot-matrix > .on:first-child")
+                self.assertAlmostEqual(samples.first.bounding_box()["width"], samples.last.bounding_box()["width"], delta=.1)
+                fills = samples.evaluate_all("dots => dots.map(e => getComputedStyle(e,'::before').backgroundImage)")
+                self.assertNotEqual(*fills)
+
+    def test_desktop_code_and_controls_sit_next_to_their_results(self):
+        pairs = [
+            (".celltag_decades details", ".celltag_decades .jp-Cell-outputWrapper"),
+            (".finder-search", ".finder-card"),
+            (".km-controls", ".km-visual"),
+            ("figure.chart .chart-scroll", "figure.chart figcaption"),
+        ]
+        for width in (1280, 1440, 1920):
+            self.page.set_viewport_size({"width": width, "height": 900})
+            for left, right in pairs:
+                with self.subTest(width=width, control=left):
+                    control = self.page.locator(left).first.bounding_box()
+                    result = self.page.locator(right).first.bounding_box()
+                    self.assertLess(control["x"] + control["width"], result["x"])
+                    self.assertLess(control["y"], result["y"] + result["height"])
+                    self.assertLess(result["y"], control["y"] + control["height"])
+                    self.assertLessEqual(result["x"] + result["width"], self.page.locator(".toc-inline").bounding_box()["x"])
+
     def test_chapter_indicator_tracks_scroll_and_returns_to_cover(self):
         self.page.set_viewport_size({"width": 1280, "height": 850})
         self.page.locator('.topbar a[href="#s7"]').click()

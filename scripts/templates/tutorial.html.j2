@@ -63,6 +63,16 @@
 {% set tags = cell.metadata.get('tags', []) %}
 {% if 'story-lead' in tags %}
 <div class="lead-copy">
+<svg class="soundwave" aria-hidden="true" viewBox="0 0 500 120" fill="none" stroke-linecap="round" stroke-width="3">
+  <defs>
+    <linearGradient id="spectrum">
+      <stop stop-color="#ff9656" stop-opacity="0"/><stop offset=".28" stop-color="#fb694a"/>
+      <stop offset=".68" stop-color="#ee3d73"/><stop offset="1" stop-color="#ca52a9" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <path stroke="url(#spectrum)" d="M5 57v6m7-8v10m7-8v6m7-12v18m7-21v24m7-19v14m7-10v6m7-12v18m7-30v42m7-49v56m7-50v44m7-34v24m7-16v8m7-20v32m7-44v56m7-74v92m7-100v108m7-95v82m7-69v56m7-46v36m7-28v20m7-16v12m7-21v30m7-36v42m7-33v24m7-19v14m7-22v30m7-47v64m7-68v72m7-60v48m7-34v20
+    M303 46v28m7-24v20m7-16v12m7-28v44m7-64v84m7-66v48m7-34v20m7-15v10m7-15v20m7-34v48m7-62v76m7-58v40m7-30v20m7-16v12m7-20v28m7-38v48m7-41v34m7-25v16m7-13v10m7-18v26m7-34v42m7-34v26m7-19v12m7-10v8m7-12v16m7-19v22m7-17v12m7-10v8m7-6v4"/>
+</svg>
 <div class="disc" aria-hidden="true"><i class="disc-surface"></i><i class="disc-hub"></i></div>
 {{ cell.source | markdown2html | strip_files_prefix }}
 </div>

@@ -324,12 +324,16 @@ CHART_INK = """
   <linearGradient id="column-ink" x1="0" y1="0" x2="0" y2="1">
     <stop stop-color="#159fea"/><stop offset=".6" stop-color="#1469e5"/><stop offset="1" stop-color="#2055d1"/>
   </linearGradient>
+  <linearGradient id="coral-ink" x1="0" y1="0" x2="0" y2="1">
+    <stop stop-color="#ff8062"/><stop offset=".6" stop-color="#f45063"/><stop offset="1" stop-color="#d92c53"/>
+  </linearGradient>
   <linearGradient id="line-ink" gradientUnits="userSpaceOnUse" x2="100%">
-    <stop stop-color="#214ed9"/><stop offset=".5" stop-color="#096bd8"/><stop offset="1" stop-color="#0082a8"/>
+    <stop stop-color="#008a98"/><stop offset=".5" stop-color="#007d73"/><stop offset="1" stop-color="#008557"/>
   </linearGradient>
   <style>
     g[id^="patch_"] > path[style="fill: #0066cc"] { fill:url(#column-ink) !important }
-    g[id^="line2d_"] > path[style*="stroke: #0066cc;"] { stroke:url(#line-ink) !important }
+    g[id^="patch_"] > path[style="fill: #ce364f"] { fill:url(#coral-ink) !important }
+    g[id^="line2d_"] > path[style*="stroke: #007d73;"] { stroke:url(#line-ink) !important }
   </style>
 </defs>
 """
@@ -341,8 +345,8 @@ def svg_data_uri(svg):
     base64보다 짧고 gzip으로 훨씬 잘 줄어든다. 글자는 이미 도형(path)이라 글꼴이 없어도 같게 보인다.
     """
     svg = re.sub(r"<\?xml.*?\?>|<!DOCTYPE.*?>|<metadata>.*?</metadata>|<!--.*?-->", "", svg, flags=re.S)
-    # 파란 막대와 선만 탐색기 색상에 맞춘다. 글자와 눈금, 신뢰구간의 불투명도는 유지한다.
-    if '#0066cc' in svg and 'figure_1' in svg:
+    # 막대와 생존곡선을 표지와 탐색기의 색에 맞추되 글자, 눈금, 신뢰구간은 그대로 둔다.
+    if 'figure_1' in svg and any(color in svg for color in ('#0066cc', '#ce364f', '#007d73')):
         svg = svg.replace('</svg>', CHART_INK + '</svg>')
     svg = re.sub(r">\s+<", "><", re.sub(r"\s+", " ", svg)).strip()
     if "'" not in svg:
@@ -352,8 +356,11 @@ def svg_data_uri(svg):
 
 def check_links(html):
     """페이지 안에서 `#id`로 가는 링크가 모두 실제 요소를 가리키는지 확인한다."""
-    targets = set(re.findall(r'\bid="([^"]+)"', html))
-    broken = sorted(set(re.findall(r'href="#([^"]+)"', html)) - targets)
+    # 스타일 안의 a[href="#s7"] 같은 선택자는 링크가 아니다.
+    page = BeautifulSoup(html, "html.parser")
+    targets = {node["id"] for node in page.find_all(id=True)}
+    links = {node["href"][1:] for node in page.find_all(href=re.compile(r"^#."))}
+    broken = sorted(links - targets)
     if broken:
         raise ValueError("가리키는 곳이 없는 페이지 내부 링크: " + ", ".join("#" + name for name in broken))
 

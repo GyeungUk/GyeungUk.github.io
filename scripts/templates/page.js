@@ -344,7 +344,7 @@
     const X = data.max_year;
     const REFERENCE = 'all|all|with';
     const reference = data.curves[REFERENCE];
-    const COLORS = {selected: 'var(--blue)', reference: '#76767e'};
+    const COLORS = {selected: 'var(--teal)', reference: '#76767e'};
     const time = index => (index === 0 ? 0.5 : index);          // 0번은 데뷔한 해에 끝난 그룹(T = 0.5)
     const yearName = index => (index === 0 ? '데뷔한 해' : `데뷔 후 ${index}년`);
     let view = null;
@@ -406,9 +406,9 @@
         // 모든 표본에서 같은 연차에 같은 색이 오도록 가로축 전체를 기준으로 한다.
         const defs = svgEl('defs');
         const ink = svgEl('linearGradient', {id: 'km-ink', gradientUnits: 'userSpaceOnUse', x1: x(0), x2: x(X)});
-        ink.append(svgEl('stop', {offset: 0, 'stop-color': 'var(--cobalt)'}),
+        ink.append(svgEl('stop', {offset: 0, 'stop-color': 'var(--track-start)'}),
                    svgEl('stop', {offset: .5, 'stop-color': color}),
-                   svgEl('stop', {offset: 1, 'stop-color': 'var(--cyan)'}));
+                   svgEl('stop', {offset: 1, 'stop-color': 'var(--track-end)'}));
         defs.append(ink);
         chart.append(defs);
         // 넓이가 있는 채색은 신뢰구간에만 사용한다.
@@ -421,7 +421,7 @@
         chart.append(svgEl('path', {d: line(steps(curve.survival, curve.last)), fill: 'none', stroke: 'url(#km-ink)',
                                     'stroke-width': 3, 'stroke-linejoin': 'round', 'stroke-linecap': 'round'}));
         if (curve.last >= 7) {
-          const marker = svgEl('g', {class: 'seven-dot', transform: `translate(${x(7)} ${y(curve.survival[7])})`, fill: color});
+          const marker = svgEl('g', {class: 'seven-dot', transform: `translate(${x(7)} ${y(curve.survival[7])})`, fill: 'var(--seven)'});
           marker.append(svgEl('circle', {r: 11, opacity: .12}),
                         svgEl('circle', {r: 6, stroke: '#fff', 'stroke-width': 2}));
           chart.append(marker);
@@ -644,7 +644,7 @@
       const endLabel = group.ended ? `${end}년 첫 구간 종료` : `${now}년 관찰 종료`;
       const timeline = el('div', {
         class: `timeline ${state}`, role: 'img',
-        style: `--end:${endAt.toFixed(2)}%;--seven:${(700 / span).toFixed(2)}%;--year:${100 / span}%`,
+        style: `--end:${endAt.toFixed(2)}%;--seven-pos:${(700 / span).toFixed(2)}%;--year:${100 / span}%`,
         'aria-label': `목록의 데뷔 연도 ${group.debut}년, ${endLabel}, 7년 지점은 ${seventh}년`,
       },
         el('span', {class: 'track'}), el('span', {class: 'span'}), el('span', {class: 'mark'}),
