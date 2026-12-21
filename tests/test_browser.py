@@ -123,28 +123,48 @@ class BrowserTests(unittest.TestCase):
         self.assertTrue(self.page.url.endswith("#s5"))
         self.assertTrue(54 <= self.page.locator("#s5").bounding_box()["y"] <= 110)
 
-    def test_desktop_comparison_keeps_balanced_margins_and_equal_dot_sizes(self):
-        for width, height in ((1280, 800), (1366, 768), (1440, 900), (1536, 864), (1920, 1080), (2560, 1440)):
+    def test_desktop_comparison_stacks_both_rates_and_keeps_equal_dot_sizes(self):
+        for width, height in ((1280, 800), (1366, 768), (1440, 900), (1512, 710), (1536, 864), (1920, 1080), (2560, 1440)):
             with self.subTest(width=width):
                 self.page.set_viewport_size({"width": width, "height": height})
                 self.page.evaluate("window.scrollTo(0, 0)")
                 hero = self.page.locator(".hero").bounding_box()
-                # 큰 모니터에서는 글줄이 지나치게 길어지지 않도록 본문 폭을 제한한다.
-                self.assertTrue(.08 <= hero["x"] / width <= .15)
-                self.assertAlmostEqual(hero["x"], width - hero["x"] - hero["width"], delta=1)
-                for selector in (".topbar nav", ".page", ".site-footer div"):
+                rem = self.page.evaluate("parseFloat(getComputedStyle(document.documentElement).fontSize)")
+                self.assertTrue(48 * rem <= hero["width"] <= 52 * rem)
+                for selector in (".hero", ".topbar nav", ".page", ".site-footer div"):
                     section = self.page.locator(selector).bounding_box()
-                    self.assertAlmostEqual(section["x"], hero["x"], delta=1)
-                    self.assertAlmostEqual(section["width"], hero["width"], delta=1)
+                    self.assertAlmostEqual(section["x"] * 2 + section["width"], width, delta=1)
+                    self.assertLessEqual(section["width"], 58 * rem)
+                for selector in (".dot-stat", ".dot-count", ".dot-matrix"):
+                    pair = self.page.locator(selector)
+                    a, b = pair.first.bounding_box(), pair.last.bounding_box()
+                    self.assertAlmostEqual(a["x"], b["x"], delta=1)
+                    self.assertLess(a["y"] + a["height"], b["y"])
                 dots = self.page.locator(".dot-cover").bounding_box()
                 note = self.page.locator(".takeaway").bounding_box()
-                self.assertLess(dots["x"] + dots["width"], note["x"])
-                self.assertLessEqual(dots["y"] + dots["height"], height)
+                self.assertAlmostEqual(dots["x"], note["x"], delta=1)
+                self.assertLess(dots["y"] + dots["height"], note["y"])
                 self.assertLessEqual(note["y"] + note["height"], height)
                 samples = self.page.locator(".dot-matrix > .on:first-child")
                 self.assertAlmostEqual(samples.first.bounding_box()["width"], samples.last.bounding_box()["width"], delta=.1)
                 fills = samples.evaluate_all("dots => dots.map(e => getComputedStyle(e,'::before').backgroundImage)")
                 self.assertNotEqual(*fills)
+
+    def test_desktop_narrative_follows_one_centered_column(self):
+        for width in (1050, 1280, 1512, 1920, 2560):
+            with self.subTest(width=width):
+                self.page.set_viewport_size({"width": width, "height": 900})
+                story = self.page.locator(".story")
+                font = story.evaluate("e => parseFloat(getComputedStyle(e).fontSize)")
+                heading = story.locator("h2").first.bounding_box()
+                self.assertTrue(36 <= heading["width"] / font <= 41)
+                self.assertAlmostEqual(heading["x"] * 2 + heading["width"], width, delta=1)
+                # 절 제목, 본문, 코드 제목과 표는 내용이 바뀌어도 같은 위치에서 시작한다.
+                offsets = story.evaluate("""e => [...e.querySelectorAll(
+                    ':scope > .prose > :is(h2,p,table), :scope > .jp-CodeCell > details > summary'
+                )].filter(el => el.offsetHeight > 0).map(el => el.getBoundingClientRect().left)""")
+                self.assertGreater(len(offsets), 50)
+                self.assertLess(max(offsets) - min(offsets), 1)
 
     def test_desktop_code_and_controls_sit_next_to_their_results(self):
         self.choose_code_mode("key")
@@ -254,8 +274,14 @@ class BrowserTests(unittest.TestCase):
         self.assertTrue(result.is_visible())
         self.assertEqual(result.inner_text().strip(), "34 / 179")
         self.assertLess(example.bounding_box()["height"], 48)
-        table = self.page.locator(".celltag_yearsummary table").bounding_box()
+        table = self.page.locator('[id="cell-id=seven-by-hand"] + .prose table').bounding_box()
         self.assertLessEqual(table["y"] + table["height"], 710)
+        # 한 단에서 두 번째 표까지 읽으려면 첫 표와 그 해설을 지난다.
+        self.page.set_viewport_size({"width": 1512, "height": 900})
+        self.page.locator("#s7").evaluate("el => el.scrollIntoView()")
+        annual = self.page.locator(".celltag_yearsummary table").bounding_box()
+        self.assertGreater(annual["y"], table["y"] + table["height"])
+        self.assertLessEqual(annual["y"] + annual["height"], 900)
         summary = example.locator("summary")
         summary.focus()
         self.page.keyboard.press("Enter")

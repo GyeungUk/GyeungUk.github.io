@@ -1,14 +1,14 @@
-{# 두 그림을 같은 줄 수로 배치한다. 가로로 긴 화면은 13줄로 줄이되 점의 크기는 좌우가 같다. #}
+{# 데스크톱에서는 두 표본을 위아래로 놓고 9행으로 그린다. 긴 쪽을 기준으로 점의 크기를 맞춘다. #}
 {% set annual = resources.risk_series[0].annual %}
 {% set second, seventh = annual[1], annual[6] %}
 {% macro columns(row, lines) -%}{{ [1, (row.at_risk + lines - 1) // lines] | max }}{%- endmacro %}
 <figure class="dot-cover" aria-label="데뷔 2년 뒤와 7년 뒤 첫 활동 종료 비율">
-  <div class="dot-groups" style="--left:{{ columns(second, 15) }}fr; --right:{{ columns(seventh, 15) }}fr; --wide-left:{{ columns(second, 13) }}fr; --wide-right:{{ columns(seventh, 13) }}fr">
+  <div class="dot-groups" style="--left:{{ columns(second, 15) }}fr; --right:{{ columns(seventh, 15) }}fr; --max-cols:{{ columns(second, 9) }}">
     {% for row in [second, seventh] %}
     <div class="sample">
       <div class="dot-label">데뷔 {{ row.year }}년 뒤</div>
       <div class="dot-stat">{% if row.pct is not none %}{{ '%.1f' | format(row.pct) }}<span>%</span>{% else %}–{% endif %}</div>
-      <div class="dot-matrix" aria-hidden="true" style="--cols:{{ columns(row, 15) }}; --wide-cols:{{ columns(row, 13) }}">
+      <div class="dot-matrix" aria-hidden="true" style="--cols:{{ columns(row, 15) }}; --wide-cols:{{ columns(row, 9) }}">
         {%- for i in range(row.at_risk) -%}
         <i{% if i < row.events %} class="on"{% endif %}></i>
         {%- endfor -%}

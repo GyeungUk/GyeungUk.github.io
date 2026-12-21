@@ -558,10 +558,6 @@ dialog.zoom img { display:block; max-width:none; }
   .metrics li:nth-child(2) .meter circle + circle { stroke:var(--plum); }
   .metrics li:nth-child(3) .meter circle + circle { stroke:var(--teal); }
 }
-@media screen and (min-width:881px) and (forced-colors:none) {
-  /* 음반의 중심을 7년 점 그림의 가운데에 맞춘다. */
-  .lead-copy { margin-inline-end:-1rem; }
-}
 @media screen and (max-width:640px) and (forced-colors:none) {
   .lead-copy { --disc-size:clamp(5.8rem,28vw,8.6rem); }
   .disc { top:-.16rem; right:.25rem; transform:none; }
@@ -578,40 +574,62 @@ dialog.zoom img { display:block; max-width:none; }
   .disc-surface { transition:transform 1.25s cubic-bezier(.2,.7,.18,1); }
   .disc:hover .disc-surface { transform:rotate(47deg); }
 }
-/* 표지, 본문, 목차와 바닥글의 바깥선을 맞춘다. 긴 문장에만 별도로 길이 제한을 둔다. */
-@media screen and (min-width:1050px) {
-  :root { --canvas:min(83%,86rem); --text:100%; --nav-height:3.5rem; }
-  .topbar nav, .site-footer div { width:var(--canvas); }
-  .topbar nav { font-size:clamp(.86rem,1vw,.95rem); gap:clamp(1.5rem,2.5vw,3rem); }
-  .hero {
-    width:var(--canvas); padding-top:clamp(2rem,5vh,4rem);
-    display:grid; grid-template-columns:minmax(0,2fr) minmax(0,1fr); column-gap:7%;
+/* 표지는 두 비율과 그 해설을 위에서 아래로 읽는다. */
+@media screen and (min-width:881px) {
+  :root { --canvas:min(92%,57rem); --reading:clamp(41rem,50vw,45rem); }
+  .topbar nav { width:var(--canvas); gap:clamp(1rem,1.65vw,1.7rem); font-size:.86rem; }
+  .hero { width:min(90%,51rem); padding-top:clamp(1.55rem,4.2vh,2.75rem); }
+  .lead-copy { --disc-size:clamp(9rem,24vh,13rem); margin:0 0 clamp(1.3rem,3.4vh,2.2rem); }
+  .disc { right:calc(14.5% - var(--disc-size)/2); }
+  .lead-copy h1 { font-size:clamp(3.3rem,8vh,3.9rem); }
+  .lead-copy .intro { max-width:68%; font-size:1.15rem; }
+  .lead-copy .byline { font-size:.94rem; margin-block:.65rem 1rem; }
+  .hero .dot-cover { margin:0; }
+  .dot-groups { grid-template-columns:1fr; gap:clamp(1.1rem,3vh,2rem); }
+  .sample {
+    display:grid; grid-template-columns:12rem minmax(0,1fr); grid-template-rows:repeat(3,auto);
+    align-items:center;
   }
-  .hero > * { grid-column:1/-1; min-width:0; }
-  .lead-copy { --disc-size:clamp(12rem,min(19.8vw,29vh),20rem); margin:0 0 clamp(2.2rem,5vh,4rem); }
-  .disc { right:calc(15.5% - var(--disc-size)/2); }
-  .lead-copy h1 { font-size:clamp(3.75rem,min(5.72vw,9.3vh),6.3rem); }
-  .lead-copy .intro { max-width:63%; font-size:clamp(1.2rem,min(1.72vw,2.85vh),1.75rem); }
-  .lead-copy .byline { font-size:clamp(.94rem,1.15vw,1.08rem); margin-block:.75rem 1.12rem; }
-  .hero .dot-cover { grid-column:1; grid-row:2; margin:0; }
-  .dot-label { font-size:clamp(1rem,1.35vw,1.35rem); color:var(--ink); }
-  .dot-stat { font-size:clamp(3.1rem,min(4.8vw,7.6vh),5.25rem); }
-  .dot-count { font-size:clamp(.96rem,1.25vw,1.18rem); }
-  .dot-cover figcaption { font-size:clamp(.86rem,1.1vw,1rem); margin-top:.9rem; }
-  .hero .takeaway { grid-column:2; grid-row:2; align-self:center; margin:0; font-size:clamp(1.03rem,1.39vw,1.35rem); color:var(--muted); line-height:1.65; text-wrap:pretty; }
-  .hero .takeaway strong { display:block; font-size:clamp(1.34rem,1.93vw,2rem); line-height:1.36; letter-spacing:-.036em; margin-bottom:.88rem; text-wrap:balance; font-weight:650; }
+  .dot-label { font-size:1rem; color:var(--ink); }
+  .dot-stat { font-size:clamp(2.5rem,6vh,3.2rem); line-height:1.08; }
+  .dot-count { font-size:.92rem; }
+  .dot-matrix {
+    grid-column:2; grid-row:1/-1; margin:0; width:calc(100% * var(--wide-cols) / var(--max-cols));
+    grid-template-columns:repeat(var(--wide-cols),minmax(0,1fr));
+  }
+  .dot-cover figcaption { margin-top:.75rem; font-size:.88rem; }
+  .hero .takeaway { margin-top:1.3rem; max-width:100%; color:var(--muted); font-size:1.06rem; }
+  .hero .takeaway strong { display:block; margin-bottom:.25rem; font-size:1.25rem; font-weight:650; line-height:1.36; letter-spacing:-.028em; }
   .hero .all-years { margin:.24rem 0 1.5rem; }
-  .hero .all-years > summary { font-size:clamp(.95rem,1.18vw,1.1rem); }
-  .guide-section li a { font-size:clamp(.96rem,1.27vw,1.2rem); }
+  .guide-section li a { font-size:1rem; }
   .guide-section li a::before { font-size:.83rem; }
+}
+@media screen and (min-width:881px) and (forced-colors:none) {
+  main {
+    background:
+      radial-gradient(ellipse 20rem 14rem at calc(50% + 18rem) 5rem,#ffdcc984,transparent),
+      radial-gradient(ellipse 17rem 14rem at calc(50% + 23rem) 9rem,#f9cede80,transparent);
+  }
+  .soundwave { display:block; position:absolute; right:-3%; top:50%; transform:translateY(-50%); width:35%; opacity:.48; pointer-events:none; }
+}
+@media screen and (min-width:881px) and (max-height:760px) {
+  .lead-copy .byline { margin-block:.5rem .75rem; }
+}
+
+/* 문장, 일반 표, 코드 제목의 왼쪽을 맞춘다. 그림과 나란히 비교하는 출력에만 폭을 더 준다. */
+@media screen and (min-width:1050px) {
+  :root { --text:100%; --nav-height:3.5rem; }
   .page { border-top:0; width:var(--canvas); }
-  .story { container:article / inline-size; font-size:clamp(1rem,1.25vw,1.12rem); line-height:1.7; }
-  .prose > :is(p,ul,ol,blockquote) { max-width:52em; }
+  .site-footer div { width:var(--reading); }
+  .story { container:article / inline-size; font-size:clamp(1.04rem,1.25vw,1.12rem); }
+  .story > :is(.prose,.jp-CodeCell,.deep-dive,.route-step) { max-width:var(--reading); }
+  .story > .jp-CodeCell:has(figure),
+  .story > .jp-CodeCell:not(.celltag_fold):has(details[open]) { max-width:100%; }
+  .prose:has(#s1) > p:last-child { font-size:.94em; color:var(--muted); }
   .prose p { margin-bottom:.85em; }
   .prose:has(+ .jp-CodeCell) > p:last-child { margin-bottom:.5em; }
   .prose > table { margin-block:.9rem 1.2rem; }
-  .prose.metrics > ul { max-width:none; }
-  .prose h2 { font-size:clamp(2.2rem,3vw,2.95rem); }
+  .prose h2 { font-size:2.25rem; }
   .story .jp-CodeCell { min-width:0; margin-block:.45rem 1rem; }
   .story .jp-mod-noOutputs:has(> details:not([open])) { margin-bottom:.55rem; }
   .story .jp-RenderedHTML { width:100%; }
@@ -628,9 +646,6 @@ dialog.zoom img { display:block; max-width:none; }
   .guide-section { border-bottom:1px solid var(--rule); }
   figure.chart img { max-width:min(51rem,91vh); }
 }
-@media screen and (min-width:1050px) and (forced-colors:none) {
-  .soundwave { display:block; position:absolute; right:-3.5%; top:50%; transform:translateY(-50%); width:38%; opacity:.48; pointer-events:none; }
-}
 /* 코드·결과와 그래프·해설을 한 화면 안에서 대조할 수 있게 한다. */
 @container article (min-width:45.5rem) {
   .story > .jp-CodeCell:not(.celltag_fold):has(> details[open] + .jp-Cell-outputWrapper) {
@@ -643,7 +658,8 @@ dialog.zoom img { display:block; max-width:none; }
   .story > .jp-CodeCell:has(> details:not([open])):has(.jp-OutputArea-child:only-child > .jp-RenderedText) {
     display:flex; gap:1.25rem; align-items:center;
   }
-  .story > .jp-CodeCell > details.code:not([open]) { margin-inline:0; }
+  .story > .jp-CodeCell:has(.jp-RenderedText) > details.code:not([open]) { margin-inline:0; }
+  .story > .jp-CodeCell:has(figure) > details.code { max-width:var(--reading); margin-inline:auto; }
   .story > .jp-CodeCell:has(> details:not([open])) .jp-OutputArea-child:only-child:has(> .jp-RenderedText) { margin:0; }
   .story > .jp-CodeCell .jp-RenderedText pre {
     color:var(--ink); font:550 .98em/1.5 var(--sans); font-variant-numeric:tabular-nums;
@@ -681,52 +697,19 @@ dialog.zoom img { display:block; max-width:none; }
   .celltag_decades:has(details:not([open])) td::after { content:"팀"; font-size:.72em; }
   .celltag_decades:has(details:not([open])) td::before { inset:auto 0 0; height:.4rem; }
 
-  /* 7절의 분모가 다른 두 비율을 해설과 나란히 읽는다. */
-  [id="cell-id=seven-by-hand"] + .prose {
-    display:grid; grid-template-columns:1fr 1.2fr; column-gap:4%; align-items:center; margin-top:1.3rem;
-  }
-  [id="cell-id=seven-by-hand"] + .prose > table { grid-column:2; grid-row:1/3; margin:0; }
+  /* 설명, 분모 비교표, 해석을 본문 순서 그대로 놓는다. */
   [id="cell-id=seven-by-hand"] + .prose td:last-child { font-weight:650; }
   [id="cell-id=seven-by-hand"] + .prose tr:last-child td:last-child { color:var(--seven); }
-  [id="cell-id=seven-by-hand"] + .prose > table + p { margin:0; }
-  [id="cell-id=seven-by-hand"] + .prose > p:last-child { grid-column:1/-1; margin-top:1.3rem; }
 
   /* 9절의 예측 코드는 출력이 따로 없어 그 다음 해설을 옆에 둔다. */
   .story > [id="cell-id=predict-fit"]:has(details[open]) { float:left; width:47%; margin:0 4% 1rem 0; }
-  [id="cell-id=predict-fit"]:has(details[open]) + .prose { display:flow-root; }
+  [id="cell-id=predict-fit"]:has(details[open]) + .prose { display:flow-root; max-width:none; }
   [id="cell-id=predict-fit"]:has(details[open]) + .prose h3 { margin-top:1.25rem; }
   .celltag_confusion { clear:both; }
   .celltag_confusion .jp-OutputArea { display:grid; grid-template-columns:47% 49%; column-gap:4%; align-items:center; }
   .celltag_confusion .jp-OutputArea .jp-OutputArea-child { min-width:0; margin-top:.1rem; }
   .celltag_confusion .dataframe :is(td,th) { padding-block:.4rem; }
   .story > .celltag_confusion .jp-RenderedText pre { line-height:1.9; border-color:var(--plum); }
-}
-@container article (min-width:51rem) {
-  .prose:has(:is(#s1,#s2,#s5)) {
-    display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); column-gap:4.5%;
-  }
-  .prose:has(:is(#s1,#s2,#s5)) > :is(h2,h3,p:has(a[id])) { grid-column:1/-1; }
-  .prose:has(#s1) > p:last-child { grid-column:1/-1; font-size:.94em; color:var(--muted); }
-}
-@media screen and (min-width:1050px) and (min-aspect-ratio:7/4) {
-  .dot-groups { grid-template-columns:minmax(0,var(--wide-left)) minmax(0,var(--wide-right)); }
-  .dot-matrix { grid-template-columns:repeat(var(--wide-cols),minmax(0,1fr)); }
-}
-@media screen and (min-width:1050px) and (max-height:840px) {
-  .lead-copy .byline { margin-block:.62rem 1rem; }
-  .lead-copy h1 { font-size:clamp(3.6rem,5.2vw,4.2rem); }
-  .hero { padding-top:2rem; }
-  .lead-copy { margin-bottom:2rem; }
-  .dot-stat { font-size:3.1rem; }
-  .dot-matrix { margin:.67rem 0 .5rem; }
-  .dot-cover figcaption { margin-top:.65rem; }
-}
-@media screen and (min-width:1050px) and (min-aspect-ratio:19/10) {
-  .hero { padding-top:1.65rem; }
-  .lead-copy { margin-bottom:1.25rem; }
-  .lead-copy .byline { margin-block:.5rem .75rem; }
-  .lead-copy .intro { font-size:clamp(1.15rem,2.75vh,1.6rem); }
-  .dot-cover figcaption { margin-top:.5rem; }
 }
 @media (forced-colors:active) {
   #code-mode [aria-pressed=true] { outline:2px solid Highlight; }
@@ -1181,17 +1164,17 @@ dialog.zoom.fitted img { width:100%; max-height:inherit; object-fit:contain; }
 <p class="intro">아이돌 581팀의 기록을 보니, 첫 활동을 마친 팀은 데뷔 7년 뒤보다 2년 뒤에 더 많았습니다. 그런데 왜 ‘마의 7년’이라고 할까요?</p>
 </div>
 <figure aria-label="데뷔 2년 뒤와 7년 뒤 첫 활동 종료 비율" class="dot-cover">
-<div class="dot-groups" style="--left:31fr; --right:12fr; --wide-left:36fr; --wide-right:14fr">
+<div class="dot-groups" style="--left:31fr; --right:12fr; --max-cols:52">
 <div class="sample">
 <div class="dot-label">데뷔 2년 뒤</div>
 <div class="dot-stat">10.8<span>%</span></div>
-<div aria-hidden="true" class="dot-matrix" style="--cols:31; --wide-cols:36"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<div aria-hidden="true" class="dot-matrix" style="--cols:31; --wide-cols:52"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
 <div class="dot-count">465팀 중 <b>50팀</b><span> 종료</span></div>
 </div>
 <div class="sample">
 <div class="dot-label">데뷔 7년 뒤</div>
 <div class="dot-stat">19.0<span>%</span></div>
-<div aria-hidden="true" class="dot-matrix" style="--cols:12; --wide-cols:14"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<div aria-hidden="true" class="dot-matrix" style="--cols:12; --wide-cols:20"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
 <div class="dot-count">179팀 중 <b>34팀</b><span> 종료</span></div>
 </div>
 </div>
