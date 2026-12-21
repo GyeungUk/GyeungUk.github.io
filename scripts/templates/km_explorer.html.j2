@@ -3,7 +3,7 @@
   <h3 id="km-title">생존곡선 탐색기</h3>
   <p class="fallback">이 자리에는 조건을 골라 생존곡선을 다시 그려 보는 탐색기가 있습니다. 자바스크립트가 꺼져 있어 표시하지 못했습니다. 6절의 생존곡선과 부록의 집단별 그래프에서 같은 계산을 확인할 수 있습니다.</p>
   <div class="live">
-    <p class="widget-note">조건을 고르면 그 조건에 맞는 팀만으로 추정한 카플란–마이어 곡선을 보여 줍니다. 곡선은 페이지를 만들 때 노트북과 같은 <code>lifelines</code> 계산으로 구해 둔 값입니다. 그래프에 마우스를 올리거나 화면을 짚으면 그 연차의 값이 나옵니다. 그래프를 선택하고 좌우 화살표 키를 눌러도 됩니다.</p>
+    <p class="widget-note">조건을 바꿔 첫 활동이 이어질 확률을 비교해 보세요. 그래프를 짚거나 좌우 방향키를 누르면 연도별 추정치가 표시됩니다.</p>
     <form class="km-controls" aria-label="표본 조건">
       {% for name, group in resources.km.filters.items() %}
       <fieldset>
@@ -11,7 +11,7 @@
         <div class="segmented">
           {% for value, label in group.options.items() %}
           <input class="sr-only" type="radio" name="km-{{ name }}" id="km-{{ name }}-{{ value }}" value="{{ value }}"{% if loop.first %} checked{% endif %}>
-          <label for="km-{{ name }}-{{ value }}">{{ label }}</label>
+          <label for="km-{{ name }}-{{ value }}">{{ '그 외' if name == 'label' and value == 'other' else label }}</label>
           {% endfor %}
         </div>
       </fieldset>
@@ -25,7 +25,7 @@
     </div>
     <p class="km-insight"></p>
     <details class="km-table">
-      <summary>표로 보기</summary>
+      <summary>연도별 수치 보기</summary>
       <div class="table-scroll">
         <table>
           <thead><tr><th>연차</th><th>남아 있던 팀</th><th>그해 종료</th><th>종료 비율</th><th>이어질 확률</th><th>95% 구간</th></tr></thead>

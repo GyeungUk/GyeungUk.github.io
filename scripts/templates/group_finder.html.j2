@@ -3,23 +3,27 @@
   <h3 id="finder-title">그룹 검색기</h3>
   <p class="fallback">이 자리에는 그룹 이름으로 생존 테이블을 찾아보는 검색기가 있습니다. 자바스크립트가 꺼져 있어 표시하지 못했습니다. 저장소의 <code>data/processed/survival_table.csv</code>에서 같은 값을 볼 수 있습니다.</p>
   <div class="live">
-    <p class="widget-note">{{ resources.finder.teams }}팀 중 한 팀을 골라 첫 활동 구간이 7년 지점을 넘겼는지 볼 수 있습니다. 한글 이름, 초성(ㅂㅌㅅㄴㄷ), 영어 이름(BTS)으로 찾을 수 있습니다.</p>
+    <p class="widget-note">{{ resources.finder.teams }}팀 중 한 팀을 골라 첫 활동이 7년을 넘겼는지 확인해 보세요.</p>
     <div class="finder-search">
       <div class="finder-field">
         <label class="sr-only" for="finder-input">그룹 이름</label>
         <span id="finder-help" class="sr-only">위아래 화살표로 검색 결과를 고르고 Enter로 선택하세요. Escape를 누르면 목록이 닫힙니다.</span>
-        <input id="finder-input" type="search" role="combobox" autocomplete="off" spellcheck="false" enterkeyhint="search" aria-expanded="false" aria-controls="finder-list" aria-autocomplete="list" aria-describedby="finder-help" placeholder="그룹 이름이나 초성 입력">
+        <svg class="finder-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/>
+        </svg>
+        <input id="finder-input" type="search" role="combobox" autocomplete="off" spellcheck="false" enterkeyhint="search" aria-expanded="false" aria-controls="finder-list" aria-autocomplete="list" aria-describedby="finder-help finder-source" placeholder="한글, 초성, 영문 이름">
         <ul class="finder-list" id="finder-list" role="listbox" aria-label="검색 결과" hidden></ul>
       </div>
-      <button type="button" id="finder-random">아무 그룹이나</button>
+      <button type="button" id="finder-random" aria-label="무작위로 그룹 선택">무작위</button>
     </div>
     <p class="finder-empty" role="status" hidden>수집한 {{ resources.finder.teams }}팀에서 찾지 못했습니다. 영문 이름이나 초성으로 다시 검색해 보세요.</p>
-    <p class="finder-examples">바로 보기
+    <p class="finder-examples" role="group" aria-label="바로 보기">
       {%- for name in ['러블리즈', '투애니원', '소녀시대', '방탄소년단', '신화', '뉴진스'] %}
       <button type="button" data-name="{{ name }}">{{ name }}</button>
       {% endfor %}
     </p>
     <div class="finder-card" aria-live="polite"></div>
+    <p id="finder-source">데뷔 연도는 위키백과 목록을 기준으로 하므로 공식 데뷔 연도와 다를 수 있습니다.</p>
   </div>
 </section>
 <script type="application/json" id="finder-data">{{ resources.finder_json }}</script>

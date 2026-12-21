@@ -25,6 +25,7 @@ from urllib.parse import quote
 import nbformat
 import numpy as np
 import pandas as pd
+from bs4 import BeautifulSoup
 from latex2mathml.converter import convert
 from lifelines import KaplanMeierFitter
 from nbclient import NotebookClient
@@ -71,6 +72,33 @@ class TutorialRenderer(IPythonRenderer):
 def polish(html):
     """문장이 끝난 뒤 문단 끝에 나열한 바깥 링크를 한 줄 아래의 참고 목록으로 내린다. 글자는 바꾸지 않는다."""
     return TRAILING_LINKS.sub(r' <span class="references">\1</span></p>', html)
+
+
+def format_tables(html, tags):
+    """판다스 표의 행 이름을 머리글에 합치고, 두 비교 표에는 수치에 비례하는 막대를 더한다."""
+    if "dataframe" not in html:
+        return html
+    fragment = BeautifulSoup(html, "html.parser")
+    for table in fragment.select("table.dataframe"):
+        rows = table.select("thead tr")
+        if len(rows) == 2:
+            top, bottom = [row.find_all("th") for row in rows]
+            if (top and len(top) == len(bottom) and not top[0].get_text(strip=True)
+                    and not any(th.get_text(strip=True) for th in bottom[1:])):
+                top[0].string = bottom[0].get_text(strip=True)
+                rows[1].decompose()
+        for header in table.select("thead th"):
+            header["scope"] = "col"
+        for header in table.select("tbody th"):
+            header["scope"] = "row"
+        if "groups" in tags or "decades" in tags:
+            cells = table.select("tbody td:last-child")
+            numbers = [float(td.get_text(strip=True).removesuffix("%")) for td in cells]
+            total = 100 if "groups" in tags else sum(numbers)
+            for td, value in zip(cells, numbers):
+                td["data-bar"] = ""
+                td["style"] = f"--share:{value / total:.2%}"
+    return str(fragment)
 
 
 # ── 생존 테이블에서 만드는 숫자 ─────────────────────────────────────────────────
@@ -316,6 +344,7 @@ def render_html(notebook, processed_csv=ROOT / "data/processed/survival_table.cs
     markdown = MarkdownWithMath(renderer=TutorialRenderer(escape=False, exclude_anchor_links=True))
     exporter.register_filter("markdown2html", lambda source: polish(markdown.render(source)))
     exporter.register_filter("svg_data_uri", svg_data_uri)
+    exporter.register_filter("format_tables", format_tables)
     explorer = km_explorer(processed_csv)
     finder = finder_data(processed_csv)
     description = (
@@ -331,7 +360,7 @@ def render_html(notebook, processed_csv=ROOT / "data/processed/survival_table.cs
         "page_js": "\n".join((TEMPLATES / name).read_text(encoding="utf-8")
                              for name in ("page.js", "risk_chart.js")),
         "reading_guide": reading_guide(notebook),
-        "code_css": HtmlFormatter(style="friendly").get_style_defs(".highlight"),
+        "code_css": HtmlFormatter(style="xcode").get_style_defs(".highlight"),
         "toc": table_of_contents(notebook),
         "figure_numbers": figure_numbers(notebook),
         "risk_series": risk_series(processed_csv),

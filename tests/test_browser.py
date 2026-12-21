@@ -74,8 +74,11 @@ class BrowserTests(unittest.TestCase):
     def test_short_route_leads_to_each_calculation_then_exercises(self):
         steps = self.page.locator(".route-step")
         links = self.page.locator("#guide ol a")
+        targets = ("s2", "s5", "s7", "s8", "s9", "s10", "s11")
+        self.assertEqual(steps.count(), len(targets))
+        self.assertEqual(links.count(), len(targets))
         links.first.click()
-        for index, target in enumerate(("s2", "s5", "s7", "s10", "s11")):
+        for index, target in enumerate(targets):
             with self.subTest(target=target):
                 self.assertEqual(links.nth(index).get_attribute("href"), "#" + target)
                 self.assertTrue(self.page.url.endswith("#" + target))
@@ -200,6 +203,17 @@ class BrowserTests(unittest.TestCase):
         seven = self.page.locator(".timeline .at-seven").bounding_box()
         self.assertLess(start["x"] + start["width"], seven["x"])
 
+    def test_list_year_is_distinct_from_official_debut_in_finder(self):
+        self.search.fill("Stray Kids")
+        self.search.press("Enter")
+        note = self.page.locator("#finder-source")
+        self.assertIn("목록 기준 2017년", self.page.locator(".finder-tags").inner_text())
+        self.assertIn("JYP 공식 데뷔 연도는 2018년", note.inner_text())
+        self.assertEqual(note.locator("a").get_attribute("href"), "#s3")
+        self.search.fill("BTS")
+        self.search.press("Enter")
+        self.assertNotIn("JYP", note.inner_text())
+
     def test_group_cards_use_the_corrected_names_and_first_labels(self):
         for query, name, label in [("UN", "UN", "NH Planning"), ("JBJ", "제이비제이", "Fave"),
                                    ("Bob Girls", "단발머리", "Chrome"), ("D-Crunch", "디크런치", "All-S")]:
@@ -265,20 +279,29 @@ class BrowserTests(unittest.TestCase):
         self.assertTrue(dialog.is_hidden())
         self.assertTrue(opener.evaluate("e => document.activeElement === e"))
 
-    def test_wide_charts_say_they_scroll_only_while_they_do(self):
-        # 칸이 여럿인 그림은 좁은 화면에서 오른쪽 칸이 화면 밖에 놓인다.
-        wide = self.page.locator(".celltag_wide figure.chart:visible .chart-scroll")
-        notes = self.page.locator("figure.chart:visible .scroll-note")
-        self.assertGreater(wide.count(), 0)
-        self.assertEqual(notes.count(), wide.count())
-        for box in wide.all():
-            self.assertTrue(box.evaluate("e => e.scrollWidth > e.clientWidth"))
-            self.assertEqual(box.get_attribute("tabindex"), "0")
-            self.assertIn("그림을 좌우로", box.locator("+ .scroll-note").inner_text())
-        self.page.set_viewport_size({"width": 1280, "height": 840})
-        self.page.wait_for_function("!document.querySelector('figure.chart .scroll-note')")
-        self.assertIsNone(wide.first.get_attribute("tabindex"))
-        self.assertLessEqual(self.page.evaluate("document.documentElement.scrollWidth"), 1280)
+    def test_all_charts_fit_without_horizontal_scrolling(self):
+        # 본문의 그림 5와 접힌 부록의 그림 9까지 확대하기 전에는 한 화면 폭에 들어온다.
+        for section in self.page.locator("details.deep-dive:has(figure.chart)").all():
+            section.locator("summary").first.click()
+        charts = self.page.locator("figure.chart")
+        self.assertEqual(charts.count(), 10)
+        self.assertEqual(self.page.locator(".celltag_wide figure.chart").count(), 0)
+        charts.locator("img").evaluate_all("images => Promise.all(images.map(img => img.decode()))")
+        for width in (320, 390, 1280):
+            with self.subTest(width=width):
+                self.page.set_viewport_size({"width": width, "height": 844})
+                self.page.evaluate("() => new Promise(done => requestAnimationFrame(() => requestAnimationFrame(done)))")
+                self.assertEqual(charts.locator("img:visible").count(), 10)
+                overflow = charts.evaluate_all("""charts => charts.filter(chart => {
+                    const image = chart.querySelector('img').getBoundingClientRect();
+                    const box = chart.querySelector('.chart-scroll');
+                    return image.left < -1 || image.right > innerWidth + 1 ||
+                           chart.scrollWidth > chart.clientWidth + 1 ||
+                           (box && box.scrollWidth > box.clientWidth + 1);
+                }).map(chart => chart.querySelector('figcaption b').innerText)""")
+                self.assertEqual(overflow, [])
+                self.assertEqual(charts.locator(".scroll-note, .chart-scroll[tabindex]").count(), 0)
+                self.assertLessEqual(self.page.evaluate("document.documentElement.scrollWidth"), width)
 
     def test_metric_changes_the_tallest_bar_and_year_carries_over_between_groups(self):
         overall = self.page.locator("#risk-1")

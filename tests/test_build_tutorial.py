@@ -563,11 +563,32 @@ class PublishedFilesTests(unittest.TestCase):
         self.assertIn("image/png", formats)
         self.assertNotIn("image/svg+xml", formats)
 
+    def test_all_number_checks_pass_in_the_notebook_and_page(self):
+        check = self.code[-1]
+        self.assertEqual(check.id, "check-numbers")
+        message = "".join(out.text for out in check.outputs if out.get("name") == "stdout").strip()
+        self.assertIn("29묶음이 실행 결과와 일치합니다.", message)
+        self.assertIn(message, [block.get_text(strip=True) for block in self.page.select(".jp-RenderedText")])
+
     def test_notebook_and_build_script_compare_the_same_years(self):
         source = "\n".join(cell.source for cell in self.code)
         years = re.search(r"^NEARBY_YEARS = \(([\d, ]+)\)", source, re.M)
 
         self.assertEqual(tuple(int(year) for year in years.group(1).split(",")), build.NEARBY_YEARS)
+
+    def test_gap_shows_both_denominators_and_percentage_points(self):
+        groups = self.page.select(".gap-equation > div")
+        self.assertEqual([[dd.get_text(strip=True) for dd in group.select("dd")] for group in groups],
+                         [["19.0%", "34 / 179"], ["12.3%", "92 / 747"], ["6.7%p"]])
+
+    def test_decade_bars_are_shares_of_the_full_sample(self):
+        table = self.page.select_one(".celltag_decades table")
+        self.assertEqual(len(table.select("thead tr")), 1)
+        self.assertEqual(table.select_one("thead th").get_text(strip=True), "연대")
+        counts = table.select("tbody td[data-bar]")
+        self.assertEqual(len(counts), 4)
+        for count in counts:
+            self.assertEqual(count["style"], f"--share:{int(count.get_text()) / 581:.2%}")
 
     def test_two_year_risks_use_each_years_risk_set(self):
         data = build.read_table(self.table)
@@ -612,6 +633,7 @@ class PublishedFilesTests(unittest.TestCase):
             with self.subTest(group=name):
                 self.assertEqual(int(counts[name]["7년 뒤 종료"]), ended)
                 self.assertEqual(int(counts[name]["7년을 넘김"]), len(group) - ended)
+                self.assertEqual(counts[name]["종료 비율"], f"{ended / len(group):.1%}")
 
     def test_main_analysis_and_supplementary_model_are_separate(self):
         main = "\n".join(block.get_text() for block in self.page.select("details.code")
@@ -636,13 +658,21 @@ class PublishedFilesTests(unittest.TestCase):
         self.assertEqual([link["href"] for link in self.page.select(".toc-inline a")],
                          ["#" + section["id"] for section in sections])
         figures = build.figure_numbers(self.notebook)
+        self.assertEqual(len(figures), 10)
         self.assertEqual(len(self.page.select("figure.chart")), len(figures))
+        wide = [cell.id for cell in self.code if cell.id in figures and "wide" in cell.metadata.get("tags", [])]
+        self.assertEqual(wide, [])
+        self.assertFalse(self.page.select(".celltag_wide figure.chart"))
+        self.assertEqual([label.get_text(strip=True) for label in self.page.select("figure.chart figcaption b")],
+                         [f"그림 {number}" for number in figures.values()])
 
     def test_short_route_is_visible_without_opening_supplements(self):
         ids = [element["id"] for element in self.page.select("[id]")]
         self.assertEqual(len(ids), len(set(ids)))
         targets = [a["href"] for a in self.page.select("#guide ol a")]
-        self.assertEqual(targets, ["#s2", "#s5", "#s7", "#s10", "#s11"])
+        self.assertEqual(targets, ["#s2", "#s5", "#s7", "#s8", "#s9", "#s10", "#s11"])
+        self.assertEqual([cell.metadata.reading_stop for cell in self.notebook.cells
+                          if "reading_stop" in cell.metadata], list(range(1, 8)))
         links = self.page.select(".route-step a:last-child")
         self.assertEqual([link["href"] for link in links], targets[1:] + ["#exercises"])
         for target in targets:

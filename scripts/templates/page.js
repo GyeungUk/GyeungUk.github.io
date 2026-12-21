@@ -177,7 +177,6 @@
   function markScrollableTables() {
     for (const box of $$('.jp-RenderedHTML, .prose table, .km-table .table-scroll, .chart-scroll')) {
       if (box.closest('details:not([open])')) continue;
-      // 좁은 화면에서는 칸이 여럿인 그림(wide 태그)의 오른쪽이 화면 밖에 놓인다.
       const chart = box.classList.contains('chart-scroll');
       let note = box.nextElementSibling;
       if (!note?.classList.contains('scroll-note')) note = null;
@@ -311,7 +310,7 @@
     const X = data.max_year;
     const REFERENCE = 'all|all|with';
     const reference = data.curves[REFERENCE];
-    const COLORS = {all: '#0b645c', boy: '#2a6fbb', girl: '#d9622b', big4: '#8a5cc2', reference: '#9fb1ab'};
+    const COLORS = {selected: 'var(--blue)', reference: '#76767e'};
     const time = index => (index === 0 ? 0.5 : index);          // 0번은 데뷔한 해에 끝난 그룹(T = 0.5)
     const yearName = index => (index === 0 ? '데뷔한 해' : `데뷔 후 ${index}년`);
     let view = null;
@@ -325,7 +324,7 @@
       if (label !== 'all') names.push(data.filters.label.options[label]);
       if (units === 'without') names.push('유닛·파생 그룹 제외');
       const key = [gender, label, units].join('|');
-      const color = gender !== 'all' ? COLORS[gender] : label === 'big4' ? COLORS.big4 : COLORS.all;
+      const color = COLORS.selected;
       return {key, curve: data.curves[key], name: names.join(' · ') || '전체', color};
     }
 
@@ -344,8 +343,8 @@
     function draw() {
       const {key, curve, name, color} = selection();
       const width = Math.max(280, Math.round(plot.clientWidth));
-      const height = Math.round(Math.min(380, Math.max(240, width * 0.54)));
-      const margin = {top: 18, right: 14, bottom: 42, left: 44};
+      const height = Math.round(Math.min(320, Math.max(232, width * 0.48)));
+      const margin = {top: 14, right: 19, bottom: 32, left: 46};
       const x = t => margin.left + (width - margin.left - margin.right) * t / X;
       const y = s => margin.top + (height - margin.top - margin.bottom) * (1 - s);
       const line = points => 'M' + points.map(([t, s]) => `${x(t).toFixed(1)},${y(s).toFixed(1)}`).join('L');
@@ -360,25 +359,28 @@
                          class: level === 0 ? 'axis' : level === 0.5 ? 'half' : 'grid'}),
           svgEl('text', {x: margin.left - 8, y: y(level) + 4, 'text-anchor': 'end'}, percent(level)));
       }
-      const every = width < 460 ? 5 : 1;
+      // 작은 화면에서는 눈금을 줄이되 비교 기준인 7년은 항상 남긴다.
+      const every = width < 560 ? 5 : 1;
       for (let t = 0; t <= X; t++) {
         if (t % every && t !== 7) continue;
-        chart.append(svgEl('text', {x: x(t), y: y(0) + 18, 'text-anchor': 'middle', class: t === 7 ? 'seven-label' : 'tick'}, String(t)));
+        chart.append(svgEl('text', {x: x(t), y: y(0) + 22, 'text-anchor': 'middle',
+                                    class: t === 7 ? 'seven-label' : 'tick'}, `${t}년`));
       }
-      chart.append(
-        svgEl('text', {x: (margin.left + width - margin.right) / 2, y: height - 5, 'text-anchor': 'middle'}, '데뷔 후 경과 연수'),
-        svgEl('line', {x1: x(7), x2: x(7), y1: margin.top - 6, y2: y(0), class: 'seven'}),
-        svgEl('text', {x: x(7) + 6, y: margin.top + 6, class: 'seven-label'}, '7년'));
+      chart.append(svgEl('line', {x1: x(7), x2: x(7), y1: margin.top, y2: y(0), class: 'seven'}));
 
       if (curve) {
         const band = [...steps(curve.high, curve.last), ...steps(curve.low, curve.last).reverse()];
         chart.append(svgEl('path', {d: line(band) + 'Z', fill: color, 'fill-opacity': 0.14}));
         if (key !== REFERENCE) {
           chart.append(svgEl('path', {d: line(steps(reference.survival, reference.last)), fill: 'none',
-                                      stroke: COLORS.reference, 'stroke-width': 1.8}));
+                                      stroke: COLORS.reference, 'stroke-width': 1.8, 'stroke-dasharray': '5 4'}));
         }
         chart.append(svgEl('path', {d: line(steps(curve.survival, curve.last)), fill: 'none', stroke: color,
-                                    'stroke-width': 2.6, 'stroke-linejoin': 'round'}));
+                                    'stroke-width': 3, 'stroke-linejoin': 'round', 'stroke-linecap': 'round'}));
+        if (curve.last >= 7) {
+          chart.append(svgEl('circle', {class: 'seven-dot', cx: x(7), cy: y(curve.survival[7]),
+                                        r: 5.5, fill: color, stroke: '#fff', 'stroke-width': 2}));
+        }
       } else {
         chart.append(svgEl('text', {x: width / 2, y: height / 2, 'text-anchor': 'middle'}, '이 조건에 맞는 팀이 없습니다.'));
       }
@@ -405,34 +407,29 @@
       }
       legend.append(el('span', {class: 'key'}, el('i', {style: `background:${color}`}), `${name} ${curve.teams}팀`));
       if (key !== REFERENCE) {
-        legend.append(el('span', {class: 'key'}, el('i', {style: `background:${COLORS.reference}`}), `전체 ${reference.teams}팀`));
+        legend.append(el('span', {class: 'key comparison'}, el('i', {style: `border-color:${COLORS.reference}`}), `전체 ${reference.teams}팀`));
       }
       legend.append(el('span', {class: 'key band'}, el('i', {style: `background:${color}`}), '95% 신뢰구간'));
 
       const seven = {teams: curve.at_risk[7], ended: curve.ended[7]};
-      const reached = curve.median != null;
       const tiles = [
-        ['팀 수', `${curve.teams}팀`, `첫 구간 종료 ${curve.events}팀`],
-        ['추정 중앙값', !reached ? '–' : curve.median < 1 ? '1년 미만' : `${curve.median}년`,
-         reached ? '절반이 첫 구간을 마친 시점' : '곡선이 50% 아래로 내려가지 않음'],
-        ['5년 뒤에도 이어질 확률', curve.last >= 5 ? percent(curve.survival[5]) : '–',
-         curve.last >= 5 ? `95% 구간 ${percent(curve.low[5])}–${percent(curve.high[5])}` : '5년까지 관찰된 팀 없음'],
-        ['7년 뒤 종료 비율', seven.teams ? percent(seven.ended / seven.teams, 1) : '–',
-         seven.teams ? `${seven.teams}팀 중 ${seven.ended}팀` : '7년까지 관찰된 팀 없음'],
+        ['추정 중앙값', curve.median == null ? '미도달' : curve.median < 1 ? '1년 미만' : `${curve.median}년`],
+        ['5년 뒤 생존율', curve.last >= 5 ? percent(curve.survival[5], 1) : '–'],
+        ['7년 뒤 종료율', seven.teams ? percent(seven.ended / seven.teams, 1) : '–'],
       ];
-      for (const [term, value, note] of tiles) {
-        stats.append(el('div', {}, el('dt', {text: term}), el('dd', {text: value}), el('dd', {class: 'note', text: note})));
+      for (const [term, value] of tiles) {
+        stats.append(el('div', {}, el('dt', {text: term}), el('dd', {text: value})));
       }
 
       if (!seven.teams) {
         insight.textContent = '이 조건에서는 7년 차까지 관찰된 팀이 없습니다.';
       } else {
         const near = curve.nearby;
-        let text = `7년 차까지 첫 구간이 이어진 ${seven.teams}팀 가운데 ${seven.ended}팀(${percent(seven.ended / seven.teams, 1)})이 그해에 첫 구간을 마쳤습니다.`;
+        let text = `데뷔 7년 뒤까지 남은 ${seven.teams}팀 중 ${seven.ended}팀이 그해 첫 활동을 마쳤습니다.`;
         if (near.at_risk) {
-          text += ` 이웃한 네 해(${data.nearby.join('·')}년)를 합치면 ${near.at_risk}팀-연도 중 ${near.events}건(${percent(near.events / near.at_risk, 1)})입니다.`;
+          text += ` 주변 4개 연도(${data.nearby.join('·')}년)를 합친 종료율은 ${percent(near.events / near.at_risk, 1)}입니다.`;
         }
-        if (seven.teams < 30) text += ' 7년 차에 남은 팀이 30팀이 안 되므로 한두 팀 차이로도 비율이 크게 달라집니다.';
+        if (seven.teams < 30) text += ' 남은 팀이 30팀 미만이라 한두 팀 차이로도 비율이 크게 달라집니다.';
         insight.textContent = text;
       }
 
@@ -452,6 +449,8 @@
     function setHover(year) {
       hover = year;
       const layer = $('.hover', chart);
+      const marker = $('.seven-dot', chart);
+      if (marker) marker.setAttribute('visibility', year == null ? 'visible' : 'hidden');
       if (year == null || !layer || !view || !view.curve) {
         if (layer) layer.setAttribute('visibility', 'hidden');
         tip.hidden = true;
@@ -476,7 +475,7 @@
         tip.append(el('span', {class: 'row'}, el('i', {style: `background:${color}`}),
           `${name} ${percent(curve.survival[year])} (${percent(curve.low[year])}–${percent(curve.high[year])})`));
       } else {
-        tip.append(el('span', {class: 'row', text: `${name}: 이 연차까지 관찰된 팀이 없습니다`}));
+        tip.append(el('span', {class: 'row', text: `${name}은 이 연차까지 관찰된 팀이 없습니다`}));
       }
       if (key !== REFERENCE) {
         tip.append(el('span', {class: 'row'}, el('i', {style: `background:${COLORS.reference}`}), `전체 ${percent(reference.survival[year])}`));
@@ -535,6 +534,7 @@
     const list = $('#finder-list', root);
     const empty = $('.finder-empty', root);
     const card = $('.finder-card', root);
+    const sourceNote = $('#finder-source', root);
     // ‘마마무+’와 ‘마마무’를 구별한 뒤, 기호를 생략한 검색도 허용한다.
     const normalize = text => text.normalize('NFKC').trim().toLowerCase();
     const fold = text => text.replace(/[^0-9a-zㄱ-ㆎ가-힣]/g, '');
@@ -595,46 +595,50 @@
       const span = Math.max(12, group.years + 2);
       const state = !group.ended ? 'ongoing' : group.years === 7 ? 'seven' : 'ended';
       const endAt = 100 * Math.max(group.years, 0.3) / span;
-      const endLabel = group.ended ? `${end}년 첫 구간 종료` : `${now}년 수집 시점 · 진행 중`;
+      const endLabel = group.ended ? `${end}년 첫 구간 종료` : `${now}년 관찰 종료`;
       const timeline = el('div', {
         class: `timeline ${state}`, role: 'img',
         style: `--end:${endAt.toFixed(2)}%;--seven:${(700 / span).toFixed(2)}%`,
-        'aria-label': `${group.debut}년 데뷔, ${endLabel}, 7년 지점은 ${seventh}년`,
+        'aria-label': `목록의 데뷔 연도 ${group.debut}년, ${endLabel}, 7년 지점은 ${seventh}년`,
       },
         el('span', {class: 'track'}), el('span', {class: 'span'}), el('span', {class: 'mark'}),
-        el('span', {class: 'label start', text: `${group.debut} 데뷔`}),
-        el('span', {class: 'label at-seven', text: `7년 지점 · ${seventh}`}),
-        el('span', {class: `label end ${endAt < 45 ? 'left' : 'right'}`, text: endLabel}));
+        el('span', {class: 'label start', text: `${group.debut}년 기준`}),
+        el('span', {class: 'label at-seven', text: `${seventh}년 · 7년 뒤`}),
+        el('span', {class: 'label end', text: endLabel}));
 
       let verdict;
       if (group.ended) {
         if (group.years === 7) {
-          verdict = `첫 활동 구간이 ${end}년에 끝났습니다. 데뷔 연도와의 차이가 정확히 7년으로, 이 글이 ‘7년 지점의 종료’로 센 ${data.seven.events}팀 가운데 하나입니다.`;
+          verdict = `데뷔 7년 뒤인 ${end}년에 첫 활동 구간이 끝났습니다. 이 시점에 첫 구간이 끝난 ${data.seven.events}팀 중 하나입니다.`;
         } else if (group.years === 0) {
           verdict = `데뷔한 ${group.debut}년에 첫 활동 구간이 끝났습니다.`;
         } else if (group.years < 7) {
-          verdict = `첫 활동 구간이 ${end}년에 끝났습니다. 데뷔 ${group.years}년 뒤로, 7년 지점(${seventh}년)에 이르기 전입니다.`;
+          verdict = `데뷔 ${group.years}년 뒤인 ${end}년에 첫 활동 구간이 끝나 7년 지점에 이르지 못했습니다.`;
         } else {
-          verdict = `7년 지점(${seventh}년)을 넘긴 뒤 ${end}년에 첫 활동 구간이 끝났습니다. 데뷔 ${group.years}년 뒤입니다.`;
+          verdict = `첫 활동은 7년을 넘겨 데뷔 ${group.years}년 뒤인 ${end}년에 끝났습니다.`;
         }
-        if (group.back) verdict += ' 그 뒤에 활동이 다시 기록되어 있습니다.';
+        if (group.back) verdict += ' 이후 활동을 재개한 기록이 있습니다.';
       } else if (group.years === 0) {
-        verdict = `${now}년에 데뷔해 관찰이 막 시작된 팀입니다. 7년 지점은 ${seventh}년입니다.`;
+        verdict = `자료를 수집한 ${now}년에 데뷔했습니다. 7년 뒤인 ${seventh}년까지 활동할지는 아직 알 수 없습니다.`;
       } else if (group.years < 7) {
-        verdict = `수집 시점(${now}년)까지 첫 활동 구간이 이어지고 있습니다. 7년 지점은 ${seventh}년입니다. 분석에서는 ${group.years}년 차에 관찰이 끝난 중도절단 자료로 다룹니다.`;
+        verdict = `데뷔 ${group.years}년 뒤인 ${now}년까지 활동을 확인했습니다. 7년 지점에 닿기 전에 관찰이 끝난 중도절단 사례입니다.`;
       } else if (group.years === 7) {
-        verdict = `7년 지점인 ${now}년에 자료를 수집할 때까지 첫 활동 구간이 이어졌습니다. 그해 연말까지 활동했는지는 알 수 없어 중도절단 자료로 다룹니다.`;
+        verdict = `데뷔 7년 뒤인 ${now}년에 자료를 수집할 때까지 활동했습니다. 그해 연말까지 이어졌는지는 알 수 없어 중도절단으로 처리했습니다.`;
       } else {
-        verdict = `7년 지점(${seventh}년)을 넘겨, 데뷔 ${group.years}년 뒤인 수집 시점(${now}년)까지 첫 활동 구간이 이어지고 있습니다. 끝이 관찰되지 않은 중도절단 자료입니다.`;
+        verdict = `목록에 실린 해로부터 ${group.years}년 뒤인 ${now}년까지 첫 활동이 이어졌습니다. 종료 시점을 알 수 없어 중도절단으로 처리했습니다.`;
       }
 
       let context = '';
       if (group.ended) {
-        context = `전체 ${data.teams}팀의 카플란–마이어 추정으로 보면, 첫 구간이 이보다 오래 이어지는 팀은 약 ${percent(data.survival[group.years])}입니다.`;
+        context = `전체 ${data.teams}팀에서 첫 활동이 이보다 오래 이어질 확률은 약 ${percent(data.survival[group.years])}로 추정됩니다.`;
       } else if (group.years > 0) {
-        context = `전체 ${data.teams}팀의 카플란–마이어 추정으로 보면, 첫 구간이 ${group.years}년 차까지 이어지는 팀은 약 ${percent(data.survival[group.years - 1])}입니다.`;
+        context = `전체 ${data.teams}팀에서 첫 활동이 ${group.years}년 차까지 이어질 확률은 약 ${percent(data.survival[group.years - 1])}로 추정됩니다.`;
       }
-      const tags = [group.kind, `${group.debut}년 데뷔`, group.unit && '유닛·파생 그룹', group.label && `데뷔 소속사(추정) ${group.label}`];
+      const tags = [group.kind, `목록 기준 ${group.debut}년`, group.unit && '유닛·파생 그룹', group.label && `데뷔 소속사(추정) ${group.label}`];
+      sourceNote.textContent = group.en === 'Stray Kids' && group.debut !== 2018
+        ? `JYP 공식 데뷔 연도는 2018년입니다. 이 분석은 다른 팀과 같은 방식으로 위키백과 목록의 ${group.debut}년부터 셉니다. `
+        : '데뷔 연도는 위키백과 목록을 기준으로 하므로 공식 데뷔 연도와 다를 수 있습니다. ';
+      sourceNote.append(el('a', {href: '#s3', text: '선정 기준'}));
       card.replaceChildren(
         el('h4', {}, group.ko, group.en !== group.ko && el('span', {text: group.en})),
         el('p', {class: 'finder-tags', text: tags.filter(Boolean).join(' · ')}),

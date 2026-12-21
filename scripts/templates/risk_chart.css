@@ -8,7 +8,7 @@
   font-variant-numeric:tabular-nums;
   line-height:1.5;
 }
-.risk-chart figcaption { font-size:1.25rem; font-weight:800; line-height:1.4; letter-spacing:-.03em; }
+.risk-chart figcaption { font-size:1.48rem; font-weight:670; line-height:1.36; letter-spacing:-.038em; }
 .risk-controls { display:flex; align-items:center; justify-content:space-between; gap:.3rem .65rem; flex-wrap:wrap; margin:.45rem 0 .5rem; }
 .risk-controls fieldset { display:flex; min-width:0; padding:0; margin:0; border:0; }
 .risk-controls label {
@@ -22,8 +22,9 @@
   font-weight:600;
   cursor:pointer;
 }
-.risk-controls .cohort-select label { border-bottom:2px solid transparent; }
-.cohort-select input:checked + label { color:var(--accent); border-color:var(--accent); font-weight:800; }
+.risk-controls .cohort-select { gap:.3rem; }
+.risk-controls .cohort-select label { min-height:2.4rem; border-radius:2rem; font-weight:500; }
+.cohort-select input:checked + label { color:white; background:var(--accent); font-weight:600; }
 .metric-select label { min-height:2.4rem; }
 .risk-controls input:focus-visible + label { outline:3px solid var(--ink); outline-offset:2px; }
 .risk-panel { display:none; }
@@ -79,7 +80,7 @@
   width:min(65%,2.1rem);
   height:var(--risk-height);
   background:var(--bar);
-  border-radius:4px 4px 0 0;
+  border-radius:5px 5px 3px 3px;
 }
 .risk-chart:has(#metric-count:checked) .bar { height:var(--count-height); }
 .year-column .bar-number, .year-column .year {
@@ -115,7 +116,7 @@
   .risk-controls label:hover { text-decoration:underline; text-underline-offset:.2em; }
 }
 
-.risk-comparison { display:grid; grid-template-columns:1fr 1fr; margin:0; padding:.56rem 0; border-block:1px solid var(--rule); text-align:center; }
+.risk-comparison { display:grid; grid-template-columns:1fr 1fr; margin:1.2rem 0; padding:.35rem 0; text-align:center; }
 .risk-comparison > div + div { border-left:1px solid var(--rule); }
 .risk-comparison dt, .risk-comparison .counts, .risk-chart .plot-note { color:var(--muted); font-size:.83rem; }
 .risk-comparison dt { font-weight:650; }
@@ -125,7 +126,7 @@
 .risk-chart .plot-note { margin:.65rem 0 0; line-height:1.55; }
 .risk-chart .plot-note a { white-space:nowrap; }
 @container (max-width:26rem) {
-  .risk-chart figcaption { font-size:1.1rem; }
+  .risk-chart figcaption { font-size:1.26rem; }
   .risk-controls label { padding:0 .42rem; font-size:.82rem; }
   .risk-summary { font-size:.89rem; }
   .risk-chart .plot-grid { --axis-width:2.1rem; height:7.5rem; }

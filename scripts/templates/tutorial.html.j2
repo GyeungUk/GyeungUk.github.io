@@ -102,7 +102,7 @@
 <summary>{{ cell.metadata.dive_title | e }}</summary>
 <div class="dive-body">
 {% endif %}
-<div class="prose">{{ cell.source | markdown2html | strip_files_prefix }}</div>
+<div class="prose{% if 'metrics' in tags %} metrics{% endif %}">{{ cell.source | markdown2html | strip_files_prefix }}</div>
 {% if cell.metadata.get('dive_end') %}</div></details>{% endif %}
 {% set step = cell.metadata.get('reading_stop') %}
 {% if step %}
@@ -126,6 +126,25 @@
 {{ super() }}
 </details>
 {% endblock input_group %}
+
+{% block data_html scoped %}
+{{ super() | format_tables(cell.metadata.get('tags', [])) }}
+{% endblock data_html %}
+
+{% block stream_stdout scoped %}
+{# 첫 화면의 연차별 집계에서 두 비율과 차이를 가져온다. #}
+{% if 'gap' in cell.metadata.get('tags', []) %}
+{% set seven = resources.risk_series[0].annual[6] %}
+{% set near = resources.risk_series[0].neighbors %}
+<dl class="gap-equation" aria-label="데뷔 7년 뒤와 이웃 네 해의 종료 비율 비교">
+<div><dt>7년 뒤</dt><dd>{{ '%.1f' | format(seven.pct) }}%</dd><dd>{{ seven.events }} / {{ seven.at_risk }}</dd></div>
+<div><dt>이웃 네 해</dt><dd>{{ '%.1f' | format(near.pct) }}%</dd><dd>{{ near.events }} / {{ near.at_risk }}</dd></div>
+<div><dt>종료 비율 차이</dt><dd>{{ '%.1f' | format(seven.pct - near.pct) }}%p</dd></div>
+</dl>
+{% else %}
+{{ super() }}
+{% endif %}
+{% endblock stream_stdout %}
 
 {% block data_svg scoped %}
 {{ figure(cell, output.data['image/svg+xml'] | svg_data_uri) }}
