@@ -27,7 +27,7 @@
     return node;
   }
 
-  // ── 목차: 좁은 화면에서는 접힌 목차를 상단의 '목차' 링크로 연다 ──
+  // ── 목차: 접힌 목차를 상단의 '목차' 링크로 연다 ──
   function contents() {
     const inline = $('.toc-inline');
     const link = $('.topbar .toc-link');
@@ -128,25 +128,14 @@
     }
   }
 
-  // ── 읽은 만큼 채워지는 막대와, 지금 읽는 절의 목차 표시 ──
+  // ── 읽은 만큼 채워지는 막대 ──
   function reading() {
     const bar = $('.progress');
-    const anchors = $$('.story a[id]').filter(anchor => /^s\d+$/.test(anchor.id));
-    const links = new Map($$('.toc-side a').map(link => [link.getAttribute('href').slice(1), link]));
     let queued = false;
     function update() {
       queued = false;
       const scrollable = document.documentElement.scrollHeight - innerHeight;
       if (bar) bar.style.transform = `scaleX(${scrollable > 0 ? Math.min(1, scrollY / scrollable) : 0})`;
-      let current = null;
-      for (const anchor of anchors) {
-        if (anchor.getBoundingClientRect().top > 130) break;
-        current = anchor.id;
-      }
-      for (const [id, link] of links) {
-        if (id === current) link.setAttribute('aria-current', 'location');
-        else link.removeAttribute('aria-current');
-      }
     }
     const request = () => { if (!queued) { queued = true; requestAnimationFrame(update); } };
     addEventListener('scroll', request, {passive: true});

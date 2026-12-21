@@ -1,11 +1,10 @@
-/* 첫 그림. 세 집단의 막대와 두 눈금은 빌드할 때 계산한다. */
+/* 연차별 비교. 세 집단의 막대와 두 눈금은 빌드할 때 계산한다. */
 .risk-chart {
   container-type:inline-size;
   min-width:0;
   margin:0;
-  padding:1rem clamp(.85rem,2vw,1.6rem) .9rem;
-  border-top:3px solid var(--teal);
-  background:#f1f5f1;
+  padding:1.3rem 0 .5rem;
+  border-top:1px solid var(--rule);
   font-variant-numeric:tabular-nums;
   line-height:1.5;
 }
@@ -23,11 +22,9 @@
   font-weight:600;
   cursor:pointer;
 }
-.risk-controls .cohort-select label { border-bottom:2px solid var(--rule); }
-.cohort-select input:checked + label { color:var(--teal); border-color:var(--teal); font-weight:800; }
-.risk-controls .metric-select { border:1px solid var(--teal); border-radius:5px; background:var(--paper); }
-.metric-select label { min-height:2.4rem; border-radius:3px; }
-.metric-select input:checked + label { background:var(--teal); color:white; }
+.risk-controls .cohort-select label { border-bottom:2px solid transparent; }
+.cohort-select input:checked + label { color:var(--accent); border-color:var(--accent); font-weight:800; }
+.metric-select label { min-height:2.4rem; }
 .risk-controls input:focus-visible + label { outline:3px solid var(--ink); outline-offset:2px; }
 .risk-panel { display:none; }
 .risk-chart:has(#cohort-1:checked) #risk-1,
@@ -53,8 +50,8 @@
   display:grid;
   grid-template-columns:repeat(10,minmax(0,1fr));
   grid-template-rows:minmax(0,1fr);
-  border-block:1px solid #bdcbc2;
-  background:linear-gradient(to bottom, transparent calc(50% - .5px), #bdcbc2 50%, transparent calc(50% + .5px));
+  border-block:1px solid #d2d2d7;
+  background:linear-gradient(to bottom, transparent calc(50% - .5px), #dedee2 50%, transparent calc(50% + .5px));
 }
 .year-column {
   display:grid;
@@ -74,7 +71,7 @@
   cursor:pointer;
   scroll-margin-block:2.2rem 5rem;
 }
-.year-column:has(:focus-visible) { outline:2px solid var(--teal); outline-offset:1px; }
+.year-column:has(:focus-visible) { outline:2px solid var(--accent); outline-offset:1px; }
 .year-column .bar {
   position:relative;
   grid-area:1 / 1;
@@ -82,7 +79,7 @@
   width:min(65%,2.1rem);
   height:var(--risk-height);
   background:var(--bar);
-  border-radius:2px 2px 0 0;
+  border-radius:4px 4px 0 0;
 }
 .risk-chart:has(#metric-count:checked) .bar { height:var(--count-height); }
 .year-column .bar-number, .year-column .year {
@@ -94,8 +91,8 @@
   font-weight:600;
 }
 .year-column .year { top:calc(100% + .4rem); bottom:auto; }
-.year-column:has(:checked) .bar { background:var(--teal); color:var(--teal); }
-.year-column.peak .bar { background:var(--peak); color:var(--peak); }
+.year-column:has(:checked) .bar { background:var(--ink); color:var(--ink); }
+.year-column.peak .bar { background:var(--blue); color:var(--accent); }
 .year-column.peak .bar-number, .year-column.peak .year { font-weight:800; }
 .year-column:has(:checked) .year { text-decoration:underline 2px; text-underline-offset:.18rem; font-weight:800; }
 .year-detail {
@@ -110,7 +107,7 @@
   line-height:1.45;
   cursor:default;
 }
-.year-detail b { margin-right:.45rem; color:var(--teal); }
+.year-detail b { margin-right:.45rem; color:var(--accent); }
 .peak .year-detail b { color:var(--peak); }
 .year-column input:checked ~ .year-detail { display:block; }
 @media (hover:hover) {
@@ -123,7 +120,7 @@
 .risk-comparison dt, .risk-comparison .counts, .risk-chart .plot-note { color:var(--muted); font-size:.83rem; }
 .risk-comparison dt { font-weight:650; }
 .risk-comparison dd { margin:0; }
-.risk-comparison dd:not(.counts) { margin:.12rem 0; font:600 1.95rem/1.1 Georgia,"Times New Roman",serif; letter-spacing:-.03em; }
+.risk-comparison dd:not(.counts) { margin:.12rem 0; font:600 1.95rem/1.1 var(--sans); letter-spacing:-.03em; }
 .risk-comparison .seven dt, .risk-comparison .seven dd:not(.counts) { color:var(--peak); }
 .risk-chart .plot-note { margin:.65rem 0 0; line-height:1.55; }
 .risk-chart .plot-note a { white-space:nowrap; }

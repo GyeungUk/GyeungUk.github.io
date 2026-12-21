@@ -16,14 +16,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{{ nb.metadata.title | e }}</title>
 <meta name="description" content="{{ resources.description | e }}">
-<meta name="theme-color" content="#0b645c">
+<meta name="theme-color" content="#ffffff">
 <link rel="canonical" href="{{ resources.site_url }}">
 <meta property="og:type" content="article">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:url" content="{{ resources.site_url }}">
 <meta property="og:title" content="{{ nb.metadata.title | e }}">
 <meta property="og:description" content="{{ resources.description | e }}">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b645c'/%3E%3Ctext x='16' y='24' font-family='Georgia,serif' font-size='23' font-weight='700' text-anchor='middle' fill='white'%3E7%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231d1d1f'/%3E%3Ctext x='16' y='24' font-family='Georgia,serif' font-size='23' font-weight='700' text-anchor='middle' fill='white'%3E7%3C/text%3E%3C/svg%3E">
 <script>document.documentElement.className = 'js';</script>
 <style>
 {{ resources.code_css }}
@@ -37,10 +37,10 @@
 <a class="skip-link" href="#s1">본문으로 건너뛰기</a>
 <header class="topbar">
 <nav aria-label="튜토리얼 탐색">
-<a class="brand" href="#top">{{ nb.metadata.title | e }}</a>
+<a class="brand" href="#top">AI and Data Analysis Practice</a>
 <a class="toc-link" href="#contents">목차</a>
 {% if resources.reading_guide %}<a class="optional" href="#guide">핵심 읽기</a>{% endif %}
-<a href="#s7">7년 차 분석</a>
+<a href="#s7">7년 비교</a>
 <a class="optional" href="#s9">예측</a>
 <a href="#s11">결론</a>
 <select id="code-mode" hidden aria-label="코드 표시 방식">
@@ -59,10 +59,14 @@
 {% block markdowncell scoped %}
 {% set tags = cell.metadata.get('tags', []) %}
 {% if 'story-lead' in tags %}
-<section class="lead-spread">
 <div class="lead-copy">{{ cell.source | markdown2html | strip_files_prefix }}</div>
+{% elif 'story-comparison' in tags %}
+{# 노트북의 두 행은 웹에서 같은 생존 테이블로 그린 점 그림과 연차별 막대로 보여 준다. #}
+{% include 'dot_cover.html.j2' %}
+<details class="all-years">
+<summary>1년부터 10년까지 그래프로 비교하기</summary>
 {% include 'risk_chart.html.j2' %}
-</section>
+</details>
 {% elif 'story-guide' in tags %}
 <nav class="guide-section" id="guide" aria-label="핵심 읽기">
 {{ cell.source | markdown2html | strip_files_prefix }}
@@ -77,19 +81,10 @@
 {% endif %}
 </nav>
 {% elif 'story-contents' in tags %}
-{# 노트북의 목차 셀 자리에서 첫 화면을 닫고, 왼쪽 목차와 본문으로 이루어진 틀을 연다. #}
 </header>
 <div class="page">
-<nav class="toc-side" aria-label="목차">
-<p>목차</p>
-<ol>
-{% for section in resources.toc %}
-<li><a href="#{{ section.id }}"><span>{{ section.number }}</span>{{ section.title | e }}</a></li>
-{% endfor %}
-</ol>
-</nav>
 <article class="story">
-<details class="toc-inline">
+<details class="toc-inline" aria-label="목차">
 <summary id="contents">전체 목차 ({{ resources.toc | length }}개 절)</summary>
 <ol>
 {% for section in resources.toc %}
@@ -104,7 +99,7 @@
 {% else %}
 {% if cell.metadata.get('dive_title') %}
 <details class="deep-dive">
-<summary><span>더 보기</span>{{ cell.metadata.dive_title | e }}</summary>
+<summary>{{ cell.metadata.dive_title | e }}</summary>
 <div class="dive-body">
 {% endif %}
 <div class="prose">{{ cell.source | markdown2html | strip_files_prefix }}</div>
@@ -115,9 +110,9 @@
 <a href="#guide">핵심 읽기 {{ step }} / {{ resources.reading_guide | length }}</a>
 {% if step < resources.reading_guide | length %}
 {% set next_step = resources.reading_guide[step] %}
-<a href="#{{ next_step.id }}">다음: {{ next_step.title | e }}</a>
+<a href="#{{ next_step.id }}">다음 · {{ next_step.title | e }}</a>
 {% else %}
-<a href="#exercises">다음: 연습 문제</a>
+<a href="#exercises">다음 · 연습 문제</a>
 {% endif %}
 </nav>
 {% endif %}

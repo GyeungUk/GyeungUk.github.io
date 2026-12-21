@@ -341,6 +341,7 @@ class RenderTests(FixtureCase):
     def render(self):
         notebook = new_notebook(metadata={"title": "시험용 튜토리얼"}, cells=[
             new_markdown_cell("# 제목\n\n**작성자** 아무개", metadata={"tags": ["story-lead"]}),
+            new_markdown_cell("2년 뒤와 7년 뒤", metadata={"tags": ["story-comparison"]}),
             new_markdown_cell("### 읽는 법", metadata={"tags": ["story-guide"]}),
             new_markdown_cell("목차", metadata={"tags": ["story-contents"]}),
             new_markdown_cell('<a id="s1"></a>\n## 1. 서론\n\n생존함수 $S(t)$는 [7절](#s7)에서 추정한다.'),
@@ -361,17 +362,28 @@ class RenderTests(FixtureCase):
         self.assertEqual(page.html["lang"], "ko")
         self.assertEqual(page.title.string, "시험용 튜토리얼")
         self.assertIn("8팀", page.find("meta", attrs={"name": "description"})["content"])
-        # 왼쪽 목차는 절 제목에서 만든다.
-        links = page.select(".toc-side a")
+        # 상단 목차로 여는 목록은 절 제목에서 만든다.
+        links = page.select(".toc-inline a")
         self.assertEqual([link["href"] for link in links], ["#s1", "#s7", "#s9", "#s10", "#s11"])
         self.assertEqual(page.select_one('.topbar a[href="#s9"]').get_text(), "예측")
-        self.assertEqual(links[1].get_text(), "7위험")
+        self.assertEqual(links[1].get_text(), "위험")
+        self.assertEqual(page.select_one(".prose:has(#s7) h2").get_text(), "7. 위험")
         # 설명하는 코드는 펼쳐 두고, fold 태그가 붙은 그래프 코드는 접어 둔다.
         blocks = page.select("details.code")
         self.assertEqual([block.has_attr("open") for block in blocks], [True, False])
         self.assertEqual(blocks[1].select_one(".code-title").get_text(), "그래프: 연차별 위험")
         # 수식은 빌드할 때 MathML로 바꾼다.
         self.assertTrue(page.select(".prose math"))
+
+    def test_dots_count_only_teams_observed_up_to_each_year(self):
+        page = self.render()
+        groups = page.select(".dot-cover .sample")
+        self.assertEqual(len(groups), 2)
+        for block, total, ended in zip(groups, (6, 3), (1, 1), strict=True):
+            self.assertEqual(len(block.select(".dot-matrix i")), total)
+            self.assertEqual(len(block.select(".dot-matrix i.on")), ended)
+            self.assertEqual(block.select_one(".dot-stat").get_text(), f"{ended / total:.1%}")
+        self.assertFalse(page.select_one("details.all-years").has_attr("open"))
 
     def test_figure_carries_its_description(self):
         figure = self.render().select_one("figure.chart")
@@ -518,8 +530,10 @@ class PublishedFilesTests(unittest.TestCase):
         opening = self.notebook.cells[0].source.splitlines()
 
         self.assertTrue(opening[0].startswith("# "))
-        self.assertTrue(any(line.startswith("**작성자**") for line in opening[1:6]))
-        self.assertIn("작성자", self.page.select_one(".lead-copy").get_text())
+        self.assertIn("김경욱", next(line for line in opening[1:] if line.strip()))
+        author = self.page.select_one(".lead-copy h1 + .byline")
+        self.assertIn("작성자", author.get_text())
+        self.assertIn("김경욱", author.strong.get_text())
 
     def test_bold_numbers_render_without_markdown_delimiters(self):
         # 괄호나 %로 끝나는 강조 뒤에 조사가 붙으면 ** 표시가 그대로 보일 수 있다.
@@ -619,7 +633,7 @@ class PublishedFilesTests(unittest.TestCase):
         self.assertEqual(embedded("finder-data"), recomputed(build.finder_data(self.table)))
         self.assertEqual(self.page.title.string, self.notebook.metadata["title"])
         sections = build.table_of_contents(self.notebook)
-        self.assertEqual([link["href"] for link in self.page.select(".toc-side a")],
+        self.assertEqual([link["href"] for link in self.page.select(".toc-inline a")],
                          ["#" + section["id"] for section in sections])
         figures = build.figure_numbers(self.notebook)
         self.assertEqual(len(self.page.select("figure.chart")), len(figures))
@@ -633,17 +647,27 @@ class PublishedFilesTests(unittest.TestCase):
         self.assertEqual([link["href"] for link in links], targets[1:] + ["#exercises"])
         for target in targets:
             self.assertIsNone(self.page.select_one(target).find_parent("details"))
-        # 연습 문제는 '더 보기' 안에 접어 두고, 마지막 단계의 링크가 그 묶음을 연다.
+        # 마지막 단계에서 연습 문제를 담은 묶음으로 이동한다.
         self.assertIn("deep-dive", self.page.select_one("#exercises").find_parent("details")["class"])
         self.assertFalse(self.page.select(".deep-dive .route-step, .deep-dive .deep-dive"))
         expected = [c.metadata.dive_title for c in self.notebook.cells if "dive_title" in c.metadata]
-        self.assertEqual([s.get_text().removeprefix("더 보기") for s in self.page.select(".deep-dive > summary")],
+        self.assertEqual([s.get_text() for s in self.page.select(".deep-dive > summary")],
                          expected)
 
     def test_lead_chart_answers_two_different_questions(self):
         group = build.risk_series(self.table)[0]
         self.assertEqual(max(group["annual"], key=lambda row: row["events"])["year"], 2)
         self.assertEqual(max(group["annual"], key=lambda row: row["pct"])["year"], 7)
+        cover = self.page.select(".dot-groups .sample")
+        self.assertEqual(len(cover), 2)
+        note = next(cell for cell in self.notebook.cells if cell.id == "lead-comparison")
+        for sample, year in zip(cover, (2, 7), strict=True):
+            row = group["annual"][year - 1]
+            n, k, pct = row["at_risk"], row["events"], row["pct"]
+            self.assertEqual(sample.select_one(".dot-label").text, f"데뷔 {year}년 뒤")
+            self.assertEqual(sample.select_one(".dot-stat").text, f"{pct:.1f}%")
+            self.assertIn(f"| {year}년 | {n}팀 | {k}팀 | {pct:.1f}% |", note.source)
+        self.assertIn(self.page.select_one(".takeaway").text, note.source)
         bars = self.page.select("#risk-1 .year-column")
         self.assertEqual(len(bars), len(group["annual"]))
         for bar, row in zip(bars, group["annual"]):

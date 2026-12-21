@@ -53,8 +53,13 @@ LINK = r'<a href="https?://[^"]+">(?:(?!</a>).)+</a>'
 TRAILING_LINKS = re.compile(rf"(?<=[.?!]) ({LINK}(?: · {LINK})*)</p>")
 
 
-class MathMLRenderer(IPythonRenderer):
-    """수식을 빌드할 때 변환해 독자의 브라우저에서 외부 스크립트 없이 표시한다."""
+class TutorialRenderer(IPythonRenderer):
+    """절 번호를 따로 표시하고 외부 스크립트 없이 읽을 수 있는 MathML을 만든다."""
+
+    def heading(self, text, level, **attrs):
+        if level == 2:
+            text = re.sub(r'^(\d+\.) ', r'<span class="chapter-number">\1</span> ', text)
+        return super().heading(text, level, **attrs)
 
     def inline_math(self, body):
         return convert(body)
@@ -308,7 +313,7 @@ def render_html(notebook, processed_csv=ROOT / "data/processed/survival_table.cs
         exclude_input_prompt=True,
         exclude_output_prompt=True,
     )
-    markdown = MarkdownWithMath(renderer=MathMLRenderer(escape=False, exclude_anchor_links=True))
+    markdown = MarkdownWithMath(renderer=TutorialRenderer(escape=False, exclude_anchor_links=True))
     exporter.register_filter("markdown2html", lambda source: polish(markdown.render(source)))
     exporter.register_filter("svg_data_uri", svg_data_uri)
     explorer = km_explorer(processed_csv)

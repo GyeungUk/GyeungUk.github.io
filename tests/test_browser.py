@@ -8,7 +8,13 @@
 
     uv run --with playwright playwright install chromium --only-shell
     uv run --with playwright python tests/test_browser.py
+
+배포 후 같은 테스트를 공개 페이지에 실행할 때는 TUTORIAL_URL을 지정한다.
+이미 설치한 Chrome을 쓰려면 PLAYWRIGHT_CHANNEL=chrome을 함께 설정한다.
+
+    TUTORIAL_URL=https://gyeunguk.github.io/ uv run --with playwright python tests/test_browser.py
 """
+import os
 import unittest
 from pathlib import Path
 
@@ -22,16 +28,48 @@ class BrowserTests(unittest.TestCase):
 
         playwright = sync_playwright().start()
         cls.addClassCleanup(playwright.stop)
-        cls.browser = playwright.chromium.launch()
+        cls.browser = playwright.chromium.launch(channel=os.environ.get("PLAYWRIGHT_CHANNEL"))
         cls.addClassCleanup(cls.browser.close)
+        cls.url = os.environ.get("TUTORIAL_URL") or (Path(__file__).resolve().parents[1] / "docs/index.html").as_uri()
 
     def setUp(self):
         self.page = self.browser.new_page(viewport={"width": 390, "height": 844})
         self.addCleanup(self.page.close)
         self.page.set_default_timeout(5000)
-        self.page.goto((Path(__file__).resolve().parents[1] / "docs/index.html").as_uri())
+        self.page.goto(self.url, timeout=30_000)
         self.search = self.page.locator("#finder-input")
         self.chart = self.page.locator(".km-plot svg")
+
+    def test_cover_shows_one_dot_per_team_and_fits_the_screen(self):
+        groups = self.page.locator(".dot-groups .sample")
+        self.assertEqual(groups.count(), 2)
+        for width in (320, 390, 1280):
+            with self.subTest(width=width):
+                self.page.set_viewport_size({"width": width, "height": 844})
+                self.assertLessEqual(self.page.evaluate("document.documentElement.scrollWidth"), width)
+                for group, year, total, ended in [(groups.first, 2, 465, 50), (groups.last, 7, 179, 34)]:
+                    self.assertTrue(group.is_visible())
+                    self.assertTrue(group.evaluate("el => el.scrollWidth <= el.clientWidth + 1"))
+                    self.assertIn(f"{year}년 뒤", group.locator(".dot-label").inner_text())
+                    self.assertIn(f"{total}팀 중 {ended}팀", group.locator(".dot-count").inner_text())
+                    self.assertEqual(group.locator(".dot-stat").inner_text(), f"{ended / total:.1%}")
+                    self.assertEqual(group.locator(".dot-matrix > *:visible").count(), total)
+                    self.assertEqual(group.locator(".dot-matrix > .on:visible").count(), ended)
+
+    def test_top_navigation_opens_contents_then_moves_to_section(self):
+        contents = self.page.locator(".toc-inline")
+        target = contents.locator('a[href="#s7"]')
+        for width in (320, 390, 1280):
+            with self.subTest(width=width):
+                self.page.set_viewport_size({"width": width, "height": 844})
+                self.assertTrue(target.is_hidden())
+                self.page.locator(".topbar .toc-link").click()
+                self.assertTrue(target.is_visible())
+                target.click()
+                self.assertTrue(self.page.url.endswith("#s7"))
+                self.assertTrue(target.is_hidden())
+                top = self.page.locator("#s7").bounding_box()["y"]
+                self.assertTrue(54 <= top <= 110, top)
 
     def test_short_route_leads_to_each_calculation_then_exercises(self):
         steps = self.page.locator(".route-step")
@@ -244,6 +282,9 @@ class BrowserTests(unittest.TestCase):
 
     def test_metric_changes_the_tallest_bar_and_year_carries_over_between_groups(self):
         overall = self.page.locator("#risk-1")
+        self.assertTrue(overall.is_hidden())
+        self.page.locator(".all-years > summary").click()
+        self.assertTrue(overall.is_visible())
         second = overall.locator('.year-column:has(input[value="2"]) .bar')
         seventh = overall.locator('.year-column:has(input[value="7"]) .bar')
         self.assertGreater(seventh.bounding_box()["height"], second.bounding_box()["height"])
@@ -267,13 +308,16 @@ class BrowserTests(unittest.TestCase):
         page = self.browser.new_page(java_script_enabled=False, viewport={"width": 390, "height": 844})
         self.addCleanup(page.close)
         page.set_default_timeout(5000)
-        page.goto(self.page.url)
+        page.goto(self.page.url, timeout=30_000)
         self.assertTrue(page.locator(".story h2").first.is_visible())
         self.assertTrue(page.locator("figure.chart img").first.is_visible())
         self.assertTrue(page.locator("figure.chart button").first.is_hidden())
         for widget in ("#group-finder", "#km-explorer"):
             self.assertTrue(page.locator(widget + " .fallback").is_visible())
             self.assertTrue(page.locator(widget + " .live").is_hidden())
+        self.assertTrue(page.locator("#risk-1").is_hidden())
+        page.locator(".all-years > summary").click()
+        self.assertTrue(page.locator("#risk-1").is_visible())
         page.locator('label[for="cohort-2"]').click()
         girls = page.locator("#risk-2")
         self.assertIn("55팀 중 22팀", girls.locator(".year-detail:visible").inner_text())

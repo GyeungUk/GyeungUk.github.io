@@ -6,14 +6,14 @@
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
 <title>데이터로 본 ‘마의 7년’</title>
 <meta content="아이돌 581팀의 기록에서 첫 활동을 마친 팀 수는 데뷔 2년 뒤, 비율은 7년 뒤에 가장 높았습니다. 위키백과 API 수집부터 판다스 정제, 카이제곱 검정, 로지스틱 회귀까지 파이썬으로 따라가 봅니다." name="description"/>
-<meta content="#0b645c" name="theme-color"/>
+<meta content="#ffffff" name="theme-color"/>
 <link href="https://gyeunguk.github.io/" rel="canonical"/>
 <meta content="article" property="og:type"/>
 <meta content="ko_KR" property="og:locale"/>
 <meta content="https://gyeunguk.github.io/" property="og:url"/>
 <meta content="데이터로 본 ‘마의 7년’" property="og:title"/>
 <meta content="아이돌 581팀의 기록에서 첫 활동을 마친 팀 수는 데뷔 2년 뒤, 비율은 7년 뒤에 가장 높았습니다. 위키백과 API 수집부터 판다스 정제, 카이제곱 검정, 로지스틱 회귀까지 파이썬으로 따라가 봅니다." property="og:description"/>
-<link href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b645c'/%3E%3Ctext x='16' y='24' font-family='Georgia,serif' font-size='23' font-weight='700' text-anchor='middle' fill='white'%3E7%3C/text%3E%3C/svg%3E" rel="icon"/>
+<link href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231d1d1f'/%3E%3Ctext x='16' y='24' font-family='Georgia,serif' font-size='23' font-weight='700' text-anchor='middle' fill='white'%3E7%3C/text%3E%3C/svg%3E" rel="icon"/>
 <script>document.documentElement.className = 'js';</script>
 <style>
 pre { line-height: 125%; }
@@ -93,10 +93,11 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
 .highlight .il { color: #40A070 } /* Literal.Number.Integer.Long */
 /* K-pop 생존 분석 튜토리얼 페이지의 스타일. build_tutorial.py가 <style>에 그대로 넣는다. */
 :root {
-  --ink:#151c1b; --body:#2b3433; --muted:#51605d; --teal:#0b645c; --peak:#a23a28; --bar:#78938b; --neutral:#9fb1ab;
-  --rule:#ccd9d5; --wash:#edf4f1; --soft:#f5f7f6; --paper:#fff;
-  --text:40rem; --wide:66rem; --side:13rem; --frame:80rem;
-  --sans:"Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR","Segoe UI",system-ui,sans-serif;
+  --ink:#1d1d1f; --body:#252529; --muted:#606064; --accent:#065fbf; --blue:#096bd8;
+  --peak:#175fbf; --bar:#a0a8b4; --neutral:#b7bbc3;
+  --rule:#d9d9df; --wash:#f3f4f6; --soft:#f7f7f9; --paper:#fff;
+  --text:39rem; --frame:46rem;
+  --sans:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard Variable",Pretendard,"Segoe UI","Noto Sans KR","Malgun Gothic",system-ui,sans-serif;
   --mono:"SFMono-Regular","Cascadia Mono",Consolas,"D2Coding",monospace;
   color-scheme:light;
 }
@@ -104,84 +105,96 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
 /* 본문 한 줄에 한글 마흔 자 안팎이 들어가게 한다. 넓은 화면에서는 바탕 글자를 17px로 키운다. */
 html { scroll-padding-top:4.6rem; -webkit-text-size-adjust:100%; }
 @media (min-width:881px) { html { font-size:106.25%; } }
-body { margin:0; color:var(--body); background:var(--paper); font:1rem/1.8 var(--sans); letter-spacing:-.006em; word-break:keep-all; overflow-wrap:anywhere; text-rendering:optimizeLegibility; }
+body { margin:0; color:var(--body); background:var(--paper); font:1rem/1.78 var(--sans); letter-spacing:-.016em; word-break:keep-all; overflow-wrap:anywhere; text-rendering:optimizeLegibility; }
 h1, h2, h3, h4, strong, b, th { color:var(--ink); }
-a, button, summary, label, .toc-side a { transition:color .15s, background-color .15s, border-color .15s; }
+a, button, summary, label { transition:color .15s, background-color .15s, border-color .15s; }
 @media (prefers-reduced-motion:reduce) { * { transition:none !important; } }
 [hidden] { display:none !important; }
-a { color:var(--teal); text-underline-offset:.19em; text-decoration-thickness:.06em; }
-a:hover { text-decoration-thickness:.13em; }
-:focus-visible { outline:3px solid var(--teal); outline-offset:3px; border-radius:2px; }
+p { text-wrap:pretty; }
+a { color:var(--accent); text-decoration:none; text-underline-offset:.19em; text-decoration-thickness:.06em; }
+a:hover { text-decoration:underline; text-decoration-thickness:.13em; }
+:focus-visible { outline:3px solid var(--accent); outline-offset:3px; border-radius:2px; }
 button { font:inherit; }
 .sr-only { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; border:0; }
-.skip-link { position:absolute; left:1rem; top:-5rem; z-index:20; padding:.5rem .9rem; color:#fff; background:var(--teal); border-radius:0 0 6px 6px; }
+.skip-link { position:absolute; left:1rem; top:-5rem; z-index:20; padding:.5rem .9rem; color:#fff; background:var(--accent); border-radius:0 0 6px 6px; }
 .skip-link:focus { top:0; }
 
 /* ── 상단 막대 ── */
-.topbar { position:sticky; top:0; z-index:10; background:rgb(255 255 255 / .96); border-bottom:1px solid var(--rule); }
-.topbar nav { display:flex; align-items:center; gap:clamp(.9rem,2.4vw,1.75rem); width:min(100% - 3rem, var(--frame)); min-height:3.25rem; margin:auto; font-size:.88rem; }
-.topbar a { flex:none; line-height:3.25rem; color:var(--muted); font-weight:650; text-decoration:none; white-space:nowrap; }
-.topbar .brand { flex:0 1 auto; min-width:0; margin-right:auto; overflow:hidden; text-overflow:ellipsis; color:var(--ink); font-weight:800; letter-spacing:-.02em; }
-.topbar .toc-link { display:none; }
-#code-mode { flex:none; color:var(--teal); background-color:var(--wash); font:inherit; font-weight:700; border:1px solid var(--rule); padding:.45rem .4rem; border-radius:5px; cursor:pointer; }
-.topbar a:hover { color:var(--teal); text-decoration:underline; }
-.progress { height:2px; margin-bottom:-1px; background:var(--teal); transform:scaleX(0); transform-origin:0 50%; }
+.topbar { position:sticky; top:0; z-index:10; background:rgb(255 255 255 / .93); backdrop-filter:saturate(150%) blur(18px); border-bottom:1px solid #e3e3e6; }
+.topbar nav { display:flex; align-items:center; gap:1.6rem; width:min(100% - 3rem, 62rem); min-height:3.12rem; margin:auto; font-size:.82rem; }
+.topbar a { flex:none; line-height:3.15rem; color:var(--body); font-weight:500; white-space:nowrap; }
+.topbar .brand { flex:0 1 auto; min-width:0; margin-right:auto; overflow:hidden; text-overflow:ellipsis; color:var(--ink); font-size:1.04rem; font-weight:600; letter-spacing:-.025em; }
+#code-mode { flex:none; width:5.5rem; color:var(--accent); background:transparent; font:inherit; font-weight:500; border:0; padding:.4rem .05rem; cursor:pointer; }
+.topbar a:hover { color:var(--accent); }
+.progress { height:2px; margin-bottom:-1px; background:#0d6fd4; transform:scaleX(0); transform-origin:0 50%; }
 
 /* ── 첫 화면 ── */
-.hero { width:min(100% - 3rem, var(--frame)); margin:auto; padding-top:clamp(1rem,3vw,2.4rem); }
-.lead-spread { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.02fr); align-items:center; gap:clamp(2rem,4vw,4.5rem); padding-bottom:2.4rem; }
-.lead-copy h1 { margin:.2rem 0 .6rem; font-size:clamp(2.3rem,4.6vw,3.8rem); font-weight:800; line-height:1.2; letter-spacing:-.05em; text-wrap:balance; }
-.lead-copy .subtitle { margin:0 0 1rem; color:var(--teal); font-size:clamp(1.12rem,1.85vw,1.45rem); font-weight:750; line-height:1.45; letter-spacing:-.025em; }
-.lead-copy .subtitle + p { margin:0 0 1.1rem; color:var(--muted); font-size:.85rem; line-height:1.6; }
-.lead-copy p { margin:.8rem 0; font-size:clamp(1.02rem,1.25vw,1.12rem); line-height:1.8; }
-.lead-copy p:last-child { margin-bottom:0; }
-.guide-section { border-top:1px solid var(--rule); padding:1.15rem 0 1.6rem; }
-.guide-section h2 { margin:.2rem 0 1rem; font-size:1.05rem; font-weight:800; line-height:1.5; letter-spacing:0; }
-.guide-section ol { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:1rem; margin:0; padding:0; list-style:none; counter-reset:steps; }
+.hero, .page, .site-footer div { width:min(100% - 3rem, var(--frame)); margin:auto; }
+.hero { padding-top:clamp(2rem,5vw,4.3rem); }
+.lead-copy h1 { font-size:clamp(2.2rem,5.25vw,3.9rem); font-weight:700; letter-spacing:-.045em; line-height:1.18; text-wrap:balance; margin:0; }
+.lead-copy .byline { display:flex; align-items:baseline; flex-wrap:wrap; gap:.2rem 1.05rem; margin:1rem 0 1.65rem; font-size:.89rem; letter-spacing:-.015em; color:var(--muted); line-height:1.5; }
+.byline strong { font-weight:650; }
+.byline strong span { font-weight:400; color:var(--muted); margin-left:.18em; font-variant-numeric:tabular-nums; }
+.lead-copy .intro { max-width:38em; margin:0; font-size:clamp(1.06rem,1.7vw,1.28rem); letter-spacing:-.022em; line-height:1.62; text-wrap:balance; font-weight:500; }
+.dot-cover { margin:2.2rem 0 1.4rem; }
+.dot-groups { display:grid; grid-template-columns:minmax(0,var(--left)) minmax(0,var(--right)); gap:10%; }
+.dot-label { font-size:.97rem; line-height:1.3; font-weight:550; color:var(--muted); }
+.dot-stat { font-size:clamp(2rem,4.7vw,3.05rem); font-weight:640; letter-spacing:-.048em; line-height:1.22; color:var(--ink); margin-top:.08em; }
+.dot-stat span { font-size:.75em; margin-left:.03em; }
+.dot-matrix { display:grid; grid-template-columns:repeat(var(--cols),minmax(0,1fr)); margin:1rem 0 .8rem; }
+.dot-matrix i { display:block; aspect-ratio:1; position:relative; }
+.dot-matrix i::before { content:""; position:absolute; inset:12%; background:#c9cdd3; border-radius:50%; }
+.dot-matrix .on::before { background:var(--blue); }
+.dot-count { font-size:.96rem; font-weight:450; color:var(--muted); letter-spacing:-.01em; line-height:1.5; }
+.dot-count b { color:var(--accent); font-weight:600; }
+.dot-cover figcaption { color:var(--muted); font-size:.84rem; line-height:1.55; margin-top:1.15rem; letter-spacing:-.008em; }
+.legend { color:var(--accent); font-weight:600; }
+.takeaway { margin:0; max-width:39em; font-size:1.05rem; line-height:1.68; }
+.all-years { margin:.6rem 0 1.8rem; }
+.all-years > summary { list-style:none; width:fit-content; cursor:pointer; font-size:.94rem; color:var(--accent); padding:.5rem 0; line-height:1.5; font-weight:500; }
+.all-years > summary::-webkit-details-marker { display:none; }
+.all-years > summary::after { content:""; display:inline-block; width:.42em; height:.42em; margin-left:.5em; border-bottom:1.5px solid currentColor; border-right:1.5px solid currentColor; transform:translateY(-.18em) rotate(45deg); }
+.all-years[open] > summary::after { transform:translateY(.06em) rotate(-135deg); }
+.all-years > summary:hover { text-decoration:underline; }
+
+/* ── 읽기 순서와 심화 설명 ── */
+.guide-section { border-top:1px solid var(--rule); padding:1.5rem 0 1.6rem; }
+.guide-section h2 { margin:0 0 .6rem; font-size:1.05rem; font-weight:650; line-height:1.5; letter-spacing:0; }
+.guide-section ol { display:flex; flex-wrap:wrap; justify-content:space-between; gap:.1rem 1rem; margin:0; padding:0; list-style:none; counter-reset:steps; }
 .guide-section li { counter-increment:steps; }
-.guide-section li a { display:flex; align-items:baseline; gap:.55em; line-height:1.5; font-weight:700; text-decoration:none; }
+.guide-section li a { display:flex; align-items:baseline; gap:.38em; padding-block:.39rem; line-height:1.5; font-size:.88rem; font-weight:500; }
 .guide-section li a::before { content:counter(steps) "."; color:var(--muted); font-weight:400; }
-.guide-section li a:hover { text-decoration:underline; }
-.shortcuts { display:flex; flex-wrap:wrap; gap:.5rem 1.6rem; margin-top:1.2rem; padding-top:1rem; border-top:1px solid var(--rule); font-size:.9rem; }
-.shortcuts a { color:var(--muted); }
-.route-step { display:flex; align-items:baseline; justify-content:space-between; flex-wrap:wrap; gap:.3rem 1rem; padding:.7rem 0; margin-block:1.6rem; border-block:1px solid var(--rule); font-size:.93rem; }
-.route-step a { text-decoration:none; }
-.route-step a:hover { text-decoration:underline; }
+.shortcuts { display:flex; flex-wrap:wrap; gap:.12rem 1.25rem; margin-top:.45rem; font-size:.85rem; }
+.shortcuts a { color:var(--muted); padding:.3rem 0; }
+.route-step { display:flex; align-items:baseline; justify-content:space-between; flex-wrap:wrap; gap:.3rem 1rem; margin-block:1.6rem; font-size:.93rem; }
+.route-step a { padding:.5rem 0; }
 .route-step a:first-child { color:var(--muted); font-size:.9em; }
-.route-step a:last-child { font-weight:750; }
-.deep-dive, .checkpoint { margin-block:1.1rem; }
-.deep-dive { border:1px solid var(--rule); border-radius:8px; }
+.route-step a:last-child { font-weight:500; }
+.deep-dive { border-top:1px solid var(--rule); }
 .deep-dive[open] { margin-block:2rem; }
-.deep-dive > summary, .checkpoint > summary { cursor:pointer; font-weight:700; line-height:1.55; color:var(--teal); padding:.9rem 1.1rem; }
-.deep-dive > summary span { margin-right:.6rem; color:var(--muted); font-weight:400; }
-.deep-dive > summary:hover, .deep-dive[open] > summary, .checkpoint { background:var(--wash); border-radius:.4rem; }
-.dive-body { padding:.15rem clamp(.7rem,2vw,1.4rem) .5rem; }
+.deep-dive > summary { display:flex; align-items:center; gap:.6rem; justify-content:space-between; padding:.88rem 0; cursor:pointer; font-weight:550; line-height:1.55; color:var(--ink); list-style:none; }
+.deep-dive > summary::-webkit-details-marker { display:none; }
+.deep-dive > summary::after { content:"+"; font:400 1.45rem/1 var(--sans); color:var(--muted); }
+.deep-dive[open] > summary::after { content:"−"; }
+.deep-dive > summary:hover, .deep-dive[open] > summary { color:var(--accent); }
+.dive-body { padding:.3rem 0 .8rem; }
 .dive-body .prose:first-child h3:first-of-type { margin-top:1rem; }
-.checkpoint { padding:0 1rem; }
-.checkpoint > summary { margin-inline:-1rem; }
+.checkpoint { margin-block:1.1rem; padding:0 1rem; background:var(--wash); border-radius:.4rem; }
+.checkpoint > summary { margin-inline:-1rem; cursor:pointer; font-weight:700; line-height:1.55; color:var(--accent); padding:.9rem 1.1rem; }
 .checkpoint[open] { padding-bottom:.25rem; }
 .prose .checkpoint p { margin:.15rem 0 .8rem; }
 .scroll-note { display:block; font-size:.8rem; color:var(--muted); margin-top:-.2rem; }
 .prose a[id] { scroll-margin-top:.25rem; }
 
-/* ── 본문 틀: 왼쪽 목차 + 글 ── */
-.page { display:grid; grid-template-columns:var(--side) minmax(0,1fr); column-gap:3rem; align-items:start; width:min(100% - 3rem, var(--frame)); margin:auto; border-top:1px solid var(--rule); }
-.toc-side { position:sticky; top:3.3rem; max-height:calc(100vh - 3.3rem); padding:1.6rem 0 2rem; overflow-y:auto; font-size:.84rem; line-height:1.45; }
-.toc-side p { margin:0 0 .6rem; color:var(--muted); font-size:.74rem; font-weight:700; letter-spacing:.08em; }
-.toc-side ol { margin:0; padding:0; list-style:none; border-left:1px solid var(--rule); }
-.toc-side a { display:flex; gap:.5rem; margin-left:-1px; padding:.34rem 0 .34rem .8rem; color:var(--muted); text-decoration:none; border-left:2px solid transparent; }
-.toc-side a span { flex:none; min-width:1.1rem; font-variant-numeric:tabular-nums; opacity:.75; }
-.toc-side a:hover { color:var(--teal); }
-.toc-side a[aria-current] { color:var(--teal); font-weight:750; border-color:var(--teal); }
-.toc-inline { display:none; margin:1.2rem auto 0; border:1px solid var(--rule); border-radius:6px; }
-.toc-inline summary { min-height:44px; padding:.5rem .9rem; color:var(--teal); font-weight:750; cursor:pointer; }
+/* ── 목차와 본문 ── */
+.page { border-top:1px solid var(--rule); }
+.toc-inline { margin:1.2rem auto 0; }
+.toc-inline summary { min-height:44px; padding:.5rem 0; color:var(--accent); font-size:.9rem; font-weight:500; cursor:pointer; }
 .toc-inline ol { margin:.2rem 0 .9rem; padding-left:2.4rem; }
 .toc-inline li { margin:.3rem 0; }
-.toc-inline a { text-decoration:none; }
-.story { min-width:0; padding:.6rem 0 7rem; }
-/* 글 기둥은 목차 오른쪽 공간의 가운데에 선다. 한쪽으로 붙으면 반대쪽이 비어 글이 밀려 보인다. */
+.story { min-width:0; padding:0 0 4rem; }
 .story > * { max-width:var(--text); margin-inline:auto; }
-/* 코드 셀은 글 폭을 지키되, 넓은 표와 넓은 그림(wide 태그)만 오른쪽 여백으로 넘어간다. */
+/* 코드와 글은 같은 폭으로 맞추고 넓은 표와 그림에만 양쪽 여백을 쓴다. */
 .story > .jp-CodeCell { max-width:none; }
 .jp-CodeCell > details.code, .jp-CodeCell .jp-RenderedText, .jp-CodeCell figure.chart { max-width:var(--text); }
 .jp-CodeCell .jp-RenderedHTML { width:fit-content; min-width:min(100%, var(--text)); max-width:100%; }
@@ -189,30 +202,31 @@ button { font:inherit; }
 .jp-CodeCell.celltag_wide figure.chart { max-width:none; }
 
 /* ── 글 ── */
-/* 절 제목. 절 사이는 띄우되 화면 반을 넘기지 않는다. */
-.prose h2 { margin:0 0 1.3rem; padding-top:1.5rem; font-size:clamp(1.65rem,2.7vw,2.15rem); font-weight:800; line-height:1.32; letter-spacing:-.04em; text-wrap:balance; border-top:1px solid var(--ink); }
-.prose:has(> h2) { margin-top:4.6rem; }
+.prose h2 { margin:0 0 1.12rem; font-size:clamp(1.65rem,2.7vw,2.15rem); font-weight:700; line-height:1.28; letter-spacing:-.036em; text-wrap:balance; }
+.chapter-number { color:var(--muted); font-weight:500; font-size:.86em; margin-right:.06em; }
+.prose:has(> h2) { margin-top:3.7rem; }
+.prose:has(#s1) { margin-top:2.2rem; }
 .prose > p:has(> a[id]:only-child) { height:0; margin:0; }
-.prose h3 { margin:3.2rem 0 .9rem; font-size:1.3rem; font-weight:800; line-height:1.42; letter-spacing:-.03em; text-wrap:balance; }
+.prose h3 { margin:2.4rem 0 .85rem; font-size:1.3rem; font-weight:650; line-height:1.42; letter-spacing:-.03em; text-wrap:balance; }
 .prose h2 + h3, .prose > p:has(> a[id]:only-child) + h3 { margin-top:1.8rem; }
 /* 문단 사이는 줄 사이보다 뚜렷하게 넓어야 문단이 한 덩어리로 붙어 보이지 않는다. */
-.prose p { margin:0 0 1.3em; text-wrap:pretty; }
+.prose p { margin:0 0 1.12em; }
 .prose ul, .prose ol { margin:0 0 1.3em; padding-left:1.35rem; }
 .prose li { margin-bottom:.6em; padding-left:.15rem; }
-.prose li::marker { color:var(--teal); font-weight:700; }
+.prose li::marker { color:var(--muted); font-weight:700; }
 .prose li > p { margin:.2rem 0; }
-.prose strong { font-weight:700; }
-.prose .references { display:block; margin-top:.4em; color:var(--muted); font-size:.84em; line-height:1.6; }
+.prose strong { font-weight:650; }
+.prose .references { display:block; margin-top:.5em; color:var(--muted); font-size:.84em; line-height:1.6; }
 .prose .references::before { content:"참고: "; }
-.prose .references a { color:var(--muted); }
-.prose .references a:hover { color:var(--teal); }
+.prose .references a { color:var(--muted); text-decoration:underline; text-underline-offset:.2em; }
+.prose .references a:hover { color:var(--accent); }
 .prose blockquote { margin:1.6rem 0; padding:.1rem 0 .1rem 1.1rem; color:var(--muted); border-left:3px solid var(--rule); }
 .prose blockquote p { margin:0 0 .6em; }
 .prose blockquote p:last-child { margin-bottom:0; }
 .prose hr { margin:2.6rem 0; border:0; border-top:1px solid var(--rule); }
-table { width:100%; margin:1.4rem 0 1.8rem; font-size:.92rem; line-height:1.6; border-collapse:collapse; }
+table { width:100%; margin:1.4rem 0 1.8rem; font-size:.92rem; line-height:1.6; border-collapse:collapse; font-variant-numeric:tabular-nums; }
 th, td { padding:.6rem .7rem; text-align:left; vertical-align:top; border-bottom:1px solid var(--rule); }
-thead th { font-size:.86em; font-weight:700; background:var(--wash); border-top:2px solid var(--teal); }
+thead th { font-size:.86em; font-weight:700; color:var(--muted); }
 tbody tr:hover > * { background:var(--soft); }
 .prose table code, .prose .short { white-space:nowrap; }
 code, pre { font-family:var(--mono); }
@@ -221,31 +235,31 @@ pre { margin:0; padding:.9rem 1rem; overflow-x:auto; font-size:.8rem; line-heigh
 pre code { padding:0; font-size:inherit; background:none; }
 .prose .highlight { margin:1.2rem 0 1.5rem; background:var(--soft); border:1px solid var(--rule); border-radius:6px; }
 .practice-tools { display:flex; align-items:center; justify-content:flex-end; gap:.6rem; font-size:.82rem; padding:0 .9rem; color:var(--muted); border-bottom:1px solid var(--rule); }
-.practice-tools button { padding:.5rem 0; border:0; background:none; font-weight:700; color:var(--teal); cursor:pointer; }
+.practice-tools button { padding:.5rem 0; border:0; background:none; font-weight:700; color:var(--accent); cursor:pointer; }
 .practice-tools button:hover { text-decoration:underline; }
 math[display="block"] { display:block math; margin:1.1rem auto; overflow-x:auto; }
 .anchor-link { display:none; }
 
 /* ── 코드와 출력 ── */
-.jp-CodeCell { margin-block:1.2rem 1.6rem; }
-/* 접어 둔 코드는 얇은 띠로만 남겨 글과 결과 사이를 끊지 않게 한다. */
-details.code { overflow:hidden; border:1px solid var(--rule); border-radius:8px; }
-details.code:not([open]) { background:var(--soft); border-color:transparent; }
-details.code > summary { display:flex; align-items:center; gap:.65rem; min-height:2.6rem; padding:.3rem .9rem; font-size:.84rem; line-height:1.4; list-style:none; cursor:pointer; user-select:none; }
+.jp-CodeCell { margin-block:1rem 1.4rem; }
+details.code { overflow:hidden; }
+details.code:not([open]) { border-bottom:1px solid var(--rule); }
+details.code[open] { border-radius:.74rem; background:var(--soft); }
+details.code > summary { display:flex; align-items:center; gap:.65rem; min-height:2.65rem; padding:.4rem 0; font-size:.85rem; line-height:1.4; list-style:none; cursor:pointer; user-select:none; }
 details.code > summary::-webkit-details-marker { display:none; }
-details.code > summary:hover { background:var(--wash); }
-details.code > summary::after { flex:none; margin-left:auto; color:var(--teal); font-size:.8rem; font-weight:650; content:"코드 보기"; }
-details.code[open] > summary { background:var(--soft); border-bottom:1px solid var(--rule); }
+details.code > summary:hover { background:var(--soft); }
+details.code > summary::after { flex:none; margin-left:auto; color:var(--accent); font-weight:500; content:"코드 보기"; }
+details.code[open] > summary { padding:.55rem 1rem; border-bottom:1px solid #e7e7eb; }
 details.code[open] > summary::after { content:"접기"; }
-.code-title { color:var(--ink); font-weight:650; }
+.code-title { color:var(--ink); font-weight:500; }
 details.code:not([open]) .code-title { color:var(--muted); }
-.highlight { background:#fbfcfb; }
+.highlight { background:var(--soft); }
 .jp-OutputArea-child { margin-top:.8rem; }
 /* 출력한 글은 긴 줄을 접어 보여 준다. 표는 낱말 중간에서 끊지 않고, 넘치면 가로로 넘겨 본다. */
-.jp-RenderedText pre { padding:.75rem 1rem; color:var(--body); font-size:.82rem; line-height:1.75; white-space:pre-wrap; overflow-wrap:anywhere; background:var(--soft); border-left:3px solid var(--rule); border-radius:0 4px 4px 0; }
+.jp-RenderedText pre { padding:.35rem .9rem; color:var(--body); font-size:.82rem; line-height:1.75; white-space:pre-wrap; overflow-wrap:anywhere; border-left:2px solid var(--rule); }
 .jp-RenderedHTML { overflow-x:auto; background:linear-gradient(to right, var(--paper) 40%, transparent) left / 2.2rem 100% no-repeat local, linear-gradient(to left, var(--paper) 40%, transparent) right / 2.2rem 100% no-repeat local, linear-gradient(to right, rgb(32 38 38 / 14%), transparent) left / .7rem 100% no-repeat scroll, linear-gradient(to left, rgb(32 38 38 / 14%), transparent) right / .7rem 100% no-repeat scroll; }
 table { overflow-wrap:normal; }
-.dataframe { width:auto; min-width:min(100%,22rem); margin:.2rem 0 .4rem; font-size:.88rem; line-height:1.55; font-variant-numeric:tabular-nums; letter-spacing:0; border:0; }
+.dataframe { width:100%; margin:auto; font-size:.88rem; line-height:1.55; font-variant-numeric:tabular-nums; letter-spacing:0; border:0; }
 .dataframe th, .dataframe td { padding:.5rem .8rem; border-width:0 0 1px; }
 .dataframe th { white-space:nowrap; }
 .dataframe td { text-align:right; }
@@ -259,8 +273,8 @@ figure.chart .scroll-note { margin-top:.4rem; }
 figure.chart img { display:block; width:100%; height:auto; }
 figure.chart figcaption { display:flex; align-items:flex-start; gap:1rem; max-width:var(--text); margin-top:.7rem; padding-top:.6rem; color:var(--muted); font-size:.86rem; line-height:1.65; border-top:1px solid var(--rule); }
 figure.chart figcaption b { margin-right:.3rem; color:var(--ink); }
-.chart button, dialog button, .widget button { min-height:2.4rem; padding:.3rem .8rem; color:var(--teal); font-size:.84rem; background:var(--paper); border:1px solid var(--rule); border-radius:6px; cursor:pointer; }
-.chart button { flex:none; margin-left:auto; white-space:nowrap; }
+.chart button, dialog button, .widget button { min-height:2.4rem; padding:.3rem .8rem; color:var(--accent); font-size:.84rem; background:var(--paper); border:1px solid var(--rule); border-radius:6px; cursor:pointer; }
+.chart button { padding:0; border:0; flex:none; margin-left:auto; white-space:nowrap; }
 .chart button:hover, dialog button:hover, .widget button:hover { background:var(--wash); }
 dialog.zoom { max-width:96vw; max-height:94vh; padding:.75rem; border:1px solid var(--rule); border-radius:8px; }
 dialog.zoom::backdrop { background:rgb(10 25 22 / 65%); }
@@ -268,8 +282,8 @@ dialog.zoom .full-chart { max-width:92vw; max-height:78vh; margin-top:.6rem; ove
 dialog.zoom img { display:block; max-width:none; }
 
 /* ── 탐색기 공통 ── */
-.widget { margin:2rem 0 2.2rem; padding:1.15rem 1.3rem 1.3rem; border:1px solid var(--rule); border-radius:6px; }
-.widget h3 { margin:.1rem 0 .3rem; font-size:1.15rem; font-weight:800; line-height:1.45; letter-spacing:-.025em; }
+.widget { margin:2rem 0 2.2rem; padding:1.5rem 0 1.2rem; border-block:1px solid var(--rule); }
+.widget h3 { margin:.1rem 0 .3rem; font-size:1.35rem; font-weight:650; line-height:1.45; letter-spacing:-.025em; }
 .widget-note { margin:.2rem 0 1rem; color:var(--muted); font-size:.9rem; line-height:1.7; }
 .widget .fallback { margin:0; font-size:.92rem; }
 .js .widget .fallback { display:none; }
@@ -280,13 +294,14 @@ dialog.zoom img { display:block; max-width:none; }
 .km-controls { display:flex; flex-wrap:wrap; gap:.8rem 1.5rem; margin-bottom:1.1rem; }
 .km-controls fieldset { min-width:0; margin:0; padding:0; border:0; }
 .km-controls legend { margin-bottom:.3rem; padding:0; color:var(--muted); font-size:.76rem; font-weight:700; }
-.segmented { display:inline-flex; overflow:hidden; background:var(--paper); border:1px solid var(--neutral); border-radius:6px; }
-.segmented label { display:inline-flex; align-items:center; min-height:2.6rem; padding:0 .85rem; color:var(--muted); font-size:.88rem; border-left:1px solid var(--rule); cursor:pointer; }
-.segmented label:first-of-type { border-left:0; }
-.segmented input:checked + label { color:#fff; font-weight:750; background:var(--teal); }
+.segmented { display:inline-flex; overflow:hidden; }
+.segmented label { display:inline-flex; align-items:center; min-height:2.6rem; padding:0 .85rem; color:var(--muted); font-size:.88rem; cursor:pointer; }
+.segmented, .risk-controls .metric-select { background:#e9e9ed; padding:3px; border-radius:.6rem; gap:.1rem; }
+.segmented label, .metric-select label { border-radius:.45rem; }
+.segmented input:checked + label, .metric-select input:checked + label { color:var(--ink); font-weight:650; background:var(--paper); box-shadow:0 1px 3px #0002; }
 .segmented input:focus-visible + label { outline:3px solid var(--ink); outline-offset:-3px; }
 .km-stats { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:.6rem; margin:0 0 1rem; }
-.km-stats div { padding:.55rem .75rem .6rem; background:var(--paper); border:1px solid var(--rule); border-radius:6px; }
+.km-stats div { padding:.55rem .75rem .6rem; background:var(--soft); border-radius:.78rem; }
 .km-stats dt { color:var(--muted); font-size:.75rem; line-height:1.45; }
 .km-stats dd { margin:.1rem 0 0; font-size:1.3rem; font-weight:800; line-height:1.3; letter-spacing:-.02em; font-variant-numeric:tabular-nums; }
 .km-stats dd.note { color:var(--muted); font-size:.74rem; font-weight:400; letter-spacing:0; }
@@ -297,7 +312,7 @@ dialog.zoom img { display:block; max-width:none; }
 .km-plot { position:relative; }
 .km-plot svg { display:block; width:100%; touch-action:pan-y; }
 .km-plot text { fill:var(--muted); font:12px var(--sans); }
-.km-plot .grid { stroke:#e3eae7; }
+.km-plot .grid { stroke:var(--rule); }
 .km-plot .axis { stroke:var(--neutral); }
 .km-plot .half { stroke:var(--muted); stroke-dasharray:2 4; }
 .km-plot .seven { stroke:var(--peak); stroke-dasharray:5 4; stroke-width:1.4; }
@@ -311,7 +326,7 @@ dialog.zoom img { display:block; max-width:none; }
 .km-tip .detail { display:block; margin-top:.2rem; color:var(--muted); }
 .km-insight { margin:.7rem 0 0; font-size:.92rem; line-height:1.75; }
 .km-table { margin-top:.8rem; font-size:.86rem; }
-.km-table summary { min-height:2.4rem; color:var(--teal); font-weight:650; line-height:2.4rem; cursor:pointer; }
+.km-table summary { min-height:2.4rem; color:var(--accent); font-weight:650; line-height:2.4rem; cursor:pointer; }
 .km-table .table-scroll { overflow-x:auto; }
 .km-table table { margin:.2rem 0 0; font-size:.84rem; font-variant-numeric:tabular-nums; }
 .km-table th, .km-table td { padding:.35rem .6rem; text-align:right; white-space:nowrap; }
@@ -329,8 +344,8 @@ dialog.zoom img { display:block; max-width:none; }
 .finder-list small { color:var(--muted); text-align:right; }
 .finder-empty { margin:.5rem 0 0; color:var(--muted); font-size:.86rem; }
 .finder-examples { display:flex; flex-wrap:wrap; align-items:center; gap:.35rem; margin:.65rem 0 0; color:var(--muted); font-size:.84rem; }
-.widget .finder-examples button { min-height:2rem; padding:.15rem .75rem; }
-.finder-card { margin-top:1.1rem; padding:1rem 1.15rem 1.1rem; background:var(--paper); border:1px solid var(--rule); border-radius:8px; }
+.widget .finder-examples button { min-height:2rem; padding:.18rem .32rem; border:0; }
+.finder-card { margin-top:1.1rem; padding:1rem 1.15rem 1.1rem; background:var(--soft); border-radius:.78rem; }
 .finder-card h4 { margin:0; font-size:1.3rem; font-weight:800; line-height:1.4; letter-spacing:-.02em; }
 .finder-card h4 span { margin-left:.45rem; color:var(--muted); font-size:.9rem; font-weight:500; letter-spacing:0; }
 .finder-card p { margin:.5rem 0 0; font-size:.94rem; line-height:1.75; }
@@ -338,11 +353,11 @@ dialog.zoom img { display:block; max-width:none; }
 .finder-card .finder-context { color:var(--muted); font-size:.88rem; }
 .timeline { position:relative; height:5.3rem; margin:.8rem .5rem .4rem .1rem; }
 .timeline .track, .timeline .span { position:absolute; top:2.25rem; left:0; height:.7rem; border-radius:2px; }
-.timeline .track { right:0; background:var(--wash); }
+.timeline .track { right:0; background:#dedfe3; }
 .timeline .span { width:var(--end); background:var(--bar); }
 .timeline.seven .span { background:var(--peak); }
-.timeline.ongoing .span { background:var(--teal); border-radius:2px 0 0 2px; }
-.timeline.ongoing .span::after { position:absolute; top:-.22rem; right:-.6rem; border-block:.57rem solid transparent; border-left:.65rem solid var(--teal); content:""; }
+.timeline.ongoing .span { background:var(--accent); border-radius:2px 0 0 2px; }
+.timeline.ongoing .span::after { position:absolute; top:-.22rem; right:-.6rem; border-block:.57rem solid transparent; border-left:.65rem solid var(--accent); content:""; }
 .timeline .mark { position:absolute; top:1.75rem; left:var(--seven); height:1.7rem; border-left:2px dashed var(--peak); }
 .timeline .label { position:absolute; color:var(--muted); font-size:.76rem; line-height:1.3; white-space:nowrap; }
 .timeline .start { top:3.6rem; left:0; }
@@ -353,41 +368,46 @@ dialog.zoom img { display:block; max-width:none; }
 
 /* ── 바닥글 ── */
 .site-footer { border-top:1px solid var(--rule); background:var(--soft); }
-.site-footer div { width:min(100% - 3rem, var(--frame)); margin:auto; padding:1.6rem 0 2.4rem; color:var(--muted); font-size:.84rem; line-height:1.75; }
-.site-footer p { max-width:var(--wide); margin:.2rem 0; }
+.site-footer div { padding:1.6rem 0 2.4rem; color:var(--muted); font-size:.84rem; line-height:1.75; }
+.site-footer p { margin:.2rem 0; }
 
 /* ── 좁은 화면 ── */
-@media (max-width:1179px) {
-  .page { display:block; width:min(100% - 3rem, var(--wide)); }
-  .toc-side { display:none; }
-  .toc-inline { display:block; }
-  .topbar .toc-link { display:inline; }
-}
 @media (max-width:880px) {
-  .lead-spread { grid-template-columns:1fr; gap:1.5rem; max-width:var(--text); margin:auto; }
-  .guide-section { max-width:var(--text); margin:auto; }
-  .guide-section ol { grid-template-columns:1fr; gap:.8rem; }
+  .guide-section ol { justify-content:flex-start; }
   .topbar .brand { display:none; }
-  .topbar nav { justify-content:space-between; }
+  .topbar nav { justify-content:space-between; gap:.8rem; }
   .celltag_wide .chart-scroll img { min-width:46rem; }
 }
 @media (max-width:640px) {
-  body { line-height:1.75; }
   /* 핵심 코드는 좁은 화면에서도 한 줄의 끝을 바로 읽을 수 있게 한다. */
   .jp-CodeCell:not(.celltag_fold) .highlight pre {
     white-space:pre-wrap;
     word-break:normal;
     overflow-wrap:anywhere;
-    padding:.8rem;
+    padding:.8rem; font-size:.79rem;
   }
-  .prose p, .prose ul, .prose ol { margin-bottom:1.15em; }
-  .prose:has(> h2) { margin-top:4.6rem; }
-  .prose h3 { margin-top:2.6rem; }
-  .lead-copy h1 { font-size:clamp(1.8rem,9.2vw,2.6rem); }
-  .topbar nav, .hero, .page, .site-footer div { width:calc(100% - 2rem); }
-  .topbar nav { gap:.45rem; font-size:clamp(.78rem,3.4vw,.88rem); }
-  #code-mode { padding:.4rem .1rem; }
-  .shortcuts { gap:.6rem 1.1rem; }
+  .prose ul, .prose ol { margin-bottom:1.15em; }
+  .topbar nav { gap:.4rem; font-size:clamp(.78rem,3.5vw,.88rem); }
+  .topbar a { line-height:3rem; }
+  .topbar nav, .page, .hero, .site-footer div { width:calc(100% - 2.5rem); }
+  .lead-copy h1 { font-size:clamp(1.91rem,9.2vw,3rem); letter-spacing:-.05em; }
+  .lead-copy .byline { margin-top:.85rem; font-size:.8rem; gap:.25rem .65rem; margin-bottom:1.2rem; }
+  .lead-copy .intro { text-wrap:pretty; line-height:1.67; }
+  .dot-groups { gap:7.5%; }
+  .dot-label { font-size:.87rem; }
+  .dot-stat { font-size:clamp(1.8rem,7.6vw,2.5rem); }
+  .dot-cover { margin:1.7rem 0 1.1rem; }
+  .dot-count { font-size:.86rem; white-space:nowrap; letter-spacing:-.025em; }
+  .dot-count span { display:none; }
+  .dot-matrix { margin:.7rem 0 .6rem; }
+  .dot-cover figcaption { font-size:.8rem; margin-top:1rem; text-wrap:pretty; }
+  .takeaway { font-size:1rem; }
+  .all-years { margin-bottom:1.15rem; }
+  .all-years > summary { font-size:.91rem; }
+  .guide-section ol { display:grid; gap:.1rem 1rem; grid-template-columns:1fr 1fr; }
+  .prose:has(> h2) { margin-top:3.4rem; }
+  .prose:has(#s1) { margin-top:1.6rem; }
+
   .prose:has(#s11) > table { display:table; width:100%; }
   .prose:has(#s11) > table thead { display:none; }
   .prose:has(#s11) > table tr { display:grid; grid-template-columns:1fr auto; align-items:baseline; border-bottom:1px solid var(--rule); padding:.7rem 0; gap:.3rem; }
@@ -400,7 +420,7 @@ dialog.zoom img { display:block; max-width:none; }
   /* 12절의 용어 풀이는 네 칸을 나란히 두면 뜻이 한 줄에 대여섯 글자씩 접힌다. 용어마다 한 덩어리로 쌓는다. */
   .prose:has(#s12) > table { width:100%; overflow:visible; }
   .prose:has(#s12) > table thead { display:none; }
-  .prose:has(#s12) > table tbody { display:block; border-top:2px solid var(--teal); }
+  .prose:has(#s12) > table tbody { display:block; border-top:2px solid var(--accent); }
   .prose:has(#s12) > table tr { display:flex; flex-wrap:wrap; align-items:baseline; gap:.15rem .6rem; padding:.7rem 0; border-bottom:1px solid var(--rule); }
   .prose:has(#s12) > table td { padding:0; border:0; }
   .prose:has(#s12) > table td:nth-child(1) { font-weight:700; }
@@ -408,7 +428,6 @@ dialog.zoom img { display:block; max-width:none; }
   .prose:has(#s12) > table td:nth-child(3) { flex-basis:100%; }
   .prose:has(#s12) > table td:nth-child(4) { flex-basis:100%; color:var(--muted); font-size:.92em; }
   .prose:has(#s12) > table td:nth-child(4)::before { content:"설명하는 곳: "; }
-  .widget { padding:1rem .9rem 1.1rem; }
   .km-stats { grid-template-columns:repeat(2,minmax(0,1fr)); }
   .km-tip { top:0; padding:.3rem .5rem; line-height:1.32; }
   .finder-search { flex-wrap:wrap; }
@@ -417,22 +436,34 @@ dialog.zoom img { display:block; max-width:none; }
   figure.chart figcaption { flex-direction:column; gap:.4rem; }
   .chart button { margin-left:0; }
 }
+@media (max-width:360px) {
+  .topbar nav, .page, .hero, .site-footer div { width:calc(100% - 2rem); }
+  .dot-count { font-size:.77rem; }
+  .lead-copy .byline { font-size:.755rem; }
+  .guide-section ol { grid-template-columns:1fr; }
+  .dataframe td, .dataframe th { padding:.45rem .55rem; }
+}
+@media (forced-colors:active) {
+  .dot-matrix i::before { background:Canvas; border:1px solid CanvasText; }
+  .dot-matrix .on::before { background:Highlight; forced-color-adjust:none; }
+}
 @media print {
-  .topbar, .toc-side, .toc-inline, .chart button, dialog, .widget, .skip-link, .practice-tools, .scroll-note { display:none; }
-  .page { display:block; width:100%; border:0; }
+  .topbar, .toc-inline, .chart button, dialog, .widget, .skip-link, .practice-tools, .scroll-note { display:none; }
+  .hero { padding-top:0; }
+  .dot-matrix i::before { print-color-adjust:exact; }
+  .page { width:100%; border:0; }
   h2, h3 { break-after:avoid; }
   figure, tr, details.code { break-inside:avoid; }
   pre { white-space:pre-wrap; }
 }
 
-/* 첫 그림. 세 집단의 막대와 두 눈금은 빌드할 때 계산한다. */
+/* 연차별 비교. 세 집단의 막대와 두 눈금은 빌드할 때 계산한다. */
 .risk-chart {
   container-type:inline-size;
   min-width:0;
   margin:0;
-  padding:1rem clamp(.85rem,2vw,1.6rem) .9rem;
-  border-top:3px solid var(--teal);
-  background:#f1f5f1;
+  padding:1.3rem 0 .5rem;
+  border-top:1px solid var(--rule);
   font-variant-numeric:tabular-nums;
   line-height:1.5;
 }
@@ -450,11 +481,9 @@ dialog.zoom img { display:block; max-width:none; }
   font-weight:600;
   cursor:pointer;
 }
-.risk-controls .cohort-select label { border-bottom:2px solid var(--rule); }
-.cohort-select input:checked + label { color:var(--teal); border-color:var(--teal); font-weight:800; }
-.risk-controls .metric-select { border:1px solid var(--teal); border-radius:5px; background:var(--paper); }
-.metric-select label { min-height:2.4rem; border-radius:3px; }
-.metric-select input:checked + label { background:var(--teal); color:white; }
+.risk-controls .cohort-select label { border-bottom:2px solid transparent; }
+.cohort-select input:checked + label { color:var(--accent); border-color:var(--accent); font-weight:800; }
+.metric-select label { min-height:2.4rem; }
 .risk-controls input:focus-visible + label { outline:3px solid var(--ink); outline-offset:2px; }
 .risk-panel { display:none; }
 .risk-chart:has(#cohort-1:checked) #risk-1,
@@ -480,8 +509,8 @@ dialog.zoom img { display:block; max-width:none; }
   display:grid;
   grid-template-columns:repeat(10,minmax(0,1fr));
   grid-template-rows:minmax(0,1fr);
-  border-block:1px solid #bdcbc2;
-  background:linear-gradient(to bottom, transparent calc(50% - .5px), #bdcbc2 50%, transparent calc(50% + .5px));
+  border-block:1px solid #d2d2d7;
+  background:linear-gradient(to bottom, transparent calc(50% - .5px), #dedee2 50%, transparent calc(50% + .5px));
 }
 .year-column {
   display:grid;
@@ -501,7 +530,7 @@ dialog.zoom img { display:block; max-width:none; }
   cursor:pointer;
   scroll-margin-block:2.2rem 5rem;
 }
-.year-column:has(:focus-visible) { outline:2px solid var(--teal); outline-offset:1px; }
+.year-column:has(:focus-visible) { outline:2px solid var(--accent); outline-offset:1px; }
 .year-column .bar {
   position:relative;
   grid-area:1 / 1;
@@ -509,7 +538,7 @@ dialog.zoom img { display:block; max-width:none; }
   width:min(65%,2.1rem);
   height:var(--risk-height);
   background:var(--bar);
-  border-radius:2px 2px 0 0;
+  border-radius:4px 4px 0 0;
 }
 .risk-chart:has(#metric-count:checked) .bar { height:var(--count-height); }
 .year-column .bar-number, .year-column .year {
@@ -521,8 +550,8 @@ dialog.zoom img { display:block; max-width:none; }
   font-weight:600;
 }
 .year-column .year { top:calc(100% + .4rem); bottom:auto; }
-.year-column:has(:checked) .bar { background:var(--teal); color:var(--teal); }
-.year-column.peak .bar { background:var(--peak); color:var(--peak); }
+.year-column:has(:checked) .bar { background:var(--ink); color:var(--ink); }
+.year-column.peak .bar { background:var(--blue); color:var(--accent); }
 .year-column.peak .bar-number, .year-column.peak .year { font-weight:800; }
 .year-column:has(:checked) .year { text-decoration:underline 2px; text-underline-offset:.18rem; font-weight:800; }
 .year-detail {
@@ -537,7 +566,7 @@ dialog.zoom img { display:block; max-width:none; }
   line-height:1.45;
   cursor:default;
 }
-.year-detail b { margin-right:.45rem; color:var(--teal); }
+.year-detail b { margin-right:.45rem; color:var(--accent); }
 .peak .year-detail b { color:var(--peak); }
 .year-column input:checked ~ .year-detail { display:block; }
 @media (hover:hover) {
@@ -550,7 +579,7 @@ dialog.zoom img { display:block; max-width:none; }
 .risk-comparison dt, .risk-comparison .counts, .risk-chart .plot-note { color:var(--muted); font-size:.83rem; }
 .risk-comparison dt { font-weight:650; }
 .risk-comparison dd { margin:0; }
-.risk-comparison dd:not(.counts) { margin:.12rem 0; font:600 1.95rem/1.1 Georgia,"Times New Roman",serif; letter-spacing:-.03em; }
+.risk-comparison dd:not(.counts) { margin:.12rem 0; font:600 1.95rem/1.1 var(--sans); letter-spacing:-.03em; }
 .risk-comparison .seven dt, .risk-comparison .seven dd:not(.counts) { color:var(--peak); }
 .risk-chart .plot-note { margin:.65rem 0 0; line-height:1.55; }
 .risk-chart .plot-note a { white-space:nowrap; }
@@ -589,7 +618,7 @@ dialog.zoom {
 dialog.zoom form { display:flex; gap:.5rem; align-items:center; }
 .zoom-label { margin-right:auto; font-size:.9rem; }
 dialog.zoom button { min-height:2.75rem; font-weight:650; }
-dialog.zoom .zoom-fit { color:#fff; background:var(--teal); border-color:var(--teal); }
+dialog.zoom .zoom-fit { color:#fff; background:var(--accent); border-color:var(--accent); }
 dialog.zoom .zoom-fit:hover { background:var(--ink); }
 .zoom-hint { margin:.5rem 0 0; color:var(--muted); font-size:.83rem; line-height:1.5; }
 dialog.zoom .full-chart {
@@ -604,7 +633,7 @@ dialog.zoom.fitted img { width:100%; max-height:inherit; object-fit:contain; }
 /* 작은 화면에서도 결과 한 줄을 쉽게 누르고 긴 그룹의 연도 표기를 읽을 수 있게 한다. */
 .finder-list { max-height:min(19rem, 40dvh); overscroll-behavior:contain; }
 .finder-list li { min-height:2.75rem; align-items:center; line-height:1.45; }
-.finder-list li[aria-selected="true"] { box-shadow:inset 3px 0 var(--teal); }
+.finder-list li[aria-selected="true"] { box-shadow:inset 3px 0 var(--accent); }
 .finder-list small { flex-shrink:2; }
 .finder-card { container-type:inline-size; }
 .timeline .at-seven { left:max(3.8rem, var(--seven)); }
@@ -623,10 +652,10 @@ dialog.zoom.fitted img { width:100%; max-height:inherit; object-fit:contain; }
 <a class="skip-link" href="#s1">본문으로 건너뛰기</a>
 <header class="topbar">
 <nav aria-label="튜토리얼 탐색">
-<a class="brand" href="#top">데이터로 본 ‘마의 7년’</a>
+<a class="brand" href="#top">AI and Data Analysis Practice</a>
 <a class="toc-link" href="#contents">목차</a>
 <a class="optional" href="#guide">핵심 읽기</a>
-<a href="#s7">7년 차 분석</a>
+<a href="#s7">7년 비교</a>
 <a class="optional" href="#s9">예측</a>
 <a href="#s11">결론</a>
 <select aria-label="코드 표시 방식" hidden="" id="code-mode">
@@ -640,13 +669,30 @@ dialog.zoom.fitted img { width:100%; max-height:inherit; object-fit:contain; }
 </header>
 <main id="top">
 <header class="hero">
-<section class="lead-spread">
 <div class="lead-copy"><h1>데이터로 본 ‘마의 7년’</h1>
-<p class="subtitle">아이돌 581팀의 기록으로 배우는 데이터 분석</p>
-<p><strong>작성자</strong> 김경욱 (20233121) · 숭실대학교 · 21501755 AI and Data Analysis Practice · 2026년 2학기 기말 튜토리얼</p>
-<p>데뷔 2년 뒤에 50팀, 7년 뒤에 34팀이 첫 활동을 마쳤습니다. 그런데 왜 ‘마의 7년’이라고 할까요?</p>
-<p><strong>그해까지 활동한 팀 수</strong>로 나누면 순서가 바뀝니다. 2년 뒤에는 465팀 중 50팀(10.8%), 7년 뒤에는 179팀 중 34팀(19.0%)이 멈췄습니다.</p>
+<p class="byline"><span class="sr-only">작성자 </span><strong>김경욱 <span>20233121</span></strong> <span class="affiliation">숭실대학교 · 2026년 2학기</span></p>
+<p class="intro">아이돌 581팀의 기록을 보니, 첫 활동을 마친 팀은 데뷔 7년 뒤보다 2년 뒤에 더 많았습니다. 그런데 왜 ‘마의 7년’이라고 할까요?</p>
 </div>
+<figure aria-label="데뷔 2년 뒤와 7년 뒤 첫 활동 종료 비율" class="dot-cover">
+<div class="dot-groups" style="--left:31fr; --right:12fr">
+<div class="sample">
+<div class="dot-label">데뷔 2년 뒤</div>
+<div class="dot-stat">10.8<span>%</span></div>
+<div aria-hidden="true" class="dot-matrix" style="--cols:31"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<div class="dot-count">465팀 중 <b>50팀</b><span> 종료</span></div>
+</div>
+<div class="sample">
+<div class="dot-label">데뷔 7년 뒤</div>
+<div class="dot-stat">19.0<span>%</span></div>
+<div aria-hidden="true" class="dot-matrix" style="--cols:12"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<div class="dot-count">179팀 중 <b>34팀</b><span> 종료</span></div>
+</div>
+</div>
+<figcaption>점 하나가 한 팀입니다. <span class="legend">파란 점</span>은 그해에 첫 활동을 마친 팀입니다.</figcaption>
+</figure>
+<p class="takeaway">두 해를 비교할 때는 그해까지 활동한 팀 수로 나눠 봅니다. 분모가 465팀에서 179팀으로 줄어드니, 7년 뒤에 멈춘 팀 수가 더 적어도 비율은 더 높습니다.</p>
+<details class="all-years">
+<summary>1년부터 10년까지 그래프로 비교하기</summary>
 <figure aria-labelledby="risk-title" class="risk-chart">
 <figcaption id="risk-title">데뷔 후 연차별 첫 활동 종료</figcaption>
 <div class="risk-controls">
@@ -1098,7 +1144,7 @@ dialog.zoom.fitted img { width:100%; max-height:inherit; object-fit:contain; }
 </div>
 <p class="plot-note" id="risk-guide">막대를 눌러 그해까지 활동한 팀 수를 확인하세요. 이웃 연차(5·6·8·9년)에서는 같은 팀도 연차마다 한 번씩 셉니다. <a href="#compare7">7절에서 계산하기</a></p>
 </figure>
-</section>
+</details>
 <nav aria-label="핵심 읽기" class="guide-section" id="guide">
 <h2>핵심 읽기</h2>
 <ol>
@@ -1118,25 +1164,8 @@ dialog.zoom.fitted img { width:100%; max-height:inherit; object-fit:contain; }
 </nav>
 </header>
 <div class="page">
-<nav aria-label="목차" class="toc-side">
-<p>목차</p>
-<ol>
-<li><a href="#s1"><span>1</span>왜 하필 7년일까?</a></li>
-<li><a href="#s2"><span>2</span>위키백과 API로 자료 수집</a></li>
-<li><a href="#s3"><span>3</span>한 팀에 한 줄로 정리하기</a></li>
-<li><a href="#s4"><span>4</span>어떤 팀들이 들어 있을까?</a></li>
-<li><a href="#s5"><span>5</span>아직 활동 중인 팀은?</a></li>
-<li><a href="#s6"><span>6</span>활동 기간의 중앙값 구하기</a></li>
-<li><a href="#s7"><span>7</span>종료 건수와 비율 비교</a></li>
-<li><a href="#s8"><span>8</span>그룹별 차이와 가설검정</a></li>
-<li><a href="#s9"><span>9</span>5년 뒤 활동 예측</a></li>
-<li><a href="#s10"><span>10</span>데이터 누출 실험</a></li>
-<li><a href="#s11"><span>11</span>결론과 한계</a></li>
-<li><a href="#s12"><span>12</span>연습 문제와 부록</a></li>
-</ol>
-</nav>
 <article class="story">
-<details class="toc-inline">
+<details aria-label="목차" class="toc-inline">
 <summary id="contents">전체 목차 (12개 절)</summary>
 <ol>
 <li><a href="#s1">왜 하필 7년일까?</a></li>
@@ -1154,7 +1183,7 @@ dialog.zoom.fitted img { width:100%; max-height:inherit; object-fit:contain; }
 </ol>
 </details>
 <div class="prose"><p><a id="s1"></a></p>
-<h2>1. 왜 하필 7년일까?</h2>
+<h2><span class="chapter-number">1.</span> 왜 하필 7년일까?</h2>
 <p>투애니원은 2009년부터 2016년까지, 씨스타는 2010년부터 2017년까지 활동했습니다. 두 팀 모두 데뷔와 첫 활동 종료 사이가 7년입니다. 당시 언론은 이런 사례를 전속계약 갱신 시점과 연결해 ‘7년 징크스’라고 불렀습니다. <span class="references"><a href="https://sports.khan.co.kr/article/201705241147003">스포츠경향의 2017년 보도</a> · <a href="https://www.etoday.co.kr/news/view/1342751">이투데이의 2016년 보도</a></span></p>
 <p>좋아하는 그룹이 데뷔 7주년을 앞뒀다면, 그 무렵 활동을 멈출 가능성이 얼마나 큰지 궁금할 겁니다. 유명한 사례만 세면 그해를 무사히 넘긴 팀이 얼마나 많은지 알 수 없습니다.</p>
 <h3>무엇을 세면 될까?</h3>
@@ -1267,7 +1296,7 @@ dialog.zoom.fitted img { width:100%; max-height:inherit; object-fit:contain; }
 </details>
 </div>
 <div class="prose"><p><a id="s2"></a></p>
-<h2>2. 위키백과 API로 자료 수집</h2>
+<h2><span class="chapter-number">2.</span> 위키백과 API로 자료 수집</h2>
 <p>영어 위키백과의 <a href="https://en.wikipedia.org/wiki/List_of_South_Korean_idol_groups">한국 아이돌 그룹 목록</a>에서 데뷔 연도를, 각 팀의 문서에서 활동 기간을 가져왔습니다. 영어판은 연대별 목록이 있고 정보 상자의 항목 이름이 일정해 여러 팀의 기록을 같은 방식으로 읽을 수 있습니다.</p>
 <p><a href="https://www.mediawiki.org/wiki/API:Main_page">MediaWiki API</a>에 문서 제목과 필요한 항목을 보내면 JSON 형식으로 응답이 옵니다. 아래 예제는 세 팀의 요청 주소를 만드는 과정입니다. 실제 <a href="https://github.com/GyeungUk/GyeungUk.github.io/blob/main/scripts/collect_data.py">수집 코드</a>는 한 번에 10개씩 요청했습니다.</p>
 </div>
@@ -1391,10 +1420,10 @@ dialog.zoom.fitted img { width:100%; max-height:inherit; object-fit:contain; }
 </div>
 <nav aria-label="핵심 읽기 1단계" class="route-step">
 <a href="#guide">핵심 읽기 1 / 5</a>
-<a href="#s5">다음: 활동 중인 팀 세기</a>
+<a href="#s5">다음 · 활동 중인 팀 세기</a>
 </nav>
 <details class="deep-dive">
-<summary><span>더 보기</span>정보 상자를 해석하는 과정과 항목별로 값이 확인된 비율</summary>
+<summary>정보 상자를 해석하는 과정과 항목별로 값이 확인된 비율</summary>
 <div class="dive-body">
 <div class="prose"><h3>위키텍스트 해석</h3>
 <p>API가 돌려주는 것은 사람이 편집하는 원문이라 틀(<code>{{…}}</code>)과 링크(<code>[[대상|표시]]</code>)가 섞여 있습니다. 수집기는 <a href="https://mwparserfromhell.readthedocs.io/"><code>mwparserfromhell</code></a>로 정보 상자의 매개변수를 꺼낸 다음 항목마다 작은 해석 함수를 적용합니다. 아래 세 표는 러블리즈 문서의 앞부분을 해석한 결과, 활동 기간 표기가 달라지는 경우를 시험한 결과, 항목별로 값이 확인된 제목의 비율입니다.</p>
@@ -1712,7 +1741,7 @@ dialog.zoom.fitted img { width:100%; max-height:inherit; object-fit:contain; }
 </div>
 </div></details>
 <div class="prose"><p><a id="s3"></a></p>
-<h2>3. 한 팀에 한 줄로 정리하기</h2>
+<h2><span class="chapter-number">3.</span> 한 팀에 한 줄로 정리하기</h2>
 <h3>이름이 다르면 다른 팀일까?</h3>
 <p><code>NCT U</code>와 <code>NCT (group)</code>은 다른 제목으로 목록에 올랐지만 같은 문서로 연결됩니다. 문서 고유 번호인 <code>pageid</code>가 같으면 똑같은 기록을 두 번 세게 됩니다.</p>
 </div>
@@ -1993,7 +2022,7 @@ dialog.zoom.fitted img { width:100%; max-height:inherit; object-fit:contain; }
 </details>
 </div>
 <details class="deep-dive">
-<summary><span>더 보기</span>소속사, 세대, 유닛과 방송 출신을 구분한 규칙</summary>
+<summary>소속사, 세대, 유닛과 방송 출신을 구분한 규칙</summary>
 <div class="dive-body">
 <div class="prose"><h3>그룹 분류</h3>
 <p>첫 문장에 나오는 표현으로 빈칸을 채울 수 있을까요? 분류가 없는 48팀 중 첫 문장에 그룹 유형이 나오는 문서는 8개뿐입니다. 그중 3개는 ‘걸그룹 마마무의 첫 유닛’처럼 모그룹을 설명하는 문장이어서 이 방법은 쓰지 않았습니다.</p>
@@ -2351,7 +2380,7 @@ dtype: int64
 <div class="prose"><p><a href="https://github.com/GyeungUk/GyeungUk.github.io/blob/main/data/processed/survival_table.csv">정제한 표</a> <code>surv</code>에 한 팀씩 담았습니다. 첫 활동이 끝난 팀은 350팀, 수집일까지 이어진 팀은 231팀입니다.</p>
 </div>
 <div class="prose"><p><a id="s4"></a></p>
-<h2>4. 어떤 팀들이 들어 있을까?</h2>
+<h2><span class="chapter-number">4.</span> 어떤 팀들이 들어 있을까?</h2>
 <p>한 행이 한 팀이므로 같은 연대에 데뷔한 행을 세면 팀 수가 나옵니다. 예를 들어 1994를 10으로 나눈 몫에 다시 10을 곱하면 1990입니다. <code>groupby</code>로 같은 연대를 묶고 <code>size</code>로 행을 셉니다.</p>
 </div>
 <div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=decade-count">
@@ -2516,7 +2545,7 @@ dtype: int64
 </section>
 <script id="finder-data" type="application/json">{"teams":581,"observed_until":2026,"seven":{"events":34,"at_risk":179,"pct":18.99441340782123},"survival":[0.9501,0.8715,0.7778,0.6835,0.6066,0.539,0.463,0.375,0.3285,0.291,0.2716,0.2642,0.2555,0.2503,0.2448,0.2385,0.2385,0.2293,0.2189,0.2189,0.2189,0.2021,0.2021,0.2021,0.1732,0.1732,0.1732,0.1732,0.1732,0.1732,0.1732],"groups":[{"ko":"AOA Black","en":"AOA Black","debut":2013,"years":1,"ended":true,"back":false,"kind":"걸그룹","label":"FNC","unit":true},{"ko":"AOA Cream","en":"AOA Cream","debut":2016,"years":0,"ended":true,"back":false,"kind":"걸그룹","label":"FNC","unit":true},{"ko":"Boy Story","en":"Boy Story","debut":2017,"years":9,"ended":false,"back":false,"kind":"보이그룹","label":"JYP","unit":false},{"ko":"DJ DOC","en":"DJ DOC","debut":1994,"years":24,"ended":true,"back":true,"kind":"보이그룹","label":null,"unit":false},{"ko":"Day6 (Even of Day)","en":"Day6 (Even of Day)","debut":2020,"years":6,"ended":false,"back":false,"kind":"보이그룹","label":"Studio J","unit":true},{"ko":"Double S 301","en":"Double S 301","debut":2016,"years":1,"ended":true,"back":false,"kind":"보이그룹","label":"DSP","unit":true},{"ko":"GD \u0026 TOP","en":"GD \u0026 TOP","debut":2010,"years":0,"ended":true,"back":true,"kind":"보이그룹","label":"YG","unit":true},{"ko":"GD X Taeyang","en":"GD X Taeyang","debut":2014,"years":1,"ended":true,"back":false,"kind":"보이그룹","label":"YG","unit":true},{"ko":"JBJ95","en":"JBJ95","debut":2018,"years":8,"ended":false,"back":false,"kind":"","label":"Star Road","unit":false},{"ko":"JJ 프로젝트","en":"JJ Project","debut":2012,"years":0,"ended":true,"back":true,"kind":"보이그룹","label":"JYP","unit":false},{"ko":"JYJ","en":"JYJ","debut":2010,"years":6,"ended":true,"back":false,"kind":"보이그룹","label":"C-JeS","unit":true},{"ko":"K/DA","en":"K/DA","debut":2018,"years":2,"ended":true,"back":true,"kind":"","label":"Riot Games","unit":false},{"ko":"Kiss","en":"Kiss","debut":2001,"years":1,"ended":true,"back":true,"kind":"걸그룹","label":"J-Entercom","unit":false},{"ko":"MOBB","en":"MOBB","debut":2016,"years":3,"ended":true,"back":false,"kind":"보이그룹","label":"YG","unit":true},{"ko":"MXM","en":"MXM","debut":2017,"years":1,"ended":true,"back":false,"kind":"보이그룹","label":"Brand New","unit":false},{"ko":"N-Sonic","en":"N-Sonic","debut":2011,"years":5,"ended":true,"back":false,"kind":"보이그룹","label":"C2K","unit":false},{"ko":"NCT Wish","en":"NCT Wish","debut":2023,"years":3,"ended":false,"back":false,"kind":"보이그룹","label":"SM","unit":true},{"ko":"NU'EST W","en":"NU'EST W","debut":2017,"years":1,"ended":true,"back":false,"kind":"보이그룹","label":"Pledis","unit":true},{"ko":"Nasty Nasty","en":"Nasty Nasty","debut":2014,"years":0,"ended":true,"back":false,"kind":"혼성 그룹","label":"Star Empire","unit":false},{"ko":"QBS","en":"QBS","debut":2013,"years":0,"ended":true,"back":false,"kind":"걸그룹","label":"EMI Japan","unit":true},{"ko":"R.ef","en":"R.ef","debut":1995,"years":4,"ended":true,"back":true,"kind":"","label":null,"unit":false},{"ko":"SS501","en":"SS501","debut":2005,"years":5,"ended":true,"back":true,"kind":"","label":"DSP","unit":false},{"ko":"Super Junior-K.R.Y.","en":"Super Junior-K.R.Y.","debut":2006,"years":20,"ended":false,"back":false,"kind":"보이그룹","label":"SM","unit":true},{"ko":"Super Junior-M","en":"Super Junior-M","debut":2008,"years":1,"ended":true,"back":true,"kind":"보이그룹","label":"SM","unit":true},{"ko":"UN","en":"UN","debut":2000,"years":5,"ended":true,"back":false,"kind":"보이그룹","label":"NH Planning","unit":false},{"ko":"V8_","en":"V8_","debut":2026,"years":0,"ended":false,"back":false,"kind":"보이그룹","label":"Pledis","unit":true},{"ko":"WSG워너비","en":"WSG Wannabe","debut":2022,"years":0,"ended":true,"back":false,"kind":"","label":"MBC","unit":false},{"ko":"가비엔제이","en":"Gavy NJ","debut":2005,"years":17,"ended":true,"back":true,"kind":"걸그룹","label":"DSP","unit":false},{"ko":"갓더비트","en":"Got the Beat","debut":2022,"years":1,"ended":true,"back":false,"kind":"걸그룹","label":"SM","unit":true},{"ko":"갓세븐","en":"Got7","debut":2014,"years":12,"ended":false,"back":false,"kind":"보이그룹","label":"JYP","unit":false},{"ko":"강타와 \u0026 바네스","en":"Kangta \u0026 Vanness","debut":2006,"years":1,"ended":true,"back":false,"kind":"","label":"SM","unit":false},{"ko":"갱키즈","en":"Gangkiz","debut":2012,"years":2,"ended":true,"back":false,"kind":"걸그룹","label":"Core Contents","unit":false},{"ko":"걸스데이","en":"Girl's Day","debut":2010,"years":9,"ended":true,"back":false,"kind":"걸그룹","label":"Dream T","unit":false},{"ko":"걸카인드","en":"Girlkind","debut":2018,"years":4,"ended":true,"back":false,"kind":"걸그룹","label":"Nextlevel","unit":false},{"ko":"고스트나인","en":"Ghost9","debut":2020,"years":6,"ended":false,"back":false,"kind":"보이그룹","label":"Maroo","unit":false},{"ko":"골든차일드","en":"Golden Child","debut":2017,"years":9,"ended":false,"back":false,"kind":"보이그룹","label":"Woollim","unit":false},{"ko":"공원소녀","en":"GWSN","debut":2018,"years":5,"ended":true,"back":false,"kind":"걸그룹","label":"The Wave","unit":false},{"ko":"구구단","en":"Gugudan","debut":2016,"years":4,"ended":true,"back":false,"kind":"걸그룹","label":"Jellyfish","unit":false},{"ko":"구구단 세미나","en":"Gugudan SeMiNa","debut":2018,"years":2,"ended":true,"back":false,"kind":"걸그룹","label":"Jellyfish","unit":true},{"ko":"구피","en":"Goofy","debut":1996,"years":30,"ended":false,"back":false,"kind":"","label":null,"unit":false},{"ko":"굿데이","en":"Good Day","debut":2017,"years":2,"ended":true,"back":false,"kind":"걸그룹","label":"C9","unit":false},{"ko":"글램","en":"Glam","debut":2012,"years":3,"ended":true,"back":false,"kind":"걸그룹","label":"Source","unit":false},{"ko":"긱스","en":"Geeks","debut":2011,"years":15,"ended":false,"back":false,"kind":"","label":"Grandline","unit":false},{"ko":"김희철\u0026김정모","en":"Kim Heechul \u0026 Kim Jungmo","debut":2011,"years":0,"ended":true,"back":true,"kind":"","label":"SM","unit":false},{"ko":"나우즈","en":"Nowz","debut":2024,"years":2,"ended":false,"back":false,"kind":"보이그룹","label":"Cube","unit":false},{"ko":"나인뮤지스","en":"Nine Muses","debut":2010,"years":9,"ended":true,"back":true,"kind":"걸그룹","label":"Star Empire","unit":false},{"ko":"나인뮤지스A","en":"Nine Muses A","debut":2016,"years":1,"ended":true,"back":false,"kind":"걸그룹","label":"Star Empire","unit":true},{"ko":"남녀공학","en":"Coed School","debut":2010,"years":3,"ended":true,"back":false,"kind":"혼성 그룹","label":"Core Contents","unit":false},{"ko":"네온펀치","en":"NeonPunch","debut":2018,"years":2,"ended":true,"back":false,"kind":"걸그룹","label":"A100","unit":false},{"ko":"네이처","en":"Nature","debut":2018,"years":6,"ended":true,"back":false,"kind":"걸그룹","label":"n.CH","unit":false},{"ko":"넥스지","en":"Nexz","debut":2023,"years":3,"ended":false,"back":false,"kind":"보이그룹","label":"JYP","unit":false},{"ko":"노매드","en":"NOMAD","debut":2024,"years":2,"ended":true,"back":false,"kind":"보이그룹","label":"Nomad","unit":false},{"ko":"노을","en":"Noel","debut":2002,"years":4,"ended":true,"back":true,"kind":"보이그룹","label":"JYP","unit":false},{"ko":"누에라","en":"Nouera","debut":2025,"years":1,"ended":false,"back":false,"kind":"보이그룹","label":"Nouer","unit":false},{"ko":"뉴비트","en":"Newbeat","debut":2025,"years":1,"ended":false,"back":false,"kind":"보이그룹","label":"Beat Interactive","unit":false},{"ko":"뉴이스트","en":"NU'EST","debut":2012,"years":10,"ended":true,"back":false,"kind":"보이그룹","label":"Pledis","unit":false},{"ko":"뉴진스","en":"NewJeans","debut":2022,"years":4,"ended":false,"back":false,"kind":"걸그룹","label":"ADOR","unit":false},{"ko":"뉴키드","en":"Newkidd","debut":2019,"years":7,"ended":false,"back":false,"kind":"보이그룹","label":"J-Flo","unit":false},{"ko":"느와르","en":"Noir","debut":2018,"years":5,"ended":true,"back":false,"kind":"보이그룹","label":"Luk Factory","unit":false},{"ko":"니쥬","en":"NiziU","debut":2020,"years":6,"ended":false,"back":false,"kind":"걸그룹","label":"JYP","unit":false},{"ko":"다비치","en":"Davichi","debut":2008,"years":18,"ended":false,"back":false,"kind":"","label":"Core Contents","unit":false},{"ko":"다이몬","en":"Dxmon","debut":2024,"years":2,"ended":false,"back":false,"kind":"보이그룹","label":"H","unit":false},{"ko":"다이아","en":"DIA","debut":2015,"years":7,"ended":true,"back":false,"kind":"걸그룹","label":"MBK","unit":false},{"ko":"다크비","en":"DKB","debut":2020,"years":6,"ended":false,"back":false,"kind":"보이그룹","label":"Brave","unit":false},{"ko":"단발머리","en":"Bob Girls","debut":2014,"years":1,"ended":true,"back":false,"kind":"걸그룹","label":"Chrome","unit":false},{"ko":"달샤벳","en":"Dal Shabet","debut":2011,"years":6,"ended":true,"back":true,"kind":"걸그룹","label":"Dreamcatcher","unit":false},{"ko":"대국남아","en":"The Boss","debut":2010,"years":12,"ended":true,"back":false,"kind":"보이그룹","label":"Open World","unit":false},{"ko":"더 씨야","en":"The SeeYa","debut":2012,"years":3,"ended":true,"back":false,"kind":"걸그룹","label":"MBK","unit":false},{"ko":"더 이스트라이트","en":"The East Light","debut":2016,"years":2,"ended":true,"back":false,"kind":"보이그룹","label":"Media Line","unit":false},{"ko":"더로즈","en":"The Rose","debut":2017,"years":9,"ended":false,"back":false,"kind":"","label":"J\u0026Star","unit":false},{"ko":"더보이즈","en":"The Boyz","debut":2017,"years":9,"ended":false,"back":false,"kind":"보이그룹","label":"IST","unit":false},{"ko":"더블에이","en":"AA","debut":2011,"years":4,"ended":true,"back":false,"kind":"보이그룹","label":"Wellmade Yedang","unit":false},{"ko":"더블유24","en":"W24","debut":2018,"years":8,"ended":false,"back":false,"kind":"","label":"Favor","unit":false},{"ko":"더윈드","en":"The Wind","debut":2023,"years":3,"ended":false,"back":false,"kind":"보이그룹","label":"PPangStar","unit":false},{"ko":"더킹덤","en":"The KingDom","debut":2021,"years":5,"ended":false,"back":false,"kind":"보이그룹","label":"GF","unit":false},{"ko":"데이식스","en":"Day6","debut":2015,"years":11,"ended":false,"back":false,"kind":"","label":"Studio J","unit":false},{"ko":"데일리:디렉션","en":"Daily:Direction","debut":2026,"years":0,"ended":false,"back":false,"kind":"보이그룹","label":"Oddwave","unit":false},{"ko":"도겸X승관","en":"DK X Seungkwan","debut":2026,"years":0,"ended":false,"back":false,"kind":"보이그룹","label":"Pledis","unit":true},{"ko":"도드리","en":"Dodree","debut":2026,"years":0,"ended":false,"back":false,"kind":"","label":"Innit","unit":false},{"ko":"동방신기","en":"TVXQ","debut":2003,"years":23,"ended":false,"back":false,"kind":"보이그룹","label":"SM","unit":false},{"ko":"듀스","en":"Deux","debut":1993,"years":2,"ended":true,"back":true,"kind":"보이그룹","label":"Jigu","unit":false},{"ko":"듀에토","en":"Duetto","debut":2017,"years":9,"ended":false,"back":false,"kind":"","label":"Starship","unit":false},{"ko":"드래곤포니","en":"Dragon Pony","debut":2024,"years":2,"ended":false,"back":false,"kind":"","label":"Antenna","unit":false},{"ko":"드리핀","en":"Drippin","debut":2020,"years":6,"ended":false,"back":false,"kind":"보이그룹","label":"Woollim","unit":false},{"ko":"드림노트","en":"Dream Note","debut":2018,"years":7,"ended":true,"back":false,"kind":"걸그룹","label":"iMe Korea","unit":false},{"ko":"드림캐쳐","en":"Minx","debut":2014,"years":12,"ended":false,"back":false,"kind":"걸그룹","label":"Dreamcatcher","unit":false},{"ko":"디바","en":"Diva","debut":1997,"years":8,"ended":true,"back":false,"kind":"걸그룹","label":"Cream","unit":false},{"ko":"디엠티엔","en":"DMTN","debut":2010,"years":3,"ended":true,"back":true,"kind":"보이그룹","label":"Monkey Funch","unit":false},{"ko":"디원스","en":"D1CE","debut":2019,"years":4,"ended":true,"back":false,"kind":"보이그룹","label":"Dreamcatcher","unit":false},{"ko":"디유닛","en":"D-Unit","debut":2012,"years":1,"ended":true,"back":false,"kind":"걸그룹","label":"D-Business","unit":false},{"ko":"디케이지","en":"DKZ","debut":2019,"years":7,"ended":true,"back":false,"kind":"보이그룹","label":"Dongyo","unit":false},{"ko":"디크런치","en":"D-Crunch","debut":2018,"years":4,"ended":true,"back":false,"kind":"보이그룹","label":"All-S","unit":false},{"ko":"디홀릭","en":"D.Holic","debut":2014,"years":3,"ended":true,"back":false,"kind":"걸그룹","label":"Star Road","unit":false},{"ko":"라붐","en":"Laboum","debut":2014,"years":8,"ended":true,"back":false,"kind":"걸그룹","label":"Global H","unit":false},{"ko":"라이즈","en":"Riize","debut":2023,"years":3,"ended":false,"back":false,"kind":"보이그룹","label":"SM","unit":false},{"ko":"라잇썸","en":"Lightsum","debut":2021,"years":5,"ended":false,"back":false,"kind":"걸그룹","label":"Cube","unit":false},{"ko":"라필루스","en":"Lapillus","debut":2022,"years":3,"ended":true,"back":false,"kind":"걸그룹","label":"MLD","unit":false},{"ko":"러버소울","en":"Rubber Soul","debut":2015,"years":11,"ended":false,"back":false,"kind":"걸그룹","label":"Universal","unit":false},{"ko":"러브","en":"Luv","debut":2002,"years":1,"ended":true,"back":false,"kind":"걸그룹","label":"SidusHQ","unit":false},{"ko":"러블리즈","en":"Lovelyz","debut":2014,"years":7,"ended":true,"back":true,"kind":"걸그룹","label":"Woollim","unit":false},{"ko":"레드벨벳","en":"Red Velvet","debut":2014,"years":12,"ended":false,"back":false,"kind":"걸그룹","label":"SM","unit":false},{"ko":"레드벨벳-아이린\u0026슬기","en":"Red Velvet – Irene \u0026 Seulgi","debut":2020,"years":0,"ended":true,"back":true,"kind":"걸그룹","label":"SM","unit":true},{"ko":"레드스퀘어","en":"Redsquare","debut":2020,"years":2,"ended":true,"back":false,"kind":"걸그룹","label":"Iconic MnE","unit":true},{"ko":"레드애플","en":"Led Apple","debut":2010,"years":6,"ended":true,"back":false,"kind":"보이그룹","label":"StarKim","unit":false},{"ko":"레이디스 코드","en":"Ladies' Code","debut":2013,"years":7,"ended":true,"back":false,"kind":"걸그룹","label":"Polaris","unit":false},{"ko":"레이턴시","en":"Latency","debut":2026,"years":0,"ended":false,"back":false,"kind":"걸그룹","label":"Oddinary","unit":false},{"ko":"레인보우","en":"Rainbow","debut":2009,"years":7,"ended":true,"back":true,"kind":"걸그룹","label":"DSP","unit":false},{"ko":"레인즈","en":"Rainz","debut":2017,"years":1,"ended":true,"back":false,"kind":"보이그룹","label":"Kiss","unit":false},{"ko":"로미오","en":"Romeo","debut":2015,"years":2,"ended":true,"back":false,"kind":"보이그룹","label":"Pony Canyon Korea","unit":false},{"ko":"로열 파이럿츠","en":"Royal Pirates","debut":2013,"years":3,"ended":true,"back":false,"kind":"","label":"Apple of the Eye","unit":false},{"ko":"로켓펀치","en":"Rocket Punch","debut":2019,"years":5,"ended":true,"back":false,"kind":"걸그룹","label":"Woollim","unit":false},{"ko":"롱샷","en":"Lngshot","debut":2026,"years":0,"ended":false,"back":false,"kind":"보이그룹","label":"More Vision","unit":false},{"ko":"루나솔라","en":"Lunarsolar","debut":2020,"years":2,"ended":true,"back":false,"kind":"걸그룹","label":"JPlanet","unit":false},{"ko":"루나플라이","en":"Lunafly","debut":2012,"years":4,"ended":true,"back":false,"kind":"보이그룹","label":"Nega Network","unit":false},{"ko":"루네이트","en":"Lun8","debut":2023,"years":3,"ended":false,"back":false,"kind":"보이그룹","label":"Fantagio","unit":false},{"ko":"루미너스","en":"Luminous","debut":2021,"years":4,"ended":true,"back":false,"kind":"보이그룹","label":"SE","unit":false},{"ko":"루셈블","en":"Loossemble","debut":2023,"years":1,"ended":true,"back":false,"kind":"걸그룹","label":"CTDENM","unit":true},{"ko":"룰라","en":"Roo'ra","debut":1994,"years":7,"ended":true,"back":true,"kind":"혼성 그룹","label":null,"unit":false},{"ko":"르세라핌","en":"Le Sserafim","debut":2022,"years":4,"ended":false,"back":false,"kind":"걸그룹","label":"Source","unit":false},{"ko":"리듬파워","en":"Rhythm Power","debut":2010,"years":16,"ended":false,"back":false,"kind":"","label":"Amoeba Culture","unit":false},{"ko":"리센느","en":"Rescene","debut":2024,"years":2,"ended":false,"back":false,"kind":"걸그룹","label":"The Muze","unit":false},{"ko":"립서비스","en":"Lip Service","debut":2014,"years":3,"ended":true,"back":false,"kind":"걸그룹","label":"Chorok","unit":false},{"ko":"마마무","en":"Mamamoo","debut":2014,"years":12,"ended":false,"back":false,"kind":"걸그룹","label":"RBW","unit":false},{"ko":"마마무+","en":"Mamamoo+","debut":2022,"years":4,"ended":false,"back":false,"kind":"","label":"RBW","unit":true},{"ko":"마이네임","en":"Myname","debut":2011,"years":8,"ended":true,"back":true,"kind":"보이그룹","label":"H2","unit":false},{"ko":"마이비","en":"MyB","debut":2015,"years":1,"ended":true,"back":false,"kind":"걸그룹","label":"Maroo","unit":false},{"ko":"마이트로","en":"Mytro","debut":2024,"years":1,"ended":true,"back":false,"kind":"보이그룹","label":"SM","unit":false},{"ko":"마이틴","en":"Myteen","debut":2017,"years":2,"ended":true,"back":false,"kind":"보이그룹","label":"Music Works","unit":false},{"ko":"마인드유","en":"Mind U","debut":2017,"years":9,"ended":false,"back":false,"kind":"","label":"Starship","unit":false},{"ko":"매드타운","en":"Madtown","debut":2014,"years":3,"ended":true,"back":false,"kind":"보이그룹","label":"J. Tune Camp","unit":false},{"ko":"맵식스","en":"MAP6","debut":2015,"years":4,"ended":true,"back":false,"kind":"보이그룹","label":"All-S","unit":false},{"ko":"머스트비","en":"MustB","debut":2019,"years":4,"ended":true,"back":true,"kind":"보이그룹","label":"MustM","unit":false},{"ko":"멋진녀석들","en":"GreatGuys","debut":2017,"years":8,"ended":true,"back":false,"kind":"보이그룹","label":"DNA","unit":false},{"ko":"메이딘","en":"Madein","debut":2024,"years":2,"ended":false,"back":false,"kind":"걸그룹","label":"143","unit":false},{"ko":"메이브","en":"Mave:","debut":2023,"years":3,"ended":false,"back":false,"kind":"걸그룹","label":"Metaverse","unit":false},{"ko":"메이위시","en":"Maywish","debut":2018,"years":1,"ended":true,"back":false,"kind":"걸그룹","label":"J9","unit":false},{"ko":"멜로디데이","en":"Melody Day","debut":2014,"years":4,"ended":true,"back":false,"kind":"걸그룹","label":"Cre.ker","unit":false},{"ko":"모디세이","en":"Modyssey","debut":2026,"years":0,"ended":false,"back":false,"kind":"보이그룹","label":"Onecead","unit":false},{"ko":"모모랜드","en":"Momoland","debut":2016,"years":7,"ended":true,"back":true,"kind":"걸그룹","label":"MLD","unit":false},{"ko":"몬스타엑스","en":"Monsta X","debut":2015,"years":11,"ended":false,"back":false,"kind":"보이그룹","label":"Starship","unit":false},{"ko":"몬트","en":"M.O.N.T","debut":2017,"years":9,"ended":false,"back":false,"kind":"보이그룹","label":"FM","unit":false},{"ko":"문빈 \u0026 산하","en":"Moonbin \u0026 Sanha","debut":2020,"years":3,"ended":true,"back":false,"kind":"보이그룹","label":"Fantagio","unit":true},{"ko":"미래소년","en":"Mirae","debut":2021,"years":3,"ended":true,"back":false,"kind":"보이그룹","label":"DSP","unit":false},{"ko":"미미로즈","en":"Mimiirose","debut":2022,"years":4,"ended":true,"back":false,"kind":"걸그룹","label":"Pocket7","unit":false},{"ko":"미스에스","en":"Miss S","debut":2008,"years":18,"ended":false,"back":false,"kind":"걸그룹","label":"Brand New","unit":false},{"ko":"미스터미스터","en":"Mr.Mr","debut":2012,"years":9,"ended":true,"back":false,"kind":"보이그룹","label":null,"unit":false},{"ko":"미쓰에이","en":"Miss A","debut":2010,"years":7,"ended":true,"back":false,"kind":"걸그룹","label":"AQ","unit":false},{"ko":"미야오","en":"Meovv","debut":2024,"years":2,"ended":false,"back":false,"kind":"걸그룹","label":"The Black","unit":false},{"ko":"밀크","en":"Milk","debut":2001,"years":2,"ended":true,"back":false,"kind":"걸그룹","label":"BM","unit":false},{"ko":"바버렛츠","en":"The Barberettes","debut":2014,"years":5,"ended":true,"back":false,"kind":"걸그룹","label":"EggPlant","unit":false},{"ko":"바스타즈","en":"Bastarz","debut":2015,"years":11,"ended":false,"back":false,"kind":"보이그룹","label":"KQ","unit":true},{"ko":"바시티","en":"Varsity","debut":2017,"years":3,"ended":true,"back":false,"kind":"보이그룹","label":"CSO","unit":false},{"ko":"방탄소년단","en":"BTS","debut":2013,"years":13,"ended":false,"back":false,"kind":"보이그룹","label":"HYBE","unit":false},{"ko":"배너","en":"Vanner","debut":2019,"years":6,"ended":true,"back":false,"kind":"보이그룹","label":"VT","unit":false},{"ko":"배드빌런","en":"Badvillain","debut":2024,"years":2,"ended":false,"back":false,"kind":"걸그룹","label":"BPM","unit":false},{"ko":"배드키즈","en":"Badkiz","debut":2014,"years":6,"ended":true,"back":true,"kind":"걸그룹","label":"US","unit":false},{"ko":"백퍼센트","en":"100%","debut":2012,"years":9,"ended":true,"back":false,"kind":"보이그룹","label":"TOP","unit":false},{"ko":"밴디트","en":"Bvndit","debut":2019,"years":3,"ended":true,"back":false,"kind":"걸그룹","label":"MNH","unit":false},{"ko":"버가부","en":"BugAboo","debut":2021,"years":1,"ended":true,"back":false,"kind":"걸그룹","label":"A Team","unit":false},{"ko":"버스터즈","en":"Bursters","debut":2014,"years":12,"ended":false,"back":false,"kind":"","label":"Evermore","unit":false},{"ko":"버스터즈","en":"Busters","debut":2017,"years":8,"ended":true,"back":false,"kind":"걸그룹","label":"Marbling E\u0026M Inc","unit":false},{"ko":"베리굿","en":"Berry Good","debut":2014,"years":7,"ended":true,"back":false,"kind":"걸그룹","label":"Asia Bridge","unit":false},{"ko":"베리베리","en":"Verivery","debut":2019,"years":7,"ended":false,"back":false,"kind":"보이그룹","label":"Jellyfish","unit":false},{"ko":"베스티","en":"Bestie","debut":2013,"years":5,"ended":true,"back":true,"kind":"걸그룹","label":"YNB","unit":false},{"ko":"베이비돈크라이","en":"Baby Dont Cry","debut":2025,"years":1,"ended":false,"back":false,"kind":"걸그룹","label":"P Nation","unit":false},{"ko":"베이비몬스터","en":"Babymonster","debut":2023,"years":3,"ended":false,"back":false,"kind":"걸그룹","label":"YG","unit":false},{"ko":"베이비복스","en":"Baby Vox","debut":1997,"years":9,"ended":true,"back":true,"kind":"걸그룹","label":"DR","unit":false},{"ko":"베이비복스 리브","en":"Baby Vox Re.V","debut":2007,"years":2,"ended":true,"back":false,"kind":"걸그룹","label":"DR","unit":true},{"ko":"보이넥스트도어","en":"BoyNextDoor","debut":2023,"years":3,"ended":false,"back":false,"kind":"보이그룹","label":"KOZ","unit":false},{"ko":"보이프렌드","en":"Boyfriend","debut":2011,"years":8,"ended":true,"back":true,"kind":"보이그룹","label":"Starship","unit":false},{"ko":"보토패스","en":"Botopass","debut":2020,"years":2,"ended":true,"back":false,"kind":"걸그룹","label":"WKS ENE","unit":false},{"ko":"볼빨간 사춘기","en":"Bolbbalgan4","debut":2016,"years":10,"ended":false,"back":false,"kind":"걸그룹","label":"Shofar","unit":false},{"ko":"브라운 아이드 걸스","en":"Brown Eyed Girls","debut":2006,"years":9,"ended":true,"back":true,"kind":"걸그룹","label":"Nega Network","unit":false},{"ko":"브라운 아이드 소울","en":"Brown Eyed Soul","debut":2003,"years":23,"ended":false,"back":false,"kind":"보이그룹","label":null,"unit":false},{"ko":"브로맨스","en":"Vromance","debut":2016,"years":8,"ended":true,"back":false,"kind":"보이그룹","label":"RBW","unit":false},{"ko":"브브걸","en":"BB Girls","debut":2011,"years":2,"ended":true,"back":true,"kind":"걸그룹","label":"Brave","unit":false},{"ko":"브이에이브이","en":"VAV","debut":2015,"years":9,"ended":true,"back":false,"kind":"보이그룹","label":"A Team","unit":false},{"ko":"브이오에스","en":"V.O.S","debut":2004,"years":22,"ended":false,"back":false,"kind":"보이그룹","label":"Star Empire","unit":false},{"ko":"블락비","en":"Block B","debut":2011,"years":15,"ended":false,"back":false,"kind":"보이그룹","label":"Seven Seasons","unit":false},{"ko":"블랙 비트","en":"Black Beat","debut":2002,"years":5,"ended":true,"back":false,"kind":"보이그룹","label":"SM","unit":false},{"ko":"블랙스완","en":"Rania","debut":2011,"years":15,"ended":false,"back":false,"kind":"걸그룹","label":"DR","unit":false},{"ko":"블랙펄","en":"Black Pearl","debut":2007,"years":5,"ended":true,"back":false,"kind":"걸그룹","label":"Core Contents","unit":false},{"ko":"블랙핑크","en":"Blackpink","debut":2016,"years":10,"ended":false,"back":false,"kind":"걸그룹","label":"YG","unit":false},{"ko":"블랭키","en":"Blank2y","debut":2022,"years":1,"ended":true,"back":false,"kind":"보이그룹","label":"Keystone","unit":false},{"ko":"블레이디","en":"Blady","debut":2011,"years":6,"ended":true,"back":false,"kind":"걸그룹","label":"SY6","unit":false},{"ko":"블리처스","en":"Blitzers","debut":2021,"years":5,"ended":false,"back":false,"kind":"보이그룹","label":"Wuzo","unit":false},{"ko":"븨븨에스","en":"VVS","debut":2025,"years":1,"ended":true,"back":false,"kind":"걸그룹","label":"MZMC Inc","unit":false},{"ko":"비디씨","en":"BDC","debut":2019,"years":4,"ended":true,"back":false,"kind":"보이그룹","label":"Brand New","unit":false},{"ko":"비디유","en":"B.D.U","debut":2024,"years":2,"ended":true,"back":false,"kind":"보이그룹","label":"Orca","unit":false},{"ko":"비비업","en":"VVUP","debut":2024,"years":2,"ended":false,"back":false,"kind":"걸그룹","label":"EgoENT","unit":false},{"ko":"비비지","en":"Viviz","debut":2022,"years":4,"ended":false,"back":false,"kind":"걸그룹","label":"BPM","unit":false},{"ko":"비아이지","en":"B.I.G","debut":2014,"years":10,"ended":true,"back":false,"kind":"보이그룹","label":"GH","unit":false},{"ko":"비에이","en":"Be.A","debut":2014,"years":4,"ended":true,"back":false,"kind":"보이그룹","label":"Chrome","unit":false},{"ko":"비에이이173","en":"BAE173","debut":2020,"years":6,"ended":true,"back":false,"kind":"보이그룹","label":"PocketDol","unit":false},{"ko":"비에이피","en":"B.A.P","debut":2012,"years":7,"ended":true,"back":true,"kind":"보이그룹","label":"TS","unit":false},{"ko":"비엑스비","en":"BXB","debut":2023,"years":3,"ended":true,"back":false,"kind":"보이그룹","label":"APR","unit":false},{"ko":"비오브유","en":"B.O.Y","debut":2020,"years":1,"ended":true,"back":false,"kind":"보이그룹","label":"Music Works","unit":true},{"ko":"비원에이포","en":"B1A4","debut":2011,"years":15,"ended":false,"back":false,"kind":"보이그룹","label":"B1A4","unit":false},{"ko":"비투비","en":"BtoB","debut":2012,"years":14,"ended":false,"back":false,"kind":"보이그룹","label":"Cube","unit":false},{"ko":"비투비 포유","en":"BtoB 4U","debut":2020,"years":1,"ended":true,"back":false,"kind":"보이그룹","label":"Cube","unit":true},{"ko":"비투비-블루","en":"BtoB Blue","debut":2016,"years":0,"ended":true,"back":true,"kind":"보이그룹","label":"Cube","unit":true},{"ko":"비트윈","en":"Beatwin","debut":2014,"years":3,"ended":true,"back":false,"kind":"보이그룹","label":"Elen","unit":false},{"ko":"빅뱅","en":"Big Bang","debut":2006,"years":12,"ended":true,"back":true,"kind":"보이그룹","label":"YG","unit":false},{"ko":"빅스","en":"VIXX","debut":2012,"years":14,"ended":false,"back":false,"kind":"보이그룹","label":"Jellyfish","unit":false},{"ko":"빅스 LR","en":"VIXX LR","debut":2015,"years":2,"ended":true,"back":false,"kind":"보이그룹","label":"Jellyfish","unit":true},{"ko":"빅스타","en":"Big Star","debut":2012,"years":7,"ended":true,"back":false,"kind":"보이그룹","label":"Brave","unit":false},{"ko":"빅오션","en":"Big Ocean","debut":2024,"years":2,"ended":false,"back":false,"kind":"보이그룹","label":"Parastar","unit":false},{"ko":"빅톤","en":"Victon","debut":2016,"years":10,"ended":false,"back":false,"kind":"보이그룹","label":"IST","unit":false},{"ko":"빅플로","en":"Bigflo","debut":2014,"years":6,"ended":true,"back":true,"kind":"보이그룹","label":"HO","unit":false},{"ko":"빌리","en":"Billlie","debut":2021,"years":5,"ended":false,"back":false,"kind":"걸그룹","label":"Mystic Story","unit":false},{"ko":"샤이니","en":"Shinee","debut":2008,"years":18,"ended":false,"back":false,"kind":"보이그룹","label":"SM","unit":false},{"ko":"샤크라","en":"Chakra","debut":2000,"years":6,"ended":true,"back":false,"kind":"걸그룹","label":"Cream","unit":false},{"ko":"샵","en":"Sharp","debut":1998,"years":4,"ended":true,"back":false,"kind":"혼성 그룹","label":"World","unit":false},{"ko":"서태지와 아이들","en":"Seo Taiji and Boys","debut":1992,"years":4,"ended":true,"back":false,"kind":"","label":"Bando Eumban","unit":false},{"ko":"서프라이즈","en":"5urprise","debut":2013,"years":7,"ended":true,"back":false,"kind":"보이그룹","label":"Fantagio","unit":false},{"ko":"세러데이","en":"Saturday","debut":2018,"years":6,"ended":true,"back":false,"kind":"걸그룹","label":"SD","unit":false},{"ko":"세븐어스","en":"MASC","debut":2016,"years":4,"ended":true,"back":true,"kind":"보이그룹","label":"JJ Holic","unit":false},{"ko":"세븐어클락","en":"Seven O'Clock","debut":2017,"years":4,"ended":true,"back":false,"kind":"보이그룹","label":"Staro","unit":false},{"ko":"세븐틴","en":"Seventeen","debut":2015,"years":11,"ended":false,"back":false,"kind":"보이그룹","label":"Pledis","unit":false},{"ko":"세이마이네임","en":"Say My Name","debut":2024,"years":2,"ended":false,"back":false,"kind":"걸그룹","label":"Inkode","unit":false},{"ko":"세훈\u0026찬열","en":"Exo-SC","debut":2019,"years":1,"ended":true,"back":false,"kind":"보이그룹","label":"SM","unit":true},{"ko":"셔누 X 형원","en":"Shownu X Hyungwon","debut":2023,"years":3,"ended":false,"back":false,"kind":"보이그룹","label":"Starship","unit":true},{"ko":"소나무","en":"Sonamoo","debut":2014,"years":7,"ended":true,"back":false,"kind":"걸그룹","label":"TS","unit":false},{"ko":"소녀시대","en":"Girls' Generation","debut":2007,"years":10,"ended":true,"back":true,"kind":"걸그룹","label":"SM","unit":false},{"ko":"소녀시대-Oh!GG","en":"Oh!GG","debut":2018,"years":8,"ended":false,"back":false,"kind":"걸그룹","label":"SM","unit":true},{"ko":"소녀시대-태티서","en":"Girls' Generation-TTS","debut":2012,"years":5,"ended":true,"back":false,"kind":"걸그룹","label":"SM","unit":true},{"ko":"소년24","en":"Boys24","debut":2016,"years":1,"ended":true,"back":false,"kind":"보이그룹","label":"MMO/CJ E\u0026M","unit":false},{"ko":"소년공화국","en":"Boys Republic","debut":2013,"years":5,"ended":true,"back":false,"kind":"보이그룹","label":"Universal","unit":false},{"ko":"소디엑","en":"Xodiac","debut":2023,"years":3,"ended":false,"back":false,"kind":"보이그룹","label":"One Cool Jacso","unit":false},{"ko":"소울사람들","en":"Honey G","debut":2012,"years":14,"ended":false,"back":false,"kind":"보이그룹","label":"Chungchun","unit":false},{"ko":"쇼콜라","en":"Chocolat","debut":2011,"years":6,"ended":true,"back":false,"kind":"걸그룹","label":"HBO","unit":false},{"ko":"수현\u0026훈","en":"Soohyun \u0026 Hoon","debut":2013,"years":13,"ended":false,"back":false,"kind":"보이그룹","label":"Tango","unit":true},{"ko":"쉬즈","en":"She'z","debut":2012,"years":2,"ended":true,"back":false,"kind":"걸그룹","label":"Line","unit":false},{"ko":"슈가","en":"Sugar","debut":2001,"years":5,"ended":true,"back":false,"kind":"걸그룹","label":"Starworld","unit":false},{"ko":"슈퍼노바","en":"Supernova","debut":2007,"years":15,"ended":true,"back":false,"kind":"보이그룹","label":"SV","unit":false},{"ko":"슈퍼엠","en":"SuperM","debut":2019,"years":2,"ended":true,"back":false,"kind":"보이그룹","label":"SM","unit":true},{"ko":"슈퍼주니어","en":"Super Junior","debut":2005,"years":21,"ended":false,"back":false,"kind":"보이그룹","label":"SM","unit":false},{"ko":"슈퍼주니어-동해\u0026은혁","en":"Super Junior-D\u0026E","debut":2011,"years":4,"ended":true,"back":true,"kind":"보이그룹","label":"SM","unit":true},{"ko":"슈퍼주니어-트","en":"Super Junior-T","debut":2007,"years":1,"ended":true,"back":true,"kind":"보이그룹","label":"SM","unit":true},{"ko":"슈퍼주니어-해피","en":"Super Junior-H","debut":2008,"years":0,"ended":true,"back":false,"kind":"보이그룹","label":"SM","unit":true},{"ko":"슈퍼카인드","en":"Superkind","debut":2022,"years":3,"ended":true,"back":false,"kind":"보이그룹","label":"Deep","unit":false},{"ko":"스누퍼","en":"Snuper","debut":2015,"years":8,"ended":true,"back":false,"kind":"보이그룹","label":"Widmay","unit":false},{"ko":"스카이","en":"In2It","debut":2017,"years":8,"ended":true,"back":false,"kind":"보이그룹","label":"MMO","unit":false},{"ko":"스카프","en":"Skarf","debut":2012,"years":2,"ended":true,"back":false,"kind":"걸그룹","label":"Alpha Entertainment Korea","unit":false},{"ko":"스탠딩 에그","en":"Standing Egg","debut":2010,"years":16,"ended":false,"back":false,"kind":"","label":"Von","unit":false},{"ko":"스테이씨","en":"STAYC","debut":2020,"years":6,"ended":false,"back":false,"kind":"걸그룹","label":"High Up","unit":false},{"ko":"스텔라","en":"Stellar","debut":2011,"years":7,"ended":true,"back":false,"kind":"걸그룹","label":"The Entertainment Pascal","unit":false},{"ko":"스트레이 키즈","en":"Stray Kids","debut":2017,"years":9,"ended":false,"back":false,"kind":"보이그룹","label":"JYP","unit":false},{"ko":"스펙트럼","en":"Spectrum","debut":2018,"years":2,"ended":true,"back":false,"kind":"보이그룹","label":"WYNN","unit":false},{"ko":"스피드","en":"Speed","debut":2012,"years":3,"ended":true,"back":false,"kind":"보이그룹","label":"MBK","unit":true},{"ko":"스피카","en":"Spica","debut":2012,"years":5,"ended":true,"back":false,"kind":"걸그룹","label":"CJ E\u0026M","unit":false},{"ko":"시그니처","en":"Cignature","debut":2020,"years":4,"ended":true,"back":false,"kind":"걸그룹","label":"J9","unit":false},{"ko":"시크릿","en":"Secret","debut":2009,"years":9,"ended":true,"back":true,"kind":"걸그룹","label":"TS","unit":false},{"ko":"시크릿넘버","en":"Secret Number","debut":2020,"years":6,"ended":false,"back":false,"kind":"걸그룹","label":"Vine","unit":false},{"ko":"신비","en":"Shinvi","debut":2001,"years":3,"ended":true,"back":false,"kind":"걸그룹","label":"SM","unit":false},{"ko":"신화","en":"Shinhwa","debut":1998,"years":28,"ended":false,"back":false,"kind":"보이그룹","label":"SM","unit":false},{"ko":"싸이커스","en":"Xikers","debut":2023,"years":3,"ended":false,"back":false,"kind":"보이그룹","label":"KQ","unit":false},{"ko":"싸이퍼","en":"Ciipher","debut":2021,"years":4,"ended":true,"back":false,"kind":"보이그룹","label":"R.A.I.N.","unit":false},{"ko":"싹쓰리","en":"SSAK3","debut":2020,"years":0,"ended":true,"back":false,"kind":"혼성 그룹","label":"MBC","unit":false},{"ko":"써니데이즈","en":"Sunny Days","debut":2012,"years":4,"ended":true,"back":false,"kind":"걸그룹","label":"Haeun","unit":false},{"ko":"써니힐","en":"Sunny Hill","debut":2007,"years":19,"ended":false,"back":false,"kind":"혼성 그룹","label":"My","unit":false},{"ko":"써드아이","en":"3YE","debut":2019,"years":5,"ended":true,"back":false,"kind":"걸그룹","label":"GH","unit":false},{"ko":"씨리얼","en":"C-REAL","debut":2011,"years":3,"ended":true,"back":false,"kind":"걸그룹","label":"N.A.P","unit":false},{"ko":"씨스타","en":"Sistar","debut":2010,"years":7,"ended":true,"back":false,"kind":"걸그룹","label":"Starship","unit":false},{"ko":"씨스타19","en":"Sistar19","debut":2011,"years":2,"ended":true,"back":true,"kind":"걸그룹","label":"Starship","unit":true},{"ko":"씨아이엑스","en":"CIX","debut":2019,"years":7,"ended":true,"back":false,"kind":"보이그룹","label":"C9","unit":false},{"ko":"씨야","en":"SeeYa","debut":2006,"years":5,"ended":true,"back":true,"kind":"걸그룹","label":"Mnet","unit":false},{"ko":"씨엔블루","en":"CNBLUE","debut":2009,"years":17,"ended":false,"back":false,"kind":"보이그룹","label":"FNC","unit":false},{"ko":"씨엘씨","en":"CLC","debut":2015,"years":6,"ended":true,"back":true,"kind":"걸그룹","label":"Cube","unit":false},{"ko":"씨클라운","en":"C-Clown","debut":2012,"years":3,"ended":true,"back":false,"kind":"보이그룹","label":"Yedang","unit":false},{"ko":"아르곤","en":"Argon","debut":2019,"years":2,"ended":true,"back":false,"kind":"보이그룹","label":"MSH","unit":false},{"ko":"아르테미스","en":"Artms","debut":2024,"years":2,"ended":false,"back":false,"kind":"걸그룹","label":"Modhaus","unit":true},{"ko":"아리아즈","en":"Ariaz","debut":2019,"years":5,"ended":true,"back":false,"kind":"걸그룹","label":"Rising Star","unit":false},{"ko":"아스트로","en":"Astro","debut":2016,"years":10,"ended":false,"back":false,"kind":"보이그룹","label":"Fantagio","unit":false},{"ko":"아워벌스데이","en":"Ourbirthday","debut":2026,"years":0,"ended":false,"back":false,"kind":"걸그룹","label":"Innit","unit":false},{"ko":"아이덴티티","en":"Idntt","debut":2025,"years":1,"ended":false,"back":false,"kind":"보이그룹","label":"Modhaus","unit":false},{"ko":"아이들","en":"(G)I-dle","debut":2018,"years":8,"ended":false,"back":false,"kind":"걸그룹","label":"Cube","unit":false},{"ko":"아이딧","en":"Idid","debut":2025,"years":1,"ended":false,"back":false,"kind":"보이그룹","label":"Starship","unit":false},{"ko":"아이리스","en":"Irris","debut":2022,"years":0,"ended":true,"back":false,"kind":"걸그룹","label":"Justice","unit":false},{"ko":"아이브","en":"Ive","debut":2021,"years":5,"ended":false,"back":false,"kind":"걸그룹","label":"Starship","unit":false},{"ko":"아이비아이","en":"I.B.I","debut":2016,"years":0,"ended":true,"back":false,"kind":"걸그룹","label":"LOEN","unit":false},{"ko":"아이오아이","en":"I.O.I","debut":2016,"years":1,"ended":true,"back":true,"kind":"걸그룹","label":"YMC","unit":false},{"ko":"아이즈","en":"IZ","debut":2017,"years":9,"ended":false,"back":false,"kind":"보이그룹","label":"Music K","unit":false},{"ko":"아이즈원","en":"Iz*One","debut":2018,"years":3,"ended":true,"back":false,"kind":"걸그룹","label":"Off the Record","unit":false},{"ko":"아이칠린","en":"Ichillin'","debut":2021,"years":5,"ended":false,"back":false,"kind":"걸그룹","label":"KM","unit":false},{"ko":"아이콘","en":"IKon","debut":2015,"years":11,"ended":false,"back":false,"kind":"보이그룹","label":"YG","unit":false},{"ko":"아일리원","en":"ILY:1","debut":2022,"years":2,"ended":true,"back":false,"kind":"걸그룹","label":"FC ENM \u0026 Newways","unit":false},{"ko":"아일릿","en":"Illit","debut":2024,"years":2,"ended":false,"back":false,"kind":"","label":"Belift","unit":false},{"ko":"아크","en":"ARrC","debut":2024,"years":2,"ended":true,"back":false,"kind":"보이그룹","label":"Mystic Story","unit":false},{"ko":"아홉","en":"AHOF","debut":2025,"years":1,"ended":false,"back":false,"kind":"보이그룹","label":"F\u0026F","unit":false},{"ko":"악뮤","en":"AKMU","debut":2014,"years":12,"ended":false,"back":false,"kind":"혼성 그룹","label":"YG","unit":false},{"ko":"알맹","en":"Almeng","debut":2014,"years":12,"ended":false,"back":false,"kind":"","label":null,"unit":false},{"ko":"알파드라이브원","en":"Alpha Drive One","debut":2026,"years":0,"ended":false,"back":false,"kind":"보이그룹","label":"WakeOne","unit":false},{"ko":"알파벳","en":"AlphaBat","debut":2013,"years":13,"ended":false,"back":false,"kind":"보이그룹","label":"Simtong","unit":false},{"ko":"애즈원","en":"As One","debut":1999,"years":18,"ended":true,"back":true,"kind":"","label":"Rock","unit":false},{"ko":"애프터스쿨","en":"After School","debut":2009,"years":6,"ended":true,"back":false,"kind":"걸그룹","label":"Pledis","unit":false},{"ko":"앤더블","en":"And2ble","debut":2026,"years":0,"ended":false,"back":false,"kind":"보이그룹","label":"YH","unit":false},{"ko":"앤팀","en":"\u0026Team","debut":2022,"years":4,"ended":false,"back":false,"kind":"보이그룹","label":"YX","unit":false},{"ko":"앨리스","en":"Elris","debut":2017,"years":7,"ended":true,"back":false,"kind":"걸그룹","label":"Hunus","unit":false},{"ko":"앰퍼샌드원","en":"Ampers\u0026One","debut":2023,"years":3,"ended":false,"back":false,"kind":"보이그룹","label":"FNC","unit":false},{"ko":"앳하트","en":"AtHeart","debut":2025,"years":1,"ended":false,"back":false,"kind":"걸그룹","label":"Titan","unit":false},{"ko":"어반자카파","en":"Urban Zakapa","debut":2009,"years":17,"ended":false,"back":false,"kind":"혼성 그룹","label":"Fluxus","unit":false},{"ko":"어블룸","en":"Ablume","debut":2025,"years":1,"ended":false,"back":false,"kind":"걸그룹","label":"Massive E\u0026C","unit":false},{"ko":"언차일드","en":"Unchild","debut":2026,"years":0,"ended":false,"back":false,"kind":"걸그룹","label":"High Up","unit":false},{"ko":"언터쳐블","en":"Untouchable","debut":2006,"years":13,"ended":true,"back":false,"kind":"","label":"TS","unit":false},{"ko":"업타운","en":"Uptown","debut":1996,"years":4,"ended":true,"back":true,"kind":"","label":null,"unit":false},{"ko":"업텐션","en":"Up10tion","debut":2015,"years":7,"ended":true,"back":false,"kind":"보이그룹","label":"TOP","unit":false},{"ko":"에버글로우","en":"Everglow","debut":2019,"years":7,"ended":false,"back":false,"kind":"걸그룹","label":"YH","unit":false},{"ko":"에스아이에스","en":"S.I.S","debut":2017,"years":3,"ended":true,"back":false,"kind":"걸그룹","label":"Double X","unit":false},{"ko":"에스에프나인","en":"SF9","debut":2016,"years":10,"ended":false,"back":false,"kind":"보이그룹","label":"FNC","unit":false},{"ko":"에스이에스","en":"S.E.S.","debut":1997,"years":5,"ended":true,"back":true,"kind":"걸그룹","label":"SM","unit":false},{"ko":"에스쿱스 X 민규","en":"S.Coups X Mingyu","debut":2025,"years":1,"ended":false,"back":false,"kind":"","label":"Pledis","unit":true},{"ko":"에스파","en":"Aespa","debut":2020,"years":6,"ended":false,"back":false,"kind":"걸그룹","label":"SM","unit":false},{"ko":"에이머스","en":"Aimers","debut":2022,"years":4,"ended":false,"back":false,"kind":"보이그룹","label":"Hyper Rhythm","unit":false},{"ko":"에이비식스","en":"AB6IX","debut":2019,"years":7,"ended":false,"back":false,"kind":"보이그룹","label":"Brand New","unit":false},{"ko":"에이션","en":"A.cian","debut":2012,"years":8,"ended":true,"back":false,"kind":"보이그룹","label":"Wings","unit":false},{"ko":"에이스","en":"A.C.E","debut":2017,"years":9,"ended":false,"back":false,"kind":"보이그룹","label":"Beat Interactive","unit":false},{"ko":"에이엔","en":"AEN","debut":2026,"years":0,"ended":false,"back":false,"kind":"보이그룹","label":"Starship","unit":false},{"ko":"에이엠피","en":"AxMxP","debut":2025,"years":1,"ended":false,"back":false,"kind":"보이그룹","label":"FNC","unit":false},{"ko":"에이오에이","en":"AOA","debut":2012,"years":8,"ended":true,"back":false,"kind":"걸그룹","label":"FNC","unit":false},{"ko":"에이젝스","en":"A-Jax","debut":2012,"years":6,"ended":true,"back":false,"kind":"보이그룹","label":"DSP","unit":false},{"ko":"에이치오티","en":"H.O.T.","debut":1996,"years":5,"ended":true,"back":true,"kind":"보이그룹","label":"SM","unit":false},{"ko":"에이투오 라이트","en":"A2O Lite","debut":2026,"years":0,"ended":false,"back":false,"kind":"걸그룹","label":"A2O","unit":false},{"ko":"에이티비오","en":"ATBO","debut":2022,"years":3,"ended":true,"back":false,"kind":"보이그룹","label":"IST","unit":false},{"ko":"에이티즈","en":"Ateez","debut":2018,"years":8,"ended":false,"back":false,"kind":"보이그룹","label":"KQ","unit":false},{"ko":"에이티투메이저","en":"82Major","debut":2023,"years":3,"ended":false,"back":false,"kind":"보이그룹","label":"Great M","unit":false},{"ko":"에이프린스","en":"A-Prince","debut":2012,"years":3,"ended":true,"back":false,"kind":"보이그룹","label":"New Planet","unit":false},{"ko":"에이프릴","en":"April","debut":2015,"years":7,"ended":true,"back":false,"kind":"걸그룹","label":"DSP","unit":false},{"ko":"에이피스","en":"Apeace","debut":2011,"years":10,"ended":true,"back":false,"kind":"보이그룹","label":"Golden Goose","unit":false},{"ko":"에이핑크","en":"Apink","debut":2011,"years":15,"ended":false,"back":false,"kind":"걸그룹","label":"IST","unit":false},{"ko":"에잇턴","en":"8Turn","debut":2023,"years":3,"ended":false,"back":false,"kind":"보이그룹","label":"MNH","unit":false},{"ko":"에프엑스","en":"F(x)","debut":2009,"years":7,"ended":true,"back":true,"kind":"걸그룹","label":"SM","unit":false},{"ko":"에프티 아일랜드","en":"F.T. Island","debut":2007,"years":19,"ended":false,"back":false,"kind":"보이그룹","label":"FNC","unit":false},{"ko":"에픽하이","en":"Epik High","debut":2001,"years":25,"ended":false,"back":false,"kind":"","label":"Ours","unit":false},{"ko":"엑소","en":"Exo","debut":2012,"years":14,"ended":false,"back":false,"kind":"보이그룹","label":"SM","unit":false},{"ko":"엑소-첸백시","en":"Exo-CBX","debut":2016,"years":10,"ended":false,"back":false,"kind":"보이그룹","label":"SM","unit":true},{"ko":"엑스디너리 히어로즈","en":"Xdinary Heroes","debut":2021,"years":5,"ended":false,"back":false,"kind":"","label":"Studio J","unit":false},{"ko":"엑스러브","en":"Xlov","debut":2025,"years":1,"ended":false,"back":false,"kind":"보이그룹","label":"StrangeLab","unit":false},{"ko":"엑스원","en":"X1","debut":2019,"years":0,"ended":true,"back":false,"kind":"보이그룹","label":"Swing","unit":false},{"ko":"엑신","en":"X:IN","debut":2023,"years":3,"ended":false,"back":false,"kind":"걸그룹","label":"BeBy","unit":false},{"ko":"엔믹스","en":"Nmixx","debut":2022,"years":4,"ended":false,"back":false,"kind":"걸그룹","label":"JYP","unit":false},{"ko":"엔시티","en":"NCT","debut":2016,"years":10,"ended":false,"back":false,"kind":"보이그룹","label":"SM","unit":false},{"ko":"엔시티 127","en":"NCT 127","debut":2016,"years":10,"ended":false,"back":false,"kind":"보이그룹","label":"SM","unit":true},{"ko":"엔시티 도재정","en":"NCT DoJaeJung","debut":2023,"years":0,"ended":true,"back":false,"kind":"보이그룹","label":"SM","unit":true},{"ko":"엔시티 드림","en":"NCT Dream","debut":2016,"years":10,"ended":false,"back":false,"kind":"보이그룹","label":"SM","unit":true},{"ko":"엔시티 제노재민","en":"NCT JNJM","debut":2026,"years":0,"ended":false,"back":false,"kind":"보이그룹","label":"SM","unit":true},{"ko":"엔싸인","en":"N.SSign","debut":2023,"years":3,"ended":false,"back":false,"kind":"보이그룹","label":"n.CH","unit":false},{"ko":"엔알지","en":"NRG","debut":1997,"years":9,"ended":true,"back":true,"kind":"보이그룹","label":"Music Factory","unit":false},{"ko":"엔트레인","en":"N-Train","debut":2011,"years":2,"ended":true,"back":false,"kind":"보이그룹","label":"Media Line","unit":false},{"ko":"엔티비","en":"NTB","debut":2018,"years":3,"ended":true,"back":true,"kind":"보이그룹","label":"High Choice","unit":false},{"ko":"엔티엑스","en":"NTX","debut":2021,"years":5,"ended":false,"back":false,"kind":"보이그룹","label":"Victory","unit":false},{"ko":"엔플라잉","en":"N.Flying","debut":2015,"years":11,"ended":false,"back":false,"kind":"보이그룹","label":"FNC","unit":false},{"ko":"엔하이픈","en":"Enhypen","debut":2020,"years":6,"ended":false,"back":false,"kind":"보이그룹","label":"Belift","unit":false},{"ko":"엘라스트","en":"E'Last","debut":2020,"years":6,"ended":true,"back":false,"kind":"보이그룹","label":"E","unit":false},{"ko":"엘씨나인","en":"LC9","debut":2013,"years":2,"ended":true,"back":false,"kind":"보이그룹","label":"Nega Network","unit":false},{"ko":"엘즈업","en":"El7z Up","debut":2023,"years":0,"ended":true,"back":false,"kind":"걸그룹","label":"Apple Monster","unit":true},{"ko":"엘피지","en":"LPG","debut":2005,"years":11,"ended":true,"back":false,"kind":"걸그룹","label":"Aquagro","unit":false},{"ko":"엠블랙","en":"MBLAQ","debut":2009,"years":6,"ended":true,"back":false,"kind":"보이그룹","label":"J. Tune Camp","unit":false},{"ko":"엠빅","en":"Am8ic","debut":2025,"years":1,"ended":false,"back":false,"kind":"보이그룹","label":"TOV","unit":false},{"ko":"엠씨 더 맥스","en":"MC the Max","debut":2002,"years":24,"ended":false,"back":false,"kind":"보이그룹","label":"Music\u0026NEW","unit":false},{"ko":"엠씨엔디","en":"MCND","debut":2020,"years":6,"ended":false,"back":false,"kind":"보이그룹","label":"TOP","unit":false},{"ko":"엠아이비","en":"M.I.B","debut":2011,"years":6,"ended":true,"back":false,"kind":"","label":"Jungle","unit":false},{"ko":"엠파이어","en":"M.Pire","debut":2013,"years":2,"ended":true,"back":false,"kind":"보이그룹","label":"Benjamin","unit":false},{"ko":"여자친구","en":"GFriend","debut":2015,"years":6,"ended":true,"back":true,"kind":"걸그룹","label":"Source","unit":false},{"ko":"영파씨","en":"Young Posse","debut":2023,"years":3,"ended":false,"back":false,"kind":"걸그룹","label":"DSP","unit":false},{"ko":"오렌지 캬라멜","en":"Orange Caramel","debut":2010,"years":6,"ended":true,"back":false,"kind":"걸그룹","label":"Pledis","unit":true},{"ko":"오마이걸","en":"Oh My Girl","debut":2015,"years":11,"ended":false,"back":false,"kind":"걸그룹","label":"WM","unit":false},{"ko":"오메가엑스","en":"Omega X","debut":2021,"years":5,"ended":false,"back":false,"kind":"보이그룹","label":"Spire","unit":false},{"ko":"오션","en":"5tion","debut":2001,"years":25,"ended":false,"back":false,"kind":"보이그룹","label":"JT Corea","unit":false},{"ko":"오위스","en":"OWIS","debut":2026,"years":0,"ended":false,"back":false,"kind":"걸그룹","label":"AMA","unit":false},{"ko":"옥상달빛","en":"Rooftop Moonlight","debut":2010,"years":16,"ended":false,"back":false,"kind":"","label":"WOWSANRECORD","unit":false},{"ko":"온리원오브","en":"OnlyOneOf","debut":2019,"years":7,"ended":false,"back":false,"kind":"보이그룹","label":"8D","unit":false},{"ko":"온앤오프","en":"ONF","debut":2017,"years":9,"ended":false,"back":false,"kind":"보이그룹","label":"WM","unit":false},{"ko":"올데이 프로젝트","en":"AllDay Project","debut":2025,"years":1,"ended":false,"back":false,"kind":"혼성 그룹","label":"The Black","unit":false},{"ko":"올아워즈","en":"All(H)Ours","debut":2024,"years":2,"ended":false,"back":false,"kind":"보이그룹","label":"Eden","unit":false},{"ko":"옴므","en":"Homme","debut":2010,"years":8,"ended":true,"back":false,"kind":"보이그룹","label":"HYBE","unit":false},{"ko":"와썹","en":"Wassup","debut":2013,"years":6,"ended":true,"back":false,"kind":"걸그룹","label":"Mafia","unit":false},{"ko":"용국 \u0026 시현","en":"Longguo \u0026 Shihyun","debut":2017,"years":1,"ended":true,"back":false,"kind":"보이그룹","label":"Choon","unit":false},{"ko":"우석X관린","en":"Wooseok x Kuanlin","debut":2019,"years":0,"ended":true,"back":false,"kind":"","label":"Cube","unit":false},{"ko":"우아","en":"Wooah","debut":2020,"years":6,"ended":false,"back":false,"kind":"걸그룹","label":"H","unit":false},{"ko":"우주미키","en":"WJMK","debut":2018,"years":0,"ended":true,"back":false,"kind":"걸그룹","label":"Starship","unit":true},{"ko":"우주소녀","en":"Cosmic Girls","debut":2016,"years":7,"ended":true,"back":true,"kind":"걸그룹","label":"Starship","unit":false},{"ko":"울랄라 세션","en":"Ulala Session","debut":2011,"years":15,"ended":false,"back":false,"kind":"보이그룹","label":"Ulala","unit":false},{"ko":"워너원","en":"Wanna One","debut":2017,"years":2,"ended":true,"back":true,"kind":"보이그룹","label":"YMC","unit":false},{"ko":"워터파이어","en":"Waterfire","debut":2024,"years":0,"ended":true,"back":false,"kind":"보이그룹","label":"Waterfire Co., Ltd","unit":false},{"ko":"원더걸스","en":"Wonder Girls","debut":2007,"years":10,"ended":true,"back":false,"kind":"걸그룹","label":"JYP","unit":false},{"ko":"원더나인","en":"1the9","debut":2019,"years":1,"ended":true,"back":false,"kind":"보이그룹","label":"PocketDol","unit":false},{"ko":"원더보이즈","en":"Wonder Boyz","debut":2012,"years":2,"ended":true,"back":false,"kind":"보이그룹","label":"Ent102","unit":false},{"ko":"원어스","en":"Oneus","debut":2019,"years":7,"ended":false,"back":false,"kind":"보이그룹","label":"B.Wave","unit":false},{"ko":"원웨이","en":"One Way","debut":2010,"years":6,"ended":true,"back":false,"kind":"보이그룹","label":"independent","unit":false},{"ko":"원위","en":"MAS","debut":2015,"years":11,"ended":false,"back":false,"kind":"보이그룹","label":"RBW","unit":false},{"ko":"원타임","en":"1TYM","debut":1998,"years":8,"ended":true,"back":true,"kind":"보이그룹","label":"YG","unit":false},{"ko":"원팀","en":"1Team","debut":2019,"years":1,"ended":true,"back":false,"kind":"보이그룹","label":"Live Works","unit":false},{"ko":"원팩트","en":"One Pact","debut":2023,"years":3,"ended":false,"back":false,"kind":"보이그룹","label":"Armada","unit":false},{"ko":"원펀치","en":"1Punch","debut":2015,"years":0,"ended":true,"back":false,"kind":"","label":"Brave","unit":false},{"ko":"원포유","en":"14U","debut":2017,"years":2,"ended":true,"back":false,"kind":"보이그룹","label":"BG","unit":false},{"ko":"웨이커","en":"Waker","debut":2024,"years":2,"ended":false,"back":false,"kind":"보이그룹","label":"Howling","unit":false},{"ko":"위걸스","en":"We Girls","debut":2018,"years":4,"ended":true,"back":false,"kind":"걸그룹","label":"Aftermoon","unit":false},{"ko":"위너","en":"Winner","debut":2014,"years":12,"ended":false,"back":false,"kind":"보이그룹","label":"YG","unit":false},{"ko":"위아이","en":"WEi","debut":2020,"years":6,"ended":false,"back":false,"kind":"보이그룹","label":"Oui","unit":false},{"ko":"위인더존","en":"We in the Zone","debut":2019,"years":2,"ended":true,"back":false,"kind":"보이그룹","label":"Choon","unit":false},{"ko":"위클리","en":"Weeekly","debut":2020,"years":5,"ended":true,"back":false,"kind":"걸그룹","label":"IST","unit":false},{"ko":"위키미키","en":"Weki Meki","debut":2017,"years":7,"ended":true,"back":false,"kind":"걸그룹","label":"Fantagio","unit":false},{"ko":"윙스","en":"Wings","debut":2014,"years":4,"ended":true,"back":false,"kind":"걸그룹","label":"Sony Music Korea","unit":false},{"ko":"유나이트","en":"Younite","debut":2022,"years":4,"ended":false,"back":false,"kind":"보이그룹","label":"Brand New","unit":false},{"ko":"유니버스","en":"1Verse","debut":2025,"years":1,"ended":false,"back":false,"kind":"보이그룹","label":"Singing Beetle","unit":false},{"ko":"유니스","en":"Unis","debut":2024,"years":2,"ended":true,"back":false,"kind":"걸그룹","label":"F\u0026F","unit":false},{"ko":"유니콘","en":"Unicorn","debut":2015,"years":2,"ended":true,"back":false,"kind":"걸그룹","label":"Show Brothers","unit":false},{"ko":"유니크","en":"Uniq","debut":2014,"years":4,"ended":true,"back":false,"kind":"보이그룹","label":"Yuehua","unit":false},{"ko":"유니티","en":"Uni.T","debut":2018,"years":0,"ended":true,"back":false,"kind":"걸그룹","label":"PocketDol","unit":true},{"ko":"유비스","en":"U-BeS","debut":1997,"years":1,"ended":true,"back":false,"kind":"보이그룹","label":null,"unit":false},{"ko":"유아유","en":"UAU","debut":2025,"years":1,"ended":false,"back":false,"kind":"","label":"Dreamcatcher","unit":true},{"ko":"유앤비","en":"UNB","debut":2018,"years":1,"ended":true,"back":true,"kind":"보이그룹","label":null,"unit":false},{"ko":"유어즈","en":"Yuhz","debut":2026,"years":0,"ended":false,"back":false,"kind":"보이그룹","label":"Pinnacle","unit":false},{"ko":"유엔브이에스","en":"UNVS","debut":2020,"years":2,"ended":true,"back":false,"kind":"보이그룹","label":"Chitwn","unit":false},{"ko":"유키스","en":"U-KISS","debut":2008,"years":18,"ended":false,"back":false,"kind":"보이그룹","label":"NH","unit":false},{"ko":"이달의 소녀","en":"Loona","debut":2018,"years":5,"ended":true,"back":false,"kind":"걸그룹","label":"Blockberry Creative","unit":false},{"ko":"이븐","en":"Evnne","debut":2023,"years":3,"ended":false,"back":false,"kind":"보이그룹","label":"Jellyfish","unit":false},{"ko":"이블","en":"EvoL","debut":2012,"years":3,"ended":true,"back":false,"kind":"걸그룹","label":"Stardom","unit":false},{"ko":"이삭 N 지연","en":"Isak N Jiyeon","debut":2002,"years":2,"ended":true,"back":false,"kind":"걸그룹","label":"SM","unit":false},{"ko":"이세계 아이돌","en":"Isegye Idol","debut":2021,"years":5,"ended":false,"back":false,"kind":"","label":null,"unit":false},{"ko":"이엑스아이디","en":"EXID","debut":2012,"years":8,"ended":true,"back":true,"kind":"걸그룹","label":"AB","unit":false},{"ko":"이엔오아이","en":"ENOi","debut":2019,"years":2,"ended":true,"back":false,"kind":"보이그룹","label":"KiTheWhale","unit":false},{"ko":"이즈나","en":"Izna","debut":2024,"years":2,"ended":false,"back":false,"kind":"걸그룹","label":"WakeOne","unit":false},{"ko":"이천원","en":"2000 Won","debut":2014,"years":12,"ended":false,"back":false,"kind":"보이그룹","label":"Reve","unit":false},{"ko":"이펙스","en":"Epex","debut":2021,"years":5,"ended":false,"back":false,"kind":"보이그룹","label":"C9","unit":false},{"ko":"이프아이","en":"Ifeye","debut":2025,"years":1,"ended":false,"back":false,"kind":"걸그룹","label":"Hi-Hat","unit":false},{"ko":"인피니트","en":"Infinite","debut":2010,"years":16,"ended":false,"back":false,"kind":"보이그룹","label":"Woollim","unit":false},{"ko":"인피니트F","en":"Infinite F","debut":2014,"years":5,"ended":true,"back":false,"kind":"보이그룹","label":"Woollim","unit":true},{"ko":"인피니트H","en":"Infinite H","debut":2013,"years":4,"ended":true,"back":false,"kind":"보이그룹","label":"Woollim","unit":true},{"ko":"일급비밀","en":"TST","debut":2017,"years":3,"ended":true,"back":false,"kind":"보이그룹","label":"KJ","unit":false},{"ko":"임팩트","en":"Imfact","debut":2016,"years":4,"ended":true,"back":false,"kind":"보이그룹","label":"Star Empire","unit":false},{"ko":"있지","en":"Itzy","debut":2019,"years":7,"ended":false,"back":false,"kind":"걸그룹","label":"JYP","unit":false},{"ko":"저스투","en":"Jus2","debut":2019,"years":0,"ended":true,"back":false,"kind":"보이그룹","label":"JYP","unit":false},{"ko":"저스트비","en":"Just B","debut":2021,"years":5,"ended":false,"back":false,"kind":"보이그룹","label":"Bluedot","unit":false},{"ko":"전설","en":"The Legend","debut":2014,"years":3,"ended":true,"back":false,"kind":"보이그룹","label":"SS","unit":false},{"ko":"제국의 아이들","en":"ZE:A","debut":2010,"years":7,"ended":true,"back":false,"kind":"보이그룹","label":"Star Empire","unit":false},{"ko":"제로베이스원","en":"Zerobaseone","debut":2023,"years":3,"ended":false,"back":false,"kind":"보이그룹","label":"WakeOne","unit":false},{"ko":"제이비제이","en":"JBJ","debut":2017,"years":1,"ended":true,"back":false,"kind":"보이그룹","label":"Fave","unit":false},{"ko":"제이제이씨씨","en":"JJCC","debut":2014,"years":7,"ended":true,"back":false,"kind":"보이그룹","label":"Jackie Chan Group Korea","unit":false},{"ko":"제이큐티","en":"JQT","debut":2009,"years":3,"ended":true,"back":false,"kind":"걸그룹","label":"GP","unit":false},{"ko":"제이티엘","en":"jtL","debut":2001,"years":3,"ended":true,"back":false,"kind":"보이그룹","label":"Yejeon","unit":false},{"ko":"젝스키스","en":"Sechs Kies","debut":1997,"years":3,"ended":true,"back":true,"kind":"보이그룹","label":"DSP","unit":false},{"ko":"젠블루","en":"Genblue","debut":2024,"years":2,"ended":false,"back":false,"kind":"걸그룹","label":"Ten","unit":false},{"ko":"쥬얼리","en":"Jewelry","debut":2001,"years":14,"ended":true,"back":true,"kind":"걸그룹","label":"Star Empire","unit":false},{"ko":"지누션","en":"Jinusean","debut":1997,"years":7,"ended":true,"back":true,"kind":"","label":"YG","unit":false},{"ko":"지니어스","en":"Geenius","debut":2024,"years":2,"ended":false,"back":false,"kind":"걸그룹","label":"HOMe","unit":false},{"ko":"지아이","en":"GI","debut":2013,"years":3,"ended":true,"back":true,"kind":"걸그룹","label":"Simtong","unit":false},{"ko":"지오디","en":"g.o.d","debut":1999,"years":6,"ended":true,"back":true,"kind":"보이그룹","label":"SidusHQ","unit":false},{"ko":"지피 베이직","en":"GP Basic","debut":2010,"years":5,"ended":true,"back":false,"kind":"걸그룹","label":"Jacyhan International","unit":false},{"ko":"진진\u0026라키","en":"Jinjin \u0026 Rocky","debut":2022,"years":1,"ended":true,"back":false,"kind":"보이그룹","label":"Fantagio","unit":true},{"ko":"천상지희 더 그레이스","en":"The Grace","debut":2005,"years":5,"ended":true,"back":false,"kind":"걸그룹","label":"SM","unit":false},{"ko":"첫사랑","en":"CSR","debut":2022,"years":4,"ended":false,"back":false,"kind":"걸그룹","label":"A2Z","unit":false},{"ko":"체리블렛","en":"Cherry Bullet","debut":2019,"years":5,"ended":true,"back":false,"kind":"걸그룹","label":"FNC","unit":false},{"ko":"칠학년일반","en":"Year 7 Class 1","debut":2014,"years":4,"ended":true,"back":false,"kind":"걸그룹","label":"DRB","unit":false},{"ko":"카드","en":"Kard","debut":2017,"years":9,"ended":true,"back":false,"kind":"혼성 그룹","label":"DSP","unit":false},{"ko":"카라","en":"Kara","debut":2007,"years":9,"ended":true,"back":true,"kind":"걸그룹","label":"DSP","unit":false},{"ko":"캔디샵","en":"Candy Shop","debut":2024,"years":2,"ended":false,"back":false,"kind":"걸그룹","label":"Brave","unit":false},{"ko":"케이팝","en":"K'Pop","debut":2001,"years":3,"ended":true,"back":true,"kind":"보이그룹","label":null,"unit":false},{"ko":"케플러","en":"Kep1er","debut":2022,"years":4,"ended":false,"back":false,"kind":"걸그룹","label":"WakeOne","unit":false},{"ko":"코르티스","en":"Cortis","debut":2025,"years":1,"ended":false,"back":false,"kind":"보이그룹","label":"HYBE","unit":false},{"ko":"코요태","en":"Koyote","debut":1998,"years":28,"ended":false,"back":false,"kind":"혼성 그룹","label":"Trifecta","unit":false},{"ko":"코코소리","en":"CocoSori","debut":2016,"years":3,"ended":true,"back":false,"kind":"","label":"Mole","unit":false},{"ko":"쿨","en":"Cool","debut":1994,"years":11,"ended":true,"back":false,"kind":"혼성 그룹","label":null,"unit":false},{"ko":"크나큰","en":"KNK","debut":2016,"years":10,"ended":false,"back":false,"kind":"보이그룹","label":"220","unit":false},{"ko":"크래비티","en":"Cravity","debut":2020,"years":6,"ended":false,"back":false,"kind":"보이그룹","label":"Starship","unit":false},{"ko":"크랙시","en":"Craxy","debut":2020,"years":6,"ended":false,"back":false,"kind":"걸그룹","label":"Level ENM","unit":false},{"ko":"크레용팝","en":"Crayon Pop","debut":2012,"years":7,"ended":true,"back":false,"kind":"걸그룹","label":"Chrome","unit":false},{"ko":"크로스진","en":"Cross Gene","debut":2012,"years":9,"ended":true,"back":true,"kind":"보이그룹","label":"Amuse Korea","unit":false},{"ko":"클라씨","en":"Classy","debut":2022,"years":4,"ended":false,"back":false,"kind":"걸그룹","label":"M25","unit":false},{"ko":"클레오","en":"Cleo","debut":1999,"years":6,"ended":true,"back":true,"kind":"걸그룹","label":"Doremi Media StarMade","unit":false},{"ko":"클로버","en":"Clover","debut":2011,"years":3,"ended":true,"back":false,"kind":"","label":"GYM","unit":false},{"ko":"클로즈 유어 아이즈","en":"Close Your Eyes","debut":2025,"years":1,"ended":false,"back":false,"kind":"보이그룹","label":"Uncore","unit":false},{"ko":"클릭비","en":"Click-B","debut":1999,"years":7,"ended":true,"back":true,"kind":"보이그룹","label":"DSP","unit":false},{"ko":"키라스","en":"Kiiras","debut":2025,"years":1,"ended":false,"back":false,"kind":"걸그룹","label":"LeanBranding","unit":false},{"ko":"키비츠","en":"Keyveatz","debut":2026,"years":0,"ended":false,"back":false,"kind":"걸그룹","label":"AOMG","unit":false},{"ko":"키스 오브 라이프","en":"Kiss of Life","debut":2023,"years":3,"ended":false,"back":false,"kind":"걸그룹","label":"S2","unit":false},{"ko":"키키","en":"KiiiKiii","debut":2025,"years":1,"ended":false,"back":false,"kind":"걸그룹","label":"Starship","unit":false},{"ko":"킥플립","en":"KickFlip","debut":2025,"years":1,"ended":false,"back":false,"kind":"보이그룹","label":"JYP","unit":false},{"ko":"타겟","en":"Target","debut":2018,"years":2,"ended":true,"back":false,"kind":"보이그룹","label":"JSL","unit":false},{"ko":"타이니지","en":"Tiny-G","debut":2012,"years":3,"ended":true,"back":false,"kind":"걸그룹","label":"GNG Production","unit":false},{"ko":"타히티","en":"Tahiti","debut":2012,"years":6,"ended":true,"back":false,"kind":"걸그룹","label":"JLine","unit":false},{"ko":"탑독","en":"Xeno-T","debut":2013,"years":8,"ended":true,"back":false,"kind":"보이그룹","label":"Stardom","unit":false},{"ko":"터보","en":"Turbo","debut":1995,"years":6,"ended":true,"back":true,"kind":"","label":"GM","unit":false},{"ko":"터치","en":"Touch","debut":2010,"years":6,"ended":true,"back":false,"kind":"보이그룹","label":"YYJ","unit":false},{"ko":"테이스티","en":"Tasty","debut":2012,"years":3,"ended":true,"back":false,"kind":"보이그룹","label":"Woollim","unit":false},{"ko":"테이크","en":"Take","debut":2003,"years":23,"ended":false,"back":false,"kind":"","label":"CI","unit":false},{"ko":"템페스트","en":"Tempest","debut":2022,"years":4,"ended":true,"back":false,"kind":"보이그룹","label":"YH","unit":false},{"ko":"투모로우바이투게더","en":"Tomorrow X Together","debut":2019,"years":7,"ended":false,"back":false,"kind":"보이그룹","label":"HYBE","unit":false},{"ko":"투아이즈","en":"2Eyes","debut":2013,"years":2,"ended":true,"back":false,"kind":"걸그룹","label":"SidusHQ/LOEN","unit":false},{"ko":"투애니원","en":"2NE1","debut":2009,"years":7,"ended":true,"back":true,"kind":"걸그룹","label":"YG","unit":false},{"ko":"투앤비","en":"2NB","debut":2006,"years":6,"ended":true,"back":true,"kind":"걸그룹","label":"Donuts Culture","unit":false},{"ko":"투어스","en":"TWS","debut":2024,"years":2,"ended":false,"back":false,"kind":"보이그룹","label":"Pledis","unit":false},{"ko":"투에이엠","en":"2AM","debut":2008,"years":6,"ended":true,"back":true,"kind":"보이그룹","label":"HYBE","unit":false},{"ko":"투엑스","en":"Two X","debut":2012,"years":5,"ended":true,"back":false,"kind":"걸그룹","label":"J. Tune Camp","unit":false},{"ko":"투윤","en":"2Yoon","debut":2013,"years":0,"ended":true,"back":false,"kind":"걸그룹","label":"Cube","unit":true},{"ko":"투투","en":"Two Two","debut":1994,"years":2,"ended":true,"back":false,"kind":"","label":"Oasis","unit":false},{"ko":"투포케이+","en":"24K","debut":2012,"years":14,"ended":false,"back":false,"kind":"보이그룹","label":"Choeun","unit":false},{"ko":"투피엠","en":"2PM","debut":2008,"years":9,"ended":true,"back":true,"kind":"보이그룹","label":"JYP","unit":false},{"ko":"투하트","en":"Toheart","debut":2014,"years":0,"ended":true,"back":false,"kind":"보이그룹","label":"SM","unit":false},{"ko":"튜이드","en":"Tuide","debut":2026,"years":0,"ended":false,"back":false,"kind":"걸그룹","label":"ABD HYBE IHYBE","unit":false},{"ko":"트라이비","en":"Tri.be","debut":2021,"years":3,"ended":true,"back":false,"kind":"걸그룹","label":"TR","unit":false},{"ko":"트랙스","en":"TraxX","debut":2004,"years":8,"ended":true,"back":true,"kind":"","label":"SM","unit":false},{"ko":"트러블 메이커","en":"Trouble Maker","debut":2011,"years":3,"ended":true,"back":false,"kind":"혼성 그룹","label":"Cube","unit":false},{"ko":"트레저","en":"Treasure","debut":2020,"years":6,"ended":false,"back":false,"kind":"보이그룹","label":"YG","unit":false},{"ko":"트렌드지","en":"Trendz","debut":2022,"years":4,"ended":false,"back":false,"kind":"보이그룹","label":"Interpark Music Plus","unit":false},{"ko":"트로이","en":"Troy","debut":2014,"years":12,"ended":false,"back":false,"kind":"보이그룹","label":"Brand New","unit":false},{"ko":"트리탑스","en":"Tritops","debut":2007,"years":19,"ended":false,"back":false,"kind":"보이그룹","label":"Joo Paramount","unit":false},{"ko":"트리플 H","en":"Triple H","debut":2017,"years":1,"ended":true,"back":false,"kind":"혼성 그룹","label":"Cube","unit":false},{"ko":"트리플에스","en":"TripleS","debut":2023,"years":3,"ended":false,"back":false,"kind":"걸그룹","label":"Modhaus","unit":false},{"ko":"트와이스","en":"Twice","debut":2015,"years":11,"ended":false,"back":false,"kind":"걸그룹","label":"JYP","unit":false},{"ko":"티 맥스","en":"T-max","debut":2007,"years":5,"ended":true,"back":false,"kind":"보이그룹","label":"Planet 905","unit":false},{"ko":"티아라","en":"T-ara","debut":2009,"years":8,"ended":true,"back":true,"kind":"걸그룹","label":"MBK","unit":false},{"ko":"티아라 엔포","en":"T-ara N4","debut":2013,"years":0,"ended":true,"back":false,"kind":"걸그룹","label":"MBK","unit":true},{"ko":"티아이오티","en":"TIOT","debut":2023,"years":3,"ended":false,"back":false,"kind":"보이그룹","label":"Redstart ENM","unit":false},{"ko":"티알씨엔지","en":"TRCNG","debut":2017,"years":5,"ended":true,"back":false,"kind":"보이그룹","label":"TS","unit":false},{"ko":"티에이엔","en":"TAN","debut":2022,"years":2,"ended":true,"back":false,"kind":"보이그룹","label":"Think","unit":false},{"ko":"티에프엔","en":"TFN","debut":2021,"years":3,"ended":true,"back":false,"kind":"보이그룹","label":"MLD/Sony Korea","unit":false},{"ko":"티엔엑스","en":"TNX","debut":2022,"years":4,"ended":false,"back":false,"kind":"보이그룹","label":"P Nation","unit":false},{"ko":"티오원","en":"TO1","debut":2020,"years":3,"ended":true,"back":false,"kind":"보이그룹","label":"WakeOne","unit":false},{"ko":"티티마","en":"T.T.MA","debut":1999,"years":3,"ended":true,"back":true,"kind":"걸그룹","label":"Music Factory","unit":false},{"ko":"틴탑","en":"Teen Top","debut":2010,"years":16,"ended":false,"back":false,"kind":"보이그룹","label":"TOP","unit":false},{"ko":"틴틴","en":"Teen Teen","debut":2019,"years":2,"ended":true,"back":false,"kind":"보이그룹","label":"Maroo","unit":false},{"ko":"파나틱스","en":"Fanatics","debut":2019,"years":5,"ended":true,"back":false,"kind":"걸그룹","label":"FENT","unit":false},{"ko":"파란","en":"Paran","debut":2005,"years":6,"ended":true,"back":false,"kind":"보이그룹","label":"NH","unit":false},{"ko":"파우","en":"Pow","debut":2023,"years":3,"ended":false,"back":false,"kind":"보이그룹","label":"Grid","unit":false},{"ko":"파이브","en":"F-iV","debut":2002,"years":2,"ended":true,"back":true,"kind":"보이그룹","label":"EnterOne","unit":false},{"ko":"파이브돌스","en":"F-ve Dolls","debut":2011,"years":4,"ended":true,"back":false,"kind":"걸그룹","label":"Core Contents","unit":true},{"ko":"파파야","en":"Papaya","debut":2000,"years":1,"ended":true,"back":false,"kind":"걸그룹","label":"Winsome","unit":false},{"ko":"판타지 보이즈","en":"Fantasy Boys","debut":2023,"years":3,"ended":false,"back":false,"kind":"보이그룹","label":"PocketDol","unit":false},{"ko":"팬텀","en":"Phantom","debut":2012,"years":3,"ended":true,"back":false,"kind":"","label":"Brand New","unit":false},{"ko":"퍼플레인","en":"Purple Rain","debut":2019,"years":1,"ended":true,"back":false,"kind":"","label":"JTBC","unit":false},{"ko":"퍼플백","en":"Purplebeck","debut":2019,"years":4,"ended":true,"back":false,"kind":"걸그룹","label":"Majesty","unit":false},{"ko":"퍼플키스","en":"Purple Kiss","debut":2021,"years":4,"ended":true,"back":false,"kind":"걸그룹","label":"RBW","unit":false},{"ko":"페이버릿","en":"Favorite","debut":2017,"years":7,"ended":true,"back":false,"kind":"걸그룹","label":"Astory","unit":false},{"ko":"펜타곤","en":"Pentagon","debut":2016,"years":10,"ended":false,"back":false,"kind":"보이그룹","label":"Cube","unit":false},{"ko":"포맨","en":"4Men","debut":1998,"years":21,"ended":true,"back":true,"kind":"보이그룹","label":"Major9","unit":false},{"ko":"포미닛","en":"4Minute","debut":2009,"years":7,"ended":true,"back":false,"kind":"걸그룹","label":"Cube","unit":false},{"ko":"포엘","en":"4L","debut":2014,"years":2,"ended":true,"back":false,"kind":"걸그룹","label":"Jade Contents","unit":false},{"ko":"포커즈","en":"F.Cuz","debut":2010,"years":16,"ended":false,"back":false,"kind":"보이그룹","label":"CAN\u0026J","unit":false},{"ko":"포텐","en":"4Ten","debut":2014,"years":2,"ended":true,"back":false,"kind":"걸그룹","label":"Jungle","unit":false},{"ko":"퓨리티","en":"Puretty","debut":2012,"years":2,"ended":true,"back":false,"kind":"걸그룹","label":"DSP","unit":false},{"ko":"프로미스나인","en":"Fromis 9","debut":2018,"years":8,"ended":false,"back":false,"kind":"걸그룹","label":"Stone","unit":false},{"ko":"프리스틴","en":"Pristin","debut":2017,"years":1,"ended":true,"back":false,"kind":"걸그룹","label":"Pledis","unit":false},{"ko":"프리스틴 V","en":"Pristin V","debut":2018,"years":0,"ended":true,"back":false,"kind":"걸그룹","label":"Pledis","unit":true},{"ko":"프림로즈","en":"Primrose","debut":2023,"years":3,"ended":false,"back":false,"kind":"걸그룹","label":"A.O","unit":false},{"ko":"플라이 투 더 스카이","en":"Fly to the Sky","debut":1999,"years":10,"ended":true,"back":true,"kind":"보이그룹","label":"SM","unit":false},{"ko":"플레어 유","en":"Flare U","debut":2026,"years":0,"ended":false,"back":false,"kind":"보이그룹","label":"FNC","unit":false},{"ko":"플레이 더 사이렌","en":"Play the Siren","debut":2014,"years":1,"ended":true,"back":false,"kind":"혼성 그룹","label":"Baljunso","unit":false},{"ko":"플레이백","en":"Playback","debut":2015,"years":2,"ended":true,"back":false,"kind":"걸그룹","label":"Coridel","unit":false},{"ko":"플레이브","en":"Plave","debut":2023,"years":3,"ended":false,"back":false,"kind":"보이그룹","label":"Vlast","unit":false},{"ko":"피에스타","en":"Fiestar","debut":2012,"years":6,"ended":true,"back":true,"kind":"걸그룹","label":"Kakao M","unit":false},{"ko":"피오피","en":"P.O.P","debut":2017,"years":1,"ended":true,"back":false,"kind":"걸그룹","label":"DWM","unit":false},{"ko":"피원하모니","en":"P1Harmony","debut":2020,"years":6,"ended":false,"back":false,"kind":"보이그룹","label":"FNC","unit":false},{"ko":"피프티 피프티","en":"Fifty Fifty","debut":2022,"years":4,"ended":false,"back":false,"kind":"걸그룹","label":"Attrakt","unit":false},{"ko":"피프틴앤드","en":"15\u0026","debut":2012,"years":3,"ended":true,"back":false,"kind":"걸그룹","label":"JYP","unit":false},{"ko":"픽시","en":"Pixy","debut":2021,"years":3,"ended":true,"back":false,"kind":"걸그룹","label":"Allart","unit":false},{"ko":"핑크판타지","en":"Pink Fantasy","debut":2018,"years":6,"ended":true,"back":false,"kind":"걸그룹","label":"Play Maker E\u0026M","unit":false},{"ko":"핑클","en":"Fin.K.L","debut":1998,"years":4,"ended":true,"back":true,"kind":"걸그룹","label":"DSP","unit":false},{"ko":"하이 수현","en":"Hi Suhyun","debut":2014,"years":0,"ended":true,"back":false,"kind":"걸그룹","label":"YG","unit":false},{"ko":"하이라이트","en":"Highlight","debut":2009,"years":17,"ended":false,"back":false,"kind":"보이그룹","label":"Around Us","unit":false},{"ko":"하이키","en":"H1-Key","debut":2022,"years":4,"ended":false,"back":false,"kind":"걸그룹","label":"GLG","unit":false},{"ko":"하이포","en":"High4","debut":2014,"years":3,"ended":true,"back":false,"kind":"보이그룹","label":"N.A.P","unit":false},{"ko":"하입 프린세스","en":"Hiipe Princess","debut":2026,"years":0,"ended":false,"back":false,"kind":"걸그룹","label":"Chapter-I","unit":false},{"ko":"하츠투하츠","en":"Hearts2Hearts","debut":2025,"years":1,"ended":false,"back":false,"kind":"걸그룹","label":"SM","unit":false},{"ko":"하트비","en":"HeartB","debut":2014,"years":1,"ended":true,"back":false,"kind":"보이그룹","label":"MarblePop","unit":false},{"ko":"한결,도현","en":"H\u0026D","debut":2020,"years":0,"ended":true,"back":false,"kind":"보이그룹","label":"Pocketdol","unit":false},{"ko":"핫샷","en":"Hotshot","debut":2014,"years":7,"ended":true,"back":false,"kind":"보이그룹","label":"Star Crew","unit":false},{"ko":"핫이슈","en":"Hot Issue","debut":2021,"years":1,"ended":true,"back":false,"kind":"걸그룹","label":"S2","unit":false},{"ko":"해시태그","en":"HashTag","debut":2017,"years":7,"ended":true,"back":false,"kind":"걸그룹","label":"Luk Factory","unit":false},{"ko":"허니스트","en":"Honeyst","debut":2017,"years":2,"ended":true,"back":false,"kind":"보이그룹","label":"FNC","unit":false},{"ko":"허니팝콘","en":"Honey Popcorn","debut":2018,"years":3,"ended":true,"back":false,"kind":"걸그룹","label":"Kyun Create","unit":false},{"ko":"헤일로","en":"HALO","debut":2014,"years":5,"ended":true,"back":false,"kind":"보이그룹","label":"Histar","unit":false},{"ko":"헬로비너스","en":"Hello Venus","debut":2012,"years":7,"ended":true,"back":false,"kind":"걸그룹","label":"Fantagio","unit":false},{"ko":"형섭x의웅","en":"Hyeongseop X Euiwoong","debut":2017,"years":1,"ended":true,"back":false,"kind":"보이그룹","label":"Yuehua","unit":false},{"ko":"호라이즌","en":"Hori7on","debut":2023,"years":3,"ended":false,"back":false,"kind":"보이그룹","label":"MLD","unit":false},{"ko":"호피폴라","en":"Hoppipolla","debut":2019,"years":2,"ended":true,"back":false,"kind":"","label":"Moss","unit":false},{"ko":"환불원정대","en":"Refund Sisters","debut":2020,"years":0,"ended":true,"back":false,"kind":"","label":"MBC","unit":true},{"ko":"희나피아","en":"Hinapia","debut":2019,"years":1,"ended":true,"back":false,"kind":"걸그룹","label":"OSR","unit":false},{"ko":"히스토리","en":"History","debut":2013,"years":4,"ended":true,"back":false,"kind":"보이그룹","label":"LOEN","unit":false},{"ko":"힛지스","en":"Hitgs","debut":2025,"years":1,"ended":false,"back":false,"kind":"걸그룹","label":"H","unit":false}]}</script>
 <details class="deep-dive">
-<summary><span>더 보기</span>581팀의 활동 기간을 한눈에 보기</summary>
+<summary>581팀의 활동 기간을 한눈에 보기</summary>
 <div class="dive-body">
 <div class="prose"><h3>581팀을 한 그림에 그리기</h3>
 <p>팀마다 데뷔부터 첫 활동이 끝날 때까지 선을 그렸습니다. 아직 활동 중인 팀은 수집일까지만 그립니다. 점선 계단에서 끝나는 선을 찾아보세요.</p>
@@ -2596,7 +2625,7 @@ dtype: int64
 </div>
 </div></details>
 <div class="prose"><p><a id="s5"></a></p>
-<h2>5. 아직 활동 중인 팀은?</h2>
+<h2><span class="chapter-number">5.</span> 아직 활동 중인 팀은?</h2>
 <p>아이오아이는 2016년에 데뷔해 2017년에 첫 활동을 마쳤습니다. 2021년에 데뷔한 아이브는 2026년 10월에도 활동 중이었습니다. 두 팀의 기록에서 ‘1년’과 ‘5년’은 의미가 다릅니다.</p>
 <p>아이오아이의 1년은 첫 활동의 길이입니다. 아이브의 5년은 <strong>관찰한 기간</strong>입니다. 이렇게 활동의 끝을 보기 전에 관찰이 끝나는 경우를 <strong>중도절단</strong>이라고 합니다. 그림에서 화살표가 붙은 네 팀이 여기에 해당합니다.</p>
 </div>
@@ -2661,10 +2690,10 @@ dtype: int64
 </div>
 <nav aria-label="핵심 읽기 2단계" class="route-step">
 <a href="#guide">핵심 읽기 2 / 5</a>
-<a href="#s7">다음: 2년과 7년 비교</a>
+<a href="#s7">다음 · 2년과 7년 비교</a>
 </nav>
 <div class="prose"><p><a id="s6"></a></p>
-<h2>6. 활동 기간의 중앙값 구하기</h2>
+<h2><span class="chapter-number">6.</span> 활동 기간의 중앙값 구하기</h2>
 <p>이미 끝난 팀들의 활동 기간을 짧은 순서로 늘어놓으면 한가운데 값은 몇 년일까요?</p>
 </div>
 <div class="jp-Cell jp-CodeCell jp-Notebook-cell celltag_fold" id="cell-id=ended-median">
@@ -2812,7 +2841,7 @@ dtype: int64
 <div class="prose"><p>청록색 선이 처음으로 50% 아래로 내려가는 <strong>6년</strong>이 추정 중앙값입니다. 이 계산은 같은 연차에서 관찰이 끊긴 팀과 계속 관찰한 팀의 이후 활동 양상이 비슷하다고 가정합니다. 최근 데뷔한 팀들의 활동 방식이 크게 다르다면 추정도 달라질 수 있습니다.</p>
 </div>
 <details class="deep-dive">
-<summary><span>더 보기</span>유닛과 방송 출신도 같은 방법으로 비교하기</summary>
+<summary>유닛과 방송 출신도 같은 방법으로 비교하기</summary>
 <div class="dive-body">
 <div class="prose"><p><a id="units"></a></p>
 <h3>유닛과 방송 출신의 첫 2년</h3>
@@ -2928,7 +2957,7 @@ dtype: int64
 </div>
 </div></details>
 <div class="prose"><p><a id="s7"></a></p>
-<h2>7. 종료 건수와 비율 비교</h2>
+<h2><span class="chapter-number">7.</span> 종료 건수와 비율 비교</h2>
 <p>데뷔 7년 뒤까지 첫 활동을 이어 온 팀을 먼저 고릅니다. 그중 관찰 기간이 정확히 7년이고 첫 활동이 끝났다는 표시가 있는 팀을 셉니다.</p>
 </div>
 <div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=seven-by-hand">
@@ -3156,10 +3185,10 @@ dtype: int64
 </div>
 <nav aria-label="핵심 읽기 3단계" class="route-step">
 <a href="#guide">핵심 읽기 3 / 5</a>
-<a href="#s10">다음: 예측과 데이터 누출</a>
+<a href="#s10">다음 · 예측과 데이터 누출</a>
 </nav>
 <details class="deep-dive">
-<summary><span>더 보기</span>7년 뒤에 첫 활동을 마친 34팀의 이름</summary>
+<summary>7년 뒤에 첫 활동을 마친 34팀의 이름</summary>
 <div class="dive-body">
 <div class="prose"><h3>34팀은 모두 해체했을까?</h3>
 <p>종료 연도별로 이름을 묶고 나중에 다시 활동한 기록이 있으면 별을 달았습니다.</p>
@@ -3312,7 +3341,7 @@ dtype: int64
 </div>
 </div></details>
 <div class="prose"><p><a id="s8"></a></p>
-<h2>8. 그룹별 차이와 가설검정</h2>
+<h2><span class="chapter-number">8.</span> 그룹별 차이와 가설검정</h2>
 <p><a id="groups7"></a></p>
 <h3>보이그룹과 걸그룹의 종료 비율은 같을까?</h3>
 <p>이번에는 <strong>데뷔 7년 뒤 한 해만</strong> 비교합니다. 한 팀은 ‘그해 종료’와 ‘다음 해까지 지속’ 중 한 칸에만 들어갑니다.</p>
@@ -3500,7 +3529,7 @@ dtype: int64
 <div class="prose"><p>여기까지는 이미 일어난 일을 비교했습니다. 이번에는 데뷔 당시로 돌아가 봅시다.</p>
 </div>
 <div class="prose"><p><a id="s9"></a></p>
-<h2>9. 5년 뒤 활동 예측</h2>
+<h2><span class="chapter-number">9.</span> 5년 뒤 활동 예측</h2>
 <p>2016년에 데뷔한 블랙핑크와 아이오아이가 2021년 말에도 첫 활동을 이어갈지 데뷔 당시에 맞힐 수 있었을까요?</p>
 <p>타이타닉 실습처럼 정답을 둘로 나눕니다. 데뷔 5년 뒤 연말을 넘겼으면 <strong>지속</strong>(1), 그해나 그 전에 멈췄으면 <strong>종료</strong>(0)입니다. 3절의 <code>event</code>는 언젠가 첫 활동이 끝났는지를 기록합니다. 여기서는 7년 뒤에 멈춘 러블리즈도 5년은 넘겼으니 ‘지속’입니다.</p>
 <h3>2015년 말에 예측 모형을 만들었다면?</h3>
@@ -3679,7 +3708,7 @@ dtype: int64
 <p>기준보다 13팀을 더 맞혔지만 ‘지속’이라고 답한 팀 중 절반 넘게 틀렸습니다. 학습 자료에서 유닛으로 표시된 팀도 8팀뿐이라 다른 시기의 성능까지 장담하기는 어렵습니다.</p>
 </div>
 <div class="prose"><p><a id="s10"></a></p>
-<h2>10. 데이터 누출 실험</h2>
+<h2><span class="chapter-number">10.</span> 데이터 누출 실험</h2>
 <p><a id="leak"></a>
 <a href="#s9">9절의 로지스틱 회귀</a>는 유닛 여부로 5년 뒤 활동을 예측해 161팀 중 85팀을 맞혔습니다. 학습과 평가에 쓴 팀을 그대로 두고, 2026년의 위키백과 문서 분량과 수상 기록까지 알려 주면 어떻게 될까요?</p>
 </div>
@@ -3773,10 +3802,10 @@ dtype: int64
 </div>
 <nav aria-label="핵심 읽기 4단계" class="route-step">
 <a href="#guide">핵심 읽기 4 / 5</a>
-<a href="#s11">다음: 결론과 한계</a>
+<a href="#s11">다음 · 결론과 한계</a>
 </nav>
 <div class="prose"><p><a id="s11"></a></p>
-<h2>11. 결론과 한계</h2>
+<h2><span class="chapter-number">11.</span> 결론과 한계</h2>
 <p><strong>데뷔 2년 뒤에 가장 많은 팀이 멈췄고, 7년 뒤에 가장 높은 비율로 멈췄습니다.</strong> 1년 뒤부터 10년 뒤까지 비교한 결과입니다.</p>
 <table>
 <thead>
@@ -3815,10 +3844,10 @@ dtype: int64
 </div>
 <nav aria-label="핵심 읽기 5단계" class="route-step">
 <a href="#guide">핵심 읽기 5 / 5</a>
-<a href="#exercises">다음: 연습 문제</a>
+<a href="#exercises">다음 · 연습 문제</a>
 </nav>
 <div class="prose"><p><a id="s12"></a></p>
-<h2>12. 연습 문제와 부록</h2>
+<h2><span class="chapter-number">12.</span> 연습 문제와 부록</h2>
 <h3>용어 풀이</h3>
 <table>
 <thead>
@@ -3883,7 +3912,7 @@ dtype: int64
 <p>두 문제 모두 <a href="https://github.com/GyeungUk/GyeungUk.github.io/blob/main/notebooks/kpop_survival.ipynb">노트북</a>의 본문을 10절까지 실행하면 풀 수 있습니다. 아래 심화 분석은 관심 있는 주제부터 펼쳐 읽어 보세요.</p>
 </div>
 <details class="deep-dive">
-<summary><span>더 보기</span>연습 문제 두 개와 실행 방법</summary>
+<summary>연습 문제 두 개와 실행 방법</summary>
 <div class="dive-body">
 <div class="prose"><p><a id="exercises"></a></p>
 <h3>연습 문제</h3>
@@ -3913,7 +3942,7 @@ python<span class="w"> </span>-m<span class="w"> </span>unittest<span class="w">
 </div>
 </div></details>
 <details class="deep-dive">
-<summary><span>더 보기</span>7년 뒤의 차이는 얼마나 확실할까? · 부트스트랩과 일곱 가지 비교</summary>
+<summary>7년 뒤의 차이는 얼마나 확실할까? · 부트스트랩과 일곱 가지 비교</summary>
 <div class="dive-body">
 <div class="prose"><p><a id="uncertainty"></a></p>
 <h3>같은 팀의 여러 해를 함께 뽑는 이유</h3>
@@ -4338,7 +4367,7 @@ python<span class="w"> </span>-m<span class="w"> </span>unittest<span class="w">
 </div>
 </div></details>
 <details class="deep-dive">
-<summary><span>더 보기</span>다른 연차의 흐름까지 고려하기 · 이산시간 위험 모형</summary>
+<summary>다른 연차의 흐름까지 고려하기 · 이산시간 위험 모형</summary>
 <div class="dive-body">
 <div class="prose"><h3>7년 앞뒤의 전체 흐름을 고려하면?</h3>
 <p>5·6·8·9년을 비교 대상으로 고르는 대신 데뷔 1년 뒤부터 12년 뒤까지 매년의 종료 비율이 매끄럽게 변한다고 가정해 봅니다. 9절의 로지스틱 회귀를 응용해, 팀마다 관찰한 연차별로 한 줄씩 만들고 그해에 첫 구간이 끝나면 1을 부여합니다. 이를 <a href="https://doi.org/10.2307/270718">이산시간 위험 모형</a>이라고 합니다. 같은 팀의 기록은 묶어서 표준오차를 계산합니다.</p>
@@ -4479,7 +4508,7 @@ python<span class="w"> </span>-m<span class="w"> </span>unittest<span class="w">
 </div>
 </div></details>
 <details class="deep-dive">
-<summary><span>더 보기</span>7년 뒤 한 해에서 전체 활동 기간으로 · 로그순위 검정</summary>
+<summary>7년 뒤 한 해에서 전체 활동 기간으로 · 로그순위 검정</summary>
 <div class="dive-body">
 <div class="prose"><h3>전체 활동 기간을 비교하는 로그순위 검정</h3>
 <p>8절은 7년 뒤 한 해만 봤습니다. 이번에는 관찰 기간 전체를 쓰고, 아직 활동하는 팀도 관찰된 시점까지 반영합니다. <a href="https://lifelines.readthedocs.io/en/latest/lifelines.statistics.html">로그순위 검정</a>은 각 집단의 생존곡선이 같다는 가정 아래 시점마다 예상되는 종료 건수를 실제 건수와 비교합니다. 세대는 데뷔 연도로 나눈 다섯 구간입니다.</p>
@@ -4721,7 +4750,7 @@ python<span class="w"> </span>-m<span class="w"> </span>unittest<span class="w">
 </div>
 </div></details>
 <details class="deep-dive">
-<summary><span>더 보기</span>소속사와 데뷔 세대의 영향 살펴보기 · Cox 모형</summary>
+<summary>소속사와 데뷔 세대의 영향 살펴보기 · Cox 모형</summary>
 <div class="dive-body">
 <div class="prose"><h3>소속사와 데뷔 세대를 함께 고려하기</h3>
 <p>그룹 분류와 첫 활동 기간의 관계를 볼 때 소속사나 세대에 따른 차이가 섞일 수 있습니다. 보이그룹·걸그룹 중 데뷔 소속사를 추정할 수 있는 512팀으로 <a href="https://lifelines.readthedocs.io/en/latest/Survival%20Regression.html">Cox 비례위험 모형</a>을 적합합니다.</p>
@@ -5082,7 +5111,7 @@ python<span class="w"> </span>-m<span class="w"> </span>unittest<span class="w">
 </div>
 </div></details>
 <details class="deep-dive">
-<summary><span>더 보기</span>단계별 참고 자료와 출처</summary>
+<summary>단계별 참고 자료와 출처</summary>
 <div class="dive-body">
 <div class="prose"><h3>더 읽을거리</h3>
 <ul>
@@ -5226,7 +5255,7 @@ python<span class="w"> </span>-m<span class="w"> </span>unittest<span class="w">
     return node;
   }
 
-  // ── 목차: 좁은 화면에서는 접힌 목차를 상단의 '목차' 링크로 연다 ──
+  // ── 목차: 접힌 목차를 상단의 '목차' 링크로 연다 ──
   function contents() {
     const inline = $('.toc-inline');
     const link = $('.topbar .toc-link');
@@ -5327,25 +5356,14 @@ python<span class="w"> </span>-m<span class="w"> </span>unittest<span class="w">
     }
   }
 
-  // ── 읽은 만큼 채워지는 막대와, 지금 읽는 절의 목차 표시 ──
+  // ── 읽은 만큼 채워지는 막대 ──
   function reading() {
     const bar = $('.progress');
-    const anchors = $$('.story a[id]').filter(anchor => /^s\d+$/.test(anchor.id));
-    const links = new Map($$('.toc-side a').map(link => [link.getAttribute('href').slice(1), link]));
     let queued = false;
     function update() {
       queued = false;
       const scrollable = document.documentElement.scrollHeight - innerHeight;
       if (bar) bar.style.transform = `scaleX(${scrollable > 0 ? Math.min(1, scrollY / scrollable) : 0})`;
-      let current = null;
-      for (const anchor of anchors) {
-        if (anchor.getBoundingClientRect().top > 130) break;
-        current = anchor.id;
-      }
-      for (const [id, link] of links) {
-        if (id === current) link.setAttribute('aria-current', 'location');
-        else link.removeAttribute('aria-current');
-      }
     }
     const request = () => { if (!queued) { queued = true; requestAnimationFrame(update); } };
     addEventListener('scroll', request, {passive: true});
