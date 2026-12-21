@@ -155,7 +155,9 @@ class BrowserTests(unittest.TestCase):
                 story = self.page.locator(".story")
                 font = story.evaluate("e => parseFloat(getComputedStyle(e).fontSize)")
                 heading = story.locator("h2").first.bounding_box()
-                self.assertTrue(36 <= heading["width"] / font <= 41)
+                if width <= 1920:
+                    self.assertEqual(font, 17)
+                self.assertAlmostEqual(heading["width"], 45 * font, delta=1)
                 self.assertAlmostEqual(heading["x"] * 2 + heading["width"], width, delta=1)
                 # 절 제목, 본문, 코드 제목과 표는 내용이 바뀌어도 같은 위치에서 시작한다.
                 offsets = story.evaluate("""e => [...e.querySelectorAll(

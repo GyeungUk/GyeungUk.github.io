@@ -96,7 +96,7 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
   color-scheme:light;
 }
 * { box-sizing:border-box; }
-/* 본문 한 줄에 한글 마흔 자 안팎이 들어가게 한다. 넓은 화면에서는 바탕 글자를 17px로 키운다. */
+/* 넓은 화면에서는 바탕 글자를 17px로 키운다. */
 html { scroll-padding-top:4.6rem; -webkit-text-size-adjust:100%; }
 @media (min-width:881px) { html { font-size:106.25%; } }
 @media screen and (min-width:1921px) { html { font-size:clamp(106.25%,.88vw,112.5%); } }
@@ -576,7 +576,7 @@ dialog.zoom img { display:block; max-width:none; }
 }
 /* 데스크톱의 상단 메뉴부터 출처까지 한 가지 폭을 쓴다. */
 @media screen and (min-width:881px) {
-  :root { --frame:41rem; --text:100%; --body:#37393e; }
+  :root { --frame:45rem; --text:100%; --body:#37393e; }
   body { -webkit-font-smoothing:antialiased; }
   .topbar nav { width:min(100% - 3rem, var(--frame)); gap:.9rem; font-size:.83rem; }
   .topbar .brand { gap:.5rem; font-size:.88rem; font-weight:550; }
