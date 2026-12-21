@@ -93,7 +93,7 @@
 }
 .year-column .year { top:calc(100% + .4rem); bottom:auto; }
 .year-column:has(:checked) .bar { background:var(--ink); color:var(--ink); }
-.year-column.peak .bar { background:var(--blue); color:var(--accent); }
+.year-column.peak .bar { background:linear-gradient(#159fea,#1469e5 60%,#2055d1); color:var(--accent); }
 .year-column.peak .bar-number, .year-column.peak .year { font-weight:800; }
 .year-column:has(:checked) .year { text-decoration:underline 2px; text-underline-offset:.18rem; font-weight:800; }
 .year-detail {

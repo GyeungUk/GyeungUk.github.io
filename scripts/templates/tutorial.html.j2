@@ -4,7 +4,7 @@
 {% macro figure(cell, source) -%}
 <figure class="chart">
 <div class="chart-scroll"><img src="{{ source }}" alt="{{ cell.metadata.get('figure_alt', '') | e }}" decoding="async"></div>
-<figcaption><span><b>그림 {{ resources.figure_numbers[cell.id] }}</b>{{ cell.metadata.get('figure_caption', '') | e }}</span><button type="button" hidden aria-haspopup="dialog">크게 보기</button></figcaption>
+<figcaption><span><b>그림 {{ resources.figure_numbers[cell.id] }}</b>{{ cell.metadata.get('figure_caption', '') | e }}</span><button type="button" hidden aria-haspopup="dialog"><svg aria-hidden="true" width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 2H14v4.5M14 2 9 7M6.5 14H2V9.5M2 14l5-5"/></svg>크게 보기</button></figcaption>
 </figure>
 {%- endmacro %}
 
@@ -37,8 +37,11 @@
 <a class="skip-link" href="#s1">본문으로 건너뛰기</a>
 <header class="topbar">
 <nav aria-label="튜토리얼 탐색">
-<a class="brand" href="#top">AI and Data Analysis Practice</a>
-<a class="toc-link" href="#contents">목차</a>
+<a class="brand" href="#top" aria-label="AI and Data Analysis Practice 맨 위로">
+<svg class="audio-mark" aria-hidden="true" width="27" height="26" viewBox="0 0 27 26" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"><path d="M2.5 11v4m5.5-9v14m5.5-17v20M19 8v10m5.5-8v6"/></svg>
+<span class="brand-title">AI and Data Analysis Practice</span>
+</a>
+<a class="toc-link" href="#contents">목차<span class="place" aria-hidden="true"></span></a>
 {% if resources.reading_guide %}<a class="optional" href="#guide">핵심 읽기</a>{% endif %}
 <a href="#s7">7년 비교</a>
 <a class="optional" href="#s9">예측</a>
@@ -59,7 +62,10 @@
 {% block markdowncell scoped %}
 {% set tags = cell.metadata.get('tags', []) %}
 {% if 'story-lead' in tags %}
-<div class="lead-copy">{{ cell.source | markdown2html | strip_files_prefix }}</div>
+<div class="lead-copy">
+<div class="disc" aria-hidden="true"><i class="disc-surface"></i><i class="disc-hub"></i></div>
+{{ cell.source | markdown2html | strip_files_prefix }}
+</div>
 {% elif 'story-comparison' in tags %}
 {# 노트북의 두 행은 웹에서 같은 생존 테이블로 그린 점 그림과 연차별 막대로 보여 준다. #}
 {% include 'dot_cover.html.j2' %}
@@ -83,7 +89,6 @@
 {% elif 'story-contents' in tags %}
 </header>
 <div class="page">
-<article class="story">
 <details class="toc-inline" aria-label="목차">
 <summary id="contents">전체 목차 ({{ resources.toc | length }}개 절)</summary>
 <ol>
@@ -92,6 +97,7 @@
 {% endfor %}
 </ol>
 </details>
+<article class="story">
 {% elif 'widget-finder' in tags %}
 {% include 'group_finder.html.j2' %}
 {% elif 'widget-km' in tags %}
@@ -102,11 +108,12 @@
 <summary>{{ cell.metadata.dive_title | e }}</summary>
 <div class="dive-body">
 {% endif %}
-<div class="prose{% if 'metrics' in tags %} metrics{% endif %}">{{ cell.source | markdown2html | strip_files_prefix }}</div>
+{% set prose = cell.source | markdown2html | strip_files_prefix %}
+<div class="prose{% if 'metrics' in tags %} metrics{% endif %}">{{ prose | metric_rings if 'metrics' in tags else prose }}</div>
 {% if cell.metadata.get('dive_end') %}</div></details>{% endif %}
 {% set step = cell.metadata.get('reading_stop') %}
 {% if step %}
-<nav class="route-step" aria-label="핵심 읽기 {{ step }}단계">
+<nav class="route-step" aria-label="핵심 읽기 {{ step }}단계" style="--read:{{ 100 * step / (resources.reading_guide | length) }}%">
 <a href="#guide">핵심 읽기 {{ step }} / {{ resources.reading_guide | length }}</a>
 {% if step < resources.reading_guide | length %}
 {% set next_step = resources.reading_guide[step] %}

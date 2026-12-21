@@ -58,7 +58,9 @@ class TutorialRenderer(IPythonRenderer):
     """절 번호를 따로 표시하고 외부 스크립트 없이 읽을 수 있는 MathML을 만든다."""
 
     def heading(self, text, level, **attrs):
-        if level == 2:
+        if level == 1:
+            text = re.sub(r'(‘[^’]+’)$', r'<span class="subject">\1</span>', text)
+        elif level == 2:
             text = re.sub(r'^(\d+\.) ', r'<span class="chapter-number">\1</span> ', text)
         return super().heading(text, level, **attrs)
 
@@ -72,6 +74,16 @@ class TutorialRenderer(IPythonRenderer):
 def polish(html):
     """문장이 끝난 뒤 문단 끝에 나열한 바깥 링크를 한 줄 아래의 참고 목록으로 내린다. 글자는 바꾸지 않는다."""
     return TRAILING_LINKS.sub(r' <span class="references">\1</span></p>', html)
+
+
+def metric_rings(html):
+    """평가 지표의 원은 본문에 적힌 비율만큼 채운다. 값은 글자로도 남긴다."""
+    return re.sub(
+        r'<strong>(\d+(?:\.\d+)?)%</strong>',
+        r'<strong class="meter">\1%<svg aria-hidden="true" viewBox="0 0 100 100">'
+        r'<circle cx="50" cy="50" r="45"/>'
+        r'<circle cx="50" cy="50" r="45" pathLength="100" stroke-dasharray="\1 100"/>'
+        r'</svg></strong>', html)
 
 
 def format_tables(html, tags):
@@ -306,12 +318,32 @@ def strip_svg(notebook):
 
 # ── HTML 조각 ────────────────────────────────────────────────────────────────
 
+# SVG 안에서 그림 전체의 가로축과 각 막대의 높이에 맞춰 색을 입힌다.
+CHART_INK = """
+<defs>
+  <linearGradient id="column-ink" x1="0" y1="0" x2="0" y2="1">
+    <stop stop-color="#159fea"/><stop offset=".6" stop-color="#1469e5"/><stop offset="1" stop-color="#2055d1"/>
+  </linearGradient>
+  <linearGradient id="line-ink" gradientUnits="userSpaceOnUse" x2="100%">
+    <stop stop-color="#214ed9"/><stop offset=".5" stop-color="#096bd8"/><stop offset="1" stop-color="#0082a8"/>
+  </linearGradient>
+  <style>
+    g[id^="patch_"] > path[style="fill: #0066cc"] { fill:url(#column-ink) !important }
+    g[id^="line2d_"] > path[style*="stroke: #0066cc;"] { stroke:url(#line-ink) !important }
+  </style>
+</defs>
+"""
+
+
 def svg_data_uri(svg):
     """Matplotlib SVG를 <img src>에 넣을 data URI로 바꾼다.
 
     base64보다 짧고 gzip으로 훨씬 잘 줄어든다. 글자는 이미 도형(path)이라 글꼴이 없어도 같게 보인다.
     """
     svg = re.sub(r"<\?xml.*?\?>|<!DOCTYPE.*?>|<metadata>.*?</metadata>|<!--.*?-->", "", svg, flags=re.S)
+    # 파란 막대와 선만 탐색기 색상에 맞춘다. 글자와 눈금, 신뢰구간의 불투명도는 유지한다.
+    if '#0066cc' in svg and 'figure_1' in svg:
+        svg = svg.replace('</svg>', CHART_INK + '</svg>')
     svg = re.sub(r">\s+<", "><", re.sub(r"\s+", " ", svg)).strip()
     if "'" not in svg:
         svg = svg.replace('"', "'")                     # 큰따옴표는 %22로 늘어나므로 작은따옴표로 바꾼다
@@ -345,6 +377,7 @@ def render_html(notebook, processed_csv=ROOT / "data/processed/survival_table.cs
     exporter.register_filter("markdown2html", lambda source: polish(markdown.render(source)))
     exporter.register_filter("svg_data_uri", svg_data_uri)
     exporter.register_filter("format_tables", format_tables)
+    exporter.register_filter("metric_rings", metric_rings)
     explorer = km_explorer(processed_csv)
     finder = finder_data(processed_csv)
     description = (

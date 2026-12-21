@@ -27,15 +27,25 @@
     return node;
   }
 
-  // ── 목차: 접힌 목차를 상단의 '목차' 링크로 연다 ──
+  // 넓은 화면에서는 글 옆에 목차를 펼쳐 둔다. 좁은 화면에서는 절을 고른 뒤 닫는다.
   function contents() {
     const inline = $('.toc-inline');
     const link = $('.topbar .toc-link');
     if (!inline || !link) return;
-    const open = () => { inline.open = true; };
-    link.addEventListener('click', open);
-    if (location.hash === '#contents') open();
-    inline.addEventListener('click', event => { if (event.target.closest('a')) inline.open = false; });
+    const desktop = matchMedia('screen and (min-width:1050px)');
+    const layout = () => { inline.open = desktop.matches || location.hash === '#contents'; };
+    desktop.addEventListener('change', layout);
+    layout();
+    link.addEventListener('click', event => {
+      inline.open = true;
+      if (desktop.matches && inline.getBoundingClientRect().top < innerHeight * .5) {
+        event.preventDefault();
+        $('summary', inline).focus({preventScroll: true});
+      }
+    });
+    inline.addEventListener('click', event => {
+      if (!desktop.matches && event.target.closest('a')) inline.open = false;
+    });
   }
 
   // 심화 설명 안의 제목도 주소로 곧바로 찾아갈 수 있다.
@@ -128,14 +138,38 @@
     }
   }
 
-  // ── 읽은 만큼 채워지는 막대 ──
+  // ── 읽는 위치와 현재 절. 목차의 문구를 그대로 써서 절 제목을 한 곳에서 관리한다. ──
   function reading() {
     const bar = $('.progress');
+    const brand = $('.brand-title');
+    const place = $('.toc-link .place');
+    const course = brand.textContent;
+    const chapters = $$('.toc-inline a').map(link => ({
+      link,
+      anchor: document.getElementById(link.hash.slice(1)),
+      title: link.textContent.trim(),
+      nav: $(`.topbar a[href="${link.hash}"]`)
+    }));
+    let active = -1;
     let queued = false;
     function update() {
       queued = false;
       const scrollable = document.documentElement.scrollHeight - innerHeight;
-      if (bar) bar.style.transform = `scaleX(${scrollable > 0 ? Math.min(1, scrollY / scrollable) : 0})`;
+      const ratio = scrollable > 0 ? Math.max(0, Math.min(1, scrollY / scrollable)) : 0;
+      const line = Math.min(145, Math.max(100, innerHeight * .17));
+      let index = chapters.length - 1;
+      while (index >= 0 && chapters[index].anchor.getBoundingClientRect().top > line) index--;
+      if (bar) bar.style.transform = `scaleX(${ratio})`;
+      if (index === active) return;
+      chapters[active]?.nav?.removeAttribute('aria-current');
+      chapters[active]?.link.removeAttribute('aria-current');
+      active = index;
+      const chapter = chapters[index];
+      chapter?.nav?.setAttribute('aria-current', 'location');
+      chapter?.link.setAttribute('aria-current', 'location');
+      brand.textContent = chapter ? `${index + 1}. ${chapter.title}` : course;
+      brand.parentElement.setAttribute('aria-label', `${brand.textContent} 맨 위로`);
+      place.textContent = chapter ? `${index + 1}/${chapters.length}` : '';
     }
     const request = () => { if (!queued) { queued = true; requestAnimationFrame(update); } };
     addEventListener('scroll', request, {passive: true});
@@ -369,17 +403,28 @@
       chart.append(svgEl('line', {x1: x(7), x2: x(7), y1: margin.top, y2: y(0), class: 'seven'}));
 
       if (curve) {
+        // 모든 표본에서 같은 연차에 같은 색이 오도록 가로축 전체를 기준으로 한다.
+        const defs = svgEl('defs');
+        const ink = svgEl('linearGradient', {id: 'km-ink', gradientUnits: 'userSpaceOnUse', x1: x(0), x2: x(X)});
+        ink.append(svgEl('stop', {offset: 0, 'stop-color': 'var(--cobalt)'}),
+                   svgEl('stop', {offset: .5, 'stop-color': color}),
+                   svgEl('stop', {offset: 1, 'stop-color': 'var(--cyan)'}));
+        defs.append(ink);
+        chart.append(defs);
+        // 넓이가 있는 채색은 신뢰구간에만 사용한다.
         const band = [...steps(curve.high, curve.last), ...steps(curve.low, curve.last).reverse()];
-        chart.append(svgEl('path', {d: line(band) + 'Z', fill: color, 'fill-opacity': 0.14}));
+        chart.append(svgEl('path', {d: line(band) + 'Z', fill: 'url(#km-ink)', 'fill-opacity': .16}));
         if (key !== REFERENCE) {
           chart.append(svgEl('path', {d: line(steps(reference.survival, reference.last)), fill: 'none',
                                       stroke: COLORS.reference, 'stroke-width': 1.8, 'stroke-dasharray': '5 4'}));
         }
-        chart.append(svgEl('path', {d: line(steps(curve.survival, curve.last)), fill: 'none', stroke: color,
+        chart.append(svgEl('path', {d: line(steps(curve.survival, curve.last)), fill: 'none', stroke: 'url(#km-ink)',
                                     'stroke-width': 3, 'stroke-linejoin': 'round', 'stroke-linecap': 'round'}));
         if (curve.last >= 7) {
-          chart.append(svgEl('circle', {class: 'seven-dot', cx: x(7), cy: y(curve.survival[7]),
-                                        r: 5.5, fill: color, stroke: '#fff', 'stroke-width': 2}));
+          const marker = svgEl('g', {class: 'seven-dot', transform: `translate(${x(7)} ${y(curve.survival[7])})`, fill: color});
+          marker.append(svgEl('circle', {r: 11, opacity: .12}),
+                        svgEl('circle', {r: 6, stroke: '#fff', 'stroke-width': 2}));
+          chart.append(marker);
         }
       } else {
         chart.append(svgEl('text', {x: width / 2, y: height / 2, 'text-anchor': 'middle'}, '이 조건에 맞는 팀이 없습니다.'));
@@ -405,11 +450,11 @@
         chart.setAttribute('aria-label', '조건에 맞는 팀이 없습니다.');
         return;
       }
-      legend.append(el('span', {class: 'key'}, el('i', {style: `background:${color}`}), `${name} ${curve.teams}팀`));
+      legend.append(el('span', {class: 'key'}, el('i'), `${name} ${curve.teams}팀`));
       if (key !== REFERENCE) {
         legend.append(el('span', {class: 'key comparison'}, el('i', {style: `border-color:${COLORS.reference}`}), `전체 ${reference.teams}팀`));
       }
-      legend.append(el('span', {class: 'key band'}, el('i', {style: `background:${color}`}), '95% 신뢰구간'));
+      legend.append(el('span', {class: 'key band'}, el('i'), '95% 신뢰구간'));
 
       const seven = {teams: curve.at_risk[7], ended: curve.ended[7]};
       const tiles = [
@@ -535,6 +580,7 @@
     const empty = $('.finder-empty', root);
     const card = $('.finder-card', root);
     const sourceNote = $('#finder-source', root);
+    const examples = $$('.finder-examples button[data-name]', root);
     // ‘마마무+’와 ‘마마무’를 구별한 뒤, 기호를 생략한 검색도 허용한다.
     const normalize = text => text.normalize('NFKC').trim().toLowerCase();
     const fold = text => text.replace(/[^0-9a-zㄱ-ㆎ가-힣]/g, '');
@@ -598,7 +644,7 @@
       const endLabel = group.ended ? `${end}년 첫 구간 종료` : `${now}년 관찰 종료`;
       const timeline = el('div', {
         class: `timeline ${state}`, role: 'img',
-        style: `--end:${endAt.toFixed(2)}%;--seven:${(700 / span).toFixed(2)}%`,
+        style: `--end:${endAt.toFixed(2)}%;--seven:${(700 / span).toFixed(2)}%;--year:${100 / span}%`,
         'aria-label': `목록의 데뷔 연도 ${group.debut}년, ${endLabel}, 7년 지점은 ${seventh}년`,
       },
         el('span', {class: 'track'}), el('span', {class: 'span'}), el('span', {class: 'mark'}),
@@ -639,6 +685,9 @@
         ? `JYP 공식 데뷔 연도는 2018년입니다. 이 분석은 다른 팀과 같은 방식으로 위키백과 목록의 ${group.debut}년부터 셉니다. `
         : '데뷔 연도는 위키백과 목록을 기준으로 하므로 공식 데뷔 연도와 다를 수 있습니다. ';
       sourceNote.append(el('a', {href: '#s3', text: '선정 기준'}));
+      for (const button of examples) {
+        button.setAttribute('aria-current', String(button.dataset.name === group.ko));
+      }
       card.replaceChildren(
         el('h4', {}, group.ko, group.en !== group.ko && el('span', {text: group.en})),
         el('p', {class: 'finder-tags', text: tags.filter(Boolean).join(' · ')}),
@@ -700,7 +749,7 @@
       const item = event.target.closest('li');
       if (item) choose(matches[[...list.children].indexOf(item)]);
     });
-    for (const chip of $$('.finder-examples button[data-name]', root)) {
+    for (const chip of examples) {
       const group = data.groups.find(item => item.ko === chip.dataset.name);
       if (group) chip.addEventListener('click', () => choose(group));
       else chip.hidden = true;

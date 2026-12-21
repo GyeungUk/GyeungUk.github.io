@@ -56,10 +56,10 @@ class BrowserTests(unittest.TestCase):
                     self.assertEqual(group.locator(".dot-matrix > *:visible").count(), total)
                     self.assertEqual(group.locator(".dot-matrix > .on:visible").count(), ended)
 
-    def test_top_navigation_opens_contents_then_moves_to_section(self):
+    def test_collapsed_contents_open_then_close_on_narrow_screens(self):
         contents = self.page.locator(".toc-inline")
         target = contents.locator('a[href="#s7"]')
-        for width in (320, 390, 1280):
+        for width in (390, 1024):
             with self.subTest(width=width):
                 self.page.set_viewport_size({"width": width, "height": 844})
                 self.assertTrue(target.is_hidden())
@@ -70,6 +70,64 @@ class BrowserTests(unittest.TestCase):
                 self.assertTrue(target.is_hidden())
                 top = self.page.locator("#s7").bounding_box()["y"]
                 self.assertTrue(54 <= top <= 110, top)
+
+    def test_desktop_contents_stay_beside_the_article(self):
+        toc = self.page.locator(".toc-inline")
+        for width, height in ((1280, 800), (1440, 900), (1920, 1080)):
+            with self.subTest(width=width):
+                self.page.set_viewport_size({"width": width, "height": height})
+                toc.locator('a[href="#s7"]').click()
+                self.page.wait_for_selector('.toc-inline a[href="#s7"][aria-current="location"]')
+                self.assertTrue(toc.locator('a[href="#s11"]').is_visible())
+                rect = toc.bounding_box()
+                article = self.page.locator(".story").bounding_box()
+                self.assertGreaterEqual(rect["x"], article["x"] + article["width"])
+                self.assertGreaterEqual(rect["y"], 54)
+                self.assertLessEqual(rect["y"] + rect["height"], height)
+                self.assertTrue(54 <= self.page.locator("#s7").bounding_box()["y"] <= 110)
+                self.page.locator(".topbar .brand").click()
+
+    def test_chapter_indicator_tracks_scroll_and_returns_to_cover(self):
+        self.page.set_viewport_size({"width": 1280, "height": 850})
+        self.page.locator('.topbar a[href="#s7"]').click()
+        self.page.wait_for_selector('.topbar a[href="#s7"][aria-current="location"]')
+        title = self.page.locator(".brand-title")
+        self.assertEqual(title.inner_text(), self.page.locator(".prose:has(#s7) h2").inner_text())
+        self.page.set_viewport_size({"width": 320, "height": 720})
+        self.page.locator("#s10").evaluate("e => e.scrollIntoView()")
+        self.page.wait_for_function("document.querySelector('.toc-link .place').textContent === '10/12'")
+        self.assertTrue(self.page.locator(".toc-link .place").is_visible())
+        self.assertEqual(self.page.locator(".topbar [aria-current]").count(), 0)
+        self.page.evaluate("window.scrollTo(0, 0)")
+        self.page.wait_for_function("document.querySelector('.toc-link .place').textContent === ''")
+        self.assertEqual(title.text_content(), "AI and Data Analysis Practice")
+
+    def test_cover_disc_and_metric_rings_do_not_cover_text(self):
+        for width in (320, 390, 640, 641, 881, 1050, 1280, 1366, 1440, 1920):
+            with self.subTest(width=width):
+                self.page.set_viewport_size({"width": width, "height": 850})
+                overlaps = self.page.locator(".disc").evaluate("""disc => {
+                    const d = disc.getBoundingClientRect();
+                    return Array.from(document.querySelectorAll('.lead-copy h1, .byline, .intro')).some(e => {
+                        // 제목 블록의 빈 오른쪽 여백은 빼고 실제 글자 영역만 비교한다.
+                        const nodes = document.createTreeWalker(e, NodeFilter.SHOW_TEXT);
+                        const r = document.createRange();
+                        while (nodes.nextNode()) {
+                            r.selectNodeContents(nodes.currentNode);
+                            if ([...r.getClientRects()].some(t => t.width > 1 && t.right > d.left &&
+                                t.bottom > d.top && t.top < d.bottom)) return true;
+                        }
+                        return false;
+                    });
+                }""")
+                self.assertFalse(overlaps)
+                self.assertLessEqual(self.page.evaluate("document.documentElement.scrollWidth"), width)
+        rings = self.page.locator(".metrics .meter")
+        self.assertEqual(rings.count(), 3)
+        for ring in rings.all():
+            progress = ring.locator("circle").last
+            self.assertEqual(progress.evaluate("e => e.pathLength.baseVal"), 100)
+            self.assertEqual(progress.get_attribute("stroke-dasharray"), ring.inner_text().strip("%") + " 100")
 
     def test_short_route_leads_to_each_calculation_then_exercises(self):
         steps = self.page.locator(".route-step")
