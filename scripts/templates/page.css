@@ -131,7 +131,7 @@ body:has(.toc-inline:popover-open) .toc-link::after { transform:rotate(225deg); 
 .toc-inline { color:var(--body); background:var(--paper); padding:1rem 0; }
 .toc-inline ol {
   display:grid; grid-auto-flow:column; grid-template-rows:repeat(4,auto); column-gap:3%;
-  margin:0 auto; width:var(--canvas,min(100% - 3rem,62rem)); padding:0;
+  margin:0 auto; width:min(100% - 3rem, var(--frame)); padding:0;
   list-style:none; counter-reset:chapters;
 }
 .toc-inline li { counter-increment:chapters; }
@@ -488,22 +488,24 @@ dialog.zoom img { display:block; max-width:none; }
   .disc-surface { transition:transform 1.25s cubic-bezier(.2,.7,.18,1); }
   .disc:hover .disc-surface { transform:rotate(47deg); }
 }
-/* 표지는 두 비율과 그 해설을 위에서 아래로 읽는다. */
+/* 데스크톱의 상단 메뉴부터 출처까지 한 가지 폭을 쓴다. */
 @media screen and (min-width:881px) {
-  :root { --canvas:min(92%,57rem); --reading:41rem; --body:#37393e; }
+  :root { --frame:41rem; --text:100%; --body:#37393e; }
   body { -webkit-font-smoothing:antialiased; }
-  .topbar nav { width:var(--canvas); gap:clamp(1rem,1.65vw,1.7rem); font-size:.86rem; }
-  .topbar .brand { font-size:.94rem; font-weight:550; }
-  .hero { width:min(90%,51rem); padding-top:clamp(1.55rem,4.2vh,2.75rem); }
-  .lead-copy { --disc-size:clamp(9rem,24vh,13rem); margin:0 0 clamp(1.3rem,3.4vh,2.2rem); }
+  .topbar nav { width:min(100% - 3rem, var(--frame)); gap:.9rem; font-size:.83rem; }
+  .topbar .brand { gap:.5rem; font-size:.88rem; font-weight:550; }
+  #code-mode button { padding-inline:.64em; }
+  .toc-inline a { gap:.45rem; font-size:.87rem; }
+  .hero { padding-top:clamp(1.55rem,4.2vh,2.75rem); }
+  .lead-copy { --disc-size:clamp(8rem,22vh,10rem); margin:0 0 clamp(1.3rem,3.4vh,2.2rem); }
   .disc { right:calc(14.5% - var(--disc-size)/2); }
-  .lead-copy h1 { font-size:clamp(2.7rem,7vh,3.2rem); font-weight:650; letter-spacing:-.036em; }
+  .lead-copy h1 { font-size:clamp(2.7rem,7vh,3.2rem); font-weight:650; letter-spacing:-.036em; max-width:68%; }
   .lead-copy .intro { max-width:68%; font-size:1.04rem; font-weight:400; line-height:1.75; letter-spacing:normal; }
   .lead-copy .byline { font-size:.94rem; margin-block:.65rem 1rem; }
   .hero .dot-cover { margin:0; }
   .dot-groups { grid-template-columns:1fr; gap:clamp(1.1rem,3vh,2rem); }
   .sample {
-    display:grid; grid-template-columns:12rem minmax(0,1fr); grid-template-rows:repeat(3,auto);
+    display:grid; grid-template-columns:10.5rem minmax(0,1fr); grid-template-rows:repeat(3,auto);
     align-items:center;
   }
   .dot-label { font-size:1rem; color:var(--ink); }
@@ -517,7 +519,7 @@ dialog.zoom img { display:block; max-width:none; }
   .hero .takeaway { margin-top:1.3rem; max-width:100%; color:var(--muted); font-size:1rem; }
   .hero .takeaway strong { display:block; margin-bottom:.25rem; font-size:1.1rem; font-weight:600; line-height:1.4; letter-spacing:-.015em; }
   .hero .all-years { margin:.24rem 0 1.5rem; }
-  .guide-section li a { font-size:1rem; }
+  .guide-section li a { font-size:.94rem; }
   .guide-section li a::before { font-size:.83rem; }
 
   /* 본문 크기와 한 줄 길이를 함께 유지하고, 문단 사이는 한 줄 안의 행간보다 넓힌다. */
@@ -535,8 +537,8 @@ dialog.zoom img { display:block; max-width:none; }
 @media screen and (min-width:881px) and (forced-colors:none) {
   main {
     background:
-      radial-gradient(ellipse 20rem 14rem at calc(50% + 18rem) 5rem,#ffdcc984,transparent),
-      radial-gradient(ellipse 17rem 14rem at calc(50% + 23rem) 9rem,#f9cede80,transparent);
+      radial-gradient(ellipse 18rem 13rem at calc(50% + 14rem) 5rem,#ffdcc984,transparent),
+      radial-gradient(ellipse 15rem 13rem at calc(50% + 18rem) 9rem,#f9cede80,transparent);
   }
   .soundwave { display:block; position:absolute; right:-3%; top:50%; transform:translateY(-50%); width:35%; opacity:.48; pointer-events:none; }
 }
@@ -544,15 +546,9 @@ dialog.zoom img { display:block; max-width:none; }
   .lead-copy .byline { margin-block:.5rem .75rem; }
 }
 
-/* 문장, 일반 표, 코드 제목의 왼쪽을 맞춘다. 그림과 나란히 비교하는 출력에만 폭을 더 준다. */
-@media screen and (min-width:1050px) {
-  :root { --text:100%; }
-  .page { border-top:0; width:var(--canvas); }
-  .site-footer div { width:var(--reading); }
-  .story { container:article / inline-size; }
-  .story > :is(.prose,.jp-CodeCell,.deep-dive,.route-step) { max-width:var(--reading); }
-  .story > .jp-CodeCell:has(figure),
-  .story > .jp-CodeCell:not(.celltag_fold):has(details[open]) { max-width:100%; }
+/* 코드나 부록을 펼쳐도 문단, 표, 그림과 해설의 좌우 끝을 유지한다. */
+@media screen and (min-width:881px) {
+  .page { border-top:0; }
   .prose:has(#s1) > p:last-child { font-size:.94em; color:var(--muted); }
   .prose:has(+ .jp-CodeCell) > p:last-child { margin-bottom:.5em; }
   .prose > table { margin-block:.9rem 1.2rem; }
@@ -561,6 +557,8 @@ dialog.zoom img { display:block; max-width:none; }
   .story .jp-RenderedHTML { width:100%; }
   .story :is(pre,details.code > summary) { font-size:.88rem; }
   .story table.dataframe { font-size:.9rem; }
+  .dive-body .dataframe :is(th,td) { padding-inline:.55rem; }
+  .dive-body .dataframe th { white-space:normal; text-wrap:balance; }
   .story > .jp-CodeCell:not(.celltag_fold) pre { white-space:pre-wrap; overflow-wrap:anywhere; }
   /* 긴 준비·작도 코드는 안에서 넘겨 읽는다. 인쇄할 때는 전체 높이를 쓴다. */
   .celltag_fold details.code pre {
@@ -570,22 +568,16 @@ dialog.zoom img { display:block; max-width:none; }
   }
 
   .guide-section { border-bottom:1px solid var(--rule); }
-  figure.chart img { max-width:min(51rem,91vh); }
-}
-/* 코드·결과와 그래프·해설을 한 화면 안에서 대조할 수 있게 한다. */
-@container article (min-width:45.5rem) {
-  .story > .jp-CodeCell:not(.celltag_fold):has(> details[open] + .jp-Cell-outputWrapper) {
-    display:grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr); gap:3.2%; align-items:center;
-  }
-  .story > .jp-CodeCell:not(.celltag_fold) > :is(details,.jp-Cell-outputWrapper) { min-width:0; margin-inline:0; }
-  .story > .jp-CodeCell:not(.celltag_fold) > details:only-child { max-width:36rem; }
-  .story > .jp-CodeCell:not(.celltag_fold):has(> details[open]) .jp-OutputArea-child { margin:0; }
+  figure.chart { margin-block:1rem 1.4rem; }
+  figure.chart img { max-width:100%; }
+  figure.chart figcaption { margin-top:.65rem; font-size:.9rem; }
+  figure.chart figcaption b { color:var(--ink); }
+  .prose.metrics li { font-size:.95rem; }
   /* 출력이 짧은 텍스트 하나뿐이면 코드 제목 옆에 둔다. */
   .story > .jp-CodeCell:has(> details:not([open])):has(.jp-OutputArea-child:only-child > .jp-RenderedText) {
     display:flex; gap:1.25rem; align-items:center;
   }
   .story > .jp-CodeCell:has(.jp-RenderedText) > details.code:not([open]) { margin-inline:0; }
-  .story > .jp-CodeCell:has(figure) > details.code { max-width:var(--reading); margin-inline:auto; }
   .story > .jp-CodeCell:has(> details:not([open])) .jp-OutputArea-child:only-child:has(> .jp-RenderedText) { margin:0; }
   .story > .jp-CodeCell .jp-RenderedText pre {
     color:var(--ink); font:550 .98em/1.5 var(--sans); font-variant-numeric:tabular-nums;
@@ -596,19 +588,7 @@ dialog.zoom img { display:block; max-width:none; }
   }
   .story > .celltag_yearsummary table { table-layout:fixed; }
   .story > .celltag_yearsummary th:first-child { width:12%; }
-  .jp-CodeCell figure.chart {
-    display:grid; grid-template-columns:minmax(0,2.25fr) minmax(0,1fr); gap:4%; align-items:center;
-    margin-block:.85rem 1.4rem;
-  }
-  figure.chart figcaption {
-    display:block; font-size:clamp(.98rem,1.47cqi,1.15rem); border:0; padding:0; margin:0; line-height:1.72;
-  }
-  figure.chart figcaption b { display:block; margin-bottom:.44rem; color:var(--ink); font-size:1.2em; }
-  .chart button { display:block; margin:1rem 0 0; font-size:.91rem; }
-  .prose.metrics li { font-size:.95rem; }
-  .prose.metrics li strong.meter { width:min(77%,clamp(7.6rem,15cqi,10rem)); font-size:clamp(1.62rem,3.2cqi,2.13rem); }
-}
-@container article (min-width:56rem) {
+
   /* 4절의 코드가 닫혀 있으면 네 연대를 한 줄에서 비교한다. */
   .celltag_decades:has(details:not([open])) table { display:block; }
   .celltag_decades:has(details:not([open])) thead { position:absolute; clip-path:inset(50%); }
@@ -627,11 +607,7 @@ dialog.zoom img { display:block; max-width:none; }
   [id="cell-id=seven-by-hand"] + .prose td:last-child { font-weight:650; }
   [id="cell-id=seven-by-hand"] + .prose tr:last-child td:last-child { color:var(--seven); }
 
-  /* 9절의 예측 코드는 출력이 따로 없어 그 다음 해설을 옆에 둔다. */
-  .story > [id="cell-id=predict-fit"]:has(details[open]) { float:left; width:47%; margin:0 4% 1rem 0; }
-  [id="cell-id=predict-fit"]:has(details[open]) + .prose { display:flow-root; max-width:none; }
-  [id="cell-id=predict-fit"]:has(details[open]) + .prose h3 { margin-top:1.25rem; }
-  .celltag_confusion { clear:both; }
+  /* 9절의 정답 수와 혼동행렬은 같은 본문 폭 안에서 비교한다. */
   .celltag_confusion .jp-OutputArea { display:grid; grid-template-columns:47% 49%; column-gap:4%; align-items:center; }
   .celltag_confusion .jp-OutputArea .jp-OutputArea-child { min-width:0; margin-top:.1rem; }
   .celltag_confusion .dataframe :is(td,th) { padding-block:.4rem; }

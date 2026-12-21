@@ -136,35 +136,13 @@ dialog.zoom.fitted img { width:100%; max-height:inherit; object-fit:contain; }
 .km-stats div:last-child dd { color:var(--seven); }
 .km-legend .comparison i { height:0; border-top:2px dashed; }
 
-/* 넓은 본문에서는 왼쪽의 조건을 바꿔도 오른쪽 결과가 한눈에 보이게 한다. */
-@container (min-width:45.5rem) {
-  .js .widget .live { display:grid; column-gap:4cqi; align-items:start; }
-  #group-finder .live {
-    grid-template-columns:minmax(19.5rem,38fr) minmax(0,62fr);
-    grid-template-areas:"hint result" "query result" "examples result" "source result";
-    grid-template-rows:auto auto auto 1fr;
-  }
-  #group-finder .widget-note { grid-area:hint; text-wrap:balance; }
-  .finder-search { grid-area:query; gap:.5rem; }
-  .finder-search button { padding-inline:.9rem; }
-  .finder-examples { grid-area:examples; display:grid; grid-template-columns:repeat(3,1fr); gap:0; margin-block:.5rem 0; }
-  #finder-source { grid-area:source; margin-top:1rem; }
-  .finder-card, .finder-empty { grid-area:result; }
-  .finder-empty { align-self:stretch; align-content:center; margin:0; padding:1.55rem; background:var(--soft); border-radius:1.3rem; }
-
-  #km-explorer .live {
-    grid-template-columns:clamp(14rem,26cqi,18rem) minmax(0,1fr);
-    grid-template-areas:"hint hint" "filters chart" "stats chart" "table table";
-    grid-template-rows:auto auto 1fr auto;
-  }
-  #km-explorer .widget-note { grid-area:hint; }
-  .km-controls { grid-area:filters; grid-template-columns:1fr; }
-  .km-stats { grid-area:stats; grid-template-columns:1fr; margin:1.3rem 0 0; text-align:left; }
-  .km-stats div { display:flex; align-items:baseline; justify-content:space-between; border-top:1px solid var(--rule); padding-block:.36rem; }
-  .km-stats div + div { border-left:0; }
-  .km-stats dd { margin:0; font-size:1.42rem; }
-  .km-visual { grid-area:chart; }
-  .km-table { grid-area:table; }
+/* 본문 안에서 조건을 고르고 같은 폭의 결과를 바로 아래에서 읽는다. */
+@media screen and (min-width:881px) {
+  .widget { padding-block:1.25rem 1rem; }
+  .widget h3 { font-size:1.35rem; letter-spacing:-.025em; }
+  .widget-note { margin-bottom:.9rem; }
+  .km-stats { margin:1rem 0; }
+  .km-stats dd { font-size:1.7rem; }
 }
 
 @media (hover:hover) {

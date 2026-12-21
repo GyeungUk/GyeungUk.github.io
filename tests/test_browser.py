@@ -128,13 +128,11 @@ class BrowserTests(unittest.TestCase):
             with self.subTest(width=width):
                 self.page.set_viewport_size({"width": width, "height": height})
                 self.page.evaluate("window.scrollTo(0, 0)")
-                hero = self.page.locator(".hero").bounding_box()
-                rem = self.page.evaluate("parseFloat(getComputedStyle(document.documentElement).fontSize)")
-                self.assertTrue(48 * rem <= hero["width"] <= 52 * rem)
-                for selector in (".hero", ".topbar nav", ".page", ".site-footer div"):
+                heading = self.page.locator(".prose h2").first.bounding_box()
+                for selector in (".hero", ".topbar nav", "#guide", ".page", ".site-footer div"):
                     section = self.page.locator(selector).bounding_box()
-                    self.assertAlmostEqual(section["x"] * 2 + section["width"], width, delta=1)
-                    self.assertLessEqual(section["width"], 58 * rem)
+                    self.assertAlmostEqual(section["x"], heading["x"], delta=1)
+                    self.assertAlmostEqual(section["width"], heading["width"], delta=1)
                 for selector in (".dot-stat", ".dot-count", ".dot-matrix"):
                     pair = self.page.locator(selector)
                     a, b = pair.first.bounding_box(), pair.last.bounding_box()
@@ -151,7 +149,7 @@ class BrowserTests(unittest.TestCase):
                 self.assertNotEqual(*fills)
 
     def test_desktop_narrative_follows_one_centered_column(self):
-        for width in (1050, 1280, 1512, 1920, 2560):
+        for width in (881, 1050, 1280, 1512, 1920, 2560):
             with self.subTest(width=width):
                 self.page.set_viewport_size({"width": width, "height": 900})
                 story = self.page.locator(".story")
@@ -166,27 +164,54 @@ class BrowserTests(unittest.TestCase):
                 self.assertGreater(len(offsets), 50)
                 self.assertLess(max(offsets) - min(offsets), 1)
 
-    def test_desktop_code_and_controls_sit_next_to_their_results(self):
+    def test_desktop_margins_hold_with_code_and_appendices_open(self):
+        self.page.set_viewport_size({"width": 1512, "height": 710})
+        self.page.locator(".deep-dive").evaluate_all("items => items.forEach(e => e.open = true)")
+        for mode in ("none", "key", "all"):
+            self.choose_code_mode(mode)
+            with self.subTest(mode=mode):
+                # 그림과 위젯, 펼친 코드가 본문 양쪽으로 튀어나오지 않아야 한다.
+                outside = self.page.locator(".story").evaluate("""story => {
+                    const column = story.querySelector('.prose h2').getBoundingClientRect();
+                    const blocks = story.querySelectorAll(
+                        ':scope > *, .prose > :is(p,h3,table), .jp-CodeCell, details.code[open], ' +
+                        'figure.chart, figure.chart img, figure.chart figcaption'
+                    );
+                    return [...blocks].filter(el => {
+                        const rect = el.getBoundingClientRect();
+                        return rect.height && (Math.abs(rect.left - column.left) > 1 ||
+                                               Math.abs(rect.right - column.right) > 1);
+                    }).map(el => el.id || el.className || el.tagName);
+                }""")
+                self.assertEqual(outside, [])
+                self.assertEqual(self.page.locator("figure.chart img:visible").count(), 10)
+                self.assertTrue(self.page.locator(".jp-RenderedHTML").evaluate_all(
+                    "tables => tables.every(t => t.scrollWidth <= t.clientWidth + 1)"))
+
+    def test_desktop_results_and_captions_follow_their_controls(self):
+        self.page.set_viewport_size({"width": 1280, "height": 900})
         self.choose_code_mode("key")
         pairs = [
             (".celltag_decades details", ".celltag_decades .jp-Cell-outputWrapper"),
             ('[id="cell-id=predict-fit"] details', '[id="cell-id=predict-fit"] + .prose'),
-            (".celltag_confusion .jp-RenderedText", ".celltag_confusion table"),
             (".finder-search", ".finder-card"),
             (".km-controls", ".km-visual"),
             ("figure.chart .chart-scroll", "figure.chart figcaption"),
         ]
         for width in (1280, 1440, 1920):
             self.page.set_viewport_size({"width": width, "height": 900})
-            for left, right in pairs:
-                with self.subTest(width=width, control=left):
-                    control = self.page.locator(left).first.bounding_box()
-                    result = self.page.locator(right).first.bounding_box()
-                    self.assertLess(control["x"] + control["width"], result["x"])
-                    self.assertLess(control["y"], result["y"] + result["height"])
-                    self.assertLess(result["y"], control["y"] + control["height"])
-                    story = self.page.locator(".story").bounding_box()
-                    self.assertLessEqual(result["x"] + result["width"], story["x"] + story["width"] + 1)
+            for before, after in pairs:
+                with self.subTest(width=width, control=before):
+                    control = self.page.locator(before).first.bounding_box()
+                    result = self.page.locator(after).first.bounding_box()
+                    self.assertLessEqual(control["y"] + control["height"], result["y"])
+                    self.assertAlmostEqual(control["x"], result["x"], delta=1)
+                    self.assertAlmostEqual(control["width"], result["width"], delta=1)
+            scores = self.page.locator(".celltag_confusion .jp-RenderedText").bounding_box()
+            matrix = self.page.locator(".celltag_confusion table").bounding_box()
+            self.assertLess(scores["x"] + scores["width"], matrix["x"])
+            self.assertLess(scores["y"], matrix["y"] + matrix["height"])
+            self.assertLess(matrix["y"], scores["y"] + scores["height"])
 
     def test_chapter_indicator_tracks_scroll_and_returns_to_cover(self):
         self.page.set_viewport_size({"width": 1280, "height": 850})
