@@ -71,21 +71,57 @@ class BrowserTests(unittest.TestCase):
                 top = self.page.locator("#s7").bounding_box()["y"]
                 self.assertTrue(54 <= top <= 110, top)
 
-    def test_desktop_contents_stay_beside_the_article(self):
+    def test_desktop_contents_open_only_on_request_and_preserve_reading_position(self):
         toc = self.page.locator(".toc-inline")
+        button = self.page.locator(".topbar .toc-link")
         for width, height in ((1280, 800), (1440, 900), (1920, 1080)):
             with self.subTest(width=width):
                 self.page.set_viewport_size({"width": width, "height": height})
-                toc.locator('a[href="#s7"]').click()
-                self.page.wait_for_selector('.toc-inline a[href="#s7"][aria-current="location"]')
-                self.assertTrue(toc.locator('a[href="#s11"]').is_visible())
+                self.assertTrue(toc.is_hidden())
+                self.assertEqual(self.page.locator(".story").bounding_box()["width"],
+                                 self.page.locator(".page").bounding_box()["width"])
+                button.click()
+                self.assertEqual(toc.locator("a:visible").count(), 12)
                 rect = toc.bounding_box()
-                article = self.page.locator(".story").bounding_box()
-                self.assertGreaterEqual(rect["x"], article["x"] + article["width"])
-                self.assertGreaterEqual(rect["y"], 54)
+                self.assertGreaterEqual(rect["y"], self.page.locator(".topbar").bounding_box()["height"] - 1)
                 self.assertLessEqual(rect["y"] + rect["height"], height)
+                toc.locator('a[href="#s7"]').click()
+                self.assertTrue(toc.is_hidden())
                 self.assertTrue(54 <= self.page.locator("#s7").bounding_box()["y"] <= 110)
+                before = self.page.evaluate("scrollY")
+                # locator.click()은 고정된 상단 버튼도 화면 중앙으로 스크롤하고 나서 클릭한다.
+                # 실제로 보이는 버튼의 좌표를 눌러 목차 자체가 글을 움직이는지 확인한다.
+                rect = button.bounding_box()
+                point = (rect["x"] + rect["width"] / 2, rect["y"] + rect["height"] / 2)
+                self.page.mouse.click(*point)
+                self.page.wait_for_selector('.toc-inline a[href="#s7"][aria-current="location"]')
+                self.assertEqual(before, self.page.evaluate("scrollY"))
+                self.page.keyboard.press("Escape")
+                self.assertTrue(toc.is_hidden())
+                self.assertEqual(before, self.page.evaluate("scrollY"))
+                self.page.mouse.click(*point)
+                self.assertTrue(toc.is_visible())
+                self.page.mouse.click(10, height - 20)
+                self.assertTrue(toc.is_hidden())
+                self.assertEqual(before, self.page.evaluate("scrollY"))
                 self.page.locator(".topbar .brand").click()
+
+    def test_contents_keyboard_navigation_and_bookmark(self):
+        self.page.set_viewport_size({"width": 1440, "height": 900})
+        toc = self.page.locator("#contents")
+        button = self.page.locator(".toc-link")
+        button.focus()
+        self.page.keyboard.press("Enter")
+        self.page.keyboard.press("Tab")
+        self.assertTrue(toc.locator("a").first.evaluate("e => document.activeElement === e"))
+        self.page.keyboard.press("Escape")
+        self.assertTrue(button.evaluate("e => document.activeElement === e"))
+        self.page.goto(self.url + "#contents")
+        toc.wait_for(state="visible")
+        toc.locator('a[href="#s5"]').click()
+        self.assertTrue(toc.is_hidden())
+        self.assertTrue(self.page.url.endswith("#s5"))
+        self.assertTrue(54 <= self.page.locator("#s5").bounding_box()["y"] <= 110)
 
     def test_desktop_comparison_keeps_balanced_margins_and_equal_dot_sizes(self):
         for width, height in ((1280, 800), (1366, 768), (1440, 900), (1536, 864), (1920, 1080), (2560, 1440)):
@@ -126,7 +162,8 @@ class BrowserTests(unittest.TestCase):
                     self.assertLess(control["x"] + control["width"], result["x"])
                     self.assertLess(control["y"], result["y"] + result["height"])
                     self.assertLess(result["y"], control["y"] + control["height"])
-                    self.assertLessEqual(result["x"] + result["width"], self.page.locator(".toc-inline").bounding_box()["x"])
+                    story = self.page.locator(".story").bounding_box()
+                    self.assertLessEqual(result["x"] + result["width"], story["x"] + story["width"] + 1)
 
     def test_chapter_indicator_tracks_scroll_and_returns_to_cover(self):
         self.page.set_viewport_size({"width": 1280, "height": 850})

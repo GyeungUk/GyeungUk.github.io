@@ -41,7 +41,7 @@
 <svg class="audio-mark" aria-hidden="true" width="27" height="26" viewBox="0 0 27 26" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"><path d="M2.5 11v4m5.5-9v14m5.5-17v20M19 8v10m5.5-8v6"/></svg>
 <span class="brand-title">AI and Data Analysis Practice</span>
 </a>
-<a class="toc-link" href="#contents">목차<span class="place" aria-hidden="true"></span></a>
+<button type="button" class="toc-link" popovertarget="contents">목차<span class="place" aria-hidden="true"></span></button>
 {% if resources.reading_guide %}<a class="optional" href="#guide">핵심 읽기</a>{% endif %}
 <a href="#s7">7년 비교</a>
 <a class="optional" href="#s9">예측</a>
@@ -99,14 +99,13 @@
 {% elif 'story-contents' in tags %}
 </header>
 <div class="page">
-<details class="toc-inline" aria-label="목차">
-<summary id="contents">전체 목차 ({{ resources.toc | length }}개 절)</summary>
+<nav class="toc-inline" id="contents" popover="auto" aria-label="전체 목차">
 <ol>
 {% for section in resources.toc %}
 <li><a href="#{{ section.id }}">{{ section.title | e }}</a></li>
 {% endfor %}
 </ol>
-</details>
+</nav>
 <article class="story">
 {% elif 'widget-finder' in tags %}
 {% include 'group_finder.html.j2' %}

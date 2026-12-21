@@ -90,7 +90,7 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
   --seven:#ce364f; --teal:#007d73; --plum:#7856b6;
   --bar:#cbd3df; --neutral:#b7bbc3; --tint:#e9f3ff;
   --rule:#d9d9df; --wash:#f3f4f6; --soft:#f7f7f9; --paper:#fff;
-  --text:39rem; --frame:46rem;
+  --text:39rem; --frame:46rem; --nav-height:3.15rem;
   --sans:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard Variable",Pretendard,"Segoe UI","Noto Sans KR","Malgun Gothic",system-ui,sans-serif;
   --mono:"SFMono-Regular","Cascadia Mono",Consolas,"D2Coding",monospace;
   color-scheme:light;
@@ -116,11 +116,18 @@ button { font:inherit; }
 
 /* ── 상단 막대 ── */
 .topbar { position:sticky; top:0; z-index:10; background:rgb(255 255 255 / .93); backdrop-filter:saturate(150%) blur(18px); border-bottom:1px solid #e3e3e6; }
-.topbar nav { display:flex; align-items:center; gap:1.6rem; width:min(100% - 3rem, 62rem); min-height:3.12rem; margin:auto; font-size:.82rem; }
-.topbar a { flex:none; line-height:3.15rem; color:var(--body); font-weight:500; white-space:nowrap; }
+.topbar nav { display:flex; align-items:center; gap:1.6rem; width:min(100% - 3rem, 62rem); min-height:var(--nav-height); margin:auto; font-size:.82rem; }
+.topbar a, .toc-link { flex:none; line-height:3.15rem; color:var(--body); font-weight:500; white-space:nowrap; }
 .topbar .brand { display:flex; align-items:center; gap:.65rem; flex:0 1 auto; min-width:0; margin-right:auto; color:var(--ink); font-size:1.04rem; font-weight:600; letter-spacing:-.025em; }
 .brand-title { overflow:hidden; text-overflow:ellipsis; }
 .audio-mark { color:var(--seven); flex:none; }
+.toc-link { padding:0; border:0; background:none; font-size:inherit; cursor:pointer; }
+.toc-link::after {
+  content:""; display:inline-block; width:.4em; height:.4em; margin-left:.55em;
+  vertical-align:.2em; transform:rotate(45deg); border:solid currentColor; border-width:0 1.5px 1.5px 0;
+}
+.toc-link:hover, body:has(.toc-inline:popover-open) .toc-link { color:var(--accent); }
+body:has(.toc-inline:popover-open) .toc-link::after { transform:rotate(225deg); vertical-align:0; }
 .toc-link .place { display:none; }
 .topbar a[aria-current] { color:var(--accent); font-weight:650; }
 #code-mode { flex:none; width:auto; max-width:9rem; color:var(--accent); background:transparent; font:inherit; font-weight:500; border:0; padding:.4rem .05rem; cursor:pointer; }
@@ -198,10 +205,45 @@ button { font:inherit; }
 
 /* ── 목차와 본문 ── */
 .page { border-top:1px solid var(--rule); }
-.toc-inline { max-width:var(--text); margin:1.2rem auto 0; }
-.toc-inline summary { min-height:44px; padding:.5rem 0; color:var(--accent); font-size:.9rem; font-weight:500; cursor:pointer; }
-.toc-inline ol { margin:.2rem 0 .9rem; padding-left:2.4rem; }
-.toc-inline li { margin:.3rem 0; }
+/* 목차는 상단 막대 아래에서만 펼쳐진다. 본문의 폭과 스크롤 위치는 바뀌지 않는다. */
+.toc-inline { color:var(--body); background:var(--paper); padding:1rem 0; }
+.toc-inline ol {
+  display:grid; grid-auto-flow:column; grid-template-rows:repeat(4,auto); column-gap:3%;
+  margin:0 auto; width:var(--canvas,min(100% - 3rem,62rem)); padding:0;
+  list-style:none; counter-reset:chapters;
+}
+.toc-inline li { counter-increment:chapters; }
+.toc-inline a {
+  display:flex; align-items:center; gap:.72rem; min-height:2.85rem; padding:.45rem 0;
+  line-height:1.45; font-size:clamp(.9rem,1.14vw,1.05rem); font-weight:500; letter-spacing:-.02em; color:var(--body);
+}
+.toc-inline a::before {
+  content:counter(chapters,decimal-leading-zero); flex:none; width:1.4rem; color:var(--muted);
+  font-size:.84em; font-variant-numeric:tabular-nums;
+}
+.toc-inline a:is(:hover,[aria-current]), .toc-inline a:is(:hover,[aria-current])::before { color:var(--accent); text-decoration:none; }
+.toc-inline a[aria-current] { font-weight:650; }
+.toc-inline a[aria-current]::after {
+  content:""; width:.4rem; height:.4rem; flex:none; background:currentColor; border-radius:50%;
+}
+:is(.toc-inline,.topbar) a:is([href="#s4"],[href="#s5"],[href="#s6"]) { --accent:var(--teal); }
+:is(.toc-inline,.topbar) a:is([href="#s7"],[href="#s8"],[href="#s11"]) { --accent:var(--seven); }
+:is(.toc-inline,.topbar) a:is([href="#s9"],[href="#s10"]) { --accent:var(--plum); }
+@supports selector(:popover-open) {
+  .toc-inline {
+    position:fixed; inset:calc(var(--nav-height) + 2px) 0 auto; margin:0; width:100%; border:none;
+    max-height:calc(100dvh - var(--nav-height) - 1rem); overflow-y:auto; overscroll-behavior:contain;
+    padding-block:1.1rem 1.35rem; border-bottom:1px solid var(--rule); box-shadow:0 15px 30px -16px #171c3826;
+  }
+  .toc-inline::backdrop { background:linear-gradient(transparent calc(var(--nav-height) + 2px),#16161d0d 50%); }
+}
+@media (max-width:880px) {
+  .toc-inline ol { grid-template-rows:repeat(6,auto); }
+}
+@media (max-width:575px) {
+  .toc-inline ol { display:block; width:calc(100% - 2.5rem); }
+  .toc-inline { padding-block:.4rem; }
+}
 .story { min-width:0; padding:0 0 4rem; }
 .story > * { max-width:var(--text); margin-inline:auto; }
 /* 코드와 글은 같은 폭으로 맞추고 넓은 표와 그림에만 양쪽 여백을 쓴다. */
@@ -369,7 +411,7 @@ dialog.zoom img { display:block; max-width:none; }
   }
   .prose ul, .prose ol { margin-bottom:1.15em; }
   .topbar nav { gap:.4rem; font-size:clamp(.78rem,3.5vw,.88rem); }
-  .topbar a { line-height:3rem; }
+  .topbar a, .toc-link { line-height:3rem; }
   .topbar nav, .page, .hero, .site-footer div { width:calc(100% - 2.5rem); }
   .lead-copy h1 { font-size:clamp(1.91rem,9.2vw,3rem); letter-spacing:-.05em; }
   .lead-copy .byline { margin-top:.85rem; font-size:.8rem; gap:.25rem .65rem; margin-bottom:1.2rem; }
@@ -523,9 +565,9 @@ dialog.zoom img { display:block; max-width:none; }
 }
 /* 표지, 본문, 목차와 바닥글의 바깥선을 맞춘다. 긴 문장에만 별도로 길이 제한을 둔다. */
 @media screen and (min-width:1050px) {
-  :root { --canvas:min(83%,86rem); --text:100%; }
+  :root { --canvas:min(83%,86rem); --text:100%; --nav-height:3.5rem; }
   .topbar nav, .site-footer div { width:var(--canvas); }
-  .topbar nav { font-size:clamp(.86rem,1vw,.95rem); gap:clamp(1.5rem,2.5vw,3rem); min-height:3.5rem; }
+  .topbar nav { font-size:clamp(.86rem,1vw,.95rem); gap:clamp(1.5rem,2.5vw,3rem); }
   .hero {
     width:var(--canvas); padding-top:clamp(2rem,5vh,4rem);
     display:grid; grid-template-columns:minmax(0,2fr) minmax(0,1fr); column-gap:7%;
@@ -547,12 +589,8 @@ dialog.zoom img { display:block; max-width:none; }
   .hero .all-years > summary { font-size:clamp(.95rem,1.18vw,1.1rem); }
   .guide-section li a { font-size:clamp(.96rem,1.27vw,1.2rem); }
   .guide-section li a::before { font-size:.83rem; }
-  .page {
-    border-top:0;
-    display:grid; grid-template-columns:minmax(0, 1fr) clamp(13.5rem,17.5vw,18rem);
-    column-gap:4.8%; width:var(--canvas);
-  }
-  .story { grid-row:1; grid-column:1; container:article / inline-size; font-size:clamp(1rem,1.25vw,1.12rem); }
+  .page { border-top:0; width:var(--canvas); }
+  .story { container:article / inline-size; font-size:clamp(1rem,1.25vw,1.12rem); }
   .prose > :is(p,ul,ol,blockquote) { max-width:54em; }
   .prose.metrics > ul { max-width:none; }
   .prose h2 { font-size:clamp(2.2rem,3vw,2.95rem); }
@@ -560,44 +598,6 @@ dialog.zoom img { display:block; max-width:none; }
   .story .jp-RenderedHTML { width:100%; }
   .story :is(pre,details.code > summary) { font-size:clamp(.85rem,1.02vw,.98rem); }
   .story table.dataframe { font-size:clamp(.9rem,1.13vw,1.03rem); }
-  .toc-inline {
-    grid-row:1; grid-column:2; align-self:start; position:sticky; top:5.35rem;
-    width:100%; max-height:calc(100vh - 6.4rem); overflow-y:auto; margin:2.25rem 0 1.5rem;
-    scrollbar-width:thin;
-  }
-  .toc-inline summary {
-    display:flex; align-items:center; justify-content:space-between; list-style:none; padding:.32rem 0 .56rem;
-    border-bottom:1px solid var(--rule); color:var(--ink); font-weight:620; font-size:.95rem;
-  }
-  .toc-inline summary::-webkit-details-marker { display:none; }
-  .toc-inline summary::after {
-    content:""; width:.44rem; height:.44rem; margin:0 .25rem; color:var(--muted);
-    border-bottom:1.6px solid; border-right:1.6px solid; transform:rotate(45deg);
-  }
-  .toc-inline[open] summary::after { transform:translateY(.17rem) rotate(225deg); }
-  .toc-inline ol { margin:.6rem 0; padding:0; list-style:none; counter-reset:chapters; }
-  .toc-inline li { margin:0; counter-increment:chapters; }
-  .toc-inline li a {
-    display:flex; align-items:center; gap:.72rem; padding-block:clamp(.38rem,.82vh,.67rem);
-    font-size:clamp(.89rem,1.12vw,1rem); line-height:1.5; letter-spacing:-.024em; color:var(--muted);
-  }
-  .toc-inline li a::before {
-    content:counter(chapters,decimal-leading-zero); width:1.45rem; text-align:center; flex:none;
-    color:#70747d; font-variant-numeric:tabular-nums; font-size:.8rem; font-weight:500;
-  }
-  .toc-inline li a[aria-current], .toc-inline li a:hover { color:var(--accent); text-decoration:none; }
-  .toc-inline li a[aria-current] { font-weight:640; }
-  :is(.toc-inline,.topbar) a:is([href="#s4"],[href="#s5"],[href="#s6"]) { --accent:var(--teal); }
-  :is(.toc-inline,.topbar) a:is([href="#s7"],[href="#s8"],[href="#s11"]) { --accent:var(--seven); }
-  :is(.toc-inline,.topbar) a:is([href="#s9"],[href="#s10"]) { --accent:var(--plum); }
-  .toc-inline li a[aria-current]::before {
-    content:""; height:1rem;
-    background:linear-gradient(currentColor,currentColor) center / 2.5px 100%,
-               linear-gradient(currentColor,currentColor) 26% center / 2.5px 64%,
-               linear-gradient(currentColor,currentColor) 74% center / 2.5px 48%;
-    background-repeat:no-repeat; color:var(--accent);
-  }
-  .toc-inline a:focus-visible { outline-offset:-1px; }
   .story > .jp-CodeCell:not(.celltag_fold) pre { white-space:pre-wrap; overflow-wrap:anywhere; }
 
   .guide-section { border-bottom:1px solid var(--rule); }
@@ -1076,7 +1076,7 @@ dialog.zoom.fitted img { width:100%; max-height:inherit; object-fit:contain; }
 <svg aria-hidden="true" class="audio-mark" fill="none" height="26" stroke="currentColor" stroke-linecap="round" stroke-width="3.4" viewbox="0 0 27 26" width="27"><path d="M2.5 11v4m5.5-9v14m5.5-17v20M19 8v10m5.5-8v6"></path></svg>
 <span class="brand-title">AI and Data Analysis Practice</span>
 </a>
-<a class="toc-link" href="#contents">목차<span aria-hidden="true" class="place"></span></a>
+<button class="toc-link" popovertarget="contents" type="button">목차<span aria-hidden="true" class="place"></span></button>
 <a class="optional" href="#guide">핵심 읽기</a>
 <a href="#s7">7년 비교</a>
 <a class="optional" href="#s9">예측</a>
@@ -1601,8 +1601,7 @@ dialog.zoom.fitted img { width:100%; max-height:inherit; object-fit:contain; }
 </nav>
 </header>
 <div class="page">
-<details aria-label="목차" class="toc-inline">
-<summary id="contents">전체 목차 (12개 절)</summary>
+<nav aria-label="전체 목차" class="toc-inline" id="contents" popover="auto">
 <ol>
 <li><a href="#s1">왜 하필 7년일까?</a></li>
 <li><a href="#s2">위키백과 API로 자료 수집</a></li>
@@ -1617,7 +1616,7 @@ dialog.zoom.fitted img { width:100%; max-height:inherit; object-fit:contain; }
 <li><a href="#s11">결론과 한계</a></li>
 <li><a href="#s12">연습 문제와 부록</a></li>
 </ol>
-</details>
+</nav>
 <article class="story">
 <div class="prose"><p><a id="s1"></a></p>
 <h2><span class="chapter-number">1.</span> 왜 하필 7년일까?</h2>
@@ -5683,25 +5682,31 @@ python<span class="w"> </span>-m<span class="w"> </span>unittest<span class="w">
     return node;
   }
 
-  // 넓은 화면에서는 글 옆에 목차를 펼쳐 둔다. 좁은 화면에서는 절을 고른 뒤 닫는다.
+  // 열기, 바깥 클릭, Escape와 키보드 초점 복귀는 브라우저의 팝오버 동작을 따른다.
   function contents() {
-    const inline = $('.toc-inline');
-    const link = $('.topbar .toc-link');
-    if (!inline || !link) return;
-    const desktop = matchMedia('screen and (min-width:1050px)');
-    const layout = () => { inline.open = desktop.matches || location.hash === '#contents'; };
-    desktop.addEventListener('change', layout);
-    layout();
-    link.addEventListener('click', event => {
-      inline.open = true;
-      if (desktop.matches && inline.getBoundingClientRect().top < innerHeight * .5) {
-        event.preventDefault();
-        $('summary', inline).focus({preventScroll: true});
-      }
+    const menu = $('#contents');
+    const trigger = $('.toc-link');
+    if (!menu || !trigger) return;
+    if (!menu.showPopover) {
+      trigger.addEventListener('click', () => menu.scrollIntoView());
+      return;
+    }
+    const close = () => {
+      if (menu.matches(':popover-open')) menu.hidePopover();
+    };
+    menu.addEventListener('click', event => {
+      if (event.target.closest('a')) close();
     });
-    inline.addEventListener('click', event => {
-      if (!desktop.matches && event.target.closest('a')) inline.open = false;
+    document.addEventListener('focusin', event => {
+      if (!trigger.contains(event.target) && !menu.contains(event.target)) close();
     });
+    // 이전 목차 주소를 북마크한 경우에도 해당 메뉴를 연다.
+    const fromHash = () => {
+      if (location.hash === '#contents') menu.showPopover();
+      else close();
+    };
+    addEventListener('hashchange', fromHash);
+    fromHash();
   }
 
   // 심화 설명 안의 제목도 주소로 곧바로 찾아갈 수 있다.

@@ -27,25 +27,31 @@
     return node;
   }
 
-  // 넓은 화면에서는 글 옆에 목차를 펼쳐 둔다. 좁은 화면에서는 절을 고른 뒤 닫는다.
+  // 열기, 바깥 클릭, Escape와 키보드 초점 복귀는 브라우저의 팝오버 동작을 따른다.
   function contents() {
-    const inline = $('.toc-inline');
-    const link = $('.topbar .toc-link');
-    if (!inline || !link) return;
-    const desktop = matchMedia('screen and (min-width:1050px)');
-    const layout = () => { inline.open = desktop.matches || location.hash === '#contents'; };
-    desktop.addEventListener('change', layout);
-    layout();
-    link.addEventListener('click', event => {
-      inline.open = true;
-      if (desktop.matches && inline.getBoundingClientRect().top < innerHeight * .5) {
-        event.preventDefault();
-        $('summary', inline).focus({preventScroll: true});
-      }
+    const menu = $('#contents');
+    const trigger = $('.toc-link');
+    if (!menu || !trigger) return;
+    if (!menu.showPopover) {
+      trigger.addEventListener('click', () => menu.scrollIntoView());
+      return;
+    }
+    const close = () => {
+      if (menu.matches(':popover-open')) menu.hidePopover();
+    };
+    menu.addEventListener('click', event => {
+      if (event.target.closest('a')) close();
     });
-    inline.addEventListener('click', event => {
-      if (!desktop.matches && event.target.closest('a')) inline.open = false;
+    document.addEventListener('focusin', event => {
+      if (!trigger.contains(event.target) && !menu.contains(event.target)) close();
     });
+    // 이전 목차 주소를 북마크한 경우에도 해당 메뉴를 연다.
+    const fromHash = () => {
+      if (location.hash === '#contents') menu.showPopover();
+      else close();
+    };
+    addEventListener('hashchange', fromHash);
+    fromHash();
   }
 
   // 심화 설명 안의 제목도 주소로 곧바로 찾아갈 수 있다.
