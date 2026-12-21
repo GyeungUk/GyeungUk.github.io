@@ -99,7 +99,7 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
 /* 본문 한 줄에 한글 마흔 자 안팎이 들어가게 한다. 넓은 화면에서는 바탕 글자를 17px로 키운다. */
 html { scroll-padding-top:4.6rem; -webkit-text-size-adjust:100%; }
 @media (min-width:881px) { html { font-size:106.25%; } }
-@media screen and (min-width:1921px) { html { font-size:clamp(106.25%,.88vw,132%); } }
+@media screen and (min-width:1921px) { html { font-size:clamp(106.25%,.88vw,112.5%); } }
 body { margin:0; color:var(--body); background:var(--paper); font:1rem/1.78 var(--sans); letter-spacing:-.016em; word-break:keep-all; overflow-wrap:anywhere; text-rendering:optimizeLegibility; }
 h1, h2, h3, h4, strong, b, th { color:var(--ink); }
 a, button, summary, label { transition:color .15s, background-color .15s, border-color .15s; }
@@ -576,13 +576,15 @@ dialog.zoom img { display:block; max-width:none; }
 }
 /* 표지는 두 비율과 그 해설을 위에서 아래로 읽는다. */
 @media screen and (min-width:881px) {
-  :root { --canvas:min(92%,57rem); --reading:clamp(41rem,50vw,45rem); }
+  :root { --canvas:min(92%,57rem); --reading:41rem; --body:#37393e; }
+  body { -webkit-font-smoothing:antialiased; }
   .topbar nav { width:var(--canvas); gap:clamp(1rem,1.65vw,1.7rem); font-size:.86rem; }
+  .topbar .brand { font-size:.94rem; font-weight:550; }
   .hero { width:min(90%,51rem); padding-top:clamp(1.55rem,4.2vh,2.75rem); }
   .lead-copy { --disc-size:clamp(9rem,24vh,13rem); margin:0 0 clamp(1.3rem,3.4vh,2.2rem); }
   .disc { right:calc(14.5% - var(--disc-size)/2); }
-  .lead-copy h1 { font-size:clamp(3.3rem,8vh,3.9rem); }
-  .lead-copy .intro { max-width:68%; font-size:1.15rem; }
+  .lead-copy h1 { font-size:clamp(2.7rem,7vh,3.2rem); font-weight:650; letter-spacing:-.036em; }
+  .lead-copy .intro { max-width:68%; font-size:1.04rem; font-weight:400; line-height:1.75; letter-spacing:normal; }
   .lead-copy .byline { font-size:.94rem; margin-block:.65rem 1rem; }
   .hero .dot-cover { margin:0; }
   .dot-groups { grid-template-columns:1fr; gap:clamp(1.1rem,3vh,2rem); }
@@ -591,18 +593,30 @@ dialog.zoom img { display:block; max-width:none; }
     align-items:center;
   }
   .dot-label { font-size:1rem; color:var(--ink); }
-  .dot-stat { font-size:clamp(2.5rem,6vh,3.2rem); line-height:1.08; }
+  .dot-stat { font-size:clamp(2.25rem,5.6vh,2.75rem); line-height:1.08; }
   .dot-count { font-size:.92rem; }
   .dot-matrix {
     grid-column:2; grid-row:1/-1; margin:0; width:calc(100% * var(--wide-cols) / var(--max-cols));
     grid-template-columns:repeat(var(--wide-cols),minmax(0,1fr));
   }
   .dot-cover figcaption { margin-top:.75rem; font-size:.88rem; }
-  .hero .takeaway { margin-top:1.3rem; max-width:100%; color:var(--muted); font-size:1.06rem; }
-  .hero .takeaway strong { display:block; margin-bottom:.25rem; font-size:1.25rem; font-weight:650; line-height:1.36; letter-spacing:-.028em; }
+  .hero .takeaway { margin-top:1.3rem; max-width:100%; color:var(--muted); font-size:1rem; }
+  .hero .takeaway strong { display:block; margin-bottom:.25rem; font-size:1.1rem; font-weight:600; line-height:1.4; letter-spacing:-.015em; }
   .hero .all-years { margin:.24rem 0 1.5rem; }
   .guide-section li a { font-size:1rem; }
   .guide-section li a::before { font-size:.83rem; }
+
+  /* 본문 크기와 한 줄 길이를 함께 유지하고, 문단 사이는 한 줄 안의 행간보다 넓힌다. */
+  .story { letter-spacing:normal; line-height:1.8; }
+  .prose h2 { margin-bottom:1rem; font-size:1.76rem; font-weight:620; line-height:1.33; letter-spacing:-.03em; }
+  .prose h3 { margin:2rem 0 .75rem; font-size:1.23rem; font-weight:600; letter-spacing:-.02em; }
+  .prose strong { font-weight:580; }
+  .prose p a[href] { color:#245d97; text-decoration-line:underline; text-decoration-color:#245d9755; }
+  .prose p a[href]:hover { color:var(--accent); text-decoration-color:currentColor; }
+  .prose blockquote { font-size:1rem; line-height:1.75; }
+  .prose:has(#s11) > h2 + p { font-size:1.08rem; line-height:1.7; letter-spacing:normal; }
+  details.code > summary { color:#60656d; font-weight:450; }
+  details.code > summary svg { color:inherit; }
 }
 @media screen and (min-width:881px) and (forced-colors:none) {
   main {
@@ -618,23 +632,21 @@ dialog.zoom img { display:block; max-width:none; }
 
 /* 문장, 일반 표, 코드 제목의 왼쪽을 맞춘다. 그림과 나란히 비교하는 출력에만 폭을 더 준다. */
 @media screen and (min-width:1050px) {
-  :root { --text:100%; --nav-height:3.5rem; }
+  :root { --text:100%; }
   .page { border-top:0; width:var(--canvas); }
   .site-footer div { width:var(--reading); }
-  .story { container:article / inline-size; font-size:clamp(1.04rem,1.25vw,1.12rem); }
+  .story { container:article / inline-size; }
   .story > :is(.prose,.jp-CodeCell,.deep-dive,.route-step) { max-width:var(--reading); }
   .story > .jp-CodeCell:has(figure),
   .story > .jp-CodeCell:not(.celltag_fold):has(details[open]) { max-width:100%; }
   .prose:has(#s1) > p:last-child { font-size:.94em; color:var(--muted); }
-  .prose p { margin-bottom:.85em; }
   .prose:has(+ .jp-CodeCell) > p:last-child { margin-bottom:.5em; }
   .prose > table { margin-block:.9rem 1.2rem; }
-  .prose h2 { font-size:2.25rem; }
   .story .jp-CodeCell { min-width:0; margin-block:.45rem 1rem; }
   .story .jp-mod-noOutputs:has(> details:not([open])) { margin-bottom:.55rem; }
   .story .jp-RenderedHTML { width:100%; }
-  .story :is(pre,details.code > summary) { font-size:clamp(.9rem,1.02vw,.98rem); }
-  .story table.dataframe { font-size:clamp(.9rem,1.13vw,1.03rem); }
+  .story :is(pre,details.code > summary) { font-size:.88rem; }
+  .story table.dataframe { font-size:.9rem; }
   .story > .jp-CodeCell:not(.celltag_fold) pre { white-space:pre-wrap; overflow-wrap:anywhere; }
   /* 긴 준비·작도 코드는 안에서 넘겨 읽는다. 인쇄할 때는 전체 높이를 쓴다. */
   .celltag_fold details.code pre {
